@@ -1,15 +1,16 @@
 # Submit evidence and recipe reviews
 
-The November 10 dashboard lets you submit a finding under your own GitHub account. The vote, note and account name appear on a public RuralScan/evidence issue. Choose **Submit review** on a finding, enter your decision, continue to GitHub and create the issue. Its number is your receipt. **My reviewed** links to your public submissions alongside the historical records. Restricted source files stay in the source library.
+The review dashboard lets you submit a finding under your own GitHub account. The vote, note and account name appear on a public RuralScan/evidence issue. Choose **Submit review** on a finding, enter your decision, continue to GitHub and create the issue. Its number is your receipt. **My reviewed** links to your public submissions alongside the historical records. Restricted source files stay in the source library.
 
 ## Which records can I update?
 
 The [live finding queue](https://ruralscan.github.io/method/#review-queue) accepts structural suitability (T4), hazard and scorecard (T3/T6), and operational feasibility (M2b) finding votes. The desk also accepts a reviewer’s finding CSV or a proposed new or corrected finding from a source already in SRC. A submitted issue records the proposal or vote. After a protected register PR merges, its receipt appears in the [applied journal](../../registers/applied-receipts.json) and the queue reads the new revision. The [operator procedure](#apply-approved-submissions) explains approval, consensus and application.
 
-Operators can register a completed search and its acquisition candidates, promote a verified source before extraction, and stamp progress from its producing step. Each proposal travels through a protected RuralScan/evidence PR. [Commands and expected register changes](registration.md)
+Operators can register a completed search and its acquisition candidates, repair queued metadata with a recorded reason, promote one or a batch of verified sources before extraction, and stamp progress from its producing step. Each proposal travels through a protected RuralScan/evidence PR. [Commands and expected register changes](registration.md)
 
 | Other work | What you can do now | Missing official route |
 |---|---|---|
+| AI-led T3/T6 science | [Prepare, validate, accept and package AI-authored proposals](../synthesis/README.md). | Historical rows are not accepted fallbacks. |
 | Candidate tables and row wording | [Propose wording, rebuild and compare a candidate](recipe-rows.md). Method acceptance is a separate PR. | — |
 | Rating reviews | [Review a compiled row](recipe-rows.md). The protected PR appends authenticated rating history. | — |
 | Method decisions | [Propose, decide, implement or supersede a coded scientific ruling in RuralScan/method](https://github.com/RuralScan/method/blob/040f701fa0455c0dfc3fddbeee8ef6c74fe636f9/decisions/README.md). | — |
@@ -21,7 +22,11 @@ The [CIAT retirement check](https://github.com/CIAT/nbs_ruralscan/blob/4d53620f7
 
 ## Submit findings together in the hosted queue
 
-Select your GitHub reviewer name, open a finding, choose **Review finding** and **Save to batch**. Use **Submit all my decisions** to check your list and open one issue per batch in RuralScan/evidence. For a large batch, copy the supplied description into the issue. Create the issue while signed in as the selected reviewer, then enter its number to clear the matching drafts. Opening an issue draft alone leaves the votes on this device. The queue separates different register revisions and splits batches above the issue size limit.
+Select your GitHub reviewer name, review findings and save decisions. **Submit my decisions** shows the batch and one **Open submission** button. Small batches open a prefilled GitHub issue with all decisions included: choose **Create**. Larger batches download a named CSV and open a prefilled issue: attach that CSV, wait for its upload to finish, then choose **Create**. No JSON copying, revision entry or local server is needed. The CSV attachment link may appear before or after the submission heading; its exact bytes and the original issue author are still verified.
+
+Return to the queue to find the matching submission automatically, or choose **Check submissions**. The dashboard retains the original decisions on this device and shows **Submitted · awaiting validation and processing**. **Applied** appears only when the matching receipt is in the official applied journal. Opening an issue draft alone never marks votes submitted. Different register revisions and test/live votes remain separate; large CSVs split at a 1 MB transport limit.
+
+The `RuralScan review submission v2` issue carries a manifest in an HTML comment: lane, full revision, test flag, CSV byte count, row count and SHA-256. Small batches include CSV text in the manifest; large batches attach exactly one CSV through GitHub. The operator verifies the original issue author and edit history, downloads only allowed GitHub attachment storage, and checks the exact bytes before normal CSV validation and consensus. Missing/changed files are rejected; an unavailable attachment stops the preview so a possible opposing ballot cannot silently disappear. Existing v1 issues and CLI submissions remain valid. Attachments record votes only; they do not approve extractions or bypass register PR review.
 
 Single-lane batches use the existing vote CSV. A cross-lane CSV uses `lane: Mixed` in its receipt and a `lane` column on every row. Each ID must match its own lane at the pinned revision. M2b accepts finding reviews for `operational_risk`; extraction proposals retain their existing lanes. Submission, consensus, retry and protected register application use the same path as desk CSVs.
 
@@ -70,15 +75,25 @@ python3 workflows/submissions/intake.py collect --ciat-repo "$source_repo" \
   --revision "$pin" --corpus /path/to/private/corpus --out /private/work/batch-01
 ```
 
-Inspect `receipts.json` for validated or held extractions. The operator can inspect the original content and staged units in each numbered folder. Dashboard and CSV votes use the same consensus process. `consensus.json` reports disagreements, potential register changes and retry checks against copies. Opposing votes stay pending. A proposed change to an already reviewed finding needs reconciliation against its existing event. Compare preview results with the receipt and the register revision it names. Multiple receipts with an identical ballot produce one effective reviewer vote. This preview concerns finding votes. For rating reviews and method decisions, see [which records can be updated](#which-records-can-i-update).
+Inspect `receipts.json` for validated or held extractions. The operator can inspect the original content and staged units in each numbered folder. Dashboard and CSV votes use the same consensus process. `consensus.json` reports disagreements, potential register changes and retry checks against copies. Opposing votes stay pending. A proposed change to an already reviewed finding needs reconciliation against its existing event. Compare preview results with the receipt and the register revision it names. Multiple receipts with an identical ballot produce one effective reviewer vote. Repeated approvals by the same reviewer also count once when their notes differ: the applied review retains each receipt number, reason and note. This does not resolve opposing decisions, differing holds or stale evidence; those remain blocked. This preview concerns finding votes. For rating reviews and method decisions, see [which records can be updated](#which-records-can-i-update).
 
 ## Verify the connection
 
 Add `--test-inbox` to the desk command to use marked synthetic finding IDs with public GitHub receipts. Run the collector with `--test` to process these receipts separately. For a local-only check, use `--sandbox /private/work/fixture.sqlite`. Sandbox receipts persist on that computer and can be found under **My reviewed** after restart.
 
+## Check inclusion before replaying reviews
+
+Apply [the current inclusion protocol](../../handbook/nbs-inclusion.md) before reusing
+old approvals or submitting a new scope decision. Preserve prior receipts and name
+any superseded decisions explicitly. A wrong-practice rejection is reversible; an
+unknown definition or unresolved ecological question is a hold, not a rejection.
+Keep restricted definition passages and assessment bundles private. Public notes
+can cite the intervention's public source and the project scope rule. This protocol
+does not create new register columns or bypass receipt confirmation and protected PRs.
+
 ## Apply approved submissions
 
-The November 10 queue reads the live RuralScan register revision. A finding vote (dashboard or CSV) is attributable to its signed-in GitHub author. A maintainer who has reviewed an extraction marks its original issue **approved-extraction**. Review the cited source and the exact proposed changes before applying that label. The correction path preserves the original extraction stamp and reopens a changed finding for review.
+The live queue reads the live RuralScan register revision. A finding vote (dashboard or CSV) is attributable to its signed-in GitHub author. A maintainer who has reviewed an extraction marks its original issue **approved-extraction**. Review the cited source and the exact proposed changes before applying that label. The correction path preserves the original extraction stamp and reopens a changed finding for review.
 
 From a clean checkout, run the command below with the issue numbers to process and your local corpus. Use the Python environment from the evidence checks (PyMuPDF, requests and NumPy). Preview is the default. Add `--open-pr` to open a normal, protected register PR with traceable receipts. The command reads current RuralScan main and refuses publication until the CIAT retirement marker is present on CIAT main.
 
@@ -89,3 +104,23 @@ python3 workflows/submissions/registers.py 29 --ciat-repo /path/to/nbs_ruralscan
 The local operator can process accepted votes in either lane. Allowlisted or maintainer-confirmed reviewer identity, original issue body, matching finding and source, and agreement across eligible ballots are checked. An opposing vote, including a late challenge, remains on its public receipt for reconciliation. The receipt ledger prevents duplicate application. A newly created register PR needs GitHub approval and current CI checks. The merge publishes new register bytes and the regenerated six-practice review queue as one Git revision. Reload the live queue to see the applied result. Each corrected T4 or T3/T6 finding shows the changed fields before and after application, the date and the receipt. Earlier corrections remain on the card after later edits or reviews. Historical analytical editions retain their original data.
 
 For rollback, stop applying register PRs, retain submissions received since the switch, and reconcile each changed finding, source, decision event and published output since the last common revision. Verify the reverse delta before restoring a writer. The immutable migration baseline is RuralScan `3d734daa5cf5452b69a5a63c6815efae7be0181d`.
+
+## T4 synthesis retirement
+
+Review intake still updates findings, source assessments, votes and approved wording.
+It no longer derives T4 mappings. The queue and candidate manifest include
+`t4_synthesis.status = historical_baseline`, an immutable evidence revision and SHA-256,
+`current_evidence_applied = false` and `needs_agent_synthesis = true`.
+The evidence checkout must contain the pinned Git revision; a shallow clone must fetch
+that revision before rebuilding the queue.
+The 54 baseline rows are retained verbatim apart from separately approved wording;
+this includes empty practice tables. New, changed or dropped evidence cannot silently
+change their analytical values. These rows are not newly approved or validated AI results.
+Consumers must show the historical status and must not treat this candidate as a fresh
+T4 release. Evidence review approval does not approve a mapping.
+
+T3/T6/T6E still use the existing effect engine. An AI-led scientific proposal and
+acceptance route remains to be implemented; AI prose does not replace that engine.
+The old T4 compiler and whole-recipe rebuild entrypoints are retired. Historical
+Git editions remain readable; the current release checker requires an existing store.
+See the [decision audit](https://github.com/RuralScan/method/issues/85#issuecomment-7049325204).

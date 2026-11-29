@@ -4,7 +4,24 @@ Use this procedure to take one authorised practice, family and table question fr
 
 ## Choose the instructions
 
+Before narrowing a search or synthesis to a family, inspect the
+[evidence hierarchy and broader coverage](evidence-hierarchy.md). Preserve original
+scope and search history. Sparse child evidence is not proof that broader support
+is absent, and broader findings do not automatically apply to every child.
+
 Record the workbench revision and select the instructions for the stage before beginning. The terrace exercise uses discovery **v1.8.1** and the workbench PDF extractor **v1.9.9**. The historical terrace evidence record carries **v1.6.0**. At CIAT revision `4d53620f`, the operating guide identifies discovery **v1.8.1** and extraction **v1.10.1**. Read the [pinned entry points](https://github.com/CIAT/nbs_ruralscan/blob/4d53620f7a9f0f17a42a007fa0a653e5ed55c519/AGENTS.md#L53-L62) for these versions. A live run must use the instructions and checks for its actual version. Keep the original version on every historical record. [Ruleset catalog](../rulesets/catalog.json) · [Terrace example and rerun commands](../examples/terrace-rainfall/README.md)
+
+## Inclusion in current runs
+
+Before screening, extraction or reuse, apply [the inclusion protocol](nbs-inclusion.md).
+Give the AI the authorised definition passages and the intervention's source privately.
+Ask it to assess practice/family fit, ecological function, benefits, safeguards and
+uncertainty separately. Water harvesting must be a primary purpose; secondary water
+benefits cannot rescue an erosion-control profile. Keep the catalogue edition/hash,
+locators and clause assessment in the private run bundle. Missing definition access
+or unresolved core scope remains a hold. Run `workflows/inclusion/check.py`; a passing
+consistency check is not human scientific approval. Follow the protocol's dispositions
+before continuing. Frozen teaching replays retain their original instructions.
 
 ## 1. Frame and capture the search
 
@@ -54,3 +71,7 @@ Record the retained inputs, actual prompt files and checked outputs in a private
 For the worked exercise, run `python3 examples/terrace-rainfall/run-workflow.py --out "$work/terrace"` from the repository root, with `work` set to a new private working directory. It replays three screening decisions, stages one WOCAT observation and independently reproduces the historical recipe row. The replay performs no fresh search, model call or human approval. [Worked example](../examples/terrace-rainfall/README.md) · [Find the corresponding review record](review-records.md)
 
 To practise the handoff, enter a training source, correct an unsupported terrace rainfall limit and resolve a synthetic review question. [Try the evidence handoff exercise](../examples/evidence-challenge/README.md)
+
+## Current classification addendum
+
+For new evidence, record knowledge basis independently from extraction format. A table is not proof of measurement. Use the [classification contract and intake rules](../workflows/extraction/classification.md); retain unknown-basis proposals in staging for source review. Expert judgement is derived from literature in this workflow. Document repeated data and shared study/model/panel origins rather than counting rows as independent votes. Preserve actual ruleset stamps and record this addendum with the run instructions.

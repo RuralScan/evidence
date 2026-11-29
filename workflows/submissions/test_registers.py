@@ -110,6 +110,31 @@ class RegisterTests(unittest.TestCase):
         self.assertEqual(self.apply(1, 2), [])
         self.assertEqual((self.engine / reg.LOG).read_bytes(), before)
 
+    def test_attached_wetland_votes_use_real_consensus_and_retry(self):
+        from test_attachments import body, issue
+        operational = "ev_tenure_security_gour20_6"
+        structural = "ev_wet_slope_worley22_1"
+        effect = "ev_wet_carbon_sequestration_ramsar18_1"
+        votes = ("lane,evidence_id,reviewer,decision,reason,note\n"
+                 f"M2b,{operational},reader_a,hold,,Check tenure\n"
+                 f"T4,{structural},reader_a,approve,,\n"
+                 f"T3/T6,{effect},reader_a,approve,,\n")
+        receipt = issue(body(votes, lane="Mixed", revision=reg.SEED, test=False, count=3))
+        with patch("intake.original", return_value="reader_a"), patch("attachments.download", return_value=votes.encode()):
+            self.items = reg.authenticated([receipt])
+        self.receipt(2, "reader_b", "vote", "T4", dict(evidence_id=structural,decision="reject",reason="wrong_variable"))
+        before = (self.engine / reg.LOG).read_bytes()
+        with self.assertRaisesRegex(ValueError,"Opposing"):
+            self.apply(123,2)
+        self.assertEqual((self.engine / reg.LOG).read_bytes(),before)
+        self.items.pop(2)
+        self.assertEqual(self.apply(123),[123])
+        recorded = {r["evidence_id"]:r["decision"] for r in reg.rows((self.engine / reg.LOG).read_bytes()) if r["reviewer"]=="reader_a"}
+        self.assertEqual({k:recorded[k] for k in (operational,structural,effect)}, {operational:"flag",structural:"ok",effect:"ok"})
+        after = (self.engine / reg.LOG).read_bytes()
+        self.assertEqual(self.apply(123),[])
+        self.assertEqual((self.engine / reg.LOG).read_bytes(),after)
+
     def test_hosted_wetland_batch_and_m2b_csv_consensus(self):
         operational = "ev_tenure_security_gour20_6"
         structural = "ev_wet_slope_worley22_1"
@@ -221,6 +246,59 @@ class RegisterTests(unittest.TestCase):
         ):
             with self.assertRaisesRegex(ValueError, "changed"):
                 self.apply(1)
+
+    def test_repeated_approvals_preserve_reasons_notes_and_one_reviewer(self):
+        self.receipt(1, "reader", "vote", "T4",
+                     dict(evidence_id=self.t4, decision="approve", reason="other", note="Regional only"))
+        self.receipt(2, "reader", "vote", "T4",
+                     dict(evidence_id=self.t4, decision="approve", note="No shared cutoff"))
+        before = (self.engine / reg.LOG).read_bytes()
+        self.assertEqual(self.apply(1, 2), [1, 2])
+        added = reg.rows((self.engine / reg.LOG).read_bytes())[len(reg.rows(before)):]
+        self.assertEqual(len(added), 1)
+        self.assertEqual(added[0]["reviewer"], "reader")
+        self.assertIn("Receipt #1 [other]: Regional only", added[0]["note"])
+        self.assertIn("Receipt #2 [confirmed_pass]: No shared cutoff", added[0]["note"])
+        after = (self.engine / reg.LOG).read_bytes()
+        self.assertEqual(self.apply(1, 2), [])
+        self.assertEqual(after, (self.engine / reg.LOG).read_bytes())
+
+    def test_same_reviewer_opposition_and_different_holds_still_block(self):
+        for left, right in [("approve", "reject"), ("hold", "hold")]:
+            self.receipt(1, "reader", "vote", "T4",
+                         dict(evidence_id=self.t4, decision=left, note="First"))
+            self.receipt(2, "reader", "vote", "T4",
+                         dict(evidence_id=self.t4, decision=right, reason="other", note="Second"))
+            before = (self.engine / reg.LOG).read_bytes()
+            with self.assertRaisesRegex(ValueError, "Conflicting receipts"):
+                self.apply(1, 2)
+            self.assertEqual(before, (self.engine / reg.LOG).read_bytes())
+            self.assertFalse(self.journal)
+
+    def test_historical_vote_survives_additive_classification_migration(self):
+        from classification import migrate_csv, normalize
+        path = self.engine / reg.EV
+        path.write_bytes(migrate_csv(path.read_bytes()))
+        self.receipt(1, "reader", "vote", "T4", dict(evidence_id=self.t4, decision="approve"))
+        self.assertEqual(self.apply(1), [1])
+        row = reg.index(reg.rows(path.read_bytes()), "evidence_id")[self.t4]
+        self.assertEqual(row["knowledge_basis"], normalize(self.ev[self.t4])["knowledge_basis"])
+        self.assertEqual(row["extraction_format"], normalize(self.ev[self.t4])["extraction_format"])
+        self.assertEqual(row["reviewer_ok"], "true")
+
+    def test_pinned_writer_preserves_classification_for_new_claim(self):
+        from classification import migrate_csv, new_claim, normalize
+        from nbs_ruralscan.schema_tools.migrate_effects import append_to_register
+        path = self.engine / reg.EV
+        path.write_bytes(migrate_csv(path.read_bytes()))
+        unit = normalize(dict(self.ev[self.t4]))
+        unit.update(evidence_id="test_classified_new_claim", claim_basis="primary_measured", knowledge_basis="primary_measured", extraction_format="table")
+        new_claim(unit)
+        self.assertEqual(append_to_register([unit], path), 1)
+        row = reg.index(reg.rows(path.read_bytes()), "evidence_id")[unit["evidence_id"]]
+        self.assertEqual(row["knowledge_basis"], "primary_measured")
+        self.assertEqual(row["extraction_format"], "table")
+        self.assertEqual(row["quote"], unit["quote"])
 
     def test_extraction_approval_required(self):
         self.receipt(1, "agent", "extraction", "T4", [])

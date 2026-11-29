@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 
 import intake
 from handoff import check_replays, same_value, scientific_fields
+from classification import equivalent, proposal, normalize
 from git_snapshot import git, require, snapshot
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -92,9 +93,13 @@ def authenticated(issues):
     """Fetch original receipts under the same issuer and identity policy as the desk."""
     accepted = {}
     for item in issues:
+        if not intake.reviewer_eligible(item):
+            # An unconfirmed public submission cannot trigger an external file
+            # fetch or block the processing of authenticated team ballots.
+            continue
         try:
             entry = intake.decode(item)
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, csv.Error):
             continue
         if entry["test"] or not intake.reviewer_eligible(item):
             continue
@@ -159,6 +164,26 @@ def ballot_verdict(row):
     )
 
 
+def reviewer_ballot(eid, actor, ballots):
+    """Count repeated approvals once while preserving every receipt's rationale."""
+    first = ballots[0][1]
+    if all(vote == first for _, vote in ballots):
+        return first
+    require(
+        all(vote["decision"] == "ok" for _, vote in ballots),
+        f"Conflicting receipts for {eid} by {actor}",
+    )
+    reasons = {vote["reason"] for _, vote in ballots}
+    return dict(
+        decision="ok",
+        reason=first["reason"] if len(reasons) == 1 else "confirmed_pass",
+        note="\n".join(
+            f"Receipt #{number} [{vote['reason']}]: {vote['note']}"
+            for number, vote in ballots
+        ),
+    )
+
+
 def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus):
     from nbs_ruralscan.schema_tools import evidence_intake, review
     from nbs_ruralscan.schema_tools.migrate_effects import _cell, resync_vars_extracted
@@ -194,7 +219,7 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
         all(n in selected or str(n) in journal for n in related),
         f"Include all pending receipts for these findings: {sorted(related)}",
     )
-    votes = defaultdict(dict)
+    ballots = defaultdict(lambda: defaultdict(list))
     for n in sorted(related):
         item = receipts[n]
         entry, actor = item["entry"], item["actor"]
@@ -204,21 +229,22 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
             if not row["decision"].strip() or eid not in targets:
                 continue
             vote = ballot_verdict(row)
-            require(
-                actor not in votes[eid] or votes[eid][actor] == vote,
-                f"Conflicting receipts for {eid} by {actor}",
-            )
-            votes[eid][actor] = vote
+            ballots[eid][actor].append((n, vote))
             if str(n) not in journal:
                 # Identical historical decisions can be credited to another reviewer. A changed
                 # source or scientific record, including a later review stamp, needs a fresh vote.
                 require(
                     eid in current
-                    and old[eid] == current[eid]
+                    and equivalent(old[eid], current[eid])
                     and old_sources[old[eid]["source_id"]]
                     == sources.get(old[eid]["source_id"]),
                     f"Finding/source changed since receipt #{n}: {eid}",
                 )
+    votes = {
+        eid: {actor: reviewer_ballot(eid, actor, entries)
+              for actor, entries in reviewers.items()}
+        for eid, reviewers in ballots.items()
+    }
     agreed, conflicts = consensus_decisions(votes)
     require(not conflicts, f"Opposing votes remain pending: {conflicts}")
     history = defaultdict(list)
@@ -277,14 +303,24 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
             require(
                 sid in sources
                 and sources[sid] == old_sources.get(sid)
-                and current.get(eid) == old.get(eid),
+                and equivalent(current.get(eid), old.get(eid)),
                 f"Stale source or finding for {eid}",
             )
             require(
                 u.get("reviewer_ok") in (None, False, "") and not u.get("review_state"),
                 "Extraction carries a review decision",
             )
-            issues = evidence_intake.gate([u], roles, paths=paths)
+            if "knowledge_basis" in next(iter(current.values()), {}):
+                proposal(u, current.get(eid))
+            from dataclasses import replace
+            from family_hierarchy import intake_family_bytes
+
+            with TemporaryDirectory() as family_temp:
+                family_path = Path(family_temp) / "FAM.csv"
+                family_path.write_bytes(intake_family_bytes(producer, [u]))
+                issues = evidence_intake.gate(
+                    [u], roles, paths=replace(paths, families=family_path)
+                )
             prev = current.get(eid)
             if prev and u.get("ruleset_version") == prev["ruleset_version"]:
                 # Historical observations retain their original stamp. Only waive the
@@ -303,7 +339,7 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
             for u in units
             if u["evidence_id"] in current
             and not same_value(
-                scientific_fields(current[u["evidence_id"]]), scientific_fields_dict(u)
+                normalize(scientific_fields(current[u["evidence_id"]])), normalize(scientific_fields_dict(u))
             )
         ]
         for u in changed:

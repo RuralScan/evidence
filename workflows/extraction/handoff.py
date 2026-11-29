@@ -11,6 +11,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+
+from classification import normalize
 from tempfile import TemporaryDirectory
 
 EV = "schema/registers/EV_evidence_register.csv"
@@ -106,9 +108,10 @@ def same_value(left, right):
 
 
 def changed_fields(historical, unit):
+    historical = normalize(historical)
     proposed = {
         k: v
-        for k, v in unit.items()
+        for k, v in normalize(unit).items()
         if v is not None and v != "" and k not in {"reviewer_ok", "review_state"}
     }
     return sorted(
@@ -209,9 +212,15 @@ def check(
             target = data / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ciat / relative, target)
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from submissions.family_hierarchy import intake_family_bytes
+
         input_file = data / "units.json"
         env = {**os.environ, "PYTHONPATH": str(ciat / "src")}
         if validate_only:
+            (data / "schema/registers/FAM_family_registry.csv").write_bytes(
+                intake_family_bytes(ciat, units)
+            )
             input_file.write_bytes(payload)
             roles = ["nbs_effect", "asset_vulnerability"]
             if "--allow-structural" in flags:
@@ -241,6 +250,9 @@ def check(
             )
         else:
             input_file.write_bytes(payload)
+        (data / "schema/registers/FAM_family_registry.csv").write_bytes(
+            intake_family_bytes(ciat, archived if check_existing else units)
+        )
         args = [
             sys.executable,
             "-B",

@@ -10,6 +10,8 @@ import json
 import math
 import re
 
+from classification import FIELDS, new_claim
+
 
 RULESET = "v1.9.9"
 SCOPE_FIELDS = ("nbs_id", "suitability_family_id", "variable", "use_role")
@@ -318,14 +320,16 @@ def check_t4(rel, context, quote, evidence_type):
         nonempty(context.get("calibration_hold"), "calibration_hold")
 
 
-def build_unit(draft, scope, source_id, quote, page):
+def build_unit(draft, scope, source_id, quote, page, *, ruleset=RULESET):
     """Return a CIAT staging dict; the caller supplies the actual page text slice."""
+    if ruleset not in {RULESET, "v1.10.2"}:
+        raise ValueError("Unsupported extraction ruleset")
     subset(
         draft,
         set(SCOPE_FIELDS)
         | CHOICES.keys()
         | TEXT_FIELDS
-        | {"evidence_id", "relationship", "context"},
+        | {"evidence_id", "relationship", "context", *FIELDS},
         "draft",
     )
     if not isinstance(scope, dict):
@@ -342,6 +346,8 @@ def build_unit(draft, scope, source_id, quote, page):
         raise ValueError("Quote too short to anchor the claim")
     for field, choices in CHOICES.items():
         choice(draft.get(field), choices, field)
+    if any(key in draft for key in FIELDS):
+        new_claim(draft)
     for key in draft.keys() & TEXT_FIELDS:
         nonempty(draft[key], key)
     if (draft["claim_scope"] != "practice_technology") != bool(draft.get("taxon")):
@@ -403,6 +409,6 @@ def build_unit(draft, scope, source_id, quote, page):
         "page": page,
         "quote": quote,
         "locator_type": "page",
-        "ruleset_version": RULESET,
+        "ruleset_version": ruleset,
         "reviewer_ok": False,
     }

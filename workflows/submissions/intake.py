@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+import attachments
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "review_preview"), str(HERE.parent / "extraction")]
@@ -140,9 +141,10 @@ def submissions(actor=None):
             f"repos/{INBOX}/issues?state=all&sort=created&direction=asc&per_page=100&page={page}{suffix}"
         )
         for issue in items:
-            if issue.get("pull_request") or (issue.get("body") or "").splitlines()[
-                :1
-            ] != [HEADER]:
+            body = issue.get("body") or ""
+            if issue.get("pull_request") or not (
+                body.splitlines()[:1] == [HEADER] or attachments.has_header(body)
+            ):
                 continue
             result.append(issue)
         if len(items) < 100:
@@ -152,6 +154,10 @@ def submissions(actor=None):
 
 def decode(issue):
     body = issue["body"].replace("\r\n", "\n")
+    if attachments.has_header(body):
+        # Verify the original issue author/body before reading an external file.
+        original(issue)
+        return attachments.decode(body, unique_object)
     require(body.startswith(HEADER + "\n"), "Unknown submission format")
     entry = json.loads(
         body.split("\n", 1)[1],
@@ -327,6 +333,15 @@ def extraction(entry, checkout, corpus, folder):
         ),
         "Invalid extraction lane or supplied review state",
     )
+    if checkout:
+        from classification import proposal
+        with (checkout / EV).open(newline="", encoding="utf-8") as stream:
+            reader = csv.DictReader(stream)
+            classified = "knowledge_basis" in (reader.fieldnames or [])
+            previous = {r["evidence_id"]: r for r in reader}
+        if classified:
+            for unit in units:
+                proposal(unit, previous.get(unit["evidence_id"]))
     path = folder / "staging.json"
     path.write_text(json.dumps(units, allow_nan=False))
     require(
