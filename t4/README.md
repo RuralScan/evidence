@@ -13,6 +13,9 @@ python3 t4/build.py        # the T4 tables (add --no-ai to ignore the AI files)
 python3 t4/curves.py       # generate curve and gate files for the runtime
 ```
 
+Run all three and commit the result whenever the registers or the AI files change. A check on
+every pull request reruns them and fails if the committed files are out of date.
+
 ## What is here
 
 | Path                | What it is                                                                              |
