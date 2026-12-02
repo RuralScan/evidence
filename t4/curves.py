@@ -118,8 +118,8 @@ def limit_shape(r, lo, hi):
     points = [(x, y) for x, y in points if x is not None]
     # where a hard limit equals the optimum, keep the optimum; valid_range still cuts the score off
     points = [p for p in points if p[1] == 1.0 or all(q[0] != p[0] for q in points if q[1] == 1.0)]
-    xs = sorted({x for x, _ in points})
-    if "limits out of order" in r["conflict"] or [x for x, _ in points] not in (xs, [xs[0], xs[0]]):
+    xs = [x for x, _ in points]
+    if "limits out of order" in r["conflict"] or xs != sorted(xs):
         return None
     points = sorted(set(points))
     return {"x": [x for x, _ in points], "score": [y for _, y in points]}
@@ -152,7 +152,7 @@ for (nbs_id, family, paper), rows in by_paper.items():
         shares[nbs_id, family, r["variable"]][paper] = round(abs(float(r["weight"])) / total, 3)
 
 gates = defaultdict(list)  # (practice, family) -> gate entries
-seen, skipped, n_curves = set(), [], 0
+seen, skipped, n_curves, n_unknown = set(), [], 0, 0
 # the row with the most sources gets the plain file name when a variable comes in two units
 for r in sorted(read("t4.csv"), key=lambda r: -int(r["n_sources"])):
     family = r["family"].split("__")[-1]
@@ -183,13 +183,16 @@ for r in sorted(read("t4.csv"), key=lambda r: -int(r["n_sources"])):
         "practice": r["nbs_id"], "family": family, "variable": r["variable"], "unit": r["unit"],
         "shape": "linear",  # straight lines between points, flat beyond the first and last
         **shape,
-        "valid_range": [lo, hi],  # no score outside it; null means that side is open
+        # no score outside it. "none": no limit on that side. null: nobody said, so the score is held flat there
+        "valid_range": ["none" if r[s] == "none" else num(r[s]) for s in ("abs_min", "abs_max")],
+        "limiting": lo is not None or hi is not None,  # true: land outside valid_range is ruled out, whatever else scores
         # mean share of a paper's total weight given to this variable; null when no paper weights it
         "weight": round(sum(share.values()) / len(share), 3) if share else None,
         "pct_of_papers": int(r["pct_of_papers"]),  # share of the practice's papers that report this variable
         "papers": sorted({paper_of[e] for e in r["evidence_ids"].split()}),
     })
     n_curves += 1
+    n_unknown += "" in (r["abs_min"], r["abs_max"])
 
 classes = defaultdict(lambda: {"yes": [], "no": []})
 for r in read("t4_categories.csv"):
@@ -204,5 +207,6 @@ for (nbs_id, family), items in sorted(gates.items()):
           {"practice": nbs_id, "family": family, "gates": sorted(items, key=lambda g: (g["type"], g["name"]))})
 
 print(f"{n_curves} curves and {len(gates)} gate files written to {OUT}")
+print(f"{n_unknown} curves have a side where nobody states a limit; the score is held flat there")
 print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
 print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))

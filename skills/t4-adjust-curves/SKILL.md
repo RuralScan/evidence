@@ -26,7 +26,10 @@ A curve file is `<practice>/<family>/<variable>.json`:
 
 - `x` and `score`: the curve. Straight lines between points, flat beyond the first and last.
   Scores run from 0 (does not work) to 1 (best).
-- `valid_range`: the hard limits. No score outside. `null` means that side is open.
+- `valid_range`: the hard limits. No score outside. `"none"` means there is no limit on that
+  side. `null` means nobody stated one, so the score is held flat there.
+- `limiting`: true when the curve has a hard limit. Land outside it is ruled out, whatever the
+  other curves score.
 - `low`, `high`: how far the papers disagreed. Present only on some files.
 - `built_from`, `papers`, `pct_of_papers`, `weight`: where the curve came from.
 
@@ -66,7 +69,8 @@ says yes to that change.
 When writing a file:
 
 - Keep `x` rising, with `score` (and `low`, `high` if kept) the same length, all between 0 and 1.
-- Keep the curve and `valid_range` in step: the score is 0 at each hard limit.
+- Keep the curve, `valid_range` and `limiting` in step: the score is 0 at each hard limit, and
+  `limiting` is true when `valid_range` holds a number.
 - If you change `score`, remove `low` and `high`. They described the papers, not the new curve.
 - The first time a file is changed, copy its untouched `x`, `score` and `valid_range` into an
   `original` key, so the change can be undone.

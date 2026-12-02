@@ -76,15 +76,15 @@ def flatten():
             rel["seen_max"] = None
         nums = {k: rel[k] for k in NUMS if isinstance(rel.get(k), (int, float))}
         cats = [(c, status) for key, status in LISTS.items() for c in rel.get(key) or []]
-        if nums:
+        # an AI row replaces what the script read: it corrects guidance the register stores as a hard limit
+        if nums and eid not in ai_rows:
             observed = "seen_min" in nums or "seen_max" in nums
             numbers.append({**base, **nums, "unit": UNITS.get(rel.get("unit"), rel.get("unit")),
                             "basis": "observed" if observed else "stated"})
-        elif cats:  # category labels on a numeric claim only repeat its numbers, so skip those
+        elif cats and not nums:  # category labels on a numeric claim only repeat its numbers, so skip those
             categories += [{**base, "category": category, "status": status} for category, status in cats]
-        if not nums:
-            numbers += [{**base, **row, "unit": UNITS.get(row["unit"], row["unit"]), "flattened_by": "ai"}
-                        for row in ai_rows[eid]]
+        numbers += [{**base, **row, "unit": UNITS.get(row["unit"], row["unit"]), "flattened_by": "ai"}
+                    for row in ai_rows.get(eid, [])]
         if not cats:
             categories += [{**base, **row, "flattened_by": "ai"} for row in ai_cats[eid]]
 
@@ -176,15 +176,18 @@ def combine_numbers(numbers):
         conflict = []
         if values != sorted(values):  # sources that disagree can give limits in the wrong order
             conflict.append("limits out of order")
-        if (lows and "abs_min" in row and min(lows) < row["abs_min"]) or \
-           (highs and "abs_max" in row and max(highs) > row["abs_max"]):
+        # a seen range is often the class a site falls in ("0-20 cm"), so it is only outside a limit when all of it is
+        tops = [v if (v := num(r, "seen_max")) is not None else num(r, "seen_min") for r in observed]
+        bottoms = [v if (v := num(r, "seen_min")) is not None else num(r, "seen_max") for r in observed]
+        if ("abs_min" in row and any(v < row["abs_min"] for v in tops)) or \
+           ("abs_max" in row and any(v > row["abs_max"] for v in bottoms)):
             conflict.append("seen working outside the limits")
         g = general.pop(key, None)
         if g:
-            nums = values + lows + highs
             used = []
-            for side, outside in (("abs_min", lambda v: min(nums) < v), ("abs_max", lambda v: max(nums) > v)):
-                if g[side] not in ("", "none") and nums and outside(float(g[side])):
+            for side, outside in (("abs_min", lambda v: any(n < v for n in values + tops)),
+                                  ("abs_max", lambda v: any(n > v for n in values + bottoms))):
+                if g[side] not in ("", "none") and outside(float(g[side])):
                     conflict.append(f"evidence outside general {side} {g[side]}")
                 elif g[side] and side not in row:
                     row[side] = g[side]

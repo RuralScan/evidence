@@ -23,6 +23,18 @@ python3 t4/curves.py       # generate curve and gate files for the runtime
 | `ai-skill-output/`  | Written by the AI skills. Kept, and read by a person before commit                      |
 | `trace/`            | Rebuilt every run. One row per claim, to trace a T4 number back to its paper            |
 
+## Using the curve files
+
+Combine the curves of a family in two steps:
+
+1. **Rule land out.** A value outside a curve's `valid_range` makes the land unsuitable, whatever
+   the other curves score. Curves with a hard limit have `limiting: true`. The gates in
+   `gates.json` work the same way.
+2. **Score what is left.** Read each curve's score at the map value and take the weighted average.
+
+In `valid_range`, a number is a hard limit. `"none"` means there is no limit on that side.
+`null` means nobody stated one, so the score is held flat beyond the last point.
+
 ## Scripts or skills?
 
 **Scripts build T4. Skills enhance it.**
