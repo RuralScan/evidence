@@ -69,7 +69,7 @@
     "schema/registers/BIND_dataset_binding.csv": "6aeb5481a121cca768efd69ebe277b95a85e2c7f1ef9941e9cc74536c9bcfa35",
     "schema/registers/EV_evidence_register.csv": "0c5c37f306c194b3f71197523b75ef023ca8d901c5a49a24e04cc226a9d11971",
     "schema/registers/FAM_family_registry.csv": "c9117feae1fd9d39a099fbfcc172e32daa845596e8cad80cbde93a00851d07c8",
-    "schema/registers/SRC_source_register.csv": "75ca3a208d938f8b0f22f0f683cf57319cc5c35ee714556626e0d502d4248d45",
+    "schema/registers/SRC_source_register.csv": "d78e8da9c53ca9b1970b7035bb0eef66dfa1148e31a02a58bb7f38d7ae5e5297",
     "schema/registers/TOOL_tool_registry.csv": "e6f623e5b734060fb0f75249219878bff849f36f0daf35a9d8c68c10627fb6f6",
     "schema/registers/VONT_variable_ontology.csv": "c9ea583a49df91220ad2737acfcee9bf0943af04ed158f40d9bbee10dc349b42",
     "schema/registers/XW_target_crosswalk.csv": "7ef316003b4a7b2c244fc3ae2d1895975cb0e812f876b80d1b380cd3135d6b4c"
