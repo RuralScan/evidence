@@ -1,0 +1,138 @@
+{
+  "practice": "agroforestry",
+  "family": "planted_silvoarable",
+  "overrides": [
+    {
+      "id": "agroforestry__planted_silvoarable__climate_override_v1",
+      "status": "pending",
+      "active": false,
+      "rationale": "Screen broad climatic hostility to persistent upright tree-based NbS at landscape-scoping scale. Higher membership means weaker climatic limitation, not establishment probability. Exact scope is restricted to the named subpractices and establishment pathways.",
+      "profile": {
+        "type": "composite_scoping",
+        "unit": "dimensionless",
+        "missing": null,
+        "scope": [
+          {
+            "nbs_id": "agroforestry",
+            "family_id": "agroforestry__planted_silvoarable",
+            "subpractice_ids": [
+              "alley_cropping",
+              "tree_intercropping"
+            ],
+            "pathways": [
+              "planted"
+            ]
+          }
+        ],
+        "inputs": {
+          "ai": {
+            "variable": "aridity_index",
+            "dataset_id": "global_ai_v3_annual_1970_2000",
+            "unit": "dimensionless",
+            "valid_range": [
+              0,
+              6.5535
+            ]
+          },
+          "monthly_tas": {
+            "variable": "monthly_mean_air_temperature",
+            "dataset_id": "chelsa_v2_1_tas_monthly_1981_2010",
+            "unit": "degC",
+            "valid_range": [
+              -100,
+              70
+            ]
+          },
+          "thermal_mean": {
+            "variable": "temperature_only_thermal_season_mean",
+            "dataset_id": "chelsa_v2_1_tas_monthly_1981_2010",
+            "unit": "degC",
+            "valid_range": [
+              -100,
+              70
+            ]
+          },
+          "thermal_days": {
+            "variable": "temperature_only_thermal_day_count",
+            "dataset_id": "chelsa_v2_1_tas_monthly_1981_2010",
+            "unit": "days",
+            "valid_range": [
+              0,
+              365
+            ]
+          }
+        },
+        "thermal_season": {
+          "kind": "periodic_monthly_temperature_season",
+          "input": "monthly_tas",
+          "mean_output": "thermal_mean",
+          "days_output": "thermal_days",
+          "month_lengths": [
+            31,
+            28,
+            31,
+            30,
+            31,
+            30,
+            31,
+            31,
+            30,
+            31,
+            30,
+            31
+          ],
+          "threshold": 0.9,
+          "operator": "ge",
+          "empty_season_score": 0
+        },
+        "score": {
+          "kind": "minimum",
+          "children": [
+            {
+              "kind": "log_logistic",
+              "input": "ai",
+              "x20": 0.2,
+              "x80": 0.46
+            },
+            {
+              "kind": "minimum",
+              "children": [
+                {
+                  "kind": "logistic",
+                  "input": "thermal_mean",
+                  "x20": 3,
+                  "x80": 10
+                },
+                {
+                  "kind": "log_logistic",
+                  "input": "thermal_days",
+                  "x20": 30,
+                  "x80": 130
+                }
+              ]
+            }
+          ]
+        },
+        "screens": [
+          {
+            "id": "cold_mean_below_3c",
+            "input": "thermal_mean",
+            "operator": "lt",
+            "threshold": 3,
+            "water_bypass": false
+          },
+          {
+            "id": "cold_duration_below_30d",
+            "input": "thermal_days",
+            "operator": "lt",
+            "threshold": 30,
+            "water_bypass": false
+          }
+        ],
+        "water_policy": "conditional_unscored",
+        "combined_score_cutoff": null,
+        "weight": null
+      }
+    }
+  ]
+}

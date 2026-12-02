@@ -23,7 +23,7 @@ every pull request reruns them and fails if the committed files are out of date.
 | `t4.csv`            | The core table for number variables: limits, optimum, where it was seen working         |
 | `t4_categories.csv` | The core table for class variables such as land cover                                   |
 | `expert_rules.csv`  | Written by hand: host crop gates and legal exclusions that no paper states. Has a `status`|
-| `curves/`           | One JSON file per curve plus `gates.json` per family. These are built from above 2 CSVs |
+| `curves/`           | Per family: one JSON file per curve, `gates.json`, and `overrides.json` where Pete wrote one|
 | `ai-skill-output/`  | Written by the AI skills. Kept, and read by a person before commit                      |
 | `trace/`            | Rebuilt every run. One row per claim, to trace a T4 number back to its paper            |
 
@@ -35,6 +35,9 @@ Combine the curves of a family in two steps:
    the other curves score. Curves with a hard limit have `limiting: true`. The gates in
    `gates.json` work the same way.
 2. **Score what is left.** Read each curve's score at the map value and take the weighted average.
+
+An `overrides.json` holds a rule from `suitability/overrides/overrides.csv`, copied as written. It
+replaces the curves it names only once its `active` is true. None is active yet.
 
 In `valid_range`, a number is a hard limit. `"none"` means there is no limit on that side.
 `null` means nobody stated one, so the score is held flat beyond the last point.

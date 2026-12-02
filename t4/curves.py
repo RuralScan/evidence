@@ -4,6 +4,7 @@
                                            else score 0 at a hard limit and 1 across the optimum
 <out>/<practice>/<family>/gates.json       hard limits with no optimum, allowed / ruled-out classes,
                                            and the expert rules from t4/expert_rules.csv
+<out>/<practice>/<family>/overrides.json   the override rules from suitability/overrides/overrides.csv, as written
 
 Run from the evidence repo root, after t4/build.py: python3 t4/curves.py [out folder]
 The out folder defaults to t4/curves.
@@ -181,6 +182,21 @@ def class_gates():
     return gates
 
 
+def write_overrides():
+    """Copy each override rule, unchanged, into every family it covers. A rule is not in force until it is active."""
+    csv.field_size_limit(10**9)
+    by_family = defaultdict(list)
+    for r in csv.DictReader(open(HERE.parent / "suitability/overrides/overrides.csv")):
+        profile = json.loads(r["profile"])
+        for scope in profile["scope"]:
+            by_family[scope["nbs_id"], scope["family_id"].split("__")[-1]].append({
+                "id": r["id"], "status": r["status"], "active": json.loads(r["activate"]),
+                "rationale": json.loads(r["justification"])["rationale"], "profile": profile})
+    for (nbs_id, family), rules in sorted(by_family.items()):
+        write(OUT / nbs_id / family / "overrides.json", {"practice": nbs_id, "family": family, "overrides": rules})
+    return len(by_family)
+
+
 def main():
     for old in OUT.glob("*/*/*.json"):  # so a curve or gate file that is no longer built does not stay behind
         old.unlink()
@@ -227,7 +243,7 @@ def main():
         write(OUT / nbs_id / family / "gates.json",
               {"practice": nbs_id, "family": family, "gates": sorted(items, key=lambda g: (g["type"], g["name"]))})
 
-    print(f"{n_curves} curves and {len(gates)} gate files written to {OUT}")
+    print(f"{n_curves} curves, {len(gates)} gate files and {write_overrides()} override files written to {OUT}")
     print(f"{n_unknown} curves have a side where nobody states a limit; the score is held flat there")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
     print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))
