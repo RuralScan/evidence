@@ -21,8 +21,9 @@
     100.0,
     1000.0
   ],
+  "limiting": true,
   "weight": null,
-  "pct_of_papers": 62,
+  "pct_of_papers": 64,
   "papers": [
     "fao_critchley_wh_manual_1991",
     "kahinda2008_sa_rwh_suitability",

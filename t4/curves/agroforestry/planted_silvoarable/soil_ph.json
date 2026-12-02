@@ -53,6 +53,7 @@
     3.5,
     10.0
   ],
+  "limiting": true,
   "weight": null,
   "pct_of_papers": 20,
   "papers": [

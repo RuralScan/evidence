@@ -1,0 +1,26 @@
+{
+  "practice": "forest_restoration",
+  "family": "active_planting",
+  "variable": "aridity_index",
+  "unit": "dimensionless",
+  "shape": "linear",
+  "x": [
+    0.05,
+    0.65
+  ],
+  "score": [
+    0.0,
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    0.05,
+    "none"
+  ],
+  "limiting": true,
+  "weight": null,
+  "pct_of_papers": 42,
+  "papers": [
+    "fr_zomer_cdm_afforestation_suit_2008"
+  ]
+}

@@ -12,11 +12,12 @@
   ],
   "built_from": "limits",
   "valid_range": [
-    null,
+    "none",
     null
   ],
+  "limiting": false,
   "weight": null,
-  "pct_of_papers": 17,
+  "pct_of_papers": 19,
   "papers": [
     "crouzeilles_2016_btp_nr_tool"
   ]

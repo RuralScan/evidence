@@ -2,7 +2,7 @@
   "practice": "agroforestry",
   "family": "cross_family",
   "variable": "evapotranspiration_ref",
-  "unit": "mm/day",
+  "unit": "mm",
   "shape": "linear",
   "x": [
     1000.0,
@@ -23,6 +23,7 @@
     1000.0,
     null
   ],
+  "limiting": true,
   "weight": null,
   "pct_of_papers": 2,
   "papers": [

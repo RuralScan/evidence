@@ -73,8 +73,9 @@
     null,
     null
   ],
+  "limiting": false,
   "weight": 0.16,
-  "pct_of_papers": 8,
+  "pct_of_papers": 9,
   "papers": [
     "karimi_2019_runoff_map_rwh_zones",
     "mahmoud_2016_mcda_gis_wh_recharge",

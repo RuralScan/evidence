@@ -5,8 +5,8 @@
   "unit": "m",
   "shape": "linear",
   "x": [
-    1.0,
-    2.0
+    0.1,
+    1.0
   ],
   "score": [
     0.0,
@@ -14,11 +14,12 @@
   ],
   "built_from": "limits",
   "valid_range": [
-    1.0,
-    null
+    0.1,
+    "none"
   ],
+  "limiting": true,
   "weight": null,
-  "pct_of_papers": 54,
+  "pct_of_papers": 52,
   "papers": [
     "fao_critchley_wh_manual_1991",
     "wocat_wh_guidelines_2013"

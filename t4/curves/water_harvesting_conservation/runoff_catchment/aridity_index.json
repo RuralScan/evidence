@@ -12,19 +12,20 @@
     0.65
   ],
   "score": [
-    0.0,
+    0.2,
     0.6,
     0.8,
     1.0,
-    0.0
+    0.4
   ],
   "built_from": "class tables",
   "valid_range": [
-    0.05,
-    0.65
+    null,
+    null
   ],
+  "limiting": false,
   "weight": null,
-  "pct_of_papers": 70,
+  "pct_of_papers": 67,
   "papers": [
     "kahinda2008_sa_rwh_suitability"
   ]

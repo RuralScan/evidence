@@ -35,11 +35,11 @@
       "min": -5.0
     },
     {
-      "name": "slope",
-      "variable": "slope",
+      "name": "soil_depth_to_bedrock",
+      "variable": "soil_depth_to_bedrock",
       "type": "threshold",
-      "unit": "percent",
-      "max": 30.0
+      "unit": "cm",
+      "min": 10.0
     },
     {
       "name": "soil_ph",

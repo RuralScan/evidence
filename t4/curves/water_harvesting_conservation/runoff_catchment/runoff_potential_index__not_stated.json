@@ -23,8 +23,9 @@
     500.0,
     null
   ],
+  "limiting": true,
   "weight": 0.395,
-  "pct_of_papers": 15,
+  "pct_of_papers": 17,
   "papers": [
     "wh_stocktake_alene_2022"
   ]

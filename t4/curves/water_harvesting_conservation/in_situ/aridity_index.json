@@ -21,8 +21,9 @@
     0.05,
     0.65
   ],
+  "limiting": true,
   "weight": null,
-  "pct_of_papers": 70,
+  "pct_of_papers": 67,
   "papers": [
     "kahinda2008_sa_rwh_suitability"
   ]

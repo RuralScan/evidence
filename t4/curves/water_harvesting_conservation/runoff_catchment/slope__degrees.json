@@ -22,11 +22,12 @@
   ],
   "built_from": "class tables",
   "valid_range": [
-    null,
+    "none",
     null
   ],
+  "limiting": false,
   "weight": 0.192,
-  "pct_of_papers": 82,
+  "pct_of_papers": 81,
   "papers": [
     "wh_stocktake_bera_2023"
   ]

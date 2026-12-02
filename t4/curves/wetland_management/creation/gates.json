@@ -13,20 +13,6 @@
         "rain-fed farmland"
       ],
       "no": []
-    },
-    {
-      "name": "catchment_area",
-      "variable": "catchment_area",
-      "type": "threshold",
-      "unit": "ha",
-      "min": 50.0
-    },
-    {
-      "name": "slope",
-      "variable": "slope",
-      "type": "threshold",
-      "unit": "degrees",
-      "max": 3.0
     }
   ]
 }
