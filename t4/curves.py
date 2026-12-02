@@ -102,7 +102,14 @@ def class_shape(papers, lo, hi):
         if key in shape:
             ends = [lo if edge is None else edge] * (lo is not None), [hi if edge is None else edge] * (hi is not None)
             shape[key] = ends[0] + [shape[key][i] for i in inside] + ends[1]
-    return shape if inside else None
+    if not inside:
+        return None
+    # averaging papers that put the best range in different places lowers the peak, so stretch it back to 1
+    top = max(shape["score"])
+    for key in ("score", "low", "high"):
+        if key in shape:
+            shape[key] = [min(1.0, round(v / top, 3)) for v in shape[key]]
+    return shape
 
 
 def limit_shape(r, lo, hi):
