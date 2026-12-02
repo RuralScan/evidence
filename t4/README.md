@@ -22,6 +22,7 @@ every pull request reruns them and fails if the committed files are out of date.
 | ------------------- | --------------------------------------------------------------------------------------- |
 | `t4.csv`            | The core table for number variables: limits, optimum, where it was seen working         |
 | `t4_categories.csv` | The core table for class variables such as land cover                                   |
+| `expert_rules.csv`  | Written by hand: host crop gates and legal exclusions that no paper states. Has a `status`|
 | `curves/`           | One JSON file per curve plus `gates.json` per family. These are built from above 2 CSVs |
 | `ai-skill-output/`  | Written by the AI skills. Kept, and read by a person before commit                      |
 | `trace/`            | Rebuilt every run. One row per claim, to trace a T4 number back to its paper            |

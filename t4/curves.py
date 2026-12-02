@@ -2,7 +2,8 @@
 
 <out>/<practice>/<family>/<variable>.json  one curve: from the papers' class tables when they have them,
                                            else score 0 at a hard limit and 1 across the optimum
-<out>/<practice>/<family>/gates.json       hard limits with no optimum, and allowed / ruled-out classes
+<out>/<practice>/<family>/gates.json       hard limits with no optimum, allowed / ruled-out classes,
+                                           and the expert rules from t4/expert_rules.csv
 
 Run from the evidence repo root, after t4/build.py: python3 t4/curves.py [out folder]
 The out folder defaults to t4/curves.
@@ -165,7 +166,7 @@ def shape_for(r, papers, lo, hi):
 
 
 def class_gates():
-    """Allowed and ruled-out classes as gate entries: {(practice, family): [gate]}."""
+    """Allowed and ruled-out classes, and the expert rules, as gate entries: {(practice, family): [gate]}."""
     classes = defaultdict(lambda: {"yes": [], "no": []})
     for r in read("t4_categories.csv"):
         if r["verdict"] in ("included", "excluded"):
@@ -174,6 +175,9 @@ def class_gates():
     gates = defaultdict(list)
     for (nbs_id, family, variable), c in classes.items():
         gates[nbs_id, family].append({"name": variable, "variable": variable, "type": "classes", **c})
+    for r in read("expert_rules.csv"):  # hand-written rules no paper states as a number: host crops, legal exclusions
+        rule = {k: v for k, v in r.items() if v and k not in ("nbs_id", "family")}
+        gates[r["nbs_id"], r["family"].split("__")[-1]].append({"type": "expert", **rule})
     return gates
 
 
