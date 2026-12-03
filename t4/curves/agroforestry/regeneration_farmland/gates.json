@@ -48,6 +48,16 @@
       "no": []
     },
     {
+      "type": "expert",
+      "name": "farmland_context",
+      "kind": "host_gate",
+      "input": "farmland_context",
+      "passes_when": "true",
+      "applies_to": "shrubland; grassland; bare",
+      "status": "needs review",
+      "basis": "Shrubland, grassland and bare land count only where they are depleted or degraded farmland. Bare soil alone is not a sign of restoration potential. Based on WOCAT 507. No approval recorded."
+    },
+    {
       "name": "annual_precipitation",
       "variable": "annual_precipitation",
       "type": "threshold",

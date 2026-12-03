@@ -48,6 +48,25 @@
       "no": []
     },
     {
+      "type": "expert",
+      "name": "forage_without_grazing",
+      "kind": "host_gate",
+      "input": "managed_forage_without_grazing",
+      "passes_when": "true",
+      "applies_to": "grassland",
+      "status": "needs review",
+      "basis": "Grassland counts as host land only where forage is grown without grazing. A grassland class or livestock density alone does not show this. Based on Castle 2025, Table 2. No approval recorded."
+    },
+    {
+      "type": "expert",
+      "name": "legal_exclusion",
+      "kind": "legal_exclusion",
+      "input": "excluded",
+      "passes_when": "false",
+      "status": "needs review",
+      "basis": "Land is ruled out where a law or project rule forbids the practice there. This needs an assessed yes/no/unknown mask from the target country's rules. A protected-area map alone is not enough: no category or designation means automatic prohibition. The old automatic exclusion of IUCN categories I and II was retired. No approval recorded."
+    },
+    {
       "name": "elevation",
       "variable": "elevation",
       "type": "threshold",
