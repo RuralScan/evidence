@@ -17,8 +17,6 @@
       "type": "classes",
       "yes": [
         "agricultural",
-        "low forest cover or non-forested land (reforestation target)",
-        "non-forested land (afforestation target)",
         "non-vegetated"
       ],
       "no": [
@@ -53,13 +51,6 @@
       "min": 200.0
     },
     {
-      "name": "aridity_index",
-      "variable": "aridity_index",
-      "type": "threshold",
-      "unit": "dimensionless",
-      "min": 0.65
-    },
-    {
       "name": "elevation",
       "variable": "elevation",
       "type": "threshold",
@@ -79,6 +70,13 @@
       "type": "threshold",
       "unit": "percent",
       "max": 75.0
+    },
+    {
+      "name": "soil_depth_to_bedrock",
+      "variable": "soil_depth_to_bedrock",
+      "type": "threshold",
+      "unit": "cm",
+      "min": 10.0
     },
     {
       "name": "soil_ph",

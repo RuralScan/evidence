@@ -13,14 +13,6 @@
       "no": []
     },
     {
-      "name": "annual_precipitation",
-      "variable": "annual_precipitation",
-      "type": "threshold",
-      "unit": "mm",
-      "min": 200.0,
-      "max": 750.0
-    },
-    {
       "name": "catchment_area",
       "variable": "catchment_area",
       "type": "threshold",
@@ -40,6 +32,13 @@
       "type": "threshold",
       "unit": "degC",
       "min": -5.0
+    },
+    {
+      "name": "soil_depth_to_bedrock",
+      "variable": "soil_depth_to_bedrock",
+      "type": "threshold",
+      "unit": "cm",
+      "min": 10.0
     },
     {
       "name": "soil_ph",

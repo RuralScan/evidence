@@ -76,15 +76,16 @@ def flatten():
             rel["seen_max"] = None
         nums = {k: rel[k] for k in NUMS if isinstance(rel.get(k), (int, float))}
         cats = [(c, status) for key, status in LISTS.items() for c in rel.get(key) or []]
-        if nums:
+        # an AI row replaces what the script read: it corrects guidance the register stores as a hard limit
+        if nums and eid not in ai_rows:
             observed = "seen_min" in nums or "seen_max" in nums
             numbers.append({**base, **nums, "unit": UNITS.get(rel.get("unit"), rel.get("unit")),
                             "basis": "observed" if observed else "stated"})
-        elif cats:  # category labels on a numeric claim only repeat its numbers, so skip those
+        elif cats and not nums:  # category labels on a numeric claim only repeat its numbers, so skip those
             categories += [{**base, "category": category, "status": status} for category, status in cats]
-        if not nums:
-            numbers += [{**base, **row, "unit": UNITS.get(row["unit"], row["unit"]), "flattened_by": "ai"}
-                        for row in ai_rows[eid]]
+        by = "ai, replaces script" if nums else "ai"
+        numbers += [{**base, **row, "unit": UNITS.get(row["unit"], row["unit"]), "flattened_by": by}
+                    for row in ai_rows.get(eid, [])]
         if not cats:
             categories += [{**base, **row, "flattened_by": "ai"} for row in ai_cats[eid]]
 
@@ -165,26 +166,32 @@ def combine_numbers(numbers):
             if lo != hi:
                 spread.append(f"{p} {lo:g}-{hi:g}")
         # observed cases are kept apart from stated limits: the full range where it was seen working
-        lows = [num(r, "seen_min") for r in observed if num(r, "seen_min") is not None]
-        highs = [num(r, "seen_max") for r in observed if num(r, "seen_max") is not None]
-        if lows:
-            row["seen_min"] = min(lows)
-        if highs:
-            row["seen_max"] = max(highs)
+        for col, pick in (("seen_min", min), ("seen_max", max)):
+            seen = [num(r, col) for r in observed if num(r, col) is not None]
+            if seen:
+                row[col] = pick(seen)
 
         values = [row[p] for p in PARAMS if p in row]
         conflict = []
         if values != sorted(values):  # sources that disagree can give limits in the wrong order
             conflict.append("limits out of order")
-        if (lows and "abs_min" in row and min(lows) < row["abs_min"]) or \
-           (highs and "abs_max" in row and max(highs) > row["abs_max"]):
+
+        def beyond(side, limit, stated=()):
+            """Whether a stated value, or the whole of a seen range, lies outside a limit.
+
+            A seen range is often the class a site falls in ("0-20 cm"), so its far end is what counts.
+            """
+            far, near = ("seen_max", "seen_min") if side == "abs_min" else ("seen_min", "seen_max")
+            ends = [num(r, far) if num(r, far) is not None else num(r, near) for r in observed]
+            return any(v < limit if side == "abs_min" else v > limit for v in [*stated, *ends])
+
+        if any(side in row and beyond(side, row[side]) for side in ("abs_min", "abs_max")):
             conflict.append("seen working outside the limits")
         g = general.pop(key, None)
         if g:
-            nums = values + lows + highs
             used = []
-            for side, outside in (("abs_min", lambda v: min(nums) < v), ("abs_max", lambda v: max(nums) > v)):
-                if g[side] not in ("", "none") and nums and outside(float(g[side])):
+            for side in ("abs_min", "abs_max"):
+                if g[side] not in ("", "none") and beyond(side, float(g[side]), values):
                     conflict.append(f"evidence outside general {side} {g[side]}")
                 elif g[side] and side not in row:
                     row[side] = g[side]

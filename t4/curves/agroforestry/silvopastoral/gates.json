@@ -31,6 +31,16 @@
       ]
     },
     {
+      "type": "expert",
+      "name": "grazing_present",
+      "kind": "host_gate",
+      "input": "grazing_system_present",
+      "passes_when": "true",
+      "applies_to": "grassland",
+      "status": "needs review",
+      "basis": "Grassland counts only where a grazing system is confirmed. Based on Castle 2025, Table 2. The old recipe held this for evidence review by Pete."
+    },
+    {
       "name": "annual_precipitation",
       "variable": "annual_precipitation",
       "type": "threshold",

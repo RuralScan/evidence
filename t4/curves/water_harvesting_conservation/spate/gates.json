@@ -3,14 +3,6 @@
   "family": "spate",
   "gates": [
     {
-      "name": "annual_precipitation",
-      "variable": "annual_precipitation",
-      "type": "threshold",
-      "unit": "mm",
-      "min": 100.0,
-      "max": 750.0
-    },
-    {
       "name": "elevation",
       "variable": "elevation",
       "type": "threshold",
@@ -23,6 +15,13 @@
       "type": "threshold",
       "unit": "degC",
       "min": -5.0
+    },
+    {
+      "name": "soil_depth_to_bedrock",
+      "variable": "soil_depth_to_bedrock",
+      "type": "threshold",
+      "unit": "cm",
+      "min": 20.0
     },
     {
       "name": "soil_ph",

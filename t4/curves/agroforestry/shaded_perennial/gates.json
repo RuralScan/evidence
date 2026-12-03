@@ -3,6 +3,36 @@
   "family": "shaded_perennial",
   "gates": [
     {
+      "type": "expert",
+      "name": "cocoa_host",
+      "kind": "host_gate",
+      "input": "cocoa_host_fraction",
+      "passes_when": "> 0",
+      "any_of": "host_crop",
+      "status": "approved",
+      "basis": "Pete Steward, 2026-10-20: same rule as coffee_host."
+    },
+    {
+      "type": "expert",
+      "name": "coffee_host",
+      "kind": "host_gate",
+      "input": "coffee_host_fraction",
+      "passes_when": "> 0",
+      "any_of": "host_crop",
+      "status": "approved",
+      "basis": "Pete Steward, 2026-10-20: shade agroforestry needs a host crop, and any one crop is enough. Use an accurate commodity map; crop area as a share of the pixel from MapSPAM is acceptable for scoping. A positive share shows the crop is present, not how suitable the land is."
+    },
+    {
+      "type": "expert",
+      "name": "tea_host",
+      "kind": "host_gate",
+      "input": "tea_host_fraction",
+      "passes_when": "> 0",
+      "any_of": "host_crop",
+      "status": "approved",
+      "basis": "Pete Steward, 2026-10-20: same rule as coffee_host."
+    },
+    {
       "name": "annual_precipitation",
       "variable": "annual_precipitation",
       "type": "threshold",

@@ -13,6 +13,16 @@
       "no": []
     },
     {
+      "type": "expert",
+      "name": "field_boundary",
+      "kind": "host_gate",
+      "input": "field_boundary_zone",
+      "passes_when": "true",
+      "applies_to": "cropland; grassland",
+      "status": "needs review",
+      "basis": "Pete Steward approved the principle on 2026-10-20: boundary geometry is required, and buffer width varies by region. The gate itself was still marked a candidate. Based on Castle 2025, Table 2."
+    },
+    {
       "name": "annual_precipitation",
       "variable": "annual_precipitation",
       "type": "threshold",

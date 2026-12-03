@@ -48,14 +48,6 @@
       ]
     },
     {
-      "name": "annual_precipitation",
-      "variable": "annual_precipitation",
-      "type": "threshold",
-      "unit": "mm",
-      "min": 200.0,
-      "max": 750.0
-    },
-    {
       "name": "elevation",
       "variable": "elevation",
       "type": "threshold",

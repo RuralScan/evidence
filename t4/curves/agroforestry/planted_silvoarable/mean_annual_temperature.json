@@ -21,8 +21,9 @@
   "built_from": "class tables",
   "valid_range": [
     5.0,
-    null
+    "none"
   ],
+  "limiting": true,
   "weight": null,
   "pct_of_papers": 20,
   "papers": [

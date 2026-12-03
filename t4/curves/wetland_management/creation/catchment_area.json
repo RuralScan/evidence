@@ -1,0 +1,26 @@
+{
+  "practice": "wetland_management",
+  "family": "creation",
+  "variable": "catchment_area",
+  "unit": "ha",
+  "shape": "linear",
+  "x": [
+    1.0,
+    50.0
+  ],
+  "score": [
+    0.0,
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    1.0,
+    "none"
+  ],
+  "limiting": true,
+  "weight": null,
+  "pct_of_papers": 8,
+  "papers": [
+    "wet_feasible_locations_lidar_suitability_2018"
+  ]
+}

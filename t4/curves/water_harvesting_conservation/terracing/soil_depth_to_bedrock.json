@@ -15,10 +15,11 @@
   "built_from": "limits",
   "valid_range": [
     0.2,
-    null
+    "none"
   ],
+  "limiting": true,
   "weight": null,
-  "pct_of_papers": 54,
+  "pct_of_papers": 52,
   "papers": [
     "gismcda_swc_siting_2014"
   ]

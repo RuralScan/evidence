@@ -199,3 +199,4 @@ ev_wh_slope_vema19_1,"Fuzzy membership parameters classify the slope input; suit
 ev_wh_soil_depth_kahinda08_2,"Soil depth was left out of the model (shallow suits catchments, deep suits basins); no number or usable category."
 ev_wh_soil_permeability_vema19_1,Fuzzy membership parameters classify the permeability input; the only suitability statement is a direction (lower permeability is better).
 ev_wh_soil_texture_singh17_1,"Structure-specific textures conflict (fine for farm pond and check dam, coarse for percolation tanks); no single category set for the family."
+ev_fr_land_cover_fahrudin24_1,"The classes describe how one regional study picked target areas (low or no forest cover since 2000), not land cover classes suitable for planting."

@@ -14,9 +14,10 @@
   ],
   "built_from": "limits",
   "valid_range": [
-    null,
+    "none",
     500.0
   ],
+  "limiting": true,
   "weight": 0.11,
   "pct_of_papers": 42,
   "papers": [

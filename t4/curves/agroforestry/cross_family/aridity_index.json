@@ -2,7 +2,7 @@
   "practice": "agroforestry",
   "family": "cross_family",
   "variable": "aridity_index",
-  "unit": "unitless",
+  "unit": "index x 10000",
   "shape": "linear",
   "x": [
     5000.0,
@@ -23,6 +23,7 @@
     5000.0,
     null
   ],
+  "limiting": true,
   "weight": null,
   "pct_of_papers": 9,
   "papers": [

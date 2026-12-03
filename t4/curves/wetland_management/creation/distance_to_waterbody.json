@@ -1,0 +1,25 @@
+{
+  "practice": "wetland_management",
+  "family": "creation",
+  "variable": "distance_to_waterbody",
+  "unit": "m",
+  "shape": "linear",
+  "x": [
+    500.0
+  ],
+  "score": [
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    "none",
+    null
+  ],
+  "limiting": false,
+  "weight": null,
+  "pct_of_papers": 42,
+  "papers": [
+    "wet_feasible_locations_lidar_suitability_2018",
+    "wet_optimal_location_created_mediterranean_2010"
+  ]
+}

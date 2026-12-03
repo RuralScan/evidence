@@ -2,7 +2,8 @@
 
 <out>/<practice>/<family>/<variable>.json  one curve: from the papers' class tables when they have them,
                                            else score 0 at a hard limit and 1 across the optimum
-<out>/<practice>/<family>/gates.json       hard limits with no optimum, and allowed / ruled-out classes
+<out>/<practice>/<family>/gates.json       hard limits with no optimum, allowed / ruled-out classes,
+                                           and the expert rules from t4/expert_rules.csv
 
 Run from the evidence repo root, after t4/build.py: python3 t4/curves.py [out folder]
 The out folder defaults to t4/curves.
@@ -93,16 +94,22 @@ def class_shape(papers, lo, hi):
     # one vote per paper (the mean of its own tables), then the weighted mean across papers
     votes = [([sum(at(t, x) for t in p["tables"]) / len(p["tables"]) for x in xs], p["weight"]) for p in papers.values()]
     total = sum(w for _, w in votes)
-    shape = {"x": xs, "score": [round(sum(ys[i] * w for ys, w in votes) / total, 3) for i in range(len(xs))]}
+    lines = {"score": [round(sum(ys[i] * w for ys, w in votes) / total, 3) for i in range(len(xs))]}
     if len(votes) > 1:
-        shape["low"] = [round(min(ys[i] for ys, _ in votes), 3) for i in range(len(xs))]
-        shape["high"] = [round(max(ys[i] for ys, _ in votes), 3) for i in range(len(xs))]
+        lines["low"] = [round(min(ys[i] for ys, _ in votes), 3) for i in range(len(xs))]
+        lines["high"] = [round(max(ys[i] for ys, _ in votes), 3) for i in range(len(xs))]
     inside = [i for i, x in enumerate(xs) if (lo is None or x > lo) and (hi is None or x < hi)]
-    for key, edge in (("x", None), ("score", 0.0), ("low", 0.0), ("high", 0.0)):
-        if key in shape:
-            ends = [lo if edge is None else edge] * (lo is not None), [hi if edge is None else edge] * (hi is not None)
-            shape[key] = ends[0] + [shape[key][i] for i in inside] + ends[1]
-    return shape if inside else None
+    if not inside:
+        return None
+    # averaging papers that put the best range in different places lowers the peak, so stretch it back to 1
+    top = max(lines["score"][i] for i in inside)
+    shape = {"x": [xs[i] for i in inside],
+             **{key: [min(1.0, round(ys[i] / top, 3)) for i in inside] for key, ys in lines.items()}}
+    for key in shape:  # a point at each hard limit, where every line is 0
+        start = [] if lo is None else [lo if key == "x" else 0.0]
+        end = [] if hi is None else [hi if key == "x" else 0.0]
+        shape[key] = start + shape[key] + end
+    return shape
 
 
 def limit_shape(r, lo, hi):
@@ -111,91 +118,120 @@ def limit_shape(r, lo, hi):
     points = [(x, y) for x, y in points if x is not None]
     # where a hard limit equals the optimum, keep the optimum; valid_range still cuts the score off
     points = [p for p in points if p[1] == 1.0 or all(q[0] != p[0] for q in points if q[1] == 1.0)]
-    xs = sorted({x for x, _ in points})
-    if "limits out of order" in r["conflict"] or [x for x, _ in points] not in (xs, [xs[0], xs[0]]):
+    xs = [x for x, _ in points]
+    if "limits out of order" in r["conflict"] or xs != sorted(xs):
         return None
     points = sorted(set(points))
     return {"x": [x for x, _ in points], "score": [y for _, y in points]}
 
 
-# (practice, family, variable, unit) -> paper -> its readable class tables and its weight
-tables = defaultdict(lambda: defaultdict(lambda: {"tables": [], "weight": 0.0}))
-unread = []
-for r in read("trace/thresholds.csv"):
-    if r["classes"] and r["claim_scope"] == "practice_technology":
-        points = class_points(r["classes"])
-        if points:
-            paper = tables[r["nbs_id"], r["family"], r["variable"], r["unit"]][r["source_id"]]
-            paper["tables"].append(points)
-            paper["weight"] = max(paper["weight"], float(r["weight"]))
-        else:
-            unread.append(f"{r['evidence_id']}: {r['classes']}")
+def class_tables():
+    """Readable class tables, as {(practice, family, variable, unit): {paper: tables and weight}}, and the unreadable ones."""
+    tables = defaultdict(lambda: defaultdict(lambda: {"tables": [], "weight": 0.0}))
+    unread = []
+    for r in read("trace/thresholds.csv"):
+        if r["classes"] and r["claim_scope"] == "practice_technology":
+            points = class_points(r["classes"])
+            if points:
+                paper = tables[r["nbs_id"], r["family"], r["variable"], r["unit"]][r["source_id"]]
+                paper["tables"].append(points)
+                paper["weight"] = max(paper["weight"], float(r["weight"]))
+            else:
+                unread.append(f"{r['evidence_id']}: {r['classes']}")
+    return tables, unread
 
-paper_of = {r["evidence_id"]: r["source_id"] for r in read("trace/thresholds.csv")}
 
-# a paper's weights only compare inside that paper, so turn each into its share of the paper's total
-by_paper = defaultdict(list)
-for r in read("trace/importance.csv"):
-    if r["comparable"] == "yes":
-        by_paper[r["nbs_id"], r["family"], r["source_id"]].append(r)
-shares = defaultdict(dict)  # (practice, family, variable) -> paper -> share
-for (nbs_id, family, paper), rows in by_paper.items():
-    total = sum(abs(float(r["weight"])) for r in rows)
-    for r in rows:
-        shares[nbs_id, family, r["variable"]][paper] = round(abs(float(r["weight"])) / total, 3)
+def weight_shares():
+    """A paper's weight for a variable as a share of that paper's total: {(practice, family, variable): {paper: share}}."""
+    by_paper = defaultdict(list)
+    for r in read("trace/importance.csv"):
+        if r["comparable"] == "yes":
+            by_paper[r["nbs_id"], r["family"], r["source_id"]].append(r)
+    shares = defaultdict(dict)
+    # a paper's weights only compare inside that paper, so each becomes a share of the paper's total
+    for (nbs_id, family, paper), rows in by_paper.items():
+        total = sum(abs(float(r["weight"])) for r in rows)
+        for r in rows:
+            shares[nbs_id, family, r["variable"]][paper] = round(abs(float(r["weight"])) / total, 3)
+    return shares
 
-gates = defaultdict(list)  # (practice, family) -> gate entries
-seen, skipped, n_curves = set(), [], 0
-# the row with the most sources gets the plain file name when a variable comes in two units
-for r in sorted(read("t4.csv"), key=lambda r: -int(r["n_sources"])):
-    family = r["family"].split("__")[-1]
-    lo, hi = num(r["abs_min"]), num(r["abs_max"])
-    papers = tables.get((r["nbs_id"], r["family"], r["variable"], r["unit"]))
+
+def shape_for(r, papers, lo, hi):
+    """The curve for one T4 row: from the papers' class tables when they have them, else from its limits."""
     shape = class_shape(papers, lo, hi) if papers else None
     if shape:
-        shape["built_from"] = "class tables"
-    elif r["kind"] == "gate":
-        gate = {"name": r["variable"], "variable": r["variable"], "type": "threshold", "unit": r["unit"]}
-        gate.update({k: v for k, v in (("min", lo), ("max", hi)) if v is not None})
-        gates[r["nbs_id"], family].append(gate)
-        continue
-    elif r["kind"] != "curve":
-        continue  # a seen range or "no limit" gives nothing to score
-    else:
-        shape = limit_shape(r, lo, hi)
+        return {**shape, "built_from": "class tables"}
+    shape = limit_shape(r, lo, hi) if r["kind"] == "curve" else None
+    return shape and {**shape, "built_from": "limits"}
+
+
+def class_gates():
+    """Allowed and ruled-out classes, and the expert rules, as gate entries: {(practice, family): [gate]}."""
+    classes = defaultdict(lambda: {"yes": [], "no": []})
+    for r in read("t4_categories.csv"):
+        if r["verdict"] in ("included", "excluded"):
+            side = "yes" if r["verdict"] == "included" else "no"
+            classes[r["nbs_id"], r["family"].split("__")[-1], r["variable"]][side].append(r["category"])
+    gates = defaultdict(list)
+    for (nbs_id, family, variable), c in classes.items():
+        gates[nbs_id, family].append({"name": variable, "variable": variable, "type": "classes", **c})
+    for r in read("expert_rules.csv"):  # hand-written rules no paper states as a number: host crops, legal exclusions
+        rule = {k: v for k, v in r.items() if v and k not in ("nbs_id", "family")}
+        gates[r["nbs_id"], r["family"].split("__")[-1]].append({"type": "expert", **rule})
+    return gates
+
+
+def main():
+    for old in OUT.glob("*/*/*.json"):  # so a curve or gate file that is no longer built does not stay behind
+        old.unlink()
+    tables, unread = class_tables()
+    shares = weight_shares()
+    paper_of = {r["evidence_id"]: r["source_id"] for r in read("trace/thresholds.csv")}
+    gates = class_gates()
+    seen, skipped, n_curves, n_unknown = set(), [], 0, 0
+    # the row with the most sources gets the plain file name when a variable comes in two units
+    for r in sorted(read("t4.csv"), key=lambda r: -int(r["n_sources"])):
+        family = r["family"].split("__")[-1]
+        lo, hi = num(r["abs_min"]), num(r["abs_max"])
+        shape = shape_for(r, tables.get((r["nbs_id"], r["family"], r["variable"], r["unit"])), lo, hi)
         if not shape:
-            skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): limits out of order")
-            continue
-        shape["built_from"] = "limits"
-    name = r["variable"]
-    if (r["nbs_id"], family, name) in seen:
-        name += "__" + re.sub(r"\W+", "_", r["unit"]).strip("_")
-    seen.add((r["nbs_id"], family, r["variable"]))
-    share = shares.get((r["nbs_id"], r["family"], r["variable"]), {})
-    write(OUT / r["nbs_id"] / family / f"{name}.json", {
-        "practice": r["nbs_id"], "family": family, "variable": r["variable"], "unit": r["unit"],
-        "shape": "linear",  # straight lines between points, flat beyond the first and last
-        **shape,
-        "valid_range": [lo, hi],  # no score outside it; null means that side is open
-        # mean share of a paper's total weight given to this variable; null when no paper weights it
-        "weight": round(sum(share.values()) / len(share), 3) if share else None,
-        "pct_of_papers": int(r["pct_of_papers"]),  # share of the practice's papers that report this variable
-        "papers": sorted({paper_of[e] for e in r["evidence_ids"].split()}),
-    })
-    n_curves += 1
+            if r["kind"] == "gate":
+                gate = {"name": r["variable"], "variable": r["variable"], "type": "threshold", "unit": r["unit"]}
+                gate.update({k: v for k, v in (("min", lo), ("max", hi)) if v is not None})
+                gates[r["nbs_id"], family].append(gate)
+            elif r["kind"] == "curve":
+                skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): limits out of order")
+            continue  # a seen range or "no limit" gives nothing to score
+        name = r["variable"]
+        if (r["nbs_id"], family, name) in seen:
+            name += "__" + re.sub(r"\W+", "_", r["unit"]).strip("_")
+        seen.add((r["nbs_id"], family, r["variable"]))
+        share = shares.get((r["nbs_id"], r["family"], r["variable"]), {})
+        write(OUT / r["nbs_id"] / family / f"{name}.json", {
+            "practice": r["nbs_id"], "family": family, "variable": r["variable"], "unit": r["unit"],
+            "shape": "linear",  # straight lines between points, flat beyond the first and last
+            **shape,
+            # no score outside it. "none": no limit on that side. null: nobody said, so the score is held flat there
+            "valid_range": ["none" if r[s] == "none" else num(r[s]) for s in ("abs_min", "abs_max")],
+            # true: land outside valid_range is ruled out, whatever the other curves score
+            "limiting": lo is not None or hi is not None,
+            # mean share of a paper's total weight given to this variable; null when no paper weights it
+            "weight": round(sum(share.values()) / len(share), 3) if share else None,
+            "pct_of_papers": int(r["pct_of_papers"]),  # share of the practice's papers that report this variable
+            "papers": sorted({paper_of[e] for e in r["evidence_ids"].split()}),
+        })
+        n_curves += 1
+        n_unknown += "" in (r["abs_min"], r["abs_max"])
 
-classes = defaultdict(lambda: {"yes": [], "no": []})
-for r in read("t4_categories.csv"):
-    if r["verdict"] in ("included", "excluded"):
-        side = "yes" if r["verdict"] == "included" else "no"
-        classes[r["nbs_id"], r["family"].split("__")[-1], r["variable"]][side].append(r["category"])
-for (nbs_id, family, variable), c in classes.items():
-    gates[nbs_id, family].append({"name": variable, "variable": variable, "type": "classes", **c})
+    for (nbs_id, family), items in sorted(gates.items()):
+        write(OUT / nbs_id / family / "gates.json",
+              {"practice": nbs_id, "family": family, "gates": sorted(items, key=lambda g: (g["type"], g["name"]))})
 
-for (nbs_id, family), items in sorted(gates.items()):
-    write(OUT / nbs_id / family / "gates.json",
-          {"practice": nbs_id, "family": family, "gates": sorted(items, key=lambda g: (g["type"], g["name"]))})
+    print(f"{n_curves} curves and {len(gates)} gate files written to {OUT}")
+    print(f"{n_unknown} curves have a side where nobody states a limit; the score is held flat there")
+    print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
+    print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))
 
-print(f"{n_curves} curves and {len(gates)} gate files written to {OUT}")
-print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
-print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))
+
+if __name__ == "__main__":
+    main()

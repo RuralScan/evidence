@@ -5,20 +5,19 @@
   "unit": "percent",
   "shape": "linear",
   "x": [
-    2.0,
-    3.0
+    2.0
   ],
   "score": [
-    1.0,
-    0.0
+    1.0
   ],
   "built_from": "limits",
   "valid_range": [
-    null,
-    3.0
+    "none",
+    null
   ],
+  "limiting": false,
   "weight": null,
-  "pct_of_papers": 82,
+  "pct_of_papers": 81,
   "papers": [
     "fao_critchley_wh_manual_1991",
     "wocat_1013_2011",
