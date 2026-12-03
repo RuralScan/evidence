@@ -30,6 +30,15 @@ class ReplacementReplayTests(unittest.TestCase):
             reg.snapshot(dest, "", base, ["/*"], reg.ROOT)
             reg.snapshot(engine, "", reg.SEED,
                          ["/src/", "/schema/", "/pipeline/", "/docs/review/*.json", "!/docs/review/*/"], ciat)
+            # Other integration fixtures load this package from temporary checkouts.
+            # Resolve every lazy submodule from this test's live pinned engine.
+            def unload():
+                return {name: sys.modules.pop(name) for name in list(sys.modules)
+                        if name == "nbs_ruralscan" or name.startswith("nbs_ruralscan.")}
+
+            previous_modules = unload()
+            self.addCleanup(sys.modules.update, previous_modules)
+            self.addCleanup(unload)
             sys.path.insert(0, str(engine / "src"))
             self.addCleanup(sys.path.remove, str(engine / "src"))
             for p in (dest / "registers").rglob("*"):
