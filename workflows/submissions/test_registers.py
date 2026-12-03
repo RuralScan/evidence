@@ -305,3 +305,51 @@ class RegisterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "awaits scientific approval"):
             self.apply(1)
         self.assertFalse(self.journal)
+
+    def replacement(self, actor="reader"):
+        self.receipt(71, actor, "vote", "T4", dict(evidence_id=self.t4, decision="approve", note="Original"))
+        self.receipt(72, actor, "replacement", "T4", dict(
+            supersedes=71, digest=self.items[71]["digest"], reason="Reassessed scope",
+            votes=f"evidence_id,reviewer,decision,note\n{self.t4},{actor},hold,Clarification required\n"))
+
+    def test_pending_replacement_records_only_new_vote_and_preserves_history(self):
+        self.replacement()
+        before = (self.engine / reg.LOG).read_bytes()
+        with self.assertRaisesRegex(ValueError, "Include all"):
+            self.apply(71)
+        with self.assertRaisesRegex(ValueError, "Include all"):
+            self.apply(72)
+        self.assertEqual(self.apply(71, 72), [71, 72])
+        after = (self.engine / reg.LOG).read_bytes()
+        self.assertTrue(after.startswith(before))
+        added = reg.rows(after)[len(reg.rows(before)):]
+        self.assertEqual([(r["decision"], r["note"]) for r in added], [("flag", "Clarification required")])
+        self.assertEqual(self.journal["71"]["superseded_by"], 72)
+        self.assertEqual(self.journal["72"]["supersedes"], 71)
+        self.assertEqual(self.apply(71, 72), [])
+        self.assertEqual((self.engine / reg.LOG).read_bytes(), after)
+
+    def test_replacement_keeps_independent_opposition_and_applied_decisions(self):
+        self.replacement()
+        self.receipt(73, "independent", "vote", "T4", dict(evidence_id=self.t4, decision="approve"))
+        before = (self.engine / reg.LOG).read_bytes()
+        with self.assertRaisesRegex(ValueError, "Opposing"):
+            self.apply(71, 72, 73)
+        self.assertEqual((self.engine / reg.LOG).read_bytes(), before)
+        replacement = self.items.pop(72)
+        self.items.pop(73)
+        self.apply(71)
+        self.items[72] = replacement
+        with self.assertRaisesRegex(ValueError, "Already applied"):
+            self.apply(72)
+
+    def test_replacement_still_checks_current_source_and_existing_applied_vote(self):
+        self.replacement()
+        original = self.items.pop(72)
+        self.items.pop(71)
+        self.receipt(70, "reader", "vote", "T4", dict(evidence_id=self.t4, decision="approve"))
+        self.apply(70)
+        self.items.pop(70)
+        self.replacement()
+        with self.assertRaisesRegex(ValueError, "(changed|Late challenge|Applied findings)"):
+            self.apply(71, 72)
