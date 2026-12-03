@@ -30,6 +30,51 @@ The `RuralScan review submission v2` issue carries a manifest in an HTML comment
 
 Single-lane batches use the existing vote CSV. A cross-lane CSV uses `lane: Mixed` in its receipt and a `lane` column on every row. Each ID must match its own lane at the pinned revision. M2b accepts finding reviews for `operational_risk`; extraction proposals retain their existing lanes. Submission, consensus, retry and protected register application use the same path as desk CSVs.
 
+## Replace a pending finding receipt
+
+Use an explicit replacement when the same reviewer changes a submitted decision
+before it has been applied. Create a new original receipt; never edit the old one.
+The replacement covers every finding in exactly one original receipt, with one
+actual vote per finding, and pins the original body SHA-256. It carries a complete
+new CSV and a reason for the change. Current source and finding revisions must
+still match when the writer applies the replacement.
+
+```json
+{
+  "supersedes": 123,
+  "digest": "<SHA-256 of the original issue body UTF-8 bytes>",
+  "reason": "Explain the later review and changed scope.",
+  "votes": "evidence_id,reviewer,decision,note\n<id>,<signed-in reviewer>,hold,Clarification needed\n"
+}
+```
+
+Save that object as a private JSON file and submit it under the original author's
+GitHub account:
+
+```sh
+python workflows/submissions/intake.py replacement replacement.json --lane T4 --revision "$pin"
+python workflows/submissions/registers.py 123 124 --ciat-repo "$source_repo" --corpus /path/to/corpus
+```
+
+Here the second number is the new receipt. Both receipts need the usual reviewer
+identity confirmation. Inspect the preview before adding `--open-pr`. The workflow
+must already be merged before the official writer can open the register PR.
+
+The writer and CI verify the original author, unedited bodies, exact original hash,
+complete matching finding/lane scope and current replacement votes. They reject
+competing replacements, chains, partial replacements and attempts to replace
+another reviewer. Other eligible reviewers' votes still participate; disagreements
+remain pending. An applied approval or drop requires a separate explicit
+reconciliation/reopening route and cannot use this pending-only operation.
+
+Both receipts enter the append-only processed-receipt journal together. The old
+entry has `superseded_by` pointing to the new number; the new entry has `supersedes`
+pointing back. The old entry records retirement, **not application of its votes**.
+Only the replacement contributes a vote or review event. Consumers must distinguish
+superseded receipts from applied votes. Closing an issue or making a PR draft does
+not retire a ballot. Historical cohort previews hold replacements and direct the
+operator to the protected writer; they do not apply replacements independently.
+
 ## Source previews
 
 **View source preview** shows a passage matched against the acquired source or a cropped table image. Public assets in `publication/source-previews/` bind to source, locator, quote and access metadata. When no matching public preview exists, reviewers can open the cited source or select acquired PDFs on their device for inline reading. Restricted PDFs stay in the team library.

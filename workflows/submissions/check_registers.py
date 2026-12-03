@@ -144,6 +144,11 @@ def check_snapshot(producer, ciat, base):
             from nbs_ruralscan.schema_tools.review import REASON_CODES
 
             public = authenticated(intake.submissions())
+            from supersession import retirements, journal_record
+            selected = {int(k) for k in new}
+            selected_ids = set().union(*participants(public, selected, set()).values())
+            replacement_related = participants(public, selected, selected_ids)
+            retired = retirements(public, replacement_related, prior)
             target_ids = set()
             for k, record in new.items():
                 n = int(k)
@@ -157,6 +162,8 @@ def check_snapshot(producer, ciat, base):
                     and record["kind"] == item["entry"]["kind"],
                     f"Invalid, edited or stale receipt #{n}. Rebuild on latest main.",
                 )
+                require(record == journal_record(n, item, base, retired),
+                        "Receipt journal differs from authenticated replacement history")
                 entry = item["entry"]
                 pin = entry["revision"]
                 if pin not in cohorts:
@@ -197,6 +204,8 @@ def check_snapshot(producer, ciat, base):
                         source_ids.add(sid)
                 else:
                     checked_votes(entry, item["actor"], seen_ev, REASON_CODES)
+                    if n in retired:
+                        continue
                     for eid in participants({n: item}, {n}, set())[n]:
                         require(
                             eid in old_ev
@@ -216,7 +225,12 @@ def check_snapshot(producer, ciat, base):
             verdicts = {}
             collected = defaultdict(lambda: defaultdict(list))
             added_events = rows(current_log)[len(rows(prior_log)) :]
+            prior_events = defaultdict(list)
+            for event in rows(prior_log):
+                prior_events[event["evidence_id"]].append(event)
             for n in sorted(related):
+                if n in retired:
+                    continue
                 from registers import ballot_verdict
 
                 entry = public[n]["entry"]
@@ -230,6 +244,11 @@ def check_snapshot(producer, ciat, base):
                     eid = ballot["evidence_id"]
                     if eid in target_ids and ballot["decision"].strip():
                         vote = ballot_verdict(ballot)
+                        from registers import check_applied_decision
+                        check_applied_decision(prior_events[eid], eid, vote["decision"])
+                        if entry["kind"] == "replacement":
+                            from supersession import check_current
+                            check_current(old_ev[eid], vote["decision"])
                         actor = public[n]["actor"]
                         require(
                             ballot.get("reviewer", actor).casefold()
