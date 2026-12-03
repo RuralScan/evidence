@@ -69,10 +69,13 @@ def signed_in():
 def encode(kind, lane, pin, payload, *, test=False):
     require(
         (kind == "csv" and lane in LANES | {MIXED})
-        or (kind == "vote" and lane in LANES)
+        or (kind in {"vote", "replacement"} and lane in LANES)
         or (kind == "extraction" and lane in EXTRACTION_LANES),
         "Unknown submission type or lane",
     )
+    if kind == "replacement":
+        from supersession import payload as check_replacement
+        check_replacement(payload)
     require(re.fullmatch("[0-9a-f]{40}", pin), "Supply the full source revision")
     return (
         HEADER
@@ -98,8 +101,8 @@ def receive(kind, lane, pin, payload, *, test=False, expected_actor=None):
         "GitHub account changed. Restart the desk.",
     )
     body = encode(kind, lane, pin, payload, test=test)
-    if kind == "csv":
-        rows = csv_reader(payload)
+    if kind in {"csv", "replacement"}:
+        rows = csv_reader(payload["votes"] if kind == "replacement" else payload)
         require(
             rows.fieldnames
             and {"evidence_id", "reviewer", "decision"}
@@ -261,6 +264,8 @@ class Cohort:
 
 
 def vote_rows(entry, actor, cohort):
+    from supersession import vote_entry
+    entry = vote_entry(entry)
     lane, payload = entry["lane"], entry["payload"]
     if entry["kind"] == "vote":
         require(
@@ -399,6 +404,8 @@ def collect(issues, repo, pin, out, corpus=None, test=False):
             outcome = {"status": "received"}
             if not reviewer_eligible(issue):
                 outcome = {"status": "pending reviewer confirmation"}
+            elif entry["kind"] == "replacement":
+                outcome = {"status": "held", "reason": "Use the protected register writer for pending-vote replacement"}
             elif entry["kind"] == "extraction":
                 if checkout is None:
                     checkout = root / "engine"
@@ -499,12 +506,12 @@ def collect(issues, repo, pin, out, corpus=None, test=False):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
-    for kind in ("csv", "extraction"):
+    for kind in ("csv", "extraction", "replacement"):
         cmd = sub.add_parser(kind)
         cmd.add_argument("file", type=Path)
         cmd.add_argument(
             "--lane",
-            choices=sorted(LANES | {MIXED} if kind == "csv" else EXTRACTION_LANES),
+            choices=sorted(LANES | {MIXED} if kind == "csv" else LANES if kind == "replacement" else EXTRACTION_LANES),
             required=True,
         )
         cmd.add_argument("--revision", required=True)

@@ -14,6 +14,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 import intake
+from supersession import raw_votes, retirements, journal_record
 from handoff import check_replays, same_value, scientific_fields
 from classification import equivalent, proposal, normalize
 from git_snapshot import git, require, snapshot
@@ -122,12 +123,9 @@ def participants(receipts, selected, targets):
     result = {}
     for number, item in receipts.items():
         entry = item["entry"]
-        if entry["kind"] == "vote":
-            raw = [entry["payload"]]
-        elif entry["kind"] == "csv" and isinstance(entry["payload"], str):
-            raw = intake.csv_reader(entry["payload"])
-        else:
+        if entry["kind"] not in {"vote", "csv", "replacement"}:
             continue
+        raw = raw_votes(entry)
         ids = {
             r["evidence_id"]
             for r in raw
@@ -184,6 +182,14 @@ def reviewer_ballot(eid, actor, ballots):
     )
 
 
+def check_applied_decision(events, eid, decision):
+    latest = next((event for event in reversed(events)
+                   if event["decision"] in {"ok", "flag", "drop", "reopen", "reclassify"}
+                   and not event["reviewer"].lower().startswith(("ai_", "auto"))), None)
+    require(not latest or latest["decision"] in {decision, "flag", "reopen"},
+            f"Late challenge to applied finding {eid}; reconcile with its recorded decision")
+
+
 def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus):
     from nbs_ruralscan.schema_tools import evidence_intake, review
     from nbs_ruralscan.schema_tools.migrate_effects import _cell, resync_vars_extracted
@@ -219,16 +225,23 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
         all(n in selected or str(n) in journal for n in related),
         f"Include all pending receipts for these findings: {sorted(related)}",
     )
+    retired = retirements(receipts, related, journal)
     ballots = defaultdict(lambda: defaultdict(list))
     for n in sorted(related):
         item = receipts[n]
         entry, actor = item["entry"], item["actor"]
         old, old_sources = pinned(entry["revision"])
-        for row in checked_votes(entry, actor, old, review.REASON_CODES):
+        checked = checked_votes(entry, actor, old, review.REASON_CODES)
+        if n in retired:
+            continue
+        for row in checked:
             eid = row["evidence_id"]
             if not row["decision"].strip() or eid not in targets:
                 continue
             vote = ballot_verdict(row)
+            if entry["kind"] == "replacement":
+                from supersession import check_current
+                check_current(current.get(eid), vote["decision"])
             ballots[eid][actor].append((n, vote))
             if str(n) not in journal:
                 # Identical historical decisions can be credited to another reviewer. A changed
@@ -251,20 +264,7 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
     for event in rows((producer / LOG).read_bytes()):
         history[event["evidence_id"]].append(event)
     for eid, verdict in agreed.items():
-        latest = next(
-            (
-                event
-                for event in reversed(history[eid])
-                if event["decision"] in {"ok", "flag", "drop", "reopen", "reclassify"}
-                and not event["reviewer"].lower().startswith(("ai_", "auto"))
-            ),
-            None,
-        )
-        if latest and latest["decision"] not in {verdict["decision"], "flag", "reopen"}:
-            require(
-                False,
-                f"Late challenge to applied finding {eid}; reconcile with its recorded decision",
-            )
+        check_applied_decision(history[eid], eid, verdict["decision"])
     extraction_ids = set()
     for n in sorted(selected):
         item = receipts[n]
@@ -384,10 +384,7 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
         review.apply_decisions(agreed, files=review.ReviewFiles.from_root(producer))
     for n in sorted(selected):
         item = receipts[n]
-        journal[str(n)] = {key: item[key] for key in ("actor", "digest")}
-        journal[str(n)].update(
-            base=base, revision=item["entry"]["revision"], kind=item["entry"]["kind"]
-        )
+        journal[str(n)] = journal_record(n, item, base, retired)
     return sorted(selected)
 
 
