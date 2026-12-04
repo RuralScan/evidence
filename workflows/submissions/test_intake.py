@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import intake
+import requests
 
 PIN = "16e76d3e76bf9695cf5cda1ef9027e54a121d1f1"
 
@@ -21,6 +22,66 @@ def issue(number, actor, lane, kind, payload, test=True):
 
 
 class IntakeTests(unittest.TestCase):
+    def test_api_preserves_nested_receipt_escapes_and_original_check(self):
+        payload = {"quote": "Slope (\x06)\nUnicode: °; literal: \\u0006"}
+        item = issue(1, "reader", "T4", "vote", payload, test=False)
+        original = {"data": {"node": {
+            "body": item["body"], "lastEditedAt": None,
+            "author": {"login": "reader"},
+        }}}
+        responses = []
+        for value in (item, original):
+            response = requests.Response()
+            response.status_code = 200
+            response._content = json.dumps(value).encode()
+            responses.append(response)
+        with (
+            patch.dict(os.environ, {"GH_TOKEN": "test-token"}),
+            patch("intake.requests.request", side_effect=responses) as api,
+            patch("intake.subprocess.check_output") as cli,
+        ):
+            fetched = intake.gh("repos/RuralScan/evidence/issues/1")
+            self.assertEqual(fetched["body"].encode(), item["body"].encode())
+            self.assertEqual(intake.decode(fetched)["payload"], payload)
+            self.assertEqual(intake.original(fetched), "reader")
+            self.assertEqual(api.call_args_list[0].args[0], "GET")
+            self.assertEqual(api.call_args_list[1].args[0], "POST")
+            cli.assert_not_called()
+
+    def test_api_uses_github_com_cli_credentials_when_environment_empty(self):
+        response = requests.Response()
+        response.status_code = 200
+        response._content = b'{"login":"reader"}'
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            patch("intake.subprocess.check_output", return_value="test-token\n") as cli,
+            patch("intake.requests.request", return_value=response) as api,
+        ):
+            self.assertEqual(intake.gh("user"), {"login": "reader"})
+            cli.assert_called_once_with(
+                ["gh", "auth", "token", "--hostname", "github.com"], text=True
+            )
+            self.assertEqual(api.call_args.kwargs["headers"]["Authorization"], "Bearer test-token")
+
+    def test_api_rejects_http_errors_redirects_and_graphql_errors(self):
+        for status, body, error in (
+            (403, {}, requests.HTTPError),
+            (302, {}, ValueError),
+            (200, {"errors": [{"message": "Denied"}]}, ValueError),
+        ):
+            response = requests.Response()
+            response.status_code = status
+            response._content = json.dumps(body).encode()
+            response.headers["Location"] = "https://example.invalid/"
+            with (
+                self.subTest(status=status),
+                patch.dict(os.environ, {"GH_TOKEN": "test-token"}),
+                patch("intake.requests.request", return_value=response) as api,
+                self.assertRaises(error),
+            ):
+                intake.gh("graphql", data={"query": "query { viewer { login } }"})
+            self.assertFalse(api.call_args.kwargs["allow_redirects"])
+
     def test_refuse_wrong_destination(self):
         for name, private in [(intake.INBOX, True), ("elsewhere/public", False)]:
             with patch(

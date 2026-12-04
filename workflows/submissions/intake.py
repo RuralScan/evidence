@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+import requests
 import attachments
 
 HERE = Path(__file__).resolve().parent
@@ -40,15 +41,35 @@ FIXTURES = {
 }
 
 
-def gh(*args, data=None):
-    cmd = ["gh", "api", "--hostname", "github.com", *args]
-    if data is not None:
-        cmd.extend(["--input", "-"])
-    return json.loads(
-        subprocess.check_output(
-            cmd, input=json.dumps(data).encode() if data is not None else None
-        )
+def gh(endpoint, *, data=None):
+    # gh api sanitizes control-character escapes even inside nested JSON strings.
+    # Read API bytes directly: receipt hashes and original-body checks need the
+    # exact submitted content, not terminal-rendered text. Never print raw bodies.
+    token = os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
+    if not token:
+        token = subprocess.check_output(
+            ["gh", "auth", "token", "--hostname", "github.com"], text=True
+        ).strip()
+    response = requests.request(
+        "POST" if data is not None else "GET",
+        "https://api.github.com/" + endpoint,
+        headers={
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        },
+        json=data,
+        timeout=60,
+        allow_redirects=False,
     )
+    response.raise_for_status()
+    require(not response.is_redirect, "Unexpected GitHub API redirect")
+    result = response.json()
+    require(
+        not (isinstance(result, dict) and result.get("errors")),
+        "GitHub API returned errors",
+    )
+    return result
 
 
 def check_destination():

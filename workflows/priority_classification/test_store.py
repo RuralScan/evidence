@@ -1,12 +1,14 @@
 import copy
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 import priority_store as store
+import requests
 
 
 class Store(unittest.TestCase):
@@ -100,7 +102,17 @@ class Store(unittest.TestCase):
         for changes, graph in [({}, info), ({}, {**info, "lastEditedAt": "2026-11-25T12:01:00Z"}),
                                ({"user": {"login": "reviewer", "type": "Bot"}}, info),
                                ({"author_association": "NONE"}, info)]:
-            with patch.dict(sys.modules, {"intake": object()}), patch("subprocess.check_output", side_effect=[json.dumps({**issue, **changes}).encode(), json.dumps({"data": {"node": graph}}).encode()]):
+            responses = []
+            for value in ({**issue, **changes}, {"data": {"node": graph}}):
+                response = requests.Response()
+                response.status_code = 200
+                response._content = json.dumps(value).encode()
+                responses.append(response)
+            with (
+                patch.dict(sys.modules, {"intake": object()}),
+                patch.dict(os.environ, {"GH_TOKEN": "test-token"}),
+                patch("requests.request", side_effect=responses),
+            ):
                 if not changes and graph == info:
                     self.assertEqual(store.fetch_review(1)["actor"], "reviewer")
                 else:
