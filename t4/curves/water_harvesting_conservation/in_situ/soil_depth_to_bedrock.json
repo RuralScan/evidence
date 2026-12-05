@@ -5,8 +5,8 @@
   "unit": "m",
   "shape": "linear",
   "x": [
-    0.2,
-    0.75
+    1.5,
+    2.0
   ],
   "score": [
     0.0,
@@ -14,14 +14,13 @@
   ],
   "built_from": "limits",
   "valid_range": [
-    0.2,
+    1.5,
     "none"
   ],
   "limiting": true,
   "weight": null,
   "pct_of_papers": 52,
   "papers": [
-    "fao_critchley_wh_manual_1991",
-    "kahinda2008_sa_rwh_suitability"
+    "fao_critchley_wh_manual_1991"
   ]
 }
