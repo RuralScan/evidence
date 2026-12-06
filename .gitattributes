@@ -2,3 +2,6 @@
 /registers/** -text
 
 /configuration/**/*.csv -text
+
+# Keep the engine copy byte-identical to its manifest on every OS.
+/engine/** -text

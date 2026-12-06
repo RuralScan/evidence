@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 
 from registers import ROOT, SEED, EV, SRC, blob, git, require, rows, snapshot
 from git_snapshot import revision
+import local_engine
 
 PIN = "configuration/method-pin.json"
 JOURNAL = "configuration/changes.json"
@@ -418,7 +419,8 @@ def edit(target, data, event):
 
 
 def replay(root, producer, events, new_from):
-    material = {table: blob(producer, SEED, table) for table in OWN}
+    # Each journal replays from the table as it stood when the engine was imported.
+    material = {table: local_engine.original(table) for table in OWN}
     seen = set()
     effective = {}
     pin_revision = json.loads((root / PIN).read_bytes())["revision"]
@@ -476,13 +478,11 @@ def record(root, producer, event):
 
 
 def engine(repo, dest, root=ROOT):
-    snapshot(
-        dest,
-        "",
-        SEED,
-        ["/src/", "/schema/", "/pipeline/", "/docs/review/*.json", "!/docs/review/*/"],
-        repo,
-    )
+    """Write a working engine with the current registers laid over it.
+
+    ``repo`` is no longer read. It stays until the callers drop their CIAT options.
+    """
+    local_engine.materialize(dest)
     for p in (root / "registers").rglob("*"):
         to = dest / p.relative_to(root / "registers")
         if p.is_file() and to.is_file():

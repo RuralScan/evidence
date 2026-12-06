@@ -1,0 +1,1409 @@
+{
+  "nbs_id": "mangrove_restoration",
+  "n_units_pooled": 279,
+  "parked_families": [],
+  "units_by_role": {
+    "asset_vulnerability": 67,
+    "nbs_effect": 212
+  },
+  "cells": [
+    {
+      "table": "T6",
+      "cell": "biodiversity_priority",
+      "rows": 1,
+      "used": 6,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "carbon_sequestration_potential",
+      "rows": 3,
+      "used": 30,
+      "scope_rows": [
+        "mangrove_restoration__carbon_sequestration_potential__income_group-lic_lmic"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "cost_per_hectare_restored",
+      "rows": 2,
+      "used": 14,
+      "scope_rows": [
+        "mangrove_restoration__cost_per_hectare_restored__income_group-upper_middle"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "cost_per_tco2e_avoided",
+      "rows": 1,
+      "used": 1,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "cost_reduction",
+      "rows": 1,
+      "used": 1,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "establishment_cost",
+      "rows": 1,
+      "used": 1,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "flood_hazard",
+      "rows": 3,
+      "used": 7,
+      "scope_rows": [
+        "mangrove_restoration__flood_hazard__income_group-lic_lmic"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "food_insecurity",
+      "rows": 2,
+      "used": 5,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "gender_inequity",
+      "rows": 1,
+      "used": 1,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "production_gap",
+      "rows": 3,
+      "used": 6,
+      "scope_rows": [
+        "mangrove_restoration__production_gap__income_group-upper_middle"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "recurrent_cost",
+      "rows": 1,
+      "used": 2,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "rural_poverty",
+      "rows": 4,
+      "used": 31,
+      "scope_rows": [
+        "mangrove_restoration__rural_poverty__income_group-mixed",
+        "mangrove_restoration__rural_poverty__income_group-upper_middle"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "soil_erosion_risk",
+      "rows": 3,
+      "used": 9,
+      "scope_rows": [
+        "mangrove_restoration__soil_erosion_risk__income_group-lic_lmic"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "water_quality_risk",
+      "rows": 2,
+      "used": 1,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "flood__all",
+      "rows": 3,
+      "used": 6,
+      "scope_rows": [
+        "mangrove_restoration__flood__all__income_group-lic_lmic"
+      ]
+    },
+    {
+      "table": "T3",
+      "cell": "wind_cyclone__all",
+      "rows": 3,
+      "used": 6,
+      "scope_rows": [
+        "mangrove_restoration__wind_cyclone__all__income_group-lic_lmic"
+      ]
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__drought",
+      "rows": 2,
+      "used": 1,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__flood",
+      "rows": 2,
+      "used": 6,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__wind_cyclone",
+      "rows": 4,
+      "used": 16,
+      "scope_rows": [
+        "mangrove_restoration__asset_threat__wind_cyclone__income_group-high",
+        "mangrove_restoration__asset_threat__wind_cyclone__income_group-lic_lmic"
+      ]
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__waterlogging",
+      "rows": 1,
+      "used": 1,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__sedimentation",
+      "rows": 2,
+      "used": 9,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__extreme_rainfall",
+      "rows": 1,
+      "used": 2,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__low_sea_level",
+      "rows": 1,
+      "used": 0,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__sea_level_rise",
+      "rows": 1,
+      "used": 0,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__wave_exposure",
+      "rows": 1,
+      "used": 14,
+      "scope_rows": []
+    }
+  ],
+  "dropped": [
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_wocat_578_2016_maintenance",
+      "unit usd_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_wocat_4300_2019_maintenance",
+      "unit usd_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_jakovac20_1",
+      "unit usd_per_tco2e does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_hernmel17_2",
+      "unit None does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_frmg_nara16_2",
+      "unit usd_per_m2 does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_rahman18_8",
+      "unit bdt_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_rahman18_9",
+      "unit bdt_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_rahman18_10",
+      "unit bdt_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_rgwo25_5",
+      "unit usd_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_iisd26_1",
+      "unit xof_per_ha does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_iisd26_2",
+      "unit xof_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_winterwerp20_6",
+      "unit usd_per_m does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_winterwerp20_7",
+      "unit usd_per_m does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_wocat_578_2016_establishment",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_wocat_578_2016_maintenance",
+      "unit usd_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_wocat_4300_2019_establishment",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_wocat_4300_2019_maintenance",
+      "unit usd_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_su21_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_jakovac20_3",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_hernmel17_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_hernmel17_2",
+      "unit None does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_hernmel17_3",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_hernmel17_4",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_hernmel17_5",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_ifrc11_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_wbmang25_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_frmg_nara16_2",
+      "unit usd_per_m2 does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_rahman18_8",
+      "unit bdt_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_rahman18_9",
+      "unit bdt_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_rahman18_10",
+      "unit bdt_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_wbidn22_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_rgwo25_5",
+      "unit usd_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_goto25_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_iisd26_1",
+      "unit xof_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_iisd26_2",
+      "unit xof_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_winterwerp20_6",
+      "unit usd_per_m does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_winterwerp20_7",
+      "unit usd_per_m does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_ferrer11_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_ferrer11_2",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_beck22_3",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_beck22_4",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_beck22_5",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_beck22_6",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_beck22_7",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_wocat_578_2016_establishment",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_wocat_578_2016_maintenance",
+      "unit usd_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_wocat_4300_2019_establishment",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_wocat_4300_2019_maintenance",
+      "unit usd_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_su21_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_jakovac20_1",
+      "unit usd_per_tco2e does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_jakovac20_3",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_hernmel17_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_hernmel17_3",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_hernmel17_4",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_hernmel17_5",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_ifrc11_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_wbmang25_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_frmg_nara16_2",
+      "unit usd_per_m2 does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_rahman18_8",
+      "unit bdt_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_rahman18_9",
+      "unit bdt_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_rahman18_10",
+      "unit bdt_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_wbidn22_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_rgwo25_5",
+      "unit usd_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_goto25_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_iisd26_1",
+      "unit xof_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_iisd26_2",
+      "unit xof_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_winterwerp20_6",
+      "unit usd_per_m does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_winterwerp20_7",
+      "unit usd_per_m does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_ferrer11_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_ferrer11_2",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_beck22_3",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_beck22_4",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_beck22_5",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_beck22_6",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_beck22_7",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_wocat_578_2016_establishment",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_wocat_578_2016_maintenance",
+      "unit usd_per_ha_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_wocat_4300_2019_establishment",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_wocat_4300_2019_maintenance",
+      "unit usd_per_ha_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_su21_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_jakovac20_1",
+      "unit usd_per_tco2e does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_jakovac20_3",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_hernmel17_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_hernmel17_2",
+      "unit None does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_hernmel17_3",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_hernmel17_4",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_hernmel17_5",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_ifrc11_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_wbmang25_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_frmg_nara16_2",
+      "unit usd_per_m2 does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_rahman18_8",
+      "unit bdt_per_ha_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_rahman18_9",
+      "unit bdt_per_ha_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_rahman18_10",
+      "unit bdt_per_ha_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_wbidn22_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_goto25_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_iisd26_1",
+      "unit xof_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_iisd26_2",
+      "unit xof_per_ha_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_winterwerp20_6",
+      "unit usd_per_m does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_winterwerp20_7",
+      "unit usd_per_m does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_ferrer11_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_ferrer11_2",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_beck22_3",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_beck22_4",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_beck22_5",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_beck22_6",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_beck22_7",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_wocat_578_2016_establishment",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_wocat_4300_2019_establishment",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_su21_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_jakovac20_1",
+      "unit usd_per_tco2e does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_jakovac20_3",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_hernmel17_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_hernmel17_2",
+      "unit None does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_hernmel17_3",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_hernmel17_4",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_hernmel17_5",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_ifrc11_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_wbmang25_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_frmg_nara16_2",
+      "unit usd_per_m2 does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_rahman18_8",
+      "unit bdt_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_rahman18_9",
+      "unit bdt_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_rahman18_10",
+      "unit bdt_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_wbidn22_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_rgwo25_5",
+      "unit usd_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_goto25_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_iisd26_1",
+      "unit xof_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_iisd26_2",
+      "unit xof_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_winterwerp20_6",
+      "unit usd_per_m does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_winterwerp20_7",
+      "unit usd_per_m does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_ferrer11_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_ferrer11_2",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_beck22_3",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_beck22_4",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_beck22_5",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_beck22_6",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_beck22_7",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_runoff_reduction_wocat_4300_2019_surface_runoff",
+      "hazard unstated; runoff_reduction reaches flood only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_ifrc11_1",
+      "hazard unstated; food_security routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_frmg_vnppar_1",
+      "hazard unstated; erosion_hazard reaches flood only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_frmg_vnppar_2",
+      "hazard unstated; erosion_hazard reaches flood only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_avoided_damage_value_badola05_10",
+      "hazard unstated; avoided_damage_value routes to 2 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_erosion_hazard_ahammad13_2",
+      "hazard unstated; erosion_hazard reaches flood only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_erosion_hazard_bosma20_1",
+      "hazard unstated; erosion_hazard reaches flood only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_debrot22_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_debrot22_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_iisd26_4",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_crop_yield_iisd26_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_becklange16_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_ifrc11_1",
+      "hazard unstated; food_security routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_frmg_nara16_5",
+      "hazard_type=flood ≠ cell wind_cyclone"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_frmg_erw09_2",
+      "hazard_type=flood ≠ cell wind_cyclone"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_avoided_damage_value_badola05_10",
+      "hazard unstated; avoided_damage_value routes to 2 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_avoided_damage_value_wbphl17_2",
+      "hazard_type=flood ≠ cell wind_cyclone"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_debrot22_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_debrot22_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_iisd26_4",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_crop_yield_iisd26_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_becklange16_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_avoided_damage_value_beck22_2",
+      "hazard_type=flood ≠ cell wind_cyclone"
+    ]
+  ],
+  "collapsed": [
+    [
+      "T6",
+      "carbon_sequestration_potential",
+      "ev_carbon_sequestration_ipcc13ws_3",
+      "Ajonina 2008; Kairo et al. 2008; Alongi 2010"
+    ],
+    [
+      "T6",
+      "carbon_sequestration_potential",
+      "ev_carbon_sequestration_ipcc13ws_4",
+      "Ajonina 2008; Kairo et al. 2008; Alongi 2010"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_hernmel17_5",
+      "ifrc_2011_mangrove_vietnam_cba"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_beck22_6",
+      "Bayraktarov et al. 2016; Narayan et al. 2016; Narayan et al. 2019 (practitioner surveys); authors' 2016-19 review"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_beck22_7",
+      "Bayraktarov et al. 2016; Narayan et al. 2016; Narayan et al. 2019 (practitioner surveys); authors' 2016-19 review"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_beck22_3",
+      "Bayraktarov et al. 2016; Narayan et al. 2016; Narayan et al. 2019 (practitioner surveys); authors' 2016-19 review"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_beck22_4",
+      "Bayraktarov et al. 2016; Narayan et al. 2016; Narayan et al. 2019 (practitioner surveys); authors' 2016-19 review"
+    ],
+    [
+      "T6",
+      "rural_poverty",
+      "ev_mgM_mxicr_2",
+      "unnamed 2011 Mexican valuation study (ICR Annex 3 fn 21), via INECC 2015 Nota Tecnica, Analisis Costo Beneficio - Reforestacion de Manglar"
+    ],
+    [
+      "T6",
+      "rural_poverty",
+      "ev_mgM_mxicr_3",
+      "unnamed 2011 Mexican valuation study (ICR Annex 3 fn 21), via INECC 2015 Nota Tecnica, Analisis Costo Beneficio - Reforestacion de Manglar"
+    ]
+  ],
+  "excluded_economics": [
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_wocat_578_2016_establishment",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_su21_1",
+      "income group unknown"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_jakovac20_3",
+      "income group unknown"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_hernmel17_1",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_hernmel17_3",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_ifrc11_1",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_wbidn22_1",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_goto25_1",
+      "income group unknown"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_ferrer11_1",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_ferrer11_2",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_beck22_5",
+      "income group unknown"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_jakovac20_1",
+      "income group unknown"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_hernmel17_2",
+      "no numeric magnitude"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_rgwo25_5",
+      "income group unknown"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_wocat_578_2016_maintenance",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_wocat_4300_2019_maintenance",
+      "only 1 independent source in usd_per_ha_yr"
+    ]
+  ],
+  "weights_incomplete": [
+    "mangrove_restoration"
+  ],
+  "notes": [
+    "T6 mangrove_restoration/biodiversity_priority: rank 3 A=0.86 medium×high→high; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "mangrove_restoration__tidal_coastal: family row identical to the roll-up — not emitted",
+    "T6 mangrove_restoration/carbon_sequestration_potential: rank 2 A=0.914 robust×high→very_high; 1 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T6 mangrove_restoration/carbon_sequestration_potential: rank 2 A=0.921 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "T6 mangrove_restoration/cost_per_hectare_restored: rank 2 A=1.0 robust×high→very_high; 1 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "mangrove_restoration__tidal_coastal: family row identical to the roll-up — not emitted",
+    "T6 mangrove_restoration/cost_per_tco2e_avoided: rank 1 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "mangrove_restoration__tidal_coastal: family row identical to the roll-up — not emitted",
+    "cost_reduction: data deficient — a single source showing an effect, none of it measured (claim basis: cited_secondary) — a second independent source or a measured finding would let this cell state a class",
+    "T6 mangrove_restoration/cost_reduction: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "mangrove_restoration__tidal_coastal: family row identical to the roll-up — not emitted",
+    "T6 mangrove_restoration/establishment_cost: rank 1 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "mangrove_restoration__tidal_coastal: family row identical to the roll-up — not emitted",
+    "T6 mangrove_restoration/flood_hazard: rank 1 A=1.0 medium×high→high; 1 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T6 mangrove_restoration/flood_hazard: rank 3 A=0.96 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "T6 mangrove_restoration/food_insecurity: rank 1 A=1.0 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T6 mangrove_restoration/food_insecurity: rank 1 A=1.0 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "T6 mangrove_restoration/gender_inequity: rank -1 A=0.0 limited×low→very_low; 0 scope row(s); transfer in_context",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "mangrove_restoration__tidal_coastal: family row identical to the roll-up — not emitted",
+    "T6 mangrove_restoration/production_gap: rank 1 A=0.671 limited×medium→low; 1 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T6 mangrove_restoration/production_gap: rank 1 A=0.671 limited×medium→low; 0 scope row(s); transfer adjacent",
+    "T6 mangrove_restoration/recurrent_cost: rank 2 A=1.0 limited×high→medium; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "mangrove_restoration__tidal_coastal: family row identical to the roll-up — not emitted",
+    "T6 mangrove_restoration/rural_poverty: rank 2 A=0.974 robust×high→very_high; 2 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T6 mangrove_restoration/rural_poverty: rank 2 A=0.977 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "T6 mangrove_restoration/soil_erosion_risk: rank 2 A=0.903 robust×high→very_high; 1 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T6 mangrove_restoration/soil_erosion_risk: rank 2 A=0.923 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "water_quality_risk: data deficient — a single source showing an effect, none of it measured (claim basis: cited_secondary) — a second independent source or a measured finding would let this cell state a class",
+    "T6 mangrove_restoration/water_quality_risk: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T6 mangrove_restoration/water_quality_risk: rank 1 A=1.0 limited×high→medium; 0 scope row(s); transfer adjacent",
+    "T3 mangrove_restoration/flood__all: rank 1 A=1.0 medium×high→high; 1 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T3 mangrove_restoration/flood__all: rank 3 A=0.992 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "T3 mangrove_restoration/wind_cyclone__all: rank 3 A=1.0 robust×high→very_high; 1 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T3 mangrove_restoration/wind_cyclone__all: rank 3 A=0.931 robust×high→very_high; 0 scope row(s); transfer in_context",
+    "T3 mangrove_restoration/asset_threat__drought: rank 1 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T3 mangrove_restoration/asset_threat__drought: rank 1 A=1.0 limited×high→medium; 0 scope row(s); transfer adjacent",
+    "T3 mangrove_restoration/asset_threat__flood: rank 1 A=0.964 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T3 mangrove_restoration/asset_threat__flood: rank 1 A=0.911 robust×high→very_high; 0 scope row(s); transfer out_of_context",
+    "T3 mangrove_restoration/asset_threat__wind_cyclone: rank 2 A=0.975 robust×high→very_high; 2 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T3 mangrove_restoration/asset_threat__wind_cyclone: rank 2 A=0.984 robust×high→very_high; 0 scope row(s); transfer out_of_context",
+    "T3 mangrove_restoration/asset_threat__waterlogging: rank 1 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "mangrove_restoration__tidal_coastal: family row identical to the roll-up — not emitted",
+    "T3 mangrove_restoration/asset_threat__sedimentation: rank 1 A=0.872 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T3 mangrove_restoration/asset_threat__sedimentation: rank 1 A=0.899 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "T3 mangrove_restoration/asset_threat__extreme_rainfall: rank 1 A=1.0 limited×high→medium; 0 scope row(s); transfer in_context",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "mangrove_restoration__tidal_coastal: family row identical to the roll-up — not emitted",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T3 mangrove_restoration/asset_threat__low_sea_level: rank 1 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "T3 mangrove_restoration/asset_threat__sea_level_rise: rank 1 A=1.0 limited×high→medium; 0 scope row(s); transfer adjacent",
+    "T3 mangrove_restoration/asset_threat__wave_exposure: rank 1 A=0.979 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "90 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_carbon_sequestration_sanderman18_4', 'ev_climate_shock_asbridge18_1', 'ev_climate_shock_asbridge18_2', 'ev_climate_shock_cah06mg_1', 'ev_climate_shock_imbert18_1', 'ev_climate_shock_imbert18_2']…",
+    "mangrove_restoration__tidal_coastal: family row identical to the roll-up — not emitted"
+  ],
+  "unmapped_variables": [
+    [
+      "ecosystem_service",
+      7
+    ]
+  ],
+  "route_excluded_variables": [],
+  "dropped_economics": [
+    "mangrove_restoration__cost_per_tco2e_avoided"
+  ],
+  "t3_rows": 21,
+  "t6_rows": 22,
+  "t6e_rows": 5
+}

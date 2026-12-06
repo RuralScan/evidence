@@ -10,7 +10,6 @@ from tempfile import TemporaryDirectory
 
 from registers import (
     ROOT,
-    SEED,
     FIRST,
     EV,
     SRC,
@@ -24,8 +23,8 @@ from registers import (
     content_digest,
     git,
     require,
-    snapshot,
 )
+import local_engine
 
 MUTABLE = {EV, SRC, LOG}
 
@@ -33,24 +32,24 @@ MUTABLE = {EV, SRC, LOG}
 def check(ciat, *, base=None):
     with TemporaryDirectory() as tmp:
         producer = Path(tmp).resolve() / "engine"
-        snapshot(
-            producer,
-            "",
-            SEED,
-            [
-                "/src/",
-                "/schema/",
-                "/pipeline/",
-                "/docs/review/*.json",
-                "!/docs/review/*/",
-            ],
-            ciat,
-        )
+        local_engine.materialize(producer)
         sys.path.insert(0, str(producer / "src"))
         try:
             check_snapshot(producer, ciat, base)
         finally:
             sys.path.remove(str(producer / "src"))
+
+
+def separate_engine_change(root, base):
+    """Refuse a change that touches both the engine and the registers it builds."""
+
+    def changed(folder):
+        return git("diff", "--name-only", base, "--", folder, cwd=root).strip()
+
+    require(
+        not (changed("engine") and changed("registers")),
+        "Change the engine and the registers in separate pull requests",
+    )
 
 
 def check_snapshot(producer, ciat, base):
@@ -98,6 +97,7 @@ def check_snapshot(producer, ciat, base):
                 f"Unexpected change to {name}",
             )
     if base:
+        separate_engine_change(ROOT, base)
         configuration.verify_owned(ROOT, producer, base)
         configuration.overlay(producer, ROOT)
         recipe_rows.verify(ROOT, base)
