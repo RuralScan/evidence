@@ -41,7 +41,10 @@ class StoredEngine(unittest.TestCase):
         self.assertTrue({"src/nbs_ruralscan/__init__.py"} <= files.keys())
 
     def test_committed_files_match_the_manifest(self):
-        listed = local_engine.manifest()["files"]
+        listed = {
+            name: {"blob": meta["blob"], "mode": meta["mode"]}
+            for name, meta in local_engine.manifest()["files"].items()
+        }
         committed = {}
         for line in (
             git("ls-files", "-s", "--", "engine", cwd=local_engine.ROOT)
@@ -87,6 +90,34 @@ class StoredEngine(unittest.TestCase):
                     for name, meta in record["files"].items()
                 },
             )
+
+    def test_changed_files_record_what_they_replaced(self):
+        changed = {
+            name: meta
+            for name, meta in local_engine.manifest()["files"].items()
+            if set(meta) != {"blob", "mode"}
+        }
+        for name, meta in changed.items():
+            self.assertIn("upstream", meta, name)
+            self.assertLessEqual(
+                set(meta), {"blob", "mode", "upstream", "revision"}, name
+            )
+            self.assertNotEqual(meta["blob"], meta["upstream"], name)
+        self.assertTrue(changed)
+        notes = (local_engine.HOME / "README.md").read_text()
+        for name in changed:
+            self.assertIn(f"`{name}`", notes)
+
+    @unittest.skipUnless(os.environ.get("CIAT_TEST_REPO"), "Requires upstream history")
+    def test_changed_files_match_the_upstream_revision_they_name(self):
+        for name, meta in local_engine.manifest()["files"].items():
+            if "revision" in meta:
+                published = git(
+                    "rev-parse",
+                    f"{meta['revision']}:{name}",
+                    cwd=Path(os.environ["CIAT_TEST_REPO"]),
+                )
+                self.assertEqual(published.decode().strip(), meta["blob"], name)
 
 
 class WorkingCopy(unittest.TestCase):
