@@ -5,7 +5,8 @@
   "unit": "mm",
   "shape": "linear",
   "x": [
-    200.0,
+    50.0,
+    150.0,
     300.0,
     500.0,
     700.0,
@@ -18,7 +19,8 @@
     1958.5
   ],
   "score": [
-    0.0,
+    0.333,
+    0.5,
     1.0,
     0.833,
     0.667,
@@ -31,7 +33,8 @@
     1.0
   ],
   "low": [
-    0.0,
+    0.333,
+    0.333,
     0.333,
     0.333,
     0.333,
@@ -44,7 +47,8 @@
     0.333
   ],
   "high": [
-    0.0,
+    0.333,
+    0.667,
     1.0,
     1.0,
     1.0,
@@ -58,15 +62,14 @@
   ],
   "built_from": "class tables",
   "valid_range": [
-    200.0,
+    null,
     null
   ],
-  "limiting": true,
+  "limiting": false,
   "weight": null,
   "pct_of_papers": 64,
   "papers": [
     "fao_critchley_wh_manual_1991",
-    "sanddam_siting_guidelines_kenya_2020",
     "wh_stocktake_bera_2023",
     "wh_stocktake_terencio_2017",
     "wocat_1400_2011",
