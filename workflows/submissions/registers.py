@@ -14,6 +14,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 import intake
+from reopening import resolve as resolve_reopenings
 from supersession import raw_votes, retirements, journal_record
 from handoff import check_replays, same_value, scientific_fields
 from classification import equivalent, proposal, normalize
@@ -123,7 +124,7 @@ def participants(receipts, selected, targets):
     result = {}
     for number, item in receipts.items():
         entry = item["entry"]
-        if entry["kind"] not in {"vote", "csv", "replacement"}:
+        if entry["kind"] not in {"vote", "csv", "replacement", "reopening"}:
             continue
         raw = raw_votes(entry)
         ids = {
@@ -226,6 +227,10 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
         f"Include all pending receipts for these findings: {sorted(related)}",
     )
     retired = retirements(receipts, related, journal)
+    history = defaultdict(list)
+    for event in rows((producer / LOG).read_bytes()):
+        history[event["evidence_id"]].append(event)
+    inactive, reopened = resolve_reopenings(receipts, related, targets, journal, history, current)
     ballots = defaultdict(lambda: defaultdict(list))
     for n in sorted(related):
         item = receipts[n]
@@ -236,7 +241,7 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
             continue
         for row in checked:
             eid = row["evidence_id"]
-            if not row["decision"].strip() or eid not in targets:
+            if not row["decision"].strip() or eid not in targets or (n, eid) in inactive:
                 continue
             vote = ballot_verdict(row)
             if entry["kind"] == "replacement":
@@ -249,6 +254,7 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
                 require(
                     eid in current
                     and equivalent(old[eid], current[eid])
+                    and (entry["kind"] != "reopening" or old[eid] == current[eid])
                     and old_sources[old[eid]["source_id"]]
                     == sources.get(old[eid]["source_id"]),
                     f"Finding/source changed since receipt #{n}: {eid}",
@@ -260,11 +266,9 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
     }
     agreed, conflicts = consensus_decisions(votes)
     require(not conflicts, f"Opposing votes remain pending: {conflicts}")
-    history = defaultdict(list)
-    for event in rows((producer / LOG).read_bytes()):
-        history[event["evidence_id"]].append(event)
     for eid, verdict in agreed.items():
-        check_applied_decision(history[eid], eid, verdict["decision"])
+        if eid not in reopened:
+            check_applied_decision(history[eid], eid, verdict["decision"])
     extraction_ids = set()
     for n in sorted(selected):
         item = receipts[n]
@@ -380,6 +384,9 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
                 extractor=item["actor"],
             )
         current = index(rows((producer / EV).read_bytes()), "evidence_id")
+    if reopened:
+        from reopening import reopen_findings
+        reopen_findings(producer, reopened, history)
     if agreed:
         review.apply_decisions(agreed, files=review.ReviewFiles.from_root(producer))
     for n in sorted(selected):

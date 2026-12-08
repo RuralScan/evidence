@@ -64,8 +64,7 @@ The writer and CI verify the original author, unedited bodies, exact original ha
 complete matching finding/lane scope and current replacement votes. They reject
 competing replacements, chains, partial replacements and attempts to replace
 another reviewer. Other eligible reviewers' votes still participate; disagreements
-remain pending. An applied approval or drop requires a separate explicit
-reconciliation/reopening route and cannot use this pending-only operation.
+remain pending. Use the reopening procedure below for an applied approval or drop.
 
 Both receipts enter the append-only processed-receipt journal together. The old
 entry has `superseded_by` pointing to the new number; the new entry has `supersedes`
@@ -74,6 +73,39 @@ Only the replacement contributes a vote or review event. Consumers must distingu
 superseded receipts from applied votes. Closing an issue or making a PR draft does
 not retire a ballot. Historical cohort previews hold replacements and direct the
 operator to the protected writer; they do not apply replacements independently.
+
+## Reopen an applied approval or drop
+
+The original reviewer can change a subset of their applied CSV or single-finding
+receipt in one lane. The latest review event for each finding must still match that
+reviewer's original ballot. A receipt with a joint decision requires separate
+adjudication. All other ballots continue to participate in consensus.
+
+Prepare a private JSON object with these fields:
+
+| Field | Value |
+|---|---|
+| `original` | Applied original vote receipt number |
+| `digest` | Original issue body SHA-256 from the applied journal |
+| `reason` | Public rationale for reassessment |
+| `events` | Object mapping each selected evidence ID to its current review-history digest |
+| `votes` | Standard vote CSV text with exactly those IDs and their new decisions, reasons and restrictions |
+
+For each ID, load the review log at the pinned revision with `csv.DictReader`,
+keep all rows for that ID in file order, and pass the list to
+`workflows/submissions/reopening.py`'s `history_digest`. Use the exact evidence
+and source records from that revision. Submit the JSON under the original account:
+
+```sh
+python workflows/submissions/intake.py reopening reopening.json --lane T4 --revision "$pin"
+python workflows/submissions/registers.py "$new_receipt" --ciat-repo "$source_repo"
+```
+
+The standard reviewer confirmation and protected PR process applies. After
+validation, the writer appends a reopening event and the new consensus decision
+for each selected finding. The new journal entry links to the original receipt
+and lists the affected IDs. Its other findings retain their original votes.
+Replaying an applied receipt has no effect. Later votes use the reconciled history.
 
 ## Source previews
 

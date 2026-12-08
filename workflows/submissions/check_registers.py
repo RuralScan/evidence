@@ -210,6 +210,7 @@ def check_snapshot(producer, ciat, base):
                         require(
                             eid in old_ev
                             and equivalent(seen_ev.get(eid), old_ev[eid])
+                            and (entry["kind"] != "reopening" or seen_ev[eid] == old_ev[eid])
                             and seen_src.get(old_ev[eid]["source_id"])
                             == old_src[old_ev[eid]["source_id"]],
                             "Stale finding vote",
@@ -228,6 +229,9 @@ def check_snapshot(producer, ciat, base):
             prior_events = defaultdict(list)
             for event in rows(prior_log):
                 prior_events[event["evidence_id"]].append(event)
+            from reopening import resolve as resolve_reopenings
+            inactive, reopened = resolve_reopenings(public, related, target_ids, prior, prior_events, old_ev)
+            require(not (target_ids & ids), "Overlapping finding vote and extraction")
             for n in sorted(related):
                 if n in retired:
                     continue
@@ -242,10 +246,11 @@ def check_snapshot(producer, ciat, base):
                 )
                 for ballot in ballots:
                     eid = ballot["evidence_id"]
-                    if eid in target_ids and ballot["decision"].strip():
+                    if eid in target_ids and ballot["decision"].strip() and (n, eid) not in inactive:
                         vote = ballot_verdict(ballot)
                         from registers import check_applied_decision
-                        check_applied_decision(prior_events[eid], eid, vote["decision"])
+                        if eid not in reopened:
+                            check_applied_decision(prior_events[eid], eid, vote["decision"])
                         if entry["kind"] == "replacement":
                             from supersession import check_current
                             check_current(old_ev[eid], vote["decision"])
@@ -286,6 +291,7 @@ def check_snapshot(producer, ciat, base):
                       for actor, entries in reviewers.items()}
                 for eid, reviewers in collected.items()
             }
+            reopened_decisions = {}
             for eid, ballot in individual.items():
                 actors = sorted(ballot)
                 expected = {
@@ -304,6 +310,11 @@ def check_snapshot(producer, ciat, base):
                 def matches(event):
                     return all(event[k] == v for k, v in expected.items())
 
+                if eid in reopened:
+                    require(len(additions) == 2 and additions[0]["decision"] == "reopen",
+                            "Missing or misplaced reopening event")
+                    reopened_decisions[eid] = expected
+                    additions = additions[1:]
                 if additions:
                     require(
                         len(additions) == 1 and matches(additions[0]),
@@ -319,6 +330,9 @@ def check_snapshot(producer, ciat, base):
                         ),
                         "Missing finding decision",
                     )
+            if reopened:
+                from reopening import verify_replay
+                verify_replay(reopened, prior_events, old_ev, ev, reopened_decisions, added_events)
             for eid in ids - target_ids:
                 events = [
                     event for event in added_events if event["evidence_id"] == eid
