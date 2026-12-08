@@ -31,6 +31,13 @@ Current adapters: `.agents/skills/source-command-discover-sources/SKILL.md`,
 skills. Record their versions plus `nbs-inclusion-1.1.0` and exact instruction hashes.
 Never restamp historical units or modify archived rulesets to imply re-review.
 
+## T4 construction
+
+Use the [T4 synthesis workflow](workflows/t4_synthesis/README.md) for every new or revised
+suitability mapping. The agent authors the relationship from the pinned family evidence,
+including holds and restrictions. A human accepts the exact proposal before packaging.
+Reviewing a finding updates the evidence available to the next proposal.
+
 ## Writes and confidentiality
 
 Source/evidence IDs, quotations and locators survive exclusions. Use reversible

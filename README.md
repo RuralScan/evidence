@@ -20,6 +20,10 @@ Read the [registry and source guide](https://github.com/RuralScan/method/blob/ma
 
 ## Runnable workflows
 
+Construct or revise a T4 suitability mapping through the AI synthesis workflow. The agent
+proposes the family-specific relationship and a human reviewer accepts it before packaging.
+[Prepare a T4 proposal and verify its acceptance](workflows/t4_synthesis/README.md)
+
 Find sources, screen a bounded result set and prepare a candidate bundle. The guide includes an offline replay and a dry run against the CIAT registrar. [Run discovery and screening](workflows/discovery/README.md)
 
 Check a screened citation, acquire the source and verify its identity. The WOCAT manual example can be replayed from the publisher or a private copy. [Run source verification and acquisition](workflows/acquisition/README.md)

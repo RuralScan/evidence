@@ -82,15 +82,3 @@ jobs:
           git clone --single-branch --branch main --no-tags https://github.com/RuralScan/method.git "$RUNNER_TEMP/priority-method-main"
           METHOD_BASE=$(git -C "$RUNNER_TEMP/priority-method-main" rev-parse HEAD)
           python workflows/priority_classification/adopt.py check --base "$BASE_SHA" --method-repo "$RUNNER_TEMP/priority-method-main" --method-base "$METHOD_BASE" --evidence-base "$BASE_SHA"
-      - name: Check the T4 tables and curves match the registers
-        run: |
-          python weights/build.py
-          python t4/build.py
-          python t4/curves.py
-          # claims waiting for the AI step are reported, not failed: a skill cannot run here
-          python skills/t4-flatten/check.py > /dev/null || echo "::warning::Some AI rows no longer match their claims. Run the t4-flatten skill."
-          if [[ -n "$(git status --porcelain -- weights t4)" ]]; then
-            git status --short -- weights t4
-            echo "::error::T4 is out of date. Run: python3 weights/build.py && python3 t4/build.py && python3 t4/curves.py, then commit the result."
-            exit 1
-          fi
