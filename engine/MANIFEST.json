@@ -2463,8 +2463,10 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/schema_tools/check_numbers.py": {
-   "blob": "cadd3868aeb0e406b27d88b2aee867323fbd6abd",
-   "mode": "100644"
+   "blob": "f9170bf39d5b38482b3af832481ddeaf8b50cbe9",
+   "mode": "100644",
+   "upstream": "cadd3868aeb0e406b27d88b2aee867323fbd6abd",
+   "revision": "42c97d9db6cda9dd7eeb87046647f9158bf1d856"
   },
   "src/nbs_ruralscan/schema_tools/check_picos.py": {
    "blob": "99bcd7317fef70af00ff98f0f657706031b19bf2",
@@ -2503,8 +2505,10 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/schema_tools/evidence_intake.py": {
-   "blob": "3ef238a1a09deb9e951a3b0b4c4ade5205b8ce8e",
-   "mode": "100644"
+   "blob": "1c995efef57b8912bbe36843f6ee19650d82bde0",
+   "mode": "100644",
+   "upstream": "3ef238a1a09deb9e951a3b0b4c4ade5205b8ce8e",
+   "revision": "42c97d9db6cda9dd7eeb87046647f9158bf1d856"
   },
   "src/nbs_ruralscan/schema_tools/freeze.py": {
    "blob": "156c9ae74bbed007e5ea4f62cb717f0ed8ade972",

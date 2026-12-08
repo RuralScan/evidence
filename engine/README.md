@@ -10,15 +10,36 @@ The files were copied without changes from
 [CIAT/nbs_ruralscan](https://github.com/CIAT/nbs_ruralscan) at revision
 `e43c42bd581dba791ce1f1697b6b41952ab0cfe3`. That is the revision the register
 workflows were already pinned to. The copy covers `src/`, `scripts/`, `schema/`,
-`pipeline/` and the JSON files directly under `docs/review/`.
+`pipeline/` and the JSON files directly under `docs/review/`. Two files have changed
+since the copy. They are listed below.
 
-`MANIFEST.json` lists every file with its Git blob id and file mode at that revision.
-The same ids appear in `git ls-tree -r e43c42bd581dba791ce1f1697b6b41952ab0cfe3` in
-the upstream repository, so any file can be compared with its original.
+`MANIFEST.json` lists every file with its Git blob id and file mode. For an unchanged
+file the same id appears in `git ls-tree -r e43c42bd581dba791ce1f1697b6b41952ab0cfe3`
+in the upstream repository, so any file can be compared with its original.
 
 The upstream files are published under the MIT licence. `LICENSE` in this folder is
 the upstream licence file. Author and source credits inside the files are kept as
 they were written.
+
+## Changes since the copy
+
+Two files differ from the copied revision. Both are the upstream files at revision
+`42c97d9db6cda9dd7eeb87046647f9158bf1d856`, taken without edits.
+
+| File | What changed |
+|---|---|
+| `src/nbs_ruralscan/schema_tools/check_numbers.py` | Adds the hazard-year benefit rule (method decision `t3t6_hazard_year_increment`). |
+| `src/nbs_ruralscan/schema_tools/evidence_intake.py` | Applies that rule when a finding is submitted. |
+
+The rule covers a source that reports the same practice and outcome in a hazard year
+and in normal years. The hazard benefit is the hazard-year effect minus the normal-year
+effect. A finding may store that difference although the number is not in the quote,
+when it also records both source figures, those figures are in the quote, and the
+stored value reproduces exactly.
+
+In `MANIFEST.json` a changed file keeps the id it had when copied under `upstream`.
+When its present content is the upstream file at a later revision, `revision` names
+that revision.
 
 ## Rules for changes
 
@@ -26,6 +47,7 @@ they were written.
   manifest. The register check runs the same test.
 - A change to a file here must update its entry in `MANIFEST.json` in the same pull
   request and keep the upstream id under `upstream`, so the change stays visible.
+  List the file under "Changes since the copy" above.
 - A pull request that changes this folder must not also change the registers. The
   register check refuses the combination, so an engine change and a register change
   can never hide each other.
