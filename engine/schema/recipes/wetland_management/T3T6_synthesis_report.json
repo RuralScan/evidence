@@ -1,0 +1,3087 @@
+{
+  "nbs_id": "wetland_management",
+  "n_units_pooled": 667,
+  "parked_families": [
+    "wetland_management__constructed"
+  ],
+  "units_by_role": {
+    "nbs_effect": 650,
+    "asset_vulnerability": 17
+  },
+  "cells": [
+    {
+      "table": "T6",
+      "cell": "biodiversity_priority",
+      "rows": 9,
+      "used": 36,
+      "scope_rows": [
+        "wetland_management__biodiversity_priority__aez-humid_tropics",
+        "wetland_management__biodiversity_priority__income_group-high",
+        "wetland_management__biodiversity_priority__income_group-upper_middle",
+        "wetland_management__biodiversity_priority__farming_system-cropping_rainfed"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "carbon_sequestration_potential",
+      "rows": 9,
+      "used": 159,
+      "scope_rows": [
+        "wetland_management__carbon_sequestration_potential__aez-humid_tropics",
+        "wetland_management__carbon_sequestration_potential__income_group-high",
+        "wetland_management__carbon_sequestration_potential__income_group-mixed",
+        "wetland_management__carbon_sequestration_potential__income_group-upper_middle"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "catchment_water_yield",
+      "rows": 3,
+      "used": 8,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "cost_per_hectare_restored",
+      "rows": 5,
+      "used": 14,
+      "scope_rows": [
+        "wetland_management__cost_per_hectare_restored__income_group-high"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "cost_per_tco2e_avoided",
+      "rows": 1,
+      "used": 1,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "cost_reduction",
+      "rows": 3,
+      "used": 4,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "drought_hazard",
+      "rows": 1,
+      "used": 0,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "establishment_cost",
+      "rows": 4,
+      "used": 8,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "flood_hazard",
+      "rows": 6,
+      "used": 71,
+      "scope_rows": [
+        "wetland_management__flood_hazard__income_group-mixed"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "food_insecurity",
+      "rows": 2,
+      "used": 2,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "production_gap",
+      "rows": 7,
+      "used": 10,
+      "scope_rows": [
+        "wetland_management__production_gap__income_group-high",
+        "wetland_management__production_gap__income_group-lic_lmic",
+        "wetland_management__production_gap__income_group-upper_middle"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "recurrent_cost",
+      "rows": 3,
+      "used": 2,
+      "scope_rows": []
+    },
+    {
+      "table": "T6",
+      "cell": "rural_poverty",
+      "rows": 7,
+      "used": 63,
+      "scope_rows": [
+        "wetland_management__rural_poverty__aez-humid_tropics",
+        "wetland_management__rural_poverty__income_group-high"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "soil_erosion_risk",
+      "rows": 5,
+      "used": 4,
+      "scope_rows": [
+        "wetland_management__soil_erosion_risk__income_group-high"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "water_quality_risk",
+      "rows": 7,
+      "used": 38,
+      "scope_rows": [
+        "wetland_management__water_quality_risk__income_group-upper_middle",
+        "wetland_management__water_quality_risk__farming_system-cropping_rainfed"
+      ]
+    },
+    {
+      "table": "T6",
+      "cell": "water_stress",
+      "rows": 7,
+      "used": 14,
+      "scope_rows": [
+        "wetland_management__water_stress__income_group-high",
+        "wetland_management__water_stress__income_group-lic_lmic",
+        "wetland_management__water_stress__income_group-mixed"
+      ]
+    },
+    {
+      "table": "T3",
+      "cell": "drought__all",
+      "rows": 3,
+      "used": 3,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "fire__all",
+      "rows": 4,
+      "used": 25,
+      "scope_rows": [
+        "wetland_management__fire__all__income_group-mixed"
+      ]
+    },
+    {
+      "table": "T3",
+      "cell": "flood__all",
+      "rows": 6,
+      "used": 72,
+      "scope_rows": [
+        "wetland_management__flood__all__income_group-mixed"
+      ]
+    },
+    {
+      "table": "T3",
+      "cell": "waterlogging__all",
+      "rows": 1,
+      "used": 2,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "wind_cyclone__all",
+      "rows": 1,
+      "used": 0,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__drought",
+      "rows": 3,
+      "used": 3,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__flood",
+      "rows": 2,
+      "used": 3,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__fire",
+      "rows": 1,
+      "used": 4,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__wind_cyclone",
+      "rows": 1,
+      "used": 0,
+      "scope_rows": []
+    },
+    {
+      "table": "T3",
+      "cell": "asset_threat__extreme_rainfall",
+      "rows": 1,
+      "used": 2,
+      "scope_rows": []
+    }
+  ],
+  "dropped": [
+    [
+      "T6",
+      "biodiversity_priority",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "carbon_sequestration_potential",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "catchment_water_yield",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_nara16_2",
+      "unit usd_per_m2 does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_tidal26_4",
+      "unit None does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_tidal26_5",
+      "unit None does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_hooi24_4",
+      "unit usd_per_structure does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_cheng20_6",
+      "unit usd_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_worl23_6",
+      "unit usd_per_kg_p_per_km2 does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_neud26_3",
+      "unit None does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_temm26_1",
+      "unit eur_per_ha does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_temm26_2",
+      "unit eur_per_ha does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_temm26_3",
+      "unit eur_per_ha does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wgy_wich_7",
+      "unit None does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wgy_ram_18",
+      "unit eur_per_ha does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_tail20w1_6",
+      "unit usd_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_tail20w1_7",
+      "unit usd_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_tail20w1_8",
+      "unit usd_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_tail20w1_9",
+      "unit usd_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_tail20w1_10",
+      "unit usd_per_tc does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_tail20w1_11",
+      "unit pct_of_establishment_cost_per_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_meye26_1",
+      "unit eur_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_meye26_2",
+      "unit eur_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_meye26_3",
+      "unit eur_per_tco2e does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_meye26_4",
+      "unit eur_per_tco2e does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_meye26_5",
+      "unit eur_per_ha does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_eff_cann22_4",
+      "unit aud_per_structure does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_eff_cann22_5",
+      "unit aud_per_structure_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_eff_yuwa21_6",
+      "unit usd_per_structure does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_pusp21_1",
+      "unit usd_million does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_pusp21_2",
+      "unit usd_million does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_tan22_4",
+      "unit usd_per_tco2e does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_rgwo25_3",
+      "unit usd_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_rgwo25_4",
+      "unit usd_per_ha_yr does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_strz25_1",
+      "unit eur_per_ha does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_strz25_2",
+      "unit eur_per_ha does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_strz25_3",
+      "unit eur_per_ha does not fit the cost_per_hectare_restored denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_gour20_5",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_nara16_2",
+      "unit usd_per_m2 does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_tidal26_4",
+      "unit None does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_tidal26_5",
+      "unit None does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_wang22_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_wang22_2",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_wang22_3",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_wang22_4",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_hooi24_4",
+      "unit usd_per_structure does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_alex26_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_cheng20_6",
+      "unit usd_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_worl23_6",
+      "unit usd_per_kg_p_per_km2 does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_neud26_3",
+      "unit None does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_temm26_1",
+      "unit eur_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_temm26_2",
+      "unit eur_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_temm26_3",
+      "unit eur_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_bgieg_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wgy_wich_7",
+      "unit None does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wgy_ram_18",
+      "unit eur_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wgy_ram_19",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_tail20w1_6",
+      "unit usd_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_tail20w1_7",
+      "unit usd_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_tail20w1_8",
+      "unit usd_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_tail20w1_9",
+      "unit usd_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_tail20w1_10",
+      "unit usd_per_tc does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_tail20w1_11",
+      "unit pct_of_establishment_cost_per_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_jali25_1",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_jali25_2",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_jali25_3",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_jali25_6",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_meye26_1",
+      "unit eur_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_meye26_2",
+      "unit eur_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_meye26_3",
+      "unit eur_per_tco2e does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_meye26_4",
+      "unit eur_per_tco2e does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_cost_meye26_5",
+      "unit eur_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_eff_cann22_4",
+      "unit aud_per_structure does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_eff_cann22_5",
+      "unit aud_per_structure_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_eff_yuwa21_6",
+      "unit usd_per_structure does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_wet_eff_yuwa21_7",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_pusp21_1",
+      "unit usd_million does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_pusp21_2",
+      "unit usd_million does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_jenk10_3",
+      "unit usd_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_rgwo25_3",
+      "unit usd_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_rgwo25_4",
+      "unit usd_per_ha_yr does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_strz25_1",
+      "unit eur_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_strz25_2",
+      "unit eur_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_strz25_3",
+      "unit eur_per_ha does not fit the cost_per_tco2e_avoided denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_gour20_5",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_nara16_2",
+      "unit usd_per_m2 does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_wang22_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_wang22_2",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_wang22_3",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_wang22_4",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_hooi24_4",
+      "unit usd_per_structure does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_alex26_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_cheng20_6",
+      "unit usd_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_worl23_6",
+      "unit usd_per_kg_p_per_km2 does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_temm26_1",
+      "unit eur_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_temm26_2",
+      "unit eur_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_temm26_3",
+      "unit eur_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_bgieg_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wgy_ram_18",
+      "unit eur_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wgy_ram_19",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_tail20w1_6",
+      "unit usd_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_tail20w1_7",
+      "unit usd_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_tail20w1_8",
+      "unit usd_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_tail20w1_9",
+      "unit usd_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_tail20w1_10",
+      "unit usd_per_tc does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_tail20w1_11",
+      "unit pct_of_establishment_cost_per_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_jali25_1",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_jali25_2",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_jali25_3",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_jali25_6",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_meye26_1",
+      "unit eur_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_meye26_2",
+      "unit eur_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_meye26_3",
+      "unit eur_per_tco2e does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_meye26_4",
+      "unit eur_per_tco2e does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_meye26_5",
+      "unit eur_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_eff_cann22_4",
+      "unit aud_per_structure does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_eff_cann22_5",
+      "unit aud_per_structure_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_eff_yuwa21_6",
+      "unit usd_per_structure does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_eff_yuwa21_7",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_pusp21_1",
+      "unit usd_million does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_pusp21_2",
+      "unit usd_million does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_tan22_4",
+      "unit usd_per_tco2e does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_jenk10_3",
+      "unit usd_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_rgwo25_3",
+      "unit usd_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_rgwo25_4",
+      "unit usd_per_ha_yr does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_strz25_1",
+      "unit eur_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_strz25_2",
+      "unit eur_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_strz25_3",
+      "unit eur_per_ha does not fit the cost_reduction denominator"
+    ],
+    [
+      "T6",
+      "drought_hazard",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_gour20_5",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_nara16_2",
+      "unit usd_per_m2 does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_tidal26_4",
+      "unit None does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_tidal26_5",
+      "unit None does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_wang22_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_wang22_2",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_wang22_3",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_wang22_4",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_alex26_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_cheng20_6",
+      "unit usd_per_ha_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_worl23_6",
+      "unit usd_per_kg_p_per_km2 does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_neud26_3",
+      "unit None does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_temm26_1",
+      "unit eur_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_temm26_2",
+      "unit eur_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_temm26_3",
+      "unit eur_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_bgieg_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wgy_wich_7",
+      "unit None does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wgy_ram_18",
+      "unit eur_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wgy_ram_19",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_tail20w1_10",
+      "unit usd_per_tc does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_tail20w1_11",
+      "unit pct_of_establishment_cost_per_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_jali25_1",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_jali25_2",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_jali25_3",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_jali25_6",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_meye26_1",
+      "unit eur_per_ha_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_meye26_2",
+      "unit eur_per_ha_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_meye26_3",
+      "unit eur_per_tco2e does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_meye26_4",
+      "unit eur_per_tco2e does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_cost_meye26_5",
+      "unit eur_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_eff_cann22_4",
+      "unit aud_per_structure does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_eff_cann22_5",
+      "unit aud_per_structure_yr does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_eff_yuwa21_7",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_pusp21_1",
+      "unit usd_million does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_pusp21_2",
+      "unit usd_million does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_tan22_4",
+      "unit usd_per_tco2e does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_jenk10_3",
+      "unit usd_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_strz25_1",
+      "unit eur_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_strz25_2",
+      "unit eur_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_strz25_3",
+      "unit eur_per_ha does not fit the establishment_cost denominator"
+    ],
+    [
+      "T6",
+      "flood_hazard",
+      "ev_wet_avdmg_jali25_1",
+      "hazard_type=fire ≠ T6 cell flood_hazard"
+    ],
+    [
+      "T6",
+      "flood_hazard",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "food_insecurity",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "production_gap",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_gour20_5",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_nara16_2",
+      "unit usd_per_m2 does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_tidal26_4",
+      "unit None does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_tidal26_5",
+      "unit None does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_wang22_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_wang22_2",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_wang22_3",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_wang22_4",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_hooi24_4",
+      "unit usd_per_structure does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_alex26_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_worl23_6",
+      "unit usd_per_kg_p_per_km2 does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_neud26_3",
+      "unit None does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_temm26_1",
+      "unit eur_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_temm26_2",
+      "unit eur_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_temm26_3",
+      "unit eur_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_bgieg_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wgy_wich_7",
+      "unit None does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wgy_ram_18",
+      "unit eur_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wgy_ram_19",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_tail20w1_6",
+      "unit usd_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_tail20w1_7",
+      "unit usd_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_tail20w1_8",
+      "unit usd_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_tail20w1_9",
+      "unit usd_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_tail20w1_10",
+      "unit usd_per_tc does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_jali25_1",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_jali25_2",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_jali25_3",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_jali25_6",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_meye26_1",
+      "unit eur_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_meye26_2",
+      "unit eur_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_meye26_3",
+      "unit eur_per_tco2e does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_meye26_4",
+      "unit eur_per_tco2e does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_cost_meye26_5",
+      "unit eur_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_eff_cann22_4",
+      "unit aud_per_structure does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_eff_cann22_5",
+      "unit aud_per_structure_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_eff_yuwa21_6",
+      "unit usd_per_structure does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_wet_eff_yuwa21_7",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_pusp21_1",
+      "unit usd_million does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_pusp21_2",
+      "unit usd_million does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_tan22_4",
+      "unit usd_per_tco2e does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_jenk10_3",
+      "unit usd_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_rgwo25_3",
+      "unit usd_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_rgwo25_4",
+      "unit usd_per_ha_yr does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_strz25_1",
+      "unit eur_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_strz25_2",
+      "unit eur_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_strz25_3",
+      "unit eur_per_ha does not fit the recurrent_cost denominator"
+    ],
+    [
+      "T6",
+      "rural_poverty",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "soil_erosion_risk",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "water_quality_risk",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T6",
+      "water_stress",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_household_income_mish21_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_establishment_survival_liu24_1",
+      "hazard unstated; establishment_survival reaches drought only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_establishment_survival_liu24_2",
+      "hazard unstated; establishment_survival reaches drought only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_feng24_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_feng24_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_feng24_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_feng24_4",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_feng24_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_feng24_6",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_feng24_7",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_masa22_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_masa22_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_cropyield_temm26_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_temm26_6",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_household_income_fp034e_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_household_income_fp034e_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_household_income_fp034e_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_food_security_fp034e_4",
+      "hazard unstated; food_security routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_crop_yield_fp034e_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_livestock_productivity_ghppar_2",
+      "hazard unstated; livestock_productivity routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_household_income_uzicr_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_household_income_bbr_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_household_income_cxc_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wgy_blr_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wgy_ram_17",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wgy_qa_6",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wgy_poy_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wgy_poy_2",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_budi20_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_terz22_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_terz22_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_meye26_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_hhinc_meye26_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_crop_yield_ward20_1",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_wet_eff_yuwa21_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_livestock_productivity_loth04_1",
+      "hazard unstated; livestock_productivity routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_water_access_deficit_loth04_3",
+      "hazard unstated; water_access_deficit reaches drought only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_establishment_survival_page09_6",
+      "hazard unstated; establishment_survival reaches drought only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_establishment_survival_pusp21_4",
+      "hazard unstated; establishment_survival reaches drought only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "drought__all",
+      "ev_water_yield_wils11db_3",
+      "hazard unstated; water_yield reaches drought only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_household_income_mish21_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_feng24_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_feng24_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_feng24_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_feng24_4",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_feng24_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_feng24_6",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_feng24_7",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_masa22_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_masa22_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_cropyield_temm26_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_temm26_6",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_household_income_fp034e_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_household_income_fp034e_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_household_income_fp034e_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_food_security_fp034e_4",
+      "hazard unstated; food_security routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_crop_yield_fp034e_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_livestock_productivity_ghppar_2",
+      "hazard unstated; livestock_productivity routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_household_income_uzicr_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_household_income_bbr_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_household_income_cxc_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wgy_blr_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wgy_ram_17",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wgy_qa_6",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wgy_poy_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wgy_poy_2",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_budi20_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_terz22_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_terz22_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_meye26_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_hhinc_meye26_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_crop_yield_ward20_1",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_wet_eff_yuwa21_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_livestock_productivity_loth04_1",
+      "hazard unstated; livestock_productivity routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "fire__all",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_mish21_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_erosion_hazard_liu24_3",
+      "hazard unstated; erosion_hazard reaches flood only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_feng24_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_feng24_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_feng24_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_feng24_4",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_feng24_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_feng24_6",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_feng24_7",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_masa22_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_masa22_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_cropyield_temm26_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_temm26_6",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_fp034e_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_fp034e_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_fp034e_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_food_security_fp034e_4",
+      "hazard unstated; food_security routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_crop_yield_fp034e_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_livestock_productivity_ghppar_2",
+      "hazard unstated; livestock_productivity routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_uzicr_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_erosion_hazard_bbr_1",
+      "hazard unstated; erosion_hazard reaches flood only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_bbr_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_household_income_cxc_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wgy_blr_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wgy_ram_17",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wgy_qa_6",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wgy_poy_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wgy_poy_2",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_budi20_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_avdmg_jali25_1",
+      "hazard_type=fire ≠ cell flood"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_terz22_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_terz22_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_meye26_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_hhinc_meye26_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_erosion_hazard_liu24_1",
+      "hazard unstated; erosion_hazard reaches flood only by a component/proxy route"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_crop_yield_ward20_1",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_wet_eff_yuwa21_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_livestock_productivity_loth04_1",
+      "hazard unstated; livestock_productivity routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "flood__all",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_household_income_mish21_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_feng24_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_feng24_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_feng24_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_feng24_4",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_feng24_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_feng24_6",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_feng24_7",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_masa22_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_masa22_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_cropyield_temm26_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_temm26_6",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_household_income_fp034e_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_household_income_fp034e_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_household_income_fp034e_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_food_security_fp034e_4",
+      "hazard unstated; food_security routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_crop_yield_fp034e_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_livestock_productivity_ghppar_2",
+      "hazard unstated; livestock_productivity routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_household_income_uzicr_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_household_income_bbr_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_household_income_cxc_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wgy_blr_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wgy_ram_17",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wgy_qa_6",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wgy_poy_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wgy_poy_2",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_budi20_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_terz22_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_terz22_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_meye26_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_hhinc_meye26_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_crop_yield_ward20_1",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_wet_eff_yuwa21_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_livestock_productivity_loth04_1",
+      "hazard unstated; livestock_productivity routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "waterlogging__all",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_avoided_damage_value_gour20_1",
+      "hazard_type=flood ≠ cell wind_cyclone"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_mish21_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_avoided_damage_value_nara16_4",
+      "hazard_type=flood ≠ cell wind_cyclone"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_feng24_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_feng24_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_feng24_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_feng24_4",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_feng24_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_feng24_6",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_feng24_7",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_masa22_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_masa22_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_cropyield_temm26_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_temm26_6",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_fp034e_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_fp034e_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_fp034e_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_food_security_fp034e_4",
+      "hazard unstated; food_security routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_crop_yield_fp034e_5",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_livestock_productivity_ghppar_2",
+      "hazard unstated; livestock_productivity routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_uzicr_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_bbr_3",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_household_income_cxc_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wgy_blr_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wgy_ram_17",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wgy_qa_6",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wgy_poy_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wgy_poy_2",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_budi20_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_avdmg_jali25_1",
+      "hazard_type=fire ≠ cell wind_cyclone"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_terz22_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_terz22_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_meye26_1",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_hhinc_meye26_2",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_crop_yield_ward20_1",
+      "hazard unstated; crop_yield routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_wet_eff_yuwa21_5",
+      "hazard unstated; household_income routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_livestock_productivity_loth04_1",
+      "hazard unstated; livestock_productivity routes to 6 hazards"
+    ],
+    [
+      "T3",
+      "wind_cyclone__all",
+      "ev_crop_yield_loth04_4",
+      "claim_scope=crop_specific"
+    ]
+  ],
+  "collapsed": [
+    [
+      "T6",
+      "carbon_sequestration_potential",
+      "ev_carbon_sequestration_ritz13_3",
+      "jauhiainen_tropical_peat_hydro_restoration_2008"
+    ],
+    [
+      "T6",
+      "carbon_sequestration_potential",
+      "ev_carbon_sequestration_ojan20_9",
+      "wet_rewetting_organic_soils_emission_factors_2016"
+    ],
+    [
+      "T6",
+      "carbon_sequestration_potential",
+      "ev_carbon_sequestration_ojan20_10",
+      "wet_rewetting_organic_soils_emission_factors_2016"
+    ],
+    [
+      "T6",
+      "carbon_sequestration_potential",
+      "ev_carbon_sequestration_tail20w1_2",
+      "wet_cutaway_rewetting_methane_hotspots_2008"
+    ],
+    [
+      "T6",
+      "rural_poverty",
+      "ev_wet_econret_jali25_2",
+      "Januar et al. 2023"
+    ],
+    [
+      "T6",
+      "water_quality_risk",
+      "ev_sediment_retention_knox22_1",
+      "Noe et al. 2019"
+    ]
+  ],
+  "excluded_economics": [
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_gour20_5",
+      "HIC figure excluded from LIC/LMIC or global row"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_wang22_1",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_wang22_2",
+      "HIC figure excluded from LIC/LMIC or global row"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_wang22_3",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_wang22_4",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_alex26_1",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_bgieg_1",
+      "HIC figure excluded from LIC/LMIC or global row"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wgy_ram_19",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_jali25_1",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_jali25_2",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_jali25_3",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_cost_jali25_6",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_wet_eff_yuwa21_7",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_per_hectare_restored",
+      "ev_project_cost_jenk10_3",
+      "HIC figure excluded from LIC/LMIC or global row"
+    ],
+    [
+      "T6",
+      "cost_per_tco2e_avoided",
+      "ev_project_cost_tan22_4",
+      "income band upper_middle ≠ row band lic_lmic"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_tidal26_4",
+      "no numeric magnitude"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_project_cost_tidal26_5",
+      "no numeric magnitude"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wet_cost_neud26_3",
+      "no numeric magnitude"
+    ],
+    [
+      "T6",
+      "cost_reduction",
+      "ev_wgy_wich_7",
+      "no numeric magnitude"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_hooi24_4",
+      "unit 'usd_per_structure' has no per-unit denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_tail20w1_6",
+      "HIC figure excluded from LIC/LMIC or global row"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_tail20w1_7",
+      "HIC figure excluded from LIC/LMIC or global row"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_tail20w1_8",
+      "HIC figure excluded from LIC/LMIC or global row"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_tail20w1_9",
+      "HIC figure excluded from LIC/LMIC or global row"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_wet_eff_yuwa21_6",
+      "unit 'usd_per_structure' has no per-unit denominator"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_rgwo25_3",
+      "income group unknown"
+    ],
+    [
+      "T6",
+      "establishment_cost",
+      "ev_project_cost_rgwo25_4",
+      "income group unknown"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_cheng20_6",
+      "HIC figure excluded from LIC/LMIC or global row"
+    ],
+    [
+      "T6",
+      "recurrent_cost",
+      "ev_project_cost_tail20w1_11",
+      "unit 'pct_of_establishment_cost_per_yr' has no per-unit denominator"
+    ]
+  ],
+  "weights_incomplete": [
+    "wetland_management"
+  ],
+  "notes": [
+    "T6 wetland_management/biodiversity_priority: rank 2 A=0.888 robust×high→very_high; 4 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/biodiversity_priority: rank 3 A=0.944 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "T6 wetland_management/biodiversity_priority: rank 1 A=1.0 medium×high→high; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/biodiversity_priority: rank 2 A=0.887 robust×high→very_high; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/biodiversity_priority: rank 3 A=0.91 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "roll-up class set by sub-practice vote: moderate_positive -> strong_positive (coastal=strong_positive, creation=slight_positive, peatland=moderate_positive, restoration_rewetting=strong_positive)",
+    "T6 wetland_management/carbon_sequestration_potential: rank 2 A=0.826 robust×high→very_high; 4 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/carbon_sequestration_potential: rank 3 A=1.0 limited×high→medium; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/carbon_sequestration_potential: rank 1 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/carbon_sequestration_potential: rank 2 A=0.882 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "T6 wetland_management/carbon_sequestration_potential: rank 1 A=0.697 robust×medium→high; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/catchment_water_yield: rank 1 A=0.748 medium×medium→medium; 0 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/catchment_water_yield: rank 1 A=0.873 limited×high→medium; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/catchment_water_yield: rank -1 A=0.651 medium×medium→medium; 0 scope row(s); transfer out_of_context",
+    "roll-up class set by sub-practice vote: slight_positive -> conflicting_evidence (peatland=slight_positive, restoration_rewetting=slight_negative)",
+    "T6 wetland_management/cost_per_hectare_restored: rank 3 A=1.0 robust×high→very_high; 1 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/cost_per_hectare_restored: rank 3 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "T6 wetland_management/cost_per_hectare_restored: rank 3 A=1.0 limited×high→medium; 0 scope row(s); transfer adjacent",
+    "T6 wetland_management/cost_per_hectare_restored: rank 3 A=1.0 medium×high→high; 0 scope row(s); transfer out_of_context",
+    "cost_per_tco2e_avoided: data deficient — a single source showing an effect, none of it measured (claim basis: modelled) — a second independent source or a measured finding would let this cell state a class",
+    "T6 wetland_management/cost_per_tco2e_avoided: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "wetland_management__peatland: family row identical to the roll-up — not emitted",
+    "T6 wetland_management/cost_reduction: rank -1 A=1.0 medium×high→high; 0 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "cost_reduction: data deficient — a single source showing an effect, none of it measured (claim basis: cited_secondary) — a second independent source or a measured finding would let this cell state a class",
+    "T6 wetland_management/cost_reduction: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/cost_reduction: rank -1 A=1.0 limited×high→medium; 0 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/drought_hazard: rank 1 A=0.885 medium×high→high; 0 scope row(s); transfer in_context",
+    "T6 wetland_management/establishment_cost: rank 1 A=1.0 medium×high→high; 0 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/establishment_cost: rank 3 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/establishment_cost: rank 1 A=1.0 medium×high→high; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/establishment_cost: rank 3 A=1.0 limited×high→medium; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/flood_hazard: rank 3 A=0.82 robust×high→very_high; 1 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/flood_hazard: rank 2 A=0.888 robust×high→very_high; 0 scope row(s); transfer out_of_context",
+    "flood_hazard: data deficient — a single source showing an effect, none of it measured (claim basis: cited_secondary) — a second independent source or a measured finding would let this cell state a class",
+    "T6 wetland_management/flood_hazard: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/flood_hazard: rank 2 A=0.775 robust×medium→high; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/flood_hazard: rank 2 A=0.797 robust×medium→high; 0 scope row(s); transfer out_of_context",
+    "roll-up class set by sub-practice vote: strong_positive -> moderate_positive (coastal=moderate_positive, peatland=moderate_positive, restoration_rewetting=moderate_positive)",
+    "T6 wetland_management/food_insecurity: rank 2 A=0.889 limited×high→medium; 0 scope row(s); transfer in_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/food_insecurity: rank 2 A=0.79 medium×medium→medium; 0 scope row(s); transfer in_context",
+    "T6 wetland_management/production_gap: rank 2 A=0.552 robust×low→medium; 3 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "production_gap: data deficient — no evidence reaches this cell",
+    "T6 wetland_management/production_gap: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/production_gap: rank -1 A=0.696 medium×medium→medium; 0 scope row(s); transfer adjacent",
+    "T6 wetland_management/production_gap: rank 2 A=0.711 medium×medium→medium; 0 scope row(s); transfer in_context",
+    "T6 wetland_management/recurrent_cost: rank 2 A=1.0 limited×high→medium; 0 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/recurrent_cost: rank 2 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "recurrent_cost: data deficient — a single source showing an effect, none of it measured (claim basis: cited_secondary) — a second independent source or a measured finding would let this cell state a class",
+    "T6 wetland_management/recurrent_cost: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/rural_poverty: rank 2 A=0.619 robust×medium→high; 2 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "rural_poverty: data deficient — a single source showing an effect, none of it measured (claim basis: cited_secondary) — a second independent source or a measured finding would let this cell state a class",
+    "T6 wetland_management/rural_poverty: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/rural_poverty: rank 1 A=1.0 limited×high→medium; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/rural_poverty: rank 1 A=0.688 robust×medium→high; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/rural_poverty: rank 2 A=0.501 robust×low→medium; 0 scope row(s); transfer adjacent",
+    "T6 wetland_management/soil_erosion_risk: rank 2 A=0.968 medium×high→high; 1 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/soil_erosion_risk: rank 2 A=0.983 robust×high→very_high; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/soil_erosion_risk: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/soil_erosion_risk: rank 1 A=1.0 limited×high→medium; 0 scope row(s); transfer adjacent",
+    "T6 wetland_management/water_quality_risk: rank 3 A=0.866 robust×high→very_high; 2 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/water_quality_risk: rank 3 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "T6 wetland_management/water_quality_risk: rank 3 A=0.821 robust×high→very_high; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/water_quality_risk: rank 1 A=0.683 medium×medium→medium; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/water_quality_risk: rank 3 A=0.793 robust×medium→high; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/water_stress: rank 2 A=0.947 robust×high→very_high; 3 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T6 wetland_management/water_stress: rank 2 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "T6 wetland_management/water_stress: rank 1 A=0.863 robust×high→very_high; 0 scope row(s); transfer out_of_context",
+    "T6 wetland_management/water_stress: rank 2 A=0.93 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "T3 wetland_management/drought__all: rank 1 A=0.794 limited×medium→low; 0 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T3 wetland_management/drought__all: rank 1 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T3 wetland_management/drought__all: rank 1 A=0.848 medium×high→high; 0 scope row(s); transfer adjacent",
+    "T3 wetland_management/fire__all: rank 2 A=0.894 robust×high→very_high; 1 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T3 wetland_management/fire__all: rank 2 A=0.901 robust×high→very_high; 0 scope row(s); transfer adjacent",
+    "fire: data deficient — a single source showing an effect, none of it measured (claim basis: modelled) — a second independent source or a measured finding would let this cell state a class",
+    "T3 wetland_management/fire__all: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "T3 wetland_management/flood__all: rank 2 A=0.819 robust×high→very_high; 1 scope row(s); transfer out_of_context",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T3 wetland_management/flood__all: rank 2 A=0.888 robust×high→very_high; 0 scope row(s); transfer out_of_context",
+    "flood: data deficient — a single source showing an effect, none of it measured (claim basis: cited_secondary) — a second independent source or a measured finding would let this cell state a class",
+    "T3 wetland_management/flood__all: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T3 wetland_management/flood__all: rank 2 A=0.771 robust×medium→high; 0 scope row(s); transfer out_of_context",
+    "T3 wetland_management/flood__all: rank 1 A=0.797 robust×medium→high; 0 scope row(s); transfer out_of_context",
+    "waterlogging: data deficient — a single source showing an effect, none of it measured (claim basis: cited_secondary, expert_assertion) — a second independent source or a measured finding would let this cell state a class",
+    "T3 wetland_management/waterlogging__all: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "wetland_management__peatland: family row identical to the roll-up — not emitted",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T3 wetland_management/wind_cyclone__all: rank 1 A=0.931 limited×high→medium; 0 scope row(s); transfer out_of_context",
+    "T3 wetland_management/asset_threat__drought: rank 3 A=1.0 medium×high→high; 0 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T3 wetland_management/asset_threat__drought: rank 3 A=1.0 limited×high→medium; 0 scope row(s); transfer adjacent",
+    "T3 wetland_management/asset_threat__drought: rank 1 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "T3 wetland_management/asset_threat__flood: rank 1 A=1.0 medium×high→high; 0 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "T3 wetland_management/asset_threat__flood: rank 1 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "wetland_management__peatland: family row identical to the roll-up — not emitted",
+    "T3 wetland_management/asset_threat__fire: rank 1 A=1.0 medium×high→high; 0 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "wetland_management__peatland: family row identical to the roll-up — not emitted",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "wind_cyclone: data deficient — a single source showing an effect, none of it measured (claim basis: cited_secondary) — a second independent source or a measured finding would let this cell state a class",
+    "T3 wetland_management/asset_threat__wind_cyclone: rank 0 A=0.0 limited×low→very_low; 0 scope row(s); transfer out_of_context",
+    "T3 wetland_management/asset_threat__extreme_rainfall: rank 1 A=0.0 limited×low→very_low; 0 scope row(s); transfer adjacent",
+    "160 existing-forest comparator unit(s) kept out of the roll-up (PICOS B): ['ev_agricultural_production_value_hooi12_3', 'ev_agricultural_production_value_ritz13_9', 'ev_avoided_damage_value_sun20_1', 'ev_avoided_damage_value_sun20_2', 'ev_avoided_damage_value_sun20_3', 'ev_avoided_damage_value_sun20_4']…",
+    "wetland_management__peatland: family row identical to the roll-up — not emitted"
+  ],
+  "unmapped_variables": [
+    [
+      "ecosystem_service",
+      3
+    ]
+  ],
+  "route_excluded_variables": [
+    [
+      "microclimate_buffering",
+      11
+    ]
+  ],
+  "dropped_economics": [
+    "wetland_management__cost_per_tco2e_avoided"
+  ],
+  "t3_rows": 23,
+  "t6_rows": 63,
+  "t6e_rows": 15
+}

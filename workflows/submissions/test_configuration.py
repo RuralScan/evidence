@@ -66,7 +66,7 @@ class ConfigurationRoute(unittest.TestCase):
         for path in config.OWN:
             target = self.dest / config.cache_path(path)
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(config.blob(self.engine, config.SEED, path))
+            target.write_bytes(config.local_engine.original(path))
         (self.dest / config.JOURNAL).write_bytes(config.encoded([]))
         for path in (config.EV, config.SRC, "pipeline/metrics/review_log.csv"):
             (self.engine / path).write_bytes(

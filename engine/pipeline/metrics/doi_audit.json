@@ -1,0 +1,1511 @@
+{
+ "checked": 167,
+ "verified": 167,
+ "failed": 0,
+ "unreachable": 0,
+ "results": [
+  {
+   "source_id": "beefcattle2024_heatstress",
+   "doi": "10.1007/s10457-024-01081-9",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Silvopastoral systems as a strategy to attenuate the negative effects of heat stress on productivity of beef cows grazin",
+   "authoritative_citation": "Goncherenko et al. (2024). Silvopastoral systems as a strategy to attenuate the negative effects of heat stress on productivity of beef cows grazing natural grassland. Agroforestry Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "nat_rev_biodiv_nr_drivers",
+   "doi": "10.1038/s44358-025-00043-y",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Drivers and benefits of natural regeneration in tropical forests",
+   "authoritative_citation": "Chazdon et al. (2025). Drivers and benefits of natural regeneration in tropical forests. Nature Reviews Biodiversity.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "spruce_drought_succession",
+   "doi": "10.1007/s00468-019-01862-1",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Increased sensitivity to drought across successional stages in natural Norway spruce (Picea abies (L.) Karst.) forests o",
+   "authoritative_citation": "Svobodov\u00e1 et al. (2019). Increased sensitivity to drought across successional stages in natural Norway spruce (Picea abies (L.) Karst.) forests of the Calimani Mountains, Romania. Trees.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "recharge_dam_performance_arid_satellite_2023",
+   "doi": "10.1504/ijhst.2023.10059786",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Assessment of recharge dam performance in arid regions based on satellite data, case study: Jalajil and Rawdah Dams",
+   "authoritative_citation": "Arunakumaren et al. (2023). Assessment of recharge dam performance in arid regions based on satellite data, case study: Jalajil and Rawdah Dams. International Journal of Hydrology Science and Technology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "terrace_failure_connectivity_runoff_semiarid_2009",
+   "doi": "10.1002/hyp.7376",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Application of connectivity theory to model the impact of terrace failure on runoff in semi\u2010arid catchments",
+   "authoritative_citation": "Meerkerk et al. (2009). Application of connectivity theory to model the impact of terrace failure on runoff in semi\u2010arid catchments. Hydrological Processes.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "fr_nucleation_seedling_planting_2024",
+   "doi": "10.1002/ldr.5118",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Complementing seedling planting with nucleation techniques increases forest restoration potential in areas around bauxit",
+   "authoritative_citation": "Fonseca et al. (2024). Complementing seedling planting with nucleation techniques increases forest restoration potential in areas around bauxite mining. Land Degradation &amp; Development.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "reforestation_drought_west_africa_2017",
+   "doi": "10.1007/s00704-017-2209-3",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Future impacts of global warming and reforestation on drought patterns over West Africa",
+   "authoritative_citation": "Diasso et al. (2017). Future impacts of global warming and reforestation on drought patterns over West Africa. Theoretical and Applied Climatology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "critical_source_areas_buffer_planning_2009",
+   "doi": "10.1007/s00267-009-9380-y",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Assessing Critical Source Areas in Watersheds for Conservation Buffer Planning and Riparian Restoration",
+   "authoritative_citation": "Qiu (2009). Assessing Critical Source Areas in Watersheds for Conservation Buffer Planning and Riparian Restoration. Environmental Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "combined_hydro_landscape_2005",
+   "doi": "10.1007/s10666-005-9002-x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "A combined hydrologic simulation and landscape design model to prioritize sites for wetlands restoration",
+   "authoritative_citation": "Newbold (2005). A combined hydrologic simulation and landscape design model to prioritize sites for wetlands restoration. Environmental Modeling &amp; Assessment.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "mcda_two_methods_wetland_2017",
+   "doi": "10.1007/s11269-017-1572-2",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Comparing Two Multi-Criteria Methods for Prioritizing Wetland Restoration and Creation Sites Based on Ecological, Biophy",
+   "authoritative_citation": "Darwiche-Criado et al. (2017). Comparing Two Multi-Criteria Methods for Prioritizing Wetland Restoration and Creation Sites Based on Ecological, Biophysical and Socio-Economic Factors. Water Resources Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "oa_instream_wetland_creation_suitability_2025",
+   "doi": "10.5194/egusphere-egu25-17250",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Finding suitable locations for in-stream wetland creation/restoration: comparing suitability analysis with machine learn",
+   "authoritative_citation": "Guam\u00e1n Pintado et al. (2025). Finding suitable locations for in-stream wetland creation/restoration: comparing suitability analysis with machine learning approach&amp;#160;. .",
+   "reason": "ok"
+  },
+  {
+   "source_id": "moges_2011",
+   "doi": "10.1016/j.agwat.2011.03.009",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Review and quantitative assessment of ex situ household rainwater harvesting systems in Ethiopia",
+   "authoritative_citation": "Moges et al. (2011). Review and quantitative assessment of ex situ household rainwater harvesting systems in Ethiopia. Agricultural Water Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "rojas_2011_psa_plantaciones_costa_rica",
+   "doi": "10.5261/2011.esp1.01",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "El pago por servicios ambientales y su impacto socioecon\u00f3mico: El caso del programa de PSA en plantaciones forestales de",
+   "authoritative_citation": "Rojas (2011). El pago por servicios ambientales y su impacto socioecon\u00f3mico: El caso del programa de PSA en plantaciones forestales de la zona norte de Costa Rica. Spanish Journal of Rural Development.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "didy_2026_mangroves_sainte_marie_reboisement_vs_rna",
+   "doi": "10.3917/afco1.281.0163",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Reboisement classique versus r\u00e9g\u00e9n\u00e9ration assist\u00e9e\u00a0: efficacit\u00e9 compar\u00e9e de\u00a0deux m\u00e9thodes de\u00a0restauration des\u00a0mangroves ",
+   "authoritative_citation": "Didy et al. (2026). Reboisement classique versus r\u00e9g\u00e9n\u00e9ration assist\u00e9e\u00a0: efficacit\u00e9 compar\u00e9e de\u00a0deux m\u00e9thodes de\u00a0restauration des\u00a0mangroves \u00e0\u00a0Sainte-Marie, Madagascar. Afrique contemporaine.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "monji_2016_spate_irrigation_drought_tunisia",
+   "doi": "10.1007/s12517-016-2686-1",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Impact of spate irrigation of flood waters on agricultural drought and groundwater recharge: case of Sidi Bouzid plain, ",
+   "authoritative_citation": "Monji et al. (2016). Impact of spate irrigation of flood waters on agricultural drought and groundwater recharge: case of Sidi Bouzid plain, Central Tunisia. Arabian Journal of Geosciences.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "solorio_2016_silvopastoral_drought_chapter",
+   "doi": "10.1007/978-3-319-32059-5_11",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Silvopastoral Systems: Best Agroecological Practice for Resilient Production Systems Under Dryland and Drought Condition",
+   "authoritative_citation": "Solorio et al. (2016). Silvopastoral Systems: Best Agroecological Practice for Resilient Production Systems Under Dryland and Drought Conditions. Quantification of Climate Variability, Adaptation and Mitigation for Agricultural Sustainability.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "gourevitch_2026",
+   "doi": "10.1038/s44221-026-00656-3",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The economic value of wetlands in reducing riverine flood losses in the USA",
+   "authoritative_citation": "Gourevitch et al. (2026). The economic value of wetlands in reducing riverine flood losses in the USA. Nature Water.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "fang_2022",
+   "doi": "10.1016/j.jclepro.2022.132755",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Fifteen-year analysis of constructed wetland clogging: A critical review",
+   "authoritative_citation": "Fang et al. (2022). Fifteen-year analysis of constructed wetland clogging: A critical review. Journal of Cleaner Production.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wet_cw_nutrient_reduction_ag_effluent_synth_2021",
+   "doi": "10.13031/trans.13976",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Constructed Wetlands for Water Quality Improvement: A Synthesis on Nutrient Reduction from Agricultural Effluents",
+   "authoritative_citation": "Messer et al. (2021). Constructed Wetlands for Water Quality Improvement: A Synthesis on Nutrient Reduction from Agricultural Effluents. Transactions of the ASABE.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wet_ssa_distribution_agriculture_livelihoods_2009",
+   "doi": "10.1007/s11273-009-9142-x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Wetlands of Sub-Saharan Africa: distribution and contribution of agriculture to livelihoods",
+   "authoritative_citation": "Rebelo et al. (2009). Wetlands of Sub-Saharan Africa: distribution and contribution of agriculture to livelihoods. Wetlands Ecology and Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wet_cultivation_hydrological_mgmt_east_africa_2003",
+   "doi": "10.1111/1477-8947.00047",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Wetland cultivation and hydrological management in eastern Africa: Matching community and hydrological needs through sus",
+   "authoritative_citation": "Dixon et al. (2003). Wetland cultivation and hydrological management in eastern Africa: Matching community and hydrological needs through sustainable wetland use. Natural Resources Forum.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wet_peatlands_economics_conservation_restoration_2024",
+   "doi": "10.2139/ssrn.4695533",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Economics of Peatlands Conservation, Restoration and Sustainable Management",
+   "authoritative_citation": "Barbier et al. (2024). Economics of Peatlands Conservation, Restoration and Sustainable Management. .",
+   "reason": "ok"
+  },
+  {
+   "source_id": "dongting_eco_compensation_wetland_recovery_2010",
+   "doi": "10.1007/s11442-010-0389-1",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Eco-compensation effects of the wetland recovery in Dongting Lake area",
+   "authoritative_citation": "Xiong et al. (2010). Eco-compensation effects of the wetland recovery in Dongting Lake area. Journal of Geographical Sciences.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "ioki_2025_enrichment_lidar",
+   "doi": "10.1111/rec.70113",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Navigating effective tropical forest restoration: airborne <scp>LiDAR</scp>\u2010based site suitability assessment for enrich",
+   "authoritative_citation": "Ioki et al. (2025). Navigating effective tropical forest restoration: airborne <scp>LiDAR</scp>\u2010based site suitability assessment for enrichment planting. Restoration Ecology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "belsky_1993_cited",
+   "doi": "10.1007/bf00705265",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Effects of widely spaced trees and livestock grazing on understory environments in tropical savannas",
+   "authoritative_citation": "Belsky et al. (1993). Effects of widely spaced trees and livestock grazing on understory environments in tropical savannas. Agroforestry Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "blaser_2018_cited",
+   "doi": "10.1038/s41893-018-0062-8",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Climate-smart sustainable agriculture in low-to-intermediate shade agroforests",
+   "authoritative_citation": "Blaser et al. (2018). Climate-smart sustainable agriculture in low-to-intermediate shade agroforests. Nature Sustainability.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "gonzales_inca_2015_cited",
+   "doi": "10.1007/s11269-014-0903-9",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Multiscale Landscape Pattern Affecting on Stream Water Quality in Agricultural Watershed, SW Finland",
+   "authoritative_citation": "Gonzales-Inca et al. (2014). Multiscale Landscape Pattern Affecting on Stream Water Quality in Agricultural Watershed, SW Finland. Water Resources Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "ou_2016_cited",
+   "doi": "10.1007/s12665-015-4884-7",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Landscape influences on water quality in riparian buffer zone of drinking water source area, Northern China",
+   "authoritative_citation": "Ou et al. (2016). Landscape influences on water quality in riparian buffer zone of drinking water source area, Northern China. Environmental Earth Sciences.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "adhikary_2016_cited",
+   "doi": "10.1007/s10457-016-9958-3",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Soil erosion control and carbon sequestration in shifting cultivated degraded highlands of eastern India: performance of",
+   "authoritative_citation": "Adhikary et al. (2016). Soil erosion control and carbon sequestration in shifting cultivated degraded highlands of eastern India: performance of two contour hedgerow systems. Agroforestry Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "arenas_corraliza_2018_cited",
+   "doi": "10.1016/j.agee.2018.05.024",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Winter cereal production in a Mediterranean silvoarable walnut system in the face of climate change",
+   "authoritative_citation": "Arenas-Corraliza et al. (2018). Winter cereal production in a Mediterranean silvoarable walnut system in the face of climate change. Agriculture, Ecosystems &amp; Environment.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "kanzler_2019_cited",
+   "doi": "10.1007/s10457-018-0289-4",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Microclimate effects on evaporation and winter wheat (Triticum aestivum L.) yield within a temperate agroforestry system",
+   "authoritative_citation": "Kanzler et al. (2018). Microclimate effects on evaporation and winter wheat (Triticum aestivum L.) yield within a temperate agroforestry system. Agroforestry Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "vandenbeldt_1992_cited",
+   "doi": "10.1016/0168-1923(92)90076-g",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The effect of soil surface temperature on the growth of millet in relation to the effect of Faidherbia albida trees",
+   "authoritative_citation": "Vandenbeldt et al. (1992). The effect of soil surface temperature on the growth of millet in relation to the effect of Faidherbia albida trees. Agricultural and Forest Meteorology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "araya_2010_cited",
+   "doi": "10.1016/j.agwat.2010.01.012",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Effects of tied ridges and mulch on barley (Hordeum vulgare) rainwater use efficiency and production in Northern Ethiopi",
+   "authoritative_citation": "Araya et al. (2010). Effects of tied ridges and mulch on barley (Hordeum vulgare) rainwater use efficiency and production in Northern Ethiopia. Agricultural Water Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "franzel_2002_cited",
+   "doi": "10.1079/9780851995618.0125",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "<i>Calliandra calothyrsus</i>\n                    : assessing the early stages of adoption of a fodder shrub in the high",
+   "authoritative_citation": "Franzel et al. (2002). <i>Calliandra calothyrsus</i>\n                    : assessing the early stages of adoption of a fodder shrub in the highlands of Central Kenya.. Trees on the farm: assessing the adoption potential of agroforestry practices in Africa.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "smith_2017_cited",
+   "doi": "10.21079/11681/22736",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Levee setbacks : an innovative, cost-effective, and sustainable solution for improved flood risk management",
+   "authoritative_citation": "Smith et al. (2017). Levee setbacks : an innovative, cost-effective, and sustainable solution for improved flood risk management. .",
+   "reason": "ok"
+  },
+  {
+   "source_id": "tri_1998_cited",
+   "doi": "10.1016/s0959-3780(97)00023-x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Natural resource management in mitigating climate impacts: the example of mangrove restoration in Vietnam",
+   "authoritative_citation": "Hoang Tri et al. (1998). Natural resource management in mitigating climate impacts: the example of mangrove restoration in Vietnam. Global Environmental Change.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "giro_2019_cited",
+   "doi": "10.1016/j.scitotenv.2019.05.377",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Behavior and body surface temperature of beef cattle in integrated crop-livestock systems with or without tree shading",
+   "authoritative_citation": "Giro et al. (2019). Behavior and body surface temperature of beef cattle in integrated crop-livestock systems with or without tree shading. Science of The Total Environment.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "murgueitio_2014_cited",
+   "doi": "10.56369/tsaes.1558",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "LOS SISTEMAS SILVOPASTORILES INTENSIVOS (SSPI), HERRAMIENTA DE MITIGACI\u00d3N Y ADAPTACI\u00d3N AL CAMBIO CLIM\u00c1TICO",
+   "authoritative_citation": "Murgueitio Restrepo et al. (2014). LOS SISTEMAS SILVOPASTORILES INTENSIVOS (SSPI), HERRAMIENTA DE MITIGACI\u00d3N Y ADAPTACI\u00d3N AL CAMBIO CLIM\u00c1TICO. Tropical and Subtropical Agroecosystems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "liu_2008_cited",
+   "doi": "10.2134/jeq2007.0437",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Major Factors Influencing the Efficacy of Vegetated Buffers on Sediment Trapping: A Review and Analysis",
+   "authoritative_citation": "Liu et al. (2008). Major Factors Influencing the Efficacy of Vegetated Buffers on Sediment Trapping: A Review and Analysis. Journal of Environmental Quality.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "akpo_2005_cited",
+   "doi": "10.4314/wajae.v7i1.45647",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Tree shade effects on soils and environmental factors in a Savanna of Senegal",
+   "authoritative_citation": "Akpo et al. (2009). Tree shade effects on soils and environmental factors in a Savanna of Senegal. West African Journal of Applied Ecology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "nguyen_2013_cited",
+   "doi": "10.1007/s10584-012-0550-1",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Multipurpose agroforestry as a climate change resiliency option for farmers: an example of local adaptation in Vietnam",
+   "authoritative_citation": "Nguyen et al. (2012). Multipurpose agroforestry as a climate change resiliency option for farmers: an example of local adaptation in Vietnam. Climatic Change.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "posthumus_2010_cited",
+   "doi": "10.1007/s10668-009-9193-4",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "To terrace or not: the short-term impact of bench terraces on soil properties and crop response in the Peruvian Andes",
+   "authoritative_citation": "Posthumus et al. (2009). To terrace or not: the short-term impact of bench terraces on soil properties and crop response in the Peruvian Andes. Environment, Development and Sustainability.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "quartel_2007_cited",
+   "doi": "10.1016/j.jseaes.2006.05.008",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Wave attenuation in coastal mangroves in the Red River Delta, Vietnam",
+   "authoritative_citation": "Quartel et al. (2007). Wave attenuation in coastal mangroves in the Red River Delta, Vietnam. Journal of Asian Earth Sciences.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "couwenberg_2010_cited",
+   "doi": "10.1111/j.1365-2486.2009.02016.x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Greenhouse gas fluxes from tropical peatlands in south\u2010east Asia",
+   "authoritative_citation": "COUWENBERG et al. (2010). Greenhouse gas fluxes from tropical peatlands in south\u2010east Asia. Global Change Biology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "furukawa_2005_cited",
+   "doi": "10.1007/s10705-004-5286-5",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Effect of changing groundwater levels caused by land-use changes on greenhouse gas fluxes from tropical peat lands",
+   "authoritative_citation": "Furukawa et al. (2005). Effect of changing groundwater levels caused by land-use changes on greenhouse gas fluxes from tropical peat lands. Nutrient Cycling in Agroecosystems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "karki_2014_cited",
+   "doi": "10.1007/s11104-014-2164-z",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mitigation of greenhouse gas emissions from reed canary grass in paludiculture: effect of groundwater level",
+   "authoritative_citation": "Karki et al. (2014). Mitigation of greenhouse gas emissions from reed canary grass in paludiculture: effect of groundwater level. Plant and Soil.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "knox_2015_cited",
+   "doi": "10.1111/gcb.12745",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Agricultural peatland restoration: effects of land\u2010use change on greenhouse gas (CO\n                    <sub>2</sub>\n   ",
+   "authoritative_citation": "Knox et al. (2014). Agricultural peatland restoration: effects of land\u2010use change on greenhouse gas (CO\n                    <sub>2</sub>\n                    and CH\n                    <sub>4</sub>\n                    ) fluxes in the Sacramento\u2010San Joaquin Delta. Global Change Biology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "krutz_2005_cited",
+   "doi": "10.1614/ws-03-079r2",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Reducing herbicide runoff from agricultural fields with vegetative filter strips: a review",
+   "authoritative_citation": "Krutz et al. (2005). Reducing herbicide runoff from agricultural fields with vegetative filter strips: a review. Weed Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "kumar_2022_coconut_nbs_kerala#ref44_cited",
+   "doi": "10.1081/E-ESS3-120052914",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Carbon Sequestration: Nutrient Management",
+   "authoritative_citation": "(2017). Carbon Sequestration: Nutrient Management. Encyclopedia of Soil Science, Third Edition.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "page_2016_cited",
+   "doi": "10.1146/annurev-environ-110615-085520",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Peatlands and Global Change: Response and Resilience",
+   "authoritative_citation": "Page et al. (2016). Peatlands and Global Change: Response and Resilience. Annual Review of Environment and Resources.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "xu_2011_cited",
+   "doi": "10.1016/j.quaint.2010.09.014",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Variation in annual runoff of the Wudinghe River as influenced by climate change and human activity",
+   "authoritative_citation": "Xu (2011). Variation in annual runoff of the Wudinghe River as influenced by climate change and human activity. Quaternary International.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "bryan_2013_cited",
+   "doi": "10.1016/j.jenvman.2012.10.036",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Adapting agriculture to climate change in Kenya: Household strategies and determinants",
+   "authoritative_citation": "Bryan et al. (2013). Adapting agriculture to climate change in Kenya: Household strategies and determinants. Journal of Environmental Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "fortugno_2017_cited",
+   "doi": "10.1002/esp.4197",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Adjustments in channel morphology due to land\u2010use changes and check dam installation in mountain torrents of Calabria (s",
+   "authoritative_citation": "Fortugno et al. (2017). Adjustments in channel morphology due to land\u2010use changes and check dam installation in mountain torrents of Calabria (southern Italy). Earth Surface Processes and Landforms.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "lenzi_2002_cited",
+   "doi": "10.1016/s0169-555x(01)00157-x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Stream bed stabilization using boulder check dams that mimic step-pool morphology features in Northern Italy",
+   "authoritative_citation": "Lenzi (2002). Stream bed stabilization using boulder check dams that mimic step-pool morphology features in Northern Italy. Geomorphology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "lin_2008_cited",
+   "doi": "10.1641/b580911",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Synergies between Agricultural Intensification and Climate Change Could Create Surprising Vulnerabilities for Crops",
+   "authoritative_citation": "Lin et al. (2008). Synergies between Agricultural Intensification and Climate Change Could Create Surprising Vulnerabilities for Crops. BioScience.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "meylan_2017_cited",
+   "doi": "10.1016/j.agsy.2013.02.002",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Combining a typology and a conceptual model of cropping system to explore the diversity of relationships between ecosyst",
+   "authoritative_citation": "Meylan et al. (2013). Combining a typology and a conceptual model of cropping system to explore the diversity of relationships between ecosystem services: The case of erosion control in coffee-based agroforestry systems in Costa Rica. Agricultural Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "nuberg_1998_cited",
+   "doi": "10.1023/a:1006071821948",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Effect of shelter on temperate crops: a review to define research for Australian conditions",
+   "authoritative_citation": "Nuberg (1998). Effect of shelter on temperate crops: a review to define research for Australian conditions. Agroforestry Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "ran_2008_cited",
+   "doi": "10.1016/S1001-6279(08)60015-3",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Sediment retention by check dams in the Hekouzhen-Longmen Section of the Yellow River",
+   "authoritative_citation": "RAN et al. (2008). Sediment retention by check dams in the Hekouzhen-Longmen Section of the Yellow River. International Journal of Sediment Research.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "simelton_2015_cited",
+   "doi": "10.1007/s10457-015-9835-5",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Trees and agroforestry for coping with extreme weather events: experiences from northern and central Viet Nam",
+   "authoritative_citation": "Simelton et al. (2015). Trees and agroforestry for coping with extreme weather events: experiences from northern and central Viet Nam. Agroforestry Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "singh_2024_cited",
+   "doi": "10.1007/s10668-024-04731-1",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Agroforestry could be one of the viable options to deal with terminal heat stress in wheat causing yield loss in Indo-Ga",
+   "authoritative_citation": "Singh et al. (2024). Agroforestry could be one of the viable options to deal with terminal heat stress in wheat causing yield loss in Indo-Gangetic Plains. Environment, Development and Sustainability.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "swiatek_2008_cited",
+   "doi": "10.2478/v10104-009-0026-8",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Hydrodynamic model of the Lower Biebrza River flow - A tool for assessing the hydrologic vulnerability of a floodplain t",
+   "authoritative_citation": "\u015awi\u0105tek et al. (2008). Hydrodynamic model of the Lower Biebrza River flow - A tool for assessing the hydrologic vulnerability of a floodplain to management practices. Ecohydrology &amp; Hydrobiology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "thevathasan_2004_cited",
+   "doi": "10.1023/b:agfo.0000029003.00933.6d",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Ecology of tree intercropping systems in the North temperate region: Experiences from southern Ontario, Canada",
+   "authoritative_citation": "Thevathasan et al. (2004). Ecology of tree intercropping systems in the North temperate region: Experiences from southern Ontario, Canada. Agroforestry Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "verstraeten_2001_cited",
+   "doi": "10.1002/hyp.269",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Modelling the long\u2010term sediment trap efficiency of small ponds",
+   "authoritative_citation": "Verstraeten et al. (2001). Modelling the long\u2010term sediment trap efficiency of small ponds. Hydrological Processes.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "aubertin_1974_cited",
+   "doi": "10.2134/jeq1974.00472425000300030012x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Water Quality After Clearcutting a Small Watershed in West Virginia",
+   "authoritative_citation": "Aubertin et al. (1974). Water Quality After Clearcutting a Small Watershed in West Virginia. Journal of Environmental Quality.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "bellin_2009_cited",
+   "doi": "10.1016/j.catena.2008.10.002",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Abandonment of soil and water conservation structures in Mediterranean ecosystems",
+   "authoritative_citation": "Bellin et al. (2009). Abandonment of soil and water conservation structures in Mediterranean ecosystems. CATENA.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "somarriba_2013_cited",
+   "doi": "10.1016/j.agee.2013.04.013",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Carbon stocks and cocoa yields in agroforestry systems of Central America",
+   "authoritative_citation": "Somarriba et al. (2013). Carbon stocks and cocoa yields in agroforestry systems of Central America. Agriculture, Ecosystems &amp; Environment.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "zougmore_2003_cited",
+   "doi": "10.1016/s0167-1987(03)00050-3",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Role of nutrient amendments in the success of half-moon soil and water conservation practice in semiarid Burkina Faso",
+   "authoritative_citation": "Zougmor\u00e9 et al. (2003). Role of nutrient amendments in the success of half-moon soil and water conservation practice in semiarid Burkina Faso. Soil and Tillage Research.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "januar_2023_cited",
+   "doi": "10.1016/j.landusepol.2023.106749",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Economic case for sustainable peatland management: A case study in Kahayan-Sebangau Peat Hydrological Unit, Central Kali",
+   "authoritative_citation": "Januar et al. (2023). Economic case for sustainable peatland management: A case study in Kahayan-Sebangau Peat Hydrological Unit, Central Kalimantan, Indonesia. Land Use Policy.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "sileshi_2016_cited",
+   "doi": "10.1016/j.jaridenv.2016.03.002",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The magnitude and spatial extent of influence of Faidherbia albida trees on soil properties and primary productivity in ",
+   "authoritative_citation": "Sileshi (2016). The magnitude and spatial extent of influence of Faidherbia albida trees on soil properties and primary productivity in drylands. Journal of Arid Environments.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "meli_2015_cited",
+   "doi": "10.1007/s10021-015-9903-8",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Social Perceptions of Rainforest and Climatic Change from Rural Communities in Southern Mexico",
+   "authoritative_citation": "Meli et al. (2015). Social Perceptions of Rainforest and Climatic Change from Rural Communities in Southern Mexico. Ecosystems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "tibke_1988_cited",
+   "doi": "10.1016/b978-0-444-43019-9.50012-2",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Basic Principles of Wind Erosion Control",
+   "authoritative_citation": "TIBKE (1988). Basic Principles of Wind Erosion Control. Windbreak Technology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "zhao_2017_cited",
+   "doi": "10.1016/j.catena.2016.05.010",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Sediment yield reduction associated with land use changes and check dams in a catchment of the Loess Plateau, China",
+   "authoritative_citation": "Zhao et al. (2017). Sediment yield reduction associated with land use changes and check dams in a catchment of the Loess Plateau, China. CATENA.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "gaughan_2010_cited",
+   "doi": "10.2527/jas.2010-2987",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Effect of shade on body temperature and performance of feedlot steers1",
+   "authoritative_citation": "Gaughan et al. (2010). Effect of shade on body temperature and performance of feedlot steers1. Journal of Animal Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "nidumolu_2013_cited",
+   "doi": "10.1007/s00484-013-0703-6",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Spatio-temporal modelling of heat stress and climate change implications for the Murray dairy region, Australia",
+   "authoritative_citation": "Nidumolu et al. (2013). Spatio-temporal modelling of heat stress and climate change implications for the Murray dairy region, Australia. International Journal of Biometeorology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wst_hansson_2018_peat_cost",
+   "doi": "10.1525/cse.2017.000695",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "An Estimate of the Financial Cost of Peatland Restoration in Indonesia",
+   "authoritative_citation": "Hansson et al. (2018). An Estimate of the Financial Cost of Peatland Restoration in Indonesia. Case Studies in the Environment.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wst_scholte_2000_waza_vegetation",
+   "doi": "10.2307/1478916",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Floodplain rehabilitation in North Cameroon: Impact on vegetation dynamics",
+   "authoritative_citation": "Scholte et al. (2000). Floodplain rehabilitation in North Cameroon: Impact on vegetation dynamics. Applied Vegetation Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wst_mccartney_2000_dambo",
+   "doi": "10.1016/s1464-1909(00)00073-3",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The water budget of a headwater catchment containing a dambo",
+   "authoritative_citation": "McCartney (2000). The water budget of a headwater catchment containing a dambo. Physics and Chemistry of the Earth, Part B: Hydrology, Oceans and Atmosphere.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wst_buijse_2002_floodplains",
+   "doi": "10.1046/j.1365-2427.2002.00915.x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Restoration strategies for river floodplains along large lowland rivers in Europe",
+   "authoritative_citation": "BUIJSE et al. (2002). Restoration strategies for river floodplains along large lowland rivers in Europe. Freshwater Biology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wst_bayley_1991_flood_pulse",
+   "doi": "10.1002/rrr.3450060203",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The flood pulse advantage and the restoration of river\u2010floodplain systems",
+   "authoritative_citation": "Bayley (1991). The flood pulse advantage and the restoration of river\u2010floodplain systems. Regulated Rivers: Research &amp; Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wst_strzeciwilk_2025_costs",
+   "doi": "10.24425/jwld.2025.153534",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Restoration is an investment. Comparing restoration costs and ecosystem services in selected European wetlands",
+   "authoritative_citation": "Strz\u0119ciwilk et al. (2025). Restoration is an investment. Comparing restoration costs and ecosystem services in selected European wetlands. Journal of Water and Land Development.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wtl_couwenberg_2011_gest",
+   "doi": "10.1007/s10750-011-0729-x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Assessing greenhouse gas emissions from peatlands using vegetation as a proxy",
+   "authoritative_citation": "Couwenberg et al. (2011). Assessing greenhouse gas emissions from peatlands using vegetation as a proxy. Hydrobiologia.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wtl_kotze_2020_wet_ecoservices",
+   "doi": "10.17159/wsa/2020.v46.i4.9084",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "WET-EcoServices Version 2: A revised ecosystem services assessment technique, and its application to selected wetland an",
+   "authoritative_citation": "DC Kotze et al. (2020). WET-EcoServices Version 2: A revised ecosystem services assessment technique, and its application to selected wetland and riparian areas. Water SA.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "zhang_2012_mangroves_attenuating_surges",
+   "doi": "10.1016/j.ecss.2012.02.021",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The role of mangroves in attenuating storm surges",
+   "authoritative_citation": "Zhang et al. (2012). The role of mangroves in attenuating storm surges. Estuarine, Coastal and Shelf Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "horstman_2014_wave_attenuation_field",
+   "doi": "10.1016/j.coastaleng.2014.08.005",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Wave attenuation in mangroves: A quantitative approach to field observations",
+   "authoritative_citation": "Horstman et al. (2014). Wave attenuation in mangroves: A quantitative approach to field observations. Coastal Engineering.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "mazda_2006_wave_reduction_sonneratia",
+   "doi": "10.1007/s11273-005-5388-0",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Wave reduction in a mangrove forest dominated by Sonneratia sp.",
+   "authoritative_citation": "Mazda et al. (2006). Wave reduction in a mangrove forest dominated by Sonneratia sp.. Wetlands Ecology and Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "mazda_1997_tong_king_delta",
+   "doi": "10.1023/a:1009928003700",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangroves as a coastal protection from waves in the Tong King delta, Vietnam",
+   "authoritative_citation": "Mazda et al. (1997). Mangroves as a coastal protection from waves in the Tong King delta, Vietnam. Mangroves and Salt Marshes.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "walton_2006_worth_replanting",
+   "doi": "10.1017/s0376892906003341",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Are mangroves worth replanting? The direct economic benefits of a community-based reforestation project",
+   "authoritative_citation": "WALTON et al. (2006). Are mangroves worth replanting? The direct economic benefits of a community-based reforestation project. Environmental Conservation.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "rodriguez_2021_colombia_restoration_lessons",
+   "doi": "10.1016/j.foreco.2021.119414",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangrove restoration in Colombia: Trends and lessons learned",
+   "authoritative_citation": "Rodr\u00edguez-Rodr\u00edguez et al. (2021). Mangrove restoration in Colombia: Trends and lessons learned. Forest Ecology and Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "bayraktarov_2016_cost_feasibility_coastal_restoration",
+   "doi": "10.1890/15-1077",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The cost and feasibility of marine coastal restoration",
+   "authoritative_citation": "Bayraktarov et al. (2016). The cost and feasibility of marine coastal restoration. Ecological Applications.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "macamo_2016_cyclone_eline_mozambique",
+   "doi": "10.1016/j.aquabot.2016.05.004",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangrove\u2019s response to cyclone Eline (2000): What is happening 14 years later",
+   "authoritative_citation": "Macamo et al. (2016). Mangrove\u2019s response to cyclone Eline (2000): What is happening 14 years later. Aquatic Botany.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "blankespoor_2017_mangroves_surge_changing_climate",
+   "doi": "10.1007/s13280-016-0838-x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangroves as a protection from storm surges in a changing climate",
+   "authoritative_citation": "Blankespoor et al. (2016). Mangroves as a protection from storm surges in a changing climate. Ambio.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "beck_2022_roi_mangrove_reef_flood",
+   "doi": "10.1016/j.ecoser.2022.101440",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Return on investment for mangrove and reef flood protection",
+   "authoritative_citation": "Beck et al. (2022). Return on investment for mangrove and reef flood protection. Ecosystem Services.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "das_crepin_2013_wind_damage",
+   "doi": "10.1016/j.ecss.2013.09.021",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangroves can provide protection against wind damage during storms",
+   "authoritative_citation": "Das et al. (2013). Mangroves can provide protection against wind damage during storms. Estuarine, Coastal and Shelf Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "das_2017_planted_mangroves_fisheries",
+   "doi": "10.1016/j.worlddev.2017.02.010",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Ecological Restoration and Livelihood: Contribution of Planted Mangroves as Nursery and Habitat for Artisanal and Commer",
+   "authoritative_citation": "Das (2017). Ecological Restoration and Livelihood: Contribution of Planted Mangroves as Nursery and Habitat for Artisanal and Commercial Fishery. World Development.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "carrasquilla_2017_fisheries_meta",
+   "doi": "10.1111/faf.12168",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangroves enhance local fisheries catches: a global meta\u2010analysis",
+   "authoritative_citation": "Carrasquilla\u2010Henao et al. (2016). Mangroves enhance local fisheries catches: a global meta\u2010analysis. Fish and Fisheries.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "lai_2022_shrimp_yield_mangrove_ratio",
+   "doi": "10.1007/s10499-021-00831-1",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "A closer look into shrimp yields and mangrove coverage ratio in integrated mangrove-shrimp farming systems in Ca Mau, Vi",
+   "authoritative_citation": "Lai et al. (2022). A closer look into shrimp yields and mangrove coverage ratio in integrated mangrove-shrimp farming systems in Ca Mau, Vietnam. Aquaculture International.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "nguyen_2022_mangrove_shrimp_triple_win",
+   "doi": "10.1016/j.ocecoaman.2022.106082",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangrove-shrimp farming: A triple-win approach for communities in the Mekong River Delta",
+   "authoritative_citation": "Nguyen et al. (2022). Mangrove-shrimp farming: A triple-win approach for communities in the Mekong River Delta. Ocean &amp; Coastal Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "nguyen_2020_mangrove_shrimp_salinity_resilience",
+   "doi": "10.1080/13504509.2020.1731859",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Socio-ecological resilience of mangrove-shrimp models under various threats exacerbated from salinity intrusion in coast",
+   "authoritative_citation": "Nguyen et al. (2020). Socio-ecological resilience of mangrove-shrimp models under various threats exacerbated from salinity intrusion in coastal area of the Vietnamese Mekong Delta. International Journal of Sustainable Development &amp; World Ecology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "nam_2025_mangrove_age_water_quality_ims",
+   "doi": "10.1016/j.ocecoaman.2025.107734",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Effects of mangrove age on water quality and deposit sediment layer in integrated mangrove-shrimp farming systems: a cas",
+   "authoritative_citation": "Nam et al. (2025). Effects of mangrove age on water quality and deposit sediment layer in integrated mangrove-shrimp farming systems: a case study in Mekong Delta, Vietnam. Ocean &amp; Coastal Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "primavera_2008_philippines_rehab_review",
+   "doi": "10.1007/s11273-008-9101-y",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "A review of mangrove rehabilitation in the Philippines: successes, failures and future prospects",
+   "authoritative_citation": "Primavera et al. (2008). A review of mangrove rehabilitation in the Philippines: successes, failures and future prospects. Wetlands Ecology and Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "ellison_2000_do_we_know_enough",
+   "doi": "10.1046/j.1526-100x.2000.80033.x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangrove Restoration: Do We Know Enough?",
+   "authoritative_citation": "Ellison (2000). Mangrove Restoration: Do We Know Enough?. Restoration Ecology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wodehouse_2019_planting_targets",
+   "doi": "10.1016/j.ecss.2019.04.003",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangrove area and propagule number planting targets produce sub-optimal rehabilitation and afforestation outcomes",
+   "authoritative_citation": "Wodehouse et al. (2019). Mangrove area and propagule number planting targets produce sub-optimal rehabilitation and afforestation outcomes. Estuarine, Coastal and Shelf Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "barnuevo_2017_large_scale_plantation_drawbacks",
+   "doi": "10.1016/j.ecss.2017.02.015",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Drawbacks of mangrove rehabilitation schemes: Lessons learned from the large-scale mangrove plantations",
+   "authoritative_citation": "Barnuevo et al. (2017). Drawbacks of mangrove rehabilitation schemes: Lessons learned from the large-scale mangrove plantations. Estuarine, Coastal and Shelf Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "gao_2025_typhoon_recovery_nbs_projects",
+   "doi": "10.1016/j.gecco.2025.e03667",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Assessing typhoon impacts on mangroves and post-typhoon recovery patterns to inform projects using mangroves as nature-b",
+   "authoritative_citation": "Gao et al. (2025). Assessing typhoon impacts on mangroves and post-typhoon recovery patterns to inform projects using mangroves as nature-based solutions. Global Ecology and Conservation.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "duke_2017_gulf_carpentaria_dieback",
+   "doi": "10.1071/mf16322",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Large-scale dieback of mangroves in Australia\u2019s Gulf of Carpentaria: a severe ecosystem response, coincidental with an u",
+   "authoritative_citation": "Duke et al. (2017). Large-scale dieback of mangroves in Australia\u2019s Gulf of Carpentaria: a severe ecosystem response, coincidental with an unusually extreme weather event. Marine and Freshwater Research.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "rey_benayas_2009_restoration_biodiv_es",
+   "doi": "10.1126/science.1172460",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Enhancement of Biodiversity and Ecosystem Services by Ecological Restoration: A Meta-Analysis",
+   "authoritative_citation": "Benayas et al. (2009). Enhancement of Biodiversity and Ecosystem Services by Ecological Restoration: A Meta-Analysis. Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "bonner_2013_secondary_vs_plantation_agb_meta",
+   "doi": "10.1016/j.foreco.2012.11.024",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "A meta-analytical global comparison of aboveground biomass accumulation between tropical secondary forests and monocultu",
+   "authoritative_citation": "Bonner et al. (2013). A meta-analytical global comparison of aboveground biomass accumulation between tropical secondary forests and monoculture plantations. Forest Ecology and Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "silver_2000_reforestation_carbon_tropical",
+   "doi": "10.1046/j.1526-100x.2000.80054.x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The Potential for Carbon Sequestration Through Reforestation of Abandoned Tropical Agricultural and Pasture Lands",
+   "authoritative_citation": "Silver et al. (2000). The Potential for Carbon Sequestration Through Reforestation of Abandoned Tropical Agricultural and Pasture Lands. Restoration Ecology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "alkama_2016_forest_cover_biophysical",
+   "doi": "10.1126/science.aac8083",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Biophysical climate impacts of recent changes in global forest cover",
+   "authoritative_citation": "Alkama et al. (2016). Biophysical climate impacts of recent changes in global forest cover. Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "noack_2019_droughts_biodiversity_rural_incomes",
+   "doi": "10.1086/703487",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Droughts, Biodiversity, and Rural Incomes in the Tropics",
+   "authoritative_citation": "Noack et al. (2019). Droughts, Biodiversity, and Rural Incomes in the Tropics. Journal of the Association of Environmental and Resource Economists.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "fisher_shively_2005_income_shocks_forest_malawi",
+   "doi": "10.1016/j.worlddev.2005.04.008",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Can Income Programs Reduce Tropical Forest Pressure? Income Shocks and Forest Use in Malawi",
+   "authoritative_citation": "Fisher et al. (2005). Can Income Programs Reduce Tropical Forest Pressure? Income Shocks and Forest Use in Malawi. World Development.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "lazos_chavero_2018_hurricane_jova_forests_livelihoods",
+   "doi": "10.1016/j.foreco.2017.10.009",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Uncovering links between livelihoods, land-use practices, vulnerability and forests after hurricane Jova in Jalisco, Mex",
+   "authoritative_citation": "Lazos-Chavero et al. (2018). Uncovering links between livelihoods, land-use practices, vulnerability and forests after hurricane Jova in Jalisco, Mexico. Forest Ecology and Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "gilroy_2009_the_effects_of_buffer",
+   "doi": "10.1016/j.jhydrol.2009.11.034",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The effects of buffer strips and bioretention facilities on agricultural productivity and environmental quality in Centr",
+   "authoritative_citation": "Gilroy et al. (2010). The effects of buffer strips and bioretention facilities on agricultural productivity and environmental quality in Central Africa. Journal of Hydrology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "aarons_2013_dairy_farm_impacts_of",
+   "doi": "10.1016/j.jenvman.2013.08.060",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Dairy farm impacts of fencing riparian land: Pasture production and farm productivity",
+   "authoritative_citation": "Aarons et al. (2013). Dairy farm impacts of fencing riparian land: Pasture production and farm productivity. Journal of Environmental Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "power_2001_deciduous_or_evergreen_does",
+   "doi": "10.33584/jnzg.2001.63.2443",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Deciduous or evergreen: Does it make a difference to understorey pasture yield and riparian zone management?",
+   "authoritative_citation": "Power et al. (2001). Deciduous or evergreen: Does it make a difference to understorey pasture yield and riparian zone management?. Proceedings of the New Zealand Grassland Association.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "englund_2021_strategic_deployment_of_riparian",
+   "doi": "10.1038/s43247-021-00247-y",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Strategic deployment of riparian buffers and windbreaks in Europe can co-deliver biomass and environmental benefits",
+   "authoritative_citation": "Englund et al. (2021). Strategic deployment of riparian buffers and windbreaks in Europe can co-deliver biomass and environmental benefits. Communications Earth &amp; Environment.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "jager_2023_ecosystem_services_from_partially",
+   "doi": "10.1016/j.scitotenv.2023.164199",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Ecosystem services from partially harvested riparian buffers can offset biomass production costs",
+   "authoritative_citation": "Jager et al. (2023). Ecosystem services from partially harvested riparian buffers can offset biomass production costs. Science of The Total Environment.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "h_nault_ethier_2017_high_yields_of_riparian",
+   "doi": "10.1016/j.biombioe.2017.06.017",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "High yields of riparian buffer strips planted with Salix miyabena \u2018SX64\u2019 along field crops in Qu\u00e9bec, Canada",
+   "authoritative_citation": "H\u00e9nault-Ethier et al. (2017). High yields of riparian buffer strips planted with Salix miyabena \u2018SX64\u2019 along field crops in Qu\u00e9bec, Canada. Biomass and Bioenergy.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "wilts_2024_economic_potential_of_agriculturalriparian",
+   "doi": "10.1016/j.biombioe.2024.107118",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Economic potential of agricultural-riparian shrub willow: An evaluation of the biomass producing capabilities and costs ",
+   "authoritative_citation": "Wilts et al. (2024). Economic potential of agricultural-riparian shrub willow: An evaluation of the biomass producing capabilities and costs of cultivating Salix viminalis downslope of potato cropping systems in PEI. Biomass and Bioenergy.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "chang_2011_a_costbenefit_analysis_for",
+   "doi": "10.1016/s1001-6279(11)60103-0",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "A cost-benefit analysis for the implementation of riparian buffer strips in the Shihmen reservoir watershed",
+   "authoritative_citation": "CHANG et al. (2011). A cost-benefit analysis for the implementation of riparian buffer strips in the Shihmen reservoir watershed. International Journal of Sediment Research.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "esmail_2011_the_impact_of_climate",
+   "doi": "10.1007/s10457-011-9424-1",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The impact of climate change on the growth of tropical agroforestry tree seedlings",
+   "authoritative_citation": "Esmail et al. (2011). The impact of climate change on the growth of tropical agroforestry tree seedlings. Agroforestry Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "sileshi_2007_farmers_perceptions_of_tree",
+   "doi": "10.1007/s10457-007-9082-5",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Farmers\u2019 perceptions of tree mortality, pests and pest management practices in agroforestry in Malawi, Mozambique and Za",
+   "authoritative_citation": "Sileshi et al. (2007). Farmers\u2019 perceptions of tree mortality, pests and pest management practices in agroforestry in Malawi, Mozambique and Zambia. Agroforestry Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "johansson_2013_mapping_the_relationship_of",
+   "doi": "10.3390/su5125171",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mapping the Relationship of Inter-Village Variation in Agroforestry Tree Survival with Social and Ecological Characteris",
+   "authoritative_citation": "Johansson et al. (2013). Mapping the Relationship of Inter-Village Variation in Agroforestry Tree Survival with Social and Ecological Characteristics: The Case of the Vi Agroforestry Project,  Mara Region, Tanzania. Sustainability.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "nguyen_2016_drivers_of_tree_growth",
+   "doi": "10.1371/journal.pone.0164957",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Drivers of Tree Growth, Mortality and Harvest Preferences in Species-Rich Plantations for Smallholders and Communities i",
+   "authoritative_citation": "Nguyen et al. (2016). Drivers of Tree Growth, Mortality and Harvest Preferences in Species-Rich Plantations for Smallholders and Communities in the Tropics. PLOS ONE.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "tougiani_2021_faidherbia_albida_delile_tree",
+   "doi": "10.1155/2021/8895829",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Faidherbia albida (Delile) Tree Dieback Effects on Crop Production in the Parkland Agroforests of Southwestern Niger",
+   "authoritative_citation": "Tougiani et al. (2021). Faidherbia albida (Delile) Tree Dieback Effects on Crop Production in the Parkland Agroforests of Southwestern Niger. International Journal of Forestry Research.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "ariza_salamanca_2023_vulnerability_of_cocoabased_agroforestry",
+   "doi": "10.1038/s41598-023-37180-3",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Vulnerability of cocoa-based agroforestry systems to climate change in West Africa",
+   "authoritative_citation": "Ariza-Salamanca et al. (2023). Vulnerability of cocoa-based agroforestry systems to climate change in West Africa. Scientific Reports.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "cruz_bello_2010_linking_multitemporal_analysis_and",
+   "doi": "10.1007/s11069-010-9652-0",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Linking multi-temporal analysis and community consultation to evaluate the response to the impact of Hurricane Stan in c",
+   "authoritative_citation": "Cruz-Bello et al. (2010). Linking multi-temporal analysis and community consultation to evaluate the response to the impact of Hurricane Stan in coffee areas of Chiapas, Mexico. Natural Hazards.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "mcguigan_2022_postcyclone_resilience_of_an",
+   "doi": "10.1007/s10113-022-01916-0",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Post-cyclone resilience of an agroforest-based food system in the Pacific Islands",
+   "authoritative_citation": "McGuigan et al. (2022). Post-cyclone resilience of an agroforest-based food system in the Pacific Islands. Regional Environmental Change.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "perfecto_2019_response_of_coffee_farms",
+   "doi": "10.1038/s41598-019-51416-1",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Response of Coffee Farms to Hurricane Maria: Resistance and Resilience from an Extreme Climatic Event",
+   "authoritative_citation": "Perfecto et al. (2019). Response of Coffee Farms to Hurricane Maria: Resistance and Resilience from an Extreme Climatic Event. Scientific Reports.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "madhura_2017_rainfall_induced_production_risk",
+   "doi": "10.5958/0974-0279.2017.00050.7",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Rainfall Induced Production Risk in Coffee Crop and Mitigation Strategies Adopted by Farmers: An Economic Analysis",
+   "authoritative_citation": "Madhura et al. (2017). Rainfall Induced Production Risk in Coffee Crop and Mitigation Strategies Adopted by Farmers: An Economic Analysis. Agricultural Economics Research Review.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "azzahra_2021_assessing_the_vulnerability_of",
+   "doi": "10.1088/1755-1315/686/1/012016",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Assessing the vulnerability of Gayo coffee households towards floods and landslides in Central Aceh-Indonesia",
+   "authoritative_citation": "Azzahra et al. (2021). Assessing the vulnerability of Gayo coffee households towards floods and landslides in Central Aceh-Indonesia. IOP Conference Series: Earth and Environmental Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "sittadewi_2024_postlandslide_restoration_through_multistrata",
+   "doi": "10.1016/j.tfp.2024.100593",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Post-landslide restoration through multistrata agroforestry-based land management in the West Bogor area of Indonesia",
+   "authoritative_citation": "Sittadewi et al. (2024). Post-landslide restoration through multistrata agroforestry-based land management in the West Bogor area of Indonesia. Trees, Forests and People.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "cai_2021_shelterbelt_structure_and_crop",
+   "doi": "10.3390/agriculture11100995",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Shelterbelt Structure and Crop Protection from Increased Typhoon Activity in Northeast China",
+   "authoritative_citation": "Cai et al. (2021). Shelterbelt Structure and Crop Protection from Increased Typhoon Activity in Northeast China. Agriculture.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "feagin_2009_shelter_from_the_storm",
+   "doi": "10.1111/j.1755-263x.2009.00087.x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Shelter from the storm? Use and misuse of coastal vegetation bioshields for managing natural disasters",
+   "authoritative_citation": "Feagin et al. (2010). Shelter from the storm? Use and misuse of coastal vegetation bioshields for managing natural disasters. Conservation Letters.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "athikalam_2022_vegetation_bioshield_for_coastal",
+   "doi": "10.1007/s11852-022-00850-x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Vegetation bioshield for coastal protection in South Asia: Status and way forward",
+   "authoritative_citation": "Athikalam et al. (2022). Vegetation bioshield for coastal protection in South Asia: Status and way forward. Journal of Coastal Conservation.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "veettil_2021_the_use_of_bioshields",
+   "doi": "10.1016/j.rsma.2021.101945",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The use of bioshields for coastal protection in Vietnam: Current status and potential",
+   "authoritative_citation": "Veettil et al. (2021). The use of bioshields for coastal protection in Vietnam: Current status and potential. Regional Studies in Marine Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "rahman_2013_effectiveness_of_coastal_bioshield",
+   "doi": "10.1016/j.proeng.2013.03.177",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Effectiveness of Coastal Bio-Shield for Reduction of the Energy of Storm Surges and Cyclones",
+   "authoritative_citation": "Rahman et al. (2013). Effectiveness of Coastal Bio-Shield for Reduction of the Energy of Storm Surges and Cyclones. Procedia Engineering.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "kozhikkodan_veettil_2026_the_potential_of_bioshields",
+   "doi": "10.1007/978-3-032-22888-8",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The Potential of Bioshields for Coastal Protection",
+   "authoritative_citation": "Kozhikkodan Veettil (2026). The Potential of Bioshields for Coastal Protection. Advances in Natural and Technological Hazards Research.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "ellison_1999_impacts_of_sediment_burial",
+   "doi": "10.1016/s0025-326x(98)00122-2",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Impacts of Sediment Burial on Mangroves",
+   "authoritative_citation": "Ellison (1999). Impacts of Sediment Burial on Mangroves. Marine Pollution Bulletin.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "thampanya_2002_the_effect_of_increasing",
+   "doi": "10.1016/s0304-3770(02)00146-8",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The effect of increasing sediment accretion on the seedlings of three common Thai mangrove species",
+   "authoritative_citation": "Thampanya et al. (2002). The effect of increasing sediment accretion on the seedlings of three common Thai mangrove species. Aquatic Botany.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "sidik_2016_effect_of_high_sedimentation",
+   "doi": "10.1016/j.marpolbul.2016.02.048",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Effect of high sedimentation rates on surface sediment dynamics and mangrove growth in the Porong River, Indonesia",
+   "authoritative_citation": "Sidik et al. (2016). Effect of high sedimentation rates on surface sediment dynamics and mangrove growth in the Porong River, Indonesia. Marine Pollution Bulletin.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "fagherazzi_2017_buried_alive_or_washed_away",
+   "doi": "10.5670/oceanog.2017.313",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Buried Alive or Washed Away: The Challenging Life of Mangroves in the Mekong Delta",
+   "authoritative_citation": "Fagherazzi et al. (2017). Buried Alive or Washed Away: The Challenging Life of Mangroves in the Mekong Delta. Oceanography.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "van_hespen_2022_identifying_traitbased_tolerance_to",
+   "doi": "10.1002/lno.12202",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Identifying trait\u2010based tolerance to sediment dynamics during seedling establishment across eight mangrove species",
+   "authoritative_citation": "van Hespen et al. (2022). Identifying trait\u2010based tolerance to sediment dynamics during seedling establishment across eight mangrove species. Limnology and Oceanography.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "espinoza_celi_2026_mangrove_propagule_survival_and",
+   "doi": "10.1016/j.ecoleng.2026.108147",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangrove propagule survival and growth on dredged sediments strongly depends on sediment type and secondarily on tidal i",
+   "authoritative_citation": "Espinoza-Celi et al. (2026). Mangrove propagule survival and growth on dredged sediments strongly depends on sediment type and secondarily on tidal inundation regime. Ecological Engineering.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "ellis_2004_effect_of_terrigenous_sedimentation",
+   "doi": "10.3354/meps270071",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Effect of terrigenous sedimentation on mangrove physiology and associated macrobenthic communities",
+   "authoritative_citation": "Ellis et al. (2004). Effect of terrigenous sedimentation on mangrove physiology and associated macrobenthic communities. Marine Ecology Progress Series.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "murofushi_1999_mangrove_forest_dynamics_in",
+   "doi": "10.3759/tropics.8.275",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangrove Forest Dynamics in Relation to Sediment Input at the Mouth of Sematan River, Sarawak, Malaysia.",
+   "authoritative_citation": "MUROFUSHI et al. (1999). Mangrove Forest Dynamics in Relation to Sediment Input at the Mouth of Sematan River, Sarawak, Malaysia.. Tropics.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "le_minor_2018_numerical_modelling_of_hydraulics",
+   "doi": "10.1016/j.ecss.2018.10.019",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Numerical modelling of hydraulics and sediment dynamics around mangrove seedlings: Implications for mangrove establishme",
+   "authoritative_citation": "Le Minor et al. (2019). Numerical modelling of hydraulics and sediment dynamics around mangrove seedlings: Implications for mangrove establishment and reforestation. Estuarine, Coastal and Shelf Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "ouyang_2015_paradigms_of_mangroves_in",
+   "doi": "10.1016/j.scitotenv.2015.12.013",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Paradigms of mangroves in treatment of anthropogenic wastewater pollution",
+   "authoritative_citation": "Ouyang et al. (2016). Paradigms of mangroves in treatment of anthropogenic wastewater pollution. Science of The Total Environment.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "gautier_2001_the_use_of_mangrove",
+   "doi": "10.1046/j.1365-2109.2001.00614.x",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "The use of mangrove wetland as a biofilter to treat shrimp pond effluents: preliminary results of an experiment on the C",
+   "authoritative_citation": "Gautier et al. (2001). The use of mangrove wetland as a biofilter to treat shrimp pond effluents: preliminary results of an experiment on the Caribbean coast of Colombia. Aquaculture Research.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "robertson_1995_mangroves_as_filters_of",
+   "doi": "10.1007/978-94-011-0289-6_35",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Mangroves as filters of shrimp pond effluent: predictions and biogeochemical research needs",
+   "authoritative_citation": "Robertson et al. (1995). Mangroves as filters of shrimp pond effluent: predictions and biogeochemical research needs. Asia-Pacific Symposium on Mangrove Ecosystems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "boonsong_2003_potential_use_of_mangrove",
+   "doi": "10.2166/wst.2003.0331",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Potential use of mangrove plantation as constructed wetland for municipal wastewater treatment",
+   "authoritative_citation": "Boonsong et al. (2003). Potential use of mangrove plantation as constructed wetland for municipal wastewater treatment. Water Science and Technology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "zhang_2010_removal_of_nutrients_and",
+   "doi": "10.1016/j.ecoleng.2010.02.008",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Removal of nutrients and heavy metals from wastewater with mangrove Sonneratia apetala Buch-Ham",
+   "authoritative_citation": "Zhang et al. (2010). Removal of nutrients and heavy metals from wastewater with mangrove Sonneratia apetala Buch-Ham. Ecological Engineering.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "zhou_2010_influence_of_mangrove_reforestation",
+   "doi": "10.1016/j.marpolbul.2010.03.010",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Influence of mangrove reforestation on heavy metal accumulation and speciation in intertidal sediments",
+   "authoritative_citation": "Zhou et al. (2010). Influence of mangrove reforestation on heavy metal accumulation and speciation in intertidal sediments. Marine Pollution Bulletin.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "zhao_2022_accumulation_of_nutrients_and",
+   "doi": "10.1016/j.scitotenv.2022.155964",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Accumulation of nutrients and potentially toxic elements in plants and fishes in restored mangrove ecosystems in South C",
+   "authoritative_citation": "Zhao et al. (2022). Accumulation of nutrients and potentially toxic elements in plants and fishes in restored mangrove ecosystems in South China. Science of The Total Environment.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "costa_b_ddeker_2020_heavy_metal_pollution_in",
+   "doi": "10.1016/j.scitotenv.2020.137035",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Heavy metal pollution in a reforested mangrove ecosystem (Can Gio Biosphere Reserve, Southern Vietnam): Effects of natur",
+   "authoritative_citation": "Costa-B\u00f6ddeker et al. (2020). Heavy metal pollution in a reforested mangrove ecosystem (Can Gio Biosphere Reserve, Southern Vietnam): Effects of natural and anthropogenic stressors over a thirty-year history. Science of The Total Environment.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "guntur_2018_study_on_water_quality",
+   "doi": "10.1088/1755-1315/106/1/012041",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Study on water quality around mangrove ecosystem for coastal rehabilitation",
+   "authoritative_citation": "Guntur et al. (2018). Study on water quality around mangrove ecosystem for coastal rehabilitation. IOP Conference Series: Earth and Environmental Science.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "mandal_2019_waterlogging_and_coastal_salinity",
+   "doi": "10.1016/j.agwat.2019.01.012",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Waterlogging and coastal salinity management through land shaping and cropping intensification in climatically vulnerabl",
+   "authoritative_citation": "Mandal et al. (2019). Waterlogging and coastal salinity management through land shaping and cropping intensification in climatically vulnerable Indian Sundarbans. Agricultural Water Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "surinaidu_2016_groundwater_evaporation_ponds_a",
+   "doi": "10.3390/hydrology3030030",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Groundwater Evaporation Ponds: A Viable Option for the Management of Shallow Saline Waterlogged Areas",
+   "authoritative_citation": "Surinaidu et al. (2016). Groundwater Evaporation Ponds: A Viable Option for the Management of Shallow Saline Waterlogged Areas. Hydrology.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "de_laney_1995_benefits_to_downstream_flood",
+   "doi": "10.1080/00224561.1995.12457026",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Benefits to downstream flood attenuation and water quality as a result of constructed wetlands in agricultural landscape",
+   "authoritative_citation": "De Laney (1995). Benefits to downstream flood attenuation and water quality as a result of constructed wetlands in agricultural landscapes. Journal of Soil and Water Conservation.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "jones_2017_estimating_restorable_wetland_water",
+   "doi": "10.1002/hyp.11405",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Estimating restorable wetland water storage at landscape scales",
+   "authoritative_citation": "Jones et al. (2017). Estimating restorable wetland water storage at landscape scales. Hydrological Processes.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "swart_2026_micro_catchments_moderate_soil",
+   "doi": "10.1017/dry.2026.10028",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Micro catchments moderate soil surface temperatures in an arid rangeland",
+   "authoritative_citation": "Swart et al. (2026). Micro catchments moderate soil surface temperatures in an arid rangeland. Cambridge Prisms: Drylands.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "lebel_2015_evaluation_of_in_situ",
+   "doi": "10.1007/s11269-015-1091-y",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Evaluation of In Situ Rainwater Harvesting as an Adaptation Strategy to Climate Change for Maize Production in Rainfed A",
+   "authoritative_citation": "Lebel et al. (2015). Evaluation of In Situ Rainwater Harvesting as an Adaptation Strategy to Climate Change for Maize Production in Rainfed Africa. Water Resources Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "munyasya_2022_integrated_onsite_offsite_rainwaterharvesting",
+   "doi": "10.1016/j.agwat.2022.107672",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Integrated on-site &amp; off-site rainwater-harvesting system boosts rainfed maize production for better adaptation to c",
+   "authoritative_citation": "Munyasya et al. (2022). Integrated on-site &amp; off-site rainwater-harvesting system boosts rainfed maize production for better adaptation to climate change. Agricultural Water Management.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "birka_2024_climate_change_adaptation_through",
+   "doi": "10.2166/washdev.2024.120",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Climate change adaptation through rainwater harvesting to enhance food security in Diamar\u00e9, Cameroon",
+   "authoritative_citation": "Birka et al. (2024). Climate change adaptation through rainwater harvesting to enhance food security in Diamar\u00e9, Cameroon. Journal of Water, Sanitation and Hygiene for Development.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "mandumbu_2021_tied_ridges_and_better",
+   "doi": "10.1007/978-3-030-45106-6_23",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Tied Ridges and Better Cotton Breeds for Climate Change Adaptation",
+   "authoritative_citation": "Mandumbu et al. (2021). Tied Ridges and Better Cotton Breeds for Climate Change Adaptation. African Handbook of Climate Change Adaptation.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "sanfo_2017_rainfall_variability_adaptation_strategies",
+   "doi": "10.1016/j.agsy.2016.12.011",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Rainfall variability adaptation strategies: An ex-ante assessment of supplemental irrigation from farm ponds in southern",
+   "authoritative_citation": "Sanfo et al. (2017). Rainfall variability adaptation strategies: An ex-ante assessment of supplemental irrigation from farm ponds in southern Burkina Faso. Agricultural Systems.",
+   "reason": "ok"
+  },
+  {
+   "source_id": "cosmas_2026_combining_infield_rainwater_harvesting",
+   "doi": "10.1007/978-3-032-00704-9_16",
+   "verified": true,
+   "overlap": 1.0,
+   "crossref_title": "Combining Infield Rainwater Harvesting and Soil Conservation Techniques as Mitigatory Strategies to Climate Change on Cr",
+   "authoritative_citation": "Cosmas et al. (2026). Combining Infield Rainwater Harvesting and Soil Conservation Techniques as Mitigatory Strategies to Climate Change on Crop Productivity in Semiarid Conditions. Sustainability Solutions.",
+   "reason": "ok"
+  }
+ ]
+}

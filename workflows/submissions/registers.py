@@ -18,6 +18,7 @@ from supersession import raw_votes, retirements, journal_record
 from handoff import check_replays, same_value, scientific_fields
 from classification import equivalent, proposal, normalize
 from git_snapshot import git, require, snapshot
+import local_engine
 
 ROOT = Path(__file__).resolve().parents[2]
 SEED = "e43c42bd581dba791ce1f1697b6b41952ab0cfe3"
@@ -422,20 +423,8 @@ def prepare(ciat, corpus, selected, *, publish=False):
         producer = root / "engine"
         dest = root / "evidence"
         snapshot(dest, "", base, ["/*"], ROOT)
-        snapshot(
-            producer,
-            intake.PRODUCER,
-            SEED,
-            [
-                "/src/",
-                "/scripts/",
-                "/schema/",
-                "/pipeline/",
-                "/docs/review/*.json",
-                "!/docs/review/*/",
-            ],
-            ciat,
-        )
+        # The engine comes from the same base as the registers it writes.
+        local_engine.materialize(producer, dest / "engine", scripts=True)
         sys.path.insert(0, str(producer / "src"))
         for path in (dest / "registers").rglob("*"):
             target = producer / path.relative_to(dest / "registers")

@@ -9,9 +9,9 @@ import sys
 from tempfile import TemporaryDirectory
 
 import registration as reg
+import local_engine
 from registers import (
     ROOT,
-    SEED,
     LIVE,
     SRC,
     git,
@@ -312,19 +312,7 @@ def prepare(args):
         tmp = Path(folder).resolve()
         dest, engine = tmp / "evidence", tmp / "engine"
         snapshot(dest, "", base, ["/*"], ROOT)
-        snapshot(
-            engine,
-            "",
-            SEED,
-            [
-                "/src/",
-                "/schema/",
-                "/pipeline/",
-                "/docs/review/*.json",
-                "!/docs/review/*/",
-            ],
-            args.ciat_repo,
-        )
+        local_engine.materialize(engine, dest / "engine")
         sys.path.insert(0, str(engine / "src"))
         from configuration import overlay
 
