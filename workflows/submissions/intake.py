@@ -90,13 +90,16 @@ def signed_in():
 def encode(kind, lane, pin, payload, *, test=False):
     require(
         (kind == "csv" and lane in LANES | {MIXED})
-        or (kind in {"vote", "replacement"} and lane in LANES)
+        or (kind in {"vote", "replacement", "reopening"} and lane in LANES)
         or (kind == "extraction" and lane in EXTRACTION_LANES),
         "Unknown submission type or lane",
     )
     if kind == "replacement":
         from supersession import payload as check_replacement
         check_replacement(payload)
+    if kind == "reopening":
+        from reopening import payload as check_reopening
+        check_reopening(payload)
     require(re.fullmatch("[0-9a-f]{40}", pin), "Supply the full source revision")
     return (
         HEADER
@@ -122,8 +125,8 @@ def receive(kind, lane, pin, payload, *, test=False, expected_actor=None):
         "GitHub account changed. Restart the desk.",
     )
     body = encode(kind, lane, pin, payload, test=test)
-    if kind in {"csv", "replacement"}:
-        rows = csv_reader(payload["votes"] if kind == "replacement" else payload)
+    if kind in {"csv", "replacement", "reopening"}:
+        rows = csv_reader(payload["votes"] if kind != "csv" else payload)
         require(
             rows.fieldnames
             and {"evidence_id", "reviewer", "decision"}
@@ -425,8 +428,8 @@ def collect(issues, repo, pin, out, corpus=None, test=False):
             outcome = {"status": "received"}
             if not reviewer_eligible(issue):
                 outcome = {"status": "pending reviewer confirmation"}
-            elif entry["kind"] == "replacement":
-                outcome = {"status": "held", "reason": "Use the protected register writer for pending-vote replacement"}
+            elif entry["kind"] in {"replacement", "reopening"}:
+                outcome = {"status": "held", "reason": "Use the protected register writer for vote replacement or reopening"}
             elif entry["kind"] == "extraction":
                 if checkout is None:
                     checkout = root / "engine"
@@ -527,12 +530,12 @@ def collect(issues, repo, pin, out, corpus=None, test=False):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
-    for kind in ("csv", "extraction", "replacement"):
+    for kind in ("csv", "extraction", "replacement", "reopening"):
         cmd = sub.add_parser(kind)
         cmd.add_argument("file", type=Path)
         cmd.add_argument(
             "--lane",
-            choices=sorted(LANES | {MIXED} if kind == "csv" else LANES if kind == "replacement" else EXTRACTION_LANES),
+            choices=sorted(LANES | {MIXED} if kind == "csv" else EXTRACTION_LANES if kind == "extraction" else LANES),
             required=True,
         )
         cmd.add_argument("--revision", required=True)
