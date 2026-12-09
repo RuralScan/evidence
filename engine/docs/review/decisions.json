@@ -1,0 +1,2352 @@
+{
+ "decisions": {
+  "af_backlog_judgement_2026-11-03": {
+   "ev_carbon_sequestration_verc07_1": {
+    "Pete": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "Does not have CO2equivalent totals and evidence is conflciting in the para overall",
+     "date": "2026-11-03T07:24:55.190Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_carbon_sequestration_verc07_2": {
+    "Pete": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "Does not have CO2equivalent totals and evidence is conflciting in the para overall",
+     "date": "2026-11-03T07:25:33.296Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_household_income_bina15_1": {
+    "Pete": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-03T07:26:09.751Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_food_security_bina15_7": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "what table? what is the table caption number?\nthe extract text is talking about dietary diveristy score % change not significance.",
+     "date": "2026-11-03T07:27:42.427Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_household_income_bina15_3": {
+    "Pete": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "this is just increase in tree products it is not farmer or household income change.",
+     "date": "2026-11-03T07:28:46.545Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_erosion_hazard_chang21_1": {
+    "Pete": {
+     "decision": "approve",
+     "reason": "",
+     "note": "close enough",
+     "date": "2026-11-03T07:29:51.660Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_erosion_hazard_chang21_2": {
+    "Pete": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "odd result they should measure soil erosion in agricultural lands adjacent to the windbreak to understand erosion, measuring under the trees only is insufficient or partial outcome,",
+     "date": "2026-11-03T07:31:24.120Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_crop_yield_zheng16_1": {
+    "Pete": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-03T07:31:55.580Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_microclimate_buffering_cleugh98_2": {
+    "Pete": {
+     "decision": "reject",
+     "reason": "speculative_evidence",
+     "note": "",
+     "date": "2026-11-03T07:32:23.593Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_forage_productivity_peri24_1": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "be careful to interepret the drought severity correctly says normal year is droight intensity of <=35% what exactly does that mean?",
+     "date": "2026-11-03T07:34:19.442Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_forage_productivity_peri24_5": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "seems to be eveidence that the paractice is not drought adapted? or does worse in dry years??",
+     "date": "2026-11-03T07:35:35.810Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_drought_hazard_blan22_3": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "explain what AC and AF are.",
+     "date": "2026-11-03T07:36:27.562Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_crop_yield_asare18_1": {
+    "Pete": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-03T07:36:55.211Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_runoff_reduction_wei07_3": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "I cannot interpret the table unless you explain what the land use codes are.",
+     "date": "2026-11-03T07:37:53.490Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_soil_moisture_wei07_4": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "again you need to explain what the codes for the treatments mean",
+     "date": "2026-11-03T07:38:31.851Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_economic_return_ehui90_7": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "what is the baseline?",
+     "date": "2026-11-03T07:39:09.995Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_project_cost_ehui90_6": {
+    "Pete": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-03T07:39:34.147Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_soil_organic_carbon_olaya20_1": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "need more context, explain acronymns, show figure 5c",
+     "date": "2026-11-03T07:40:10.209Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_ecosystem_service_giraldo10_2": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "add rule that you need to explain acronymns that relate to practice names - and describe the practices.",
+     "date": "2026-11-03T07:40:46.297Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_biodiversity_outcome_giraldo10_1": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "add rule that you need to explain acronymns that relate to practice names - and describe the practices.",
+     "date": "2026-11-03T07:41:11.104Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_livestock_productivity_gill20_1": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "add rule that you need to explain acronymns that relate to practice names - and describe the practices.",
+     "date": "2026-11-03T07:41:20.142Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_soil_moisture_pollock08_2": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "what is ET?\nadd rule that you need to explain acronymns that relate to practice names - and describe the practices or variable being measured.",
+     "date": "2026-11-03T07:42:05.673Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_groundwater_recharge_potential_pollock08_1": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "what is ET?\nadd rule that you need to explain acronymns that relate to practice names - and describe the practices or variable being measured.",
+     "date": "2026-11-03T07:42:23.718Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_economic_return_orefice16_3": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "you say no numbers, but what about the able above that contains the numbers?",
+     "date": "2026-11-03T07:43:14.615Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_climate_shock_orefice16_1": {
+    "Pete": {
+     "decision": "approve",
+     "reason": "",
+     "note": "ok fine, but not your highlighting of the text is wrong (this is a common issue in this tranche)",
+     "date": "2026-11-03T07:44:14.623Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_microclimate_buffering_ashraf19_1": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "why are you making the quote complciated? it reduces heat by a specific amount, please capture that there are numbers directly mentioned in the text!",
+     "date": "2026-11-03T07:45:10.994Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_carbon_sequestration_hawkins24_1": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "inlcude the absolute amount in parenthesis, suggest the baseline practice should always be capture in the evidence.",
+     "date": "2026-11-03T07:46:01.730Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_soil_moisture_decarvalho21_6": {
+    "Pete": {
+     "decision": "hold",
+     "reason": "",
+     "note": "need to consider in conjuction with table 5, seems to be partial evidence, what about othe soil layers?",
+     "date": "2026-11-03T07:47:08.187Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_microclimate_buffering_liu19_4": {
+    "Pete": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-03T07:47:41.867Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   },
+   "ev_climate_shock_buchmann09_1": {
+    "Pete": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-03T07:47:50.676Z",
+     "picos_flags": [],
+     "file": "review_af_backlog_judgement_2026-11-03_Pete_2026-11-03.csv"
+    }
+   }
+  },
+  "agroforestry-t4-categorical-followup-oct19": {
+   "ev_t4_land_cover_castle2025_windbreak": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "yes this is a suitability requirement we need a vector of field boundaries that can be buffered, which is good for intensive systems, not so good for africa",
+     "date": "2026-10-20T05:17:24.277Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-categorical-followup-oct19_Pete_Steward_2026-10-20.csv"
+    }
+   },
+   "ev_economic_return_jezeer17_1": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "I would not say this feeds the hazards scorecard, but yes feeds T6",
+     "date": "2026-10-20T05:18:44.685Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-categorical-followup-oct19_Pete_Steward_2026-10-20.csv"
+    }
+   },
+   "ev_t4_land_cover_castle2025_2": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "yes so we need grassland (e.g. global pasture watch) and livestock grazing (e.g. GLW4 2020)",
+     "date": "2026-10-20T05:19:36.195Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-categorical-followup-oct19_Pete_Steward_2026-10-20.csv"
+    }
+   },
+   "ev_T4_ph_haile2024_1": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-20T05:20:03.399Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-categorical-followup-oct19_Pete_Steward_2026-10-20.csv"
+    }
+   }
+  },
+  "agroforestry-t4-compilation-oct19": {
+   "ev_T4_slope_seja2022_1": {
+    "Pete Steward": {
+     "decision": "reject",
+     "reason": "off_scope",
+     "note": "agree is not suitability rather a description of the sites where the intervention was applied",
+     "date": "2026-10-19T13:22:49.926Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "ev_soildepth_inab_p92_aa_example": {
+    "Pete Steward": {
+     "decision": "hold",
+     "reason": "",
+     "note": "insufficent contenxt in this review for me to judge this",
+     "date": "2026-10-19T13:23:31.968Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "EV_wocat_1358_2017_003": {
+    "Pete Steward": {
+     "decision": "hold",
+     "reason": "",
+     "note": "I do not understand what your question is",
+     "date": "2026-10-19T13:24:30.226Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "EV_wri_regreening_2015_001": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-19T13:24:53.544Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "EV_researchsquare_fmnr_2025_001": {
+    "Pete Steward": {
+     "decision": "hold",
+     "reason": "",
+     "note": "it is the study area you are correct, but:\n\nI think this all depends on the definition we use for FMNR -> if we narrow to the approach taken in Semi-arid regions like the Sahel it will be easier to build the suitabiliy map (rather than a generic nothing burger)",
+     "date": "2026-10-19T13:27:17.304Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "EV_wocat_1358_2017_001": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "I think this all depends on the definition we use for FMNR -> if we narrow to the approach taken in Semi-arid regions like the Sahel it will be easier to build the suitabiliy map (rather than a generic nothing burger)",
+     "date": "2026-10-19T13:27:07.314Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "ev_T4_precip_haile2024_2": {
+    "Pete Steward": {
+     "decision": "hold",
+     "reason": "",
+     "note": "despite being general agroforestry can we establish or infer anything more? for example if FMNR is agroforestry then clear we cannot have a generic catch all average (it would perhaps add a lower bound though).",
+     "date": "2026-10-19T13:28:47.171Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "ev_T4_slope_wotlolan2021_1": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "yes I think this can be used to establish upper limit fromt his peice of evidence",
+     "date": "2026-10-19T13:29:39.796Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "ev_tree_canopy_cover_sprenkle24_1": {
+    "Pete Steward": {
+     "decision": "hold",
+     "reason": "",
+     "note": "need to be carefull as if pixel size large then forest and cropland will get muddled togher suggesting that there are trees in croplands (where as they may be spatially disaggregrated and there are no trees in croplands) -> would need a decent dataset on trees in cropland or rangeland to make this work.",
+     "date": "2026-10-19T13:31:09.178Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "ev_t4_mat_castle2025_1": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "sounds resoanable",
+     "date": "2026-10-19T13:31:34.675Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "ev_T4_slope_haile2024_1": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-19T13:31:50.563Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "ev_t4_slope_nath21_01": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "this is akey table overall we need to make sure this type of data is being conserved",
+     "date": "2026-10-19T13:32:13.038Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-compilation-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   }
+  },
+  "agroforestry-t4-final-audit-oct19": {
+   "ev_tree_canopy_cover_sprenkle24_2": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "accepted_correction",
+     "note": "User chat: sprenkle - ok approve, it will be combined with other sources",
+     "date": "2026-10-19T18:02:58.034158+00:00",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_chat-followup_2026-10-19.csv"
+    }
+   },
+   "ev_tree_canopy_cover_sprenkle24_4": {
+    "Pete Steward": {
+     "decision": "reject",
+     "reason": "insufficient_context",
+     "note": "",
+     "date": "2026-10-19T16:27:29.460Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "ev_t4_precip_ahmad17_1": {
+    "Pete Steward": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "the rainfall amounts are extemely narrow this is unrealistic and unreasonable in my opinion.",
+     "date": "2026-10-19T16:29:55.757Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "ev_t4_tcc_brandt2015_1": {
+    "Pete Steward": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "User chat: Bramdt - do not include this",
+     "date": "2026-10-19T18:02:58.034158+00:00",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_chat-followup_2026-10-19.csv"
+    }
+   },
+   "ev_t4_mat_castle2025_1": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-19T16:30:45.681Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "ev_T4_ph_haile2024_1": {
+    "Pete Steward": {
+     "decision": "hold",
+     "reason": "",
+     "note": "seems to be targeting a policy outcome not agroforestry suitability?",
+     "date": "2026-10-19T16:31:03.418Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "EV_lohbeck_2020_001": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-19T16:31:36.147Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "EV_lohbeck_2020_002": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-19T16:31:53.549Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "EV_weston_2015_001": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-19T16:32:10.246Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "EV_wri_regreening_2015_001": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-19T16:32:20.040Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   },
+   "EV_wocat_1358_2017_001": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-19T16:32:25.245Z",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-final-audit-oct19_Pete_Steward_2026-10-19.csv"
+    }
+   }
+  },
+  "agroforestry-t4-holds-oct19": {
+   "ev_tree_canopy_cover_sprenkle24_1": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "accepted_correction",
+     "note": "Explicit chat approval from Pete: \"I approved all\". Applies to the five corrected records in agroforestry-t4-holds-oct19. Transcribed from chat, not recovered browser storage; no additional browser notes inferred. Approves corrected encodings, not global threshold transfer or family redefinition.",
+     "date": "2026-10-19T14:00:50.734111+00:00",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-holds-oct19_Pete_Steward_chat-approval_2026-10-19.csv"
+    }
+   },
+   "ev_T4_precip_haile2024_2": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "accepted_correction",
+     "note": "Explicit chat approval from Pete: \"I approved all\". Applies to the five corrected records in agroforestry-t4-holds-oct19. Transcribed from chat, not recovered browser storage; no additional browser notes inferred. Approves corrected encodings, not global threshold transfer or family redefinition.",
+     "date": "2026-10-19T14:00:50.734460+00:00",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-holds-oct19_Pete_Steward_chat-approval_2026-10-19.csv"
+    }
+   },
+   "ev_soildepth_inab_p92_aa_example": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "accepted_correction",
+     "note": "Explicit chat approval from Pete: \"I approved all\". Applies to the five corrected records in agroforestry-t4-holds-oct19. Transcribed from chat, not recovered browser storage; no additional browser notes inferred. Approves corrected encodings, not global threshold transfer or family redefinition.",
+     "date": "2026-10-19T14:00:50.734469+00:00",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-holds-oct19_Pete_Steward_chat-approval_2026-10-19.csv"
+    }
+   },
+   "EV_researchsquare_fmnr_2025_001": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "accepted_correction",
+     "note": "Explicit chat approval from Pete: \"I approved all\". Applies to the five corrected records in agroforestry-t4-holds-oct19. Transcribed from chat, not recovered browser storage; no additional browser notes inferred. Approves corrected encodings, not global threshold transfer or family redefinition.",
+     "date": "2026-10-19T14:00:50.734476+00:00",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-holds-oct19_Pete_Steward_chat-approval_2026-10-19.csv"
+    }
+   },
+   "EV_wocat_1358_2017_003": {
+    "Pete Steward": {
+     "decision": "approve",
+     "reason": "accepted_correction",
+     "note": "Explicit chat approval from Pete: \"I approved all\". Applies to the five corrected records in agroforestry-t4-holds-oct19. Transcribed from chat, not recovered browser storage; no additional browser notes inferred. Approves corrected encodings, not global threshold transfer or family redefinition.",
+     "date": "2026-10-19T14:00:50.734482+00:00",
+     "picos_flags": [],
+     "file": "review_agroforestry-t4-holds-oct19_Pete_Steward_chat-approval_2026-10-19.csv"
+    }
+   }
+  },
+  "ratings_top60_2026-11-12": {
+   "ev_flood_hazard_roose17_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "I do not unserstand why it would cause a conflict,  water harvesting reduces impact of flood....this is good.",
+     "date": "2026-11-13T08:44:20.937Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_roose17_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "I do not unserstand why it would cause a conflict,  water harvesting reduces impact of flood....this is good.",
+     "date": "2026-11-13T08:44:44.458Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_groundwater_recharge_potential_bull03_10": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "it seems the highlight statement is ambivalent about the groundwater recharge potential? is this your take?",
+     "date": "2026-11-13T08:46:58.426Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_water_yield_bull03_6": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "important to distinguish the variable -> total water flow over a year might decrease, however the distribution/regulation of the flow is more important (if 90% of your flow is in flood then the river dries this is terrible for downstreatm use)",
+     "date": "2026-11-13T08:48:39.911Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_water_yield_bull03_7": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "important to distinguish the variable -> total water flow over a year might decrease, however the distribution/regulation of the flow is more important (if 90% of your flow is in flood then the river dries this is terrible for downstreatm use)",
+     "date": "2026-11-13T08:49:06.962Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_water_yield_bull03_9": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "important to distinguish the variable -> total water flow over a year might decrease, however the distribution/regulation of the flow is more important (if 90% of your flow is in flood then the river dries this is terrible for downstreatm use)",
+     "date": "2026-11-13T08:49:17.945Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_waterlogging_hazard_cxc21_1": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "I think is more about the risks of bad implemetation not overall downstream costs or benefits.",
+     "date": "2026-11-13T08:50:52.791Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_crop_yield_iisd26_5": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "what is the mechanism -> how does a mangrove impract rice, maize or groundnut fields ? I do not get it.",
+     "date": "2026-11-13T08:51:55.046Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_mira19_7": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "is this fact or opinion? did they experimentally measure this? there is no citation or evidence to support if not.",
+     "date": "2026-11-13T08:52:50.408Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_roose17_3": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T08:53:17.958Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_yem12_4": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "ok but note if results are in tables 25 to 34 that is where you should confirm the evidence for this statement",
+     "date": "2026-11-13T08:54:11.252Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_water_yield_zhu19_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "chase citation check wallace 2005 paper",
+     "date": "2026-11-13T08:55:13.851Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_wocat_1537_2012_flood_impacts": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T08:55:28.411Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_wocat_6715_2023_downstream_flooding": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T08:55:36.607Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_wocat_6716_2023_flood_impacts": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T08:55:55.290Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_wocat_7778_2026_flood_impacts": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T08:56:07.922Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_agricultural_production_value_wbicr6719_4": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "ok just make sure the comparator is clear",
+     "date": "2026-11-13T08:56:49.321Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_agricultural_production_value_wbicr6719_5": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "note this paper is submitted values from 3 sites, but we do need to consider how results should be nested/weighted to give a sensible aggregated result.",
+     "date": "2026-11-13T08:58:30.705Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_agricultural_production_value_wbicr6719_6": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T08:57:02.025Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_fire_hazard_roose06_1": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "speculative_evidence",
+     "note": "",
+     "date": "2026-11-13T08:58:58.786Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_water_yield_zhang17_6": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T08:59:30.668Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_asset_flood_wocat_1598_2014_general_river_flood": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T09:00:06.937Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_asset_flood_wocat_1626_2014_general_river_flood": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T09:00:14.119Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_asset_flood_wocat_7460_2024_flash_flood": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "image is missing",
+     "date": "2026-11-13T09:00:29.351Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_establishment_survival_gross26_2": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "off_scope",
+     "note": "",
+     "date": "2026-11-13T09:00:57.051Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_establishment_survival_svejcar23_1": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T09:01:17.977Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_roose94_3": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "we no idea how likely this is so cannot qualify the risk.",
+     "date": "2026-11-13T11:38:36.702Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_wind_cyclone_hazard_wocat_5243_2019_impacts_of_cyclones_rain_storms": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "wrong_variable",
+     "note": "this seems to be about erosion reduction not reducing wind hazards.",
+     "date": "2026-11-13T11:39:54.730Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_wind_cyclone_hazard_wocat_7778_2026_impacts_of_cyclones_rain_storms": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T11:40:08.705Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_erosion_hazard_englund21_5": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T11:40:29.633Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_tiggeloven26_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "what our rules about modelling studies?",
+     "date": "2026-11-13T11:41:19.412Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_ritc21_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "in crease the risk fo flooding if the dam collapses? or increase risk of flooding every year in the river system?",
+     "date": "2026-11-13T11:42:38.785Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_roos10_1": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T11:42:56.121Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_asset_extreme_rainfall_wocat_1442_2011_local_rainstorm": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "why does copes well = small amount of damage? explain the logic",
+     "date": "2026-11-13T11:44:27.417Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_asset_extreme_rainfall_wocat_4300_2019_local_thunderstorm": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "why does copes well = small amount of damage? explain the logic",
+     "date": "2026-11-13T11:44:31.033Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_asset_fire_wocat_5210_2019_forest_fire": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "why does copes well = small amount of damage? explain the logic",
+     "date": "2026-11-13T11:44:33.211Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_wet_eff_goy22_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "depends on the ruleset for inclusions and whether our picos and screening rules allowing  models",
+     "date": "2026-11-13T11:45:30.096Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_wind_cyclone_hazard_perfecto19_5": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "the benefits needs qualitfication vs severity (reduces moderate hazard, but with extreme winds increases hazard)",
+     "date": "2026-11-13T11:46:23.424Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_establishment_survival_svejcar23_2": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T11:46:38.645Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_wgy_ram_22": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "this is anecdotal expert opinion, weight/flag as such.",
+     "date": "2026-11-13T11:47:52.736Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_climate_shock_hooi24_6": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "",
+     "date": "2026-11-13T11:48:30.690Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_crop_yield_ipccar6ch5_1": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "vague speculative statement",
+     "date": "2026-11-13T11:49:16.571Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_gender_inequity_botreij09_34": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T11:49:39.904Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_trace_metal_retention_uddin24_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "do we care about this outcome?? also does trace elements in the sediment = water quality?",
+     "date": "2026-11-13T11:50:36.080Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_drought_hazard_singhrao08_1": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T11:50:56.969Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_bruij90_6": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "use table 5 directly",
+     "date": "2026-11-13T11:51:42.871Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_flood_hazard_veno12_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "relatioship nad direction correct, but this is opinion not fact?",
+     "date": "2026-11-13T11:52:49.680Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_gender_inequity_kiptot11_2": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T11:53:02.536Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_gender_inequity_kiptot11_3": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "the evidence does not support your claim",
+     "date": "2026-11-13T11:54:12.936Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_groundwater_recharge_potential_ipccar6_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "chase citation",
+     "date": "2026-11-13T11:54:59.671Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_soil_nitrogen_yang23_6": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "where does impact this variable come from? seems rather divorced from the visual methodology. Think you are getting into the weeds with too many outcome variables in T6",
+     "date": "2026-11-13T11:56:41.120Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_soil_nitrogen_yang23_7": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "where does impact this variable come from? seems rather divorced from the visual methodology. Think you are getting into the weeds with too many outcome variables in T6",
+     "date": "2026-11-13T11:56:50.327Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_drought_hazard_wocat_2325_2017_drought_impacts": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T11:57:15.748Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_fire_hazard_wocat_1607_2014_fire_risk": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "incorrect interpretation -> fire management reduces the risk, what is SLM? you have not explained to me",
+     "date": "2026-11-13T11:58:16.543Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_fish_catch_loth04_2": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T11:59:08.404Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_asset_extreme_rainfall_wocat_1358_2017_local_rainstorm": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "do not understand your interpretation why dpes very well = small damage?",
+     "date": "2026-11-13T11:59:57.655Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_avoided_damage_value_sun20_7": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "",
+     "date": "2026-11-13T12:00:09.695Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_crop_yield_roose94_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "not sure what you are doing here.\nthis statement suggests that the intevention cannot help with extreme drought, nothing else.",
+     "date": "2026-11-13T12:01:09.956Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_crop_yield_thierf15_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "incorrect interpretation:\n1) basin outyield control = evidence of benefit (but no effect size) - should look at Fig4 for that\n2) basin could not help with extreme drought, but we do not know anythihg about moderate or severe drought",
+     "date": "2026-11-13T12:03:17.880Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   },
+   "ev_gender_inequity_cormier16_1": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-11-13T12:04:02.728Z",
+     "picos_flags": [],
+     "file": "review_ratings_top60_2026-11-12_Peter_2026-11-13.csv"
+    }
+   }
+  },
+  "recovered_2026-10-08": {
+   "ev_crop_yield_rock10_2": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "agree this expert assertation -> it is not measured or part of an experiment, seems like part of the narrative of the introduction or discussion of a paper.",
+     "date": "2026-10-08T12:58:33.042Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_rock10_3": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "relationship_missed",
+     "note": "BAD ERROR -> supplemental irrigation is NOT water harvesting",
+     "date": "2026-10-08T12:59:51.166Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_boil19_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-09T05:35:41.590Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_boil19_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "note they exclude failed harvests from the analysis and the OR seems low and the yields seem low, but there was a yield benefit, unclear if this any different to the yeild benefit in a normal year though.  The increase is not actually a large amount if you consider what yields SHOULD be less 1 ton per ha is TERRIBLE yield. Evidence is weak. the 165mm rainfall seems severe/extreme seems cosnervatoi helps a bit.\n\nBigger issue -> does conservation agriculture meet the NbS description of water harvesting? some farmers use ridging and some planting basins but <50% according to table 1",
+     "date": "2026-10-09T05:40:24.136Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_food_security_boil19_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "seems to be an issue with the coded field contains a huge amount of text.\nIf we look at Table 1 in Malawi we see relatively few farmers use ground cover 34% so can we really say anything here? also ground cover is probably pracitces with ridging.",
+     "date": "2026-10-09T05:43:13.784Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_yield_stability_pals23_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "check a farm pond is actually water harvesting that would need requirement of the NbS description, check there is a mechanism for mitigtating crop failure. What is crop failure in this context? are they irrigating? Don't understand how harvesting water into a check dam would help them otherwise.",
+     "date": "2026-10-09T07:08:21.892Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_yield_stability_pals23_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "100% chance of failure reduce by 5-10% = 90-95% chance of failure right? \nIf combined iwht irrigation then the chance of failure reduces drastically, but is waterharvesting + irrigation still the NbS? how is this is an NbS how would it have an nature benefits?",
+     "date": "2026-10-09T07:11:17.963Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_mazv09_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "Conservation farming is not the water harvsting practice per se, it is bundle. What is the water harvesting component in the bundle? or the cover-cropping component?  If a bundle contains more than 1 NbS it much be mapped as such.\n\nAgree there is evidence for in drought year, but there is no comparator, is the same absolute gain also seen in normal years and therefore this is just a production benefit? the production benefit should also be logged. If no compator anecdotal sort of evidence we should downwieght it.",
+     "date": "2026-10-09T07:14:24.299Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_food_security_abasse23_1": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "speculative_evidence",
+     "note": "Weak \"expert opinion\" sort of evidence. Weak inference. This is too vague and non-causal reject.",
+     "date": "2026-10-09T07:15:47.260Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_robusti17_2": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "",
+     "date": "2026-10-09T07:16:17.098Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_livestock_productivity_saucedo23_3": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-09T07:31:42.601Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_bayala14_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "perhaps break into multiple lines for the different types of agroforestry will then need to discount mutliple entries from the same expert or publication when deriving the scorecard.",
+     "date": "2026-10-09T07:33:13.088Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_livestock_productivity_guaqueta25_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "5% to 2.2% loss, what is the logic by which you have inferred this is a large amount? is there a rule?",
+     "date": "2026-10-09T07:34:30.445Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_livestock_productivity_cisneros24_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "a number of 130% increase in milk production is mentioned? and there is a mention of hzards in the same extract perhaps captured eslewhere?",
+     "date": "2026-10-09T07:36:21.853Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_livestock_productivity_montagnini15_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "Referencing a data from other publicaitions -> better to source those publications directly rather than using a second hand reference here.",
+     "date": "2026-10-09T07:37:33.418Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_livestock_productivity_montagnini15_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "use the publications referenced not a secondary interpretation",
+     "date": "2026-10-09T07:37:56.601Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_asset_drought_barajas13_1": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "insufficient_context",
+     "note": "",
+     "date": "2026-10-09T07:38:25.575Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_food_security_naidoo19_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "Check PA is directly related to the NbS in question. Overall it would be good if the extract could capture the desciption of the NbS in question from the evidence.",
+     "date": "2026-10-09T07:40:43.609Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_food_security_naidoo19_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "Check PA is directly related to the NbS in question.",
+     "date": "2026-10-09T07:39:24.962Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_biodiversity_outcome_robertson05_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "Check PA is directly related to the NbS in question.",
+     "date": "2026-10-09T07:40:10.854Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_wind_cyclone_hazard_hochard19_1": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "important to note the type of forest restoration in the extraction",
+     "date": "2026-10-09T07:41:46.633Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_wind_cyclone_hazard_delvalle20_1": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "important to note the type of forest restoration in the extraction",
+     "date": "2026-10-09T07:42:03.063Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_economic_return_das11_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "is protection to house a rural poverty indicator? surely this maps more to hazard reduction? unless there is a PES scheme they can benefit from?",
+     "date": "2026-10-09T07:53:39.726Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_economic_return_das11_2": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "very interesting observation presenting an uncomfortable truth",
+     "date": "2026-10-09T07:55:41.097Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_economic_return_marois15_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "again unclear link to poverty, how is this realized?  how does the community benefit? or this is a benefit to society?\nseems to related to flood protection more than poverty?",
+     "date": "2026-10-09T07:55:19.622Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_economic_return_marois15_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "economic value to whom? we are primariliry interested in direct beneficiairies of the WB investment, societal benefits are good too, but should be kept separate.",
+     "date": "2026-10-09T08:00:20.093Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_flood_hazard_bradshaw07_5": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "wrong.\nflood freq decreases with natural forest cover and increase with non-natural (plantations, are these nature based solutions??! I doubt it)",
+     "date": "2026-10-09T08:03:01.501Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_landscape_forest_cover_snilstveit19_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "does this directly relate to the NBS description? seems  a little indirect. I am struggling to understand the context.",
+     "date": "2026-10-09T08:17:25.152Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_landscape_forest_cover_snilstveit19_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "does this directly relate to the NBS description? seems  a little indirect. I am struggling to understand the context.",
+     "date": "2026-10-09T08:18:31.519Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_wet_flood_hazard_ramsar18_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-12T06:07:20.639Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_wet_protected_area_status_qiu20_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "second tier evidence -> existing wetlands are not created wetlands. Indirect evidence]",
+     "date": "2026-10-12T06:07:49.455Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_wet_built_up_areas_uuemaa18_1": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "This extraction is for T3 and T6, not T4.",
+     "date": "2026-10-12T06:09:36.490Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_wet_slope_medland20_1": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "T4 should be handled in a separate analysis - you may log this paper as it seems highly relevant, if it has not been considerdd in the T4 analysis already then please notify Namita to include this paper.",
+     "date": "2026-10-12T06:10:40.668Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_wet_water_table_depth_medland20_1": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "other",
+     "note": "T4 should be handled in a separate analysis - you may log this paper as it seems highly relevant, if it has not been considerdd in the T4 analysis already then please notify Namita to include this paper.",
+     "date": "2026-10-12T06:10:56.465Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_chaudhury11_1": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-12T06:11:23.315Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_chaudhury11_2": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-12T06:11:36.591Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_chaudhury11_3": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "weak andecdota' evidence, no quantification no establishment if this is avoided loss vs usual adoption benefit. Include, but downweight.",
+     "date": "2026-10-12T06:12:39.100Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_yield_stability_chaudhury11_1": {
+    "Peter": {
+     "decision": "reject",
+     "reason": "insufficient_context",
+     "note": "",
+     "date": "2026-10-12T06:13:44.032Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_majaura25_1": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-12T06:14:01.646Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_livestock_productivity_navas10_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "inlcude, but note the heat stress is andecdotal weak evidence that is speculative so down weight. They did not test or measure the heat stress reduction.",
+     "date": "2026-10-12T06:15:02.066Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_economic_return_adim16_1": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-12T06:15:54.884Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_economic_return_adim16_2": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-12T06:16:00.297Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_economic_return_adim16_3": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-12T06:16:01.762Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_economic_return_adim16_4": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "notem multiple data points from same paper will require dealing with in when compiling the evidence.",
+     "date": "2026-10-12T06:16:37.345Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_stew18_1": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "check if this can really be attributed to water havervesting as CA is bundle and water harvsting might not have been prominent in it",
+     "date": "2026-10-12T06:19:32.752Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_stew18_2": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "check if this can really be attributed to water havervesting as CA is bundle and water harvsting might not have been prominent in it",
+     "date": "2026-10-12T06:19:36.616Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_knapp18_3": {
+    "Peter": {
+     "decision": "hold",
+     "reason": "",
+     "note": "check if this can really be attributed to water havervesting or is just about no-tillage.",
+     "date": "2026-10-12T06:18:49.562Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   },
+   "ev_crop_yield_rusin11_3": {
+    "Peter": {
+     "decision": "approve",
+     "reason": "",
+     "note": "",
+     "date": "2026-10-12T06:20:33.463Z",
+     "picos_flags": [],
+     "file": "review_recovered_2026-10-08_Peter_2026-10-12.csv"
+    }
+   }
+  }
+ },
+ "summary": {
+  "batches": {
+   "af_backlog_judgement_2026-11-03": {
+    "units": 30,
+    "decided": 30,
+    "reviewers": [
+     "Pete"
+    ],
+    "by_decision": {
+     "approve": 8,
+     "hold": 17,
+     "reject": 5
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "af_holds_followup_2026-11-04": {
+    "units": 17,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "af_qa_2026-10-22": {
+    "units": 190,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "af_rollups_2026-10-22": {
+    "units": 0,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "agroforestry-t4-categorical-followup-oct19": {
+    "units": 4,
+    "decided": 4,
+    "reviewers": [
+     "Pete Steward"
+    ],
+    "by_decision": {
+     "approve": 4,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "agroforestry-t4-compilation-oct19": {
+    "units": 12,
+    "decided": 12,
+    "reviewers": [
+     "Pete Steward"
+    ],
+    "by_decision": {
+     "approve": 6,
+     "hold": 5,
+     "reject": 1
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "agroforestry-t4-final-audit-oct19": {
+    "units": 11,
+    "decided": 11,
+    "reviewers": [
+     "Pete Steward"
+    ],
+    "by_decision": {
+     "approve": 7,
+     "hold": 1,
+     "reject": 3
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "agroforestry-t4-holds-oct19": {
+    "units": 5,
+    "decided": 5,
+    "reviewers": [
+     "Pete Steward"
+    ],
+    "by_decision": {
+     "approve": 5,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "direction_audit_2026-10-23": {
+    "units": 115,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "effects_agroforestry_2026-11-10": {
+    "units": 112,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "effects_forest_restoration_2026-11-10": {
+    "units": 171,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "effects_mangrove_restoration_2026-11-10": {
+    "units": 34,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "effects_riparian_buffer_2026-11-10": {
+    "units": 23,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "effects_water_harvesting_conservation_2026-11-10": {
+    "units": 248,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "effects_wetland_management_2026-11-10": {
+    "units": 131,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ocr_check_2026-11-07": {
+    "units": 11,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "primaries_round_2026-10-21": {
+    "units": 12,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "prose_review_2026-10-06": {
+    "units": 21,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "qa_queue_2026-10-19": {
+    "units": 28,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_agroforestry_2026-11-12": {
+    "units": 66,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_agroforestry_2026-11-13": {
+    "units": 61,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_forest_restoration_2026-11-12": {
+    "units": 105,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_forest_restoration_2026-11-13": {
+    "units": 48,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_fr_poverty_2026-11-13": {
+    "units": 43,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_mangrove_restoration_2026-11-12": {
+    "units": 40,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_mangrove_restoration_2026-11-13": {
+    "units": 39,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_next60_2026-11-13": {
+    "units": 60,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_riparian_buffer_2026-11-12": {
+    "units": 28,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_riparian_buffer_2026-11-13": {
+    "units": 23,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_top60_2026-11-12": {
+    "units": 60,
+    "decided": 60,
+    "reviewers": [
+     "Peter"
+    ],
+    "by_decision": {
+     "approve": 23,
+     "hold": 28,
+     "reject": 9
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_top60_holds_answered_2026-11-13": {
+    "units": 29,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_water_harvesting_conservation_2026-11-12": {
+    "units": 61,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_water_harvesting_conservation_2026-11-13": {
+    "units": 53,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_wetland_management_2026-11-12": {
+    "units": 73,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "ratings_wetland_management_2026-11-13": {
+    "units": 63,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "recovered_2026-10-08": {
+    "units": 45,
+    "decided": 45,
+    "reviewers": [
+     "Peter"
+    ],
+    "by_decision": {
+     "approve": 13,
+     "hold": 26,
+     "reject": 6
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "sign_defects_2026-10-16": {
+    "units": 8,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "t4_limits_2026-11-10": {
+    "units": 47,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   },
+   "wocat_mechanism_2026-10-24": {
+    "units": 15,
+    "decided": 0,
+    "reviewers": [],
+    "by_decision": {
+     "approve": 0,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "disagreements": []
+   }
+  },
+  "nbs": {
+   "agroforestry": {
+    "units": 575,
+    "decided": 85,
+    "by_decision": {
+     "approve": 37,
+     "hold": 34,
+     "reject": 14
+    },
+    "picos_flagged": 0,
+    "batches": [
+     "af_backlog_judgement_2026-11-03",
+     "af_holds_followup_2026-11-04",
+     "af_qa_2026-10-22",
+     "agroforestry-t4-categorical-followup-oct19",
+     "agroforestry-t4-compilation-oct19",
+     "agroforestry-t4-final-audit-oct19",
+     "agroforestry-t4-holds-oct19",
+     "direction_audit_2026-10-23",
+     "effects_agroforestry_2026-11-10",
+     "primaries_round_2026-10-21",
+     "ratings_agroforestry_2026-11-12",
+     "ratings_agroforestry_2026-11-13",
+     "ratings_next60_2026-11-13",
+     "ratings_top60_2026-11-12",
+     "ratings_top60_holds_answered_2026-11-13",
+     "recovered_2026-10-08",
+     "sign_defects_2026-10-16"
+    ]
+   },
+   "wetland_management": {
+    "units": 340,
+    "decided": 12,
+    "by_decision": {
+     "approve": 1,
+     "hold": 8,
+     "reject": 3
+    },
+    "picos_flagged": 0,
+    "batches": [
+     "af_qa_2026-10-22",
+     "direction_audit_2026-10-23",
+     "effects_wetland_management_2026-11-10",
+     "ocr_check_2026-11-07",
+     "qa_queue_2026-10-19",
+     "ratings_next60_2026-11-13",
+     "ratings_top60_2026-11-12",
+     "ratings_top60_holds_answered_2026-11-13",
+     "ratings_wetland_management_2026-11-12",
+     "ratings_wetland_management_2026-11-13",
+     "recovered_2026-10-08",
+     "sign_defects_2026-10-16",
+     "t4_limits_2026-11-10"
+    ]
+   },
+   "riparian_buffer": {
+    "units": 112,
+    "decided": 1,
+    "by_decision": {
+     "approve": 1,
+     "hold": 0,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "batches": [
+     "direction_audit_2026-10-23",
+     "effects_riparian_buffer_2026-11-10",
+     "ratings_next60_2026-11-13",
+     "ratings_riparian_buffer_2026-11-12",
+     "ratings_riparian_buffer_2026-11-13",
+     "ratings_top60_2026-11-12",
+     "sign_defects_2026-10-16",
+     "t4_limits_2026-11-10"
+    ]
+   },
+   "water_harvesting_conservation": {
+    "units": 516,
+    "decided": 34,
+    "by_decision": {
+     "approve": 13,
+     "hold": 18,
+     "reject": 3
+    },
+    "picos_flagged": 0,
+    "batches": [
+     "direction_audit_2026-10-23",
+     "effects_water_harvesting_conservation_2026-11-10",
+     "ocr_check_2026-11-07",
+     "primaries_round_2026-10-21",
+     "prose_review_2026-10-06",
+     "qa_queue_2026-10-19",
+     "ratings_next60_2026-11-13",
+     "ratings_top60_2026-11-12",
+     "ratings_top60_holds_answered_2026-11-13",
+     "ratings_water_harvesting_conservation_2026-11-12",
+     "ratings_water_harvesting_conservation_2026-11-13",
+     "recovered_2026-10-08",
+     "t4_limits_2026-11-10",
+     "wocat_mechanism_2026-10-24"
+    ]
+   },
+   "forest_restoration": {
+    "units": 455,
+    "decided": 20,
+    "by_decision": {
+     "approve": 7,
+     "hold": 9,
+     "reject": 4
+    },
+    "picos_flagged": 0,
+    "batches": [
+     "direction_audit_2026-10-23",
+     "effects_forest_restoration_2026-11-10",
+     "primaries_round_2026-10-21",
+     "qa_queue_2026-10-19",
+     "ratings_forest_restoration_2026-11-12",
+     "ratings_forest_restoration_2026-11-13",
+     "ratings_fr_poverty_2026-11-13",
+     "ratings_next60_2026-11-13",
+     "ratings_top60_2026-11-12",
+     "ratings_top60_holds_answered_2026-11-13",
+     "recovered_2026-10-08",
+     "t4_limits_2026-11-10",
+     "wocat_mechanism_2026-10-24"
+    ]
+   },
+   "mangrove_restoration": {
+    "units": 144,
+    "decided": 15,
+    "by_decision": {
+     "approve": 7,
+     "hold": 8,
+     "reject": 0
+    },
+    "picos_flagged": 0,
+    "batches": [
+     "direction_audit_2026-10-23",
+     "effects_mangrove_restoration_2026-11-10",
+     "primaries_round_2026-10-21",
+     "ratings_mangrove_restoration_2026-11-12",
+     "ratings_mangrove_restoration_2026-11-13",
+     "ratings_next60_2026-11-13",
+     "ratings_top60_2026-11-12",
+     "ratings_top60_holds_answered_2026-11-13",
+     "recovered_2026-10-08"
+    ]
+   }
+  }
+ }
+}

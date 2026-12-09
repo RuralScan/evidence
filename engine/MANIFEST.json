@@ -1,0 +1,2638 @@
+{
+ "format": "ruralscan.engine.v1",
+ "source": {
+  "repository": "https://github.com/CIAT/nbs_ruralscan",
+  "revision": "e43c42bd581dba791ce1f1697b6b41952ab0cfe3",
+  "licence": "MIT",
+  "patterns": [
+   "/src/",
+   "/scripts/",
+   "/schema/",
+   "/pipeline/",
+   "/docs/review/*.json",
+   "!/docs/review/*/"
+  ]
+ },
+ "files": {
+  "docs/review/af_backlog_judgement_2026-11-03.json": {
+   "blob": "12342d9a0c2f09979fff50d45a57721eb3843bdd",
+   "mode": "100644"
+  },
+  "docs/review/af_holds_followup_2026-11-04.json": {
+   "blob": "8895053cdfe1dbfd26cb6e9dbe48cc83b53b5156",
+   "mode": "100644"
+  },
+  "docs/review/af_qa_2026-10-22.json": {
+   "blob": "920e85cf12c1fe2fea8da2a9114663c9472060bf",
+   "mode": "100644"
+  },
+  "docs/review/af_rollups_2026-10-22.json": {
+   "blob": "6d5ef3d988d5ae16daa79e3b08643187fd436215",
+   "mode": "100644"
+  },
+  "docs/review/agroforestry-t4-categorical-followup-oct19.json": {
+   "blob": "856fb0da396fe4ab0c18079c1571f9646cc07442",
+   "mode": "100644"
+  },
+  "docs/review/agroforestry-t4-compilation-oct19.json": {
+   "blob": "7689d5ce34e8243ebeb830e7d823c6f796c9e9a4",
+   "mode": "100644"
+  },
+  "docs/review/agroforestry-t4-final-audit-oct19.json": {
+   "blob": "8ecab8c95ad3d0d655b467c766c2f69ce6028f35",
+   "mode": "100644"
+  },
+  "docs/review/agroforestry-t4-holds-oct19.json": {
+   "blob": "936cbcd0d17dcfddd239c07bb92401f44db16535",
+   "mode": "100644"
+  },
+  "docs/review/decisions.json": {
+   "blob": "84ced2fe49ffe57811ae35f97b3e2c88c8ba97b2",
+   "mode": "100644"
+  },
+  "docs/review/direction_audit_2026-10-23.json": {
+   "blob": "b4ad94388a9dfa22b06106eab231d8ee2a908bfc",
+   "mode": "100644"
+  },
+  "docs/review/effects_agroforestry_2026-11-10.json": {
+   "blob": "28152f98a4d52c479e3ab3f6b9f55eccd095b8fb",
+   "mode": "100644"
+  },
+  "docs/review/effects_forest_restoration_2026-11-10.json": {
+   "blob": "172828337a9530bfaa5af0ed248776d57d71f44b",
+   "mode": "100644"
+  },
+  "docs/review/effects_mangrove_restoration_2026-11-10.json": {
+   "blob": "cb81b344230c1a9f59698e5a39ae8eaf1387a8f5",
+   "mode": "100644"
+  },
+  "docs/review/effects_riparian_buffer_2026-11-10.json": {
+   "blob": "e78cf496e301144d4cd53ede8644e2aa0f5d1c6d",
+   "mode": "100644"
+  },
+  "docs/review/effects_water_harvesting_conservation_2026-11-10.json": {
+   "blob": "f65a4d8a8f77dd01c1d3375b7e385901af925e91",
+   "mode": "100644"
+  },
+  "docs/review/effects_wetland_management_2026-11-10.json": {
+   "blob": "6d20983d95bb65ebf456cb023339fb7ab2fb5326",
+   "mode": "100644"
+  },
+  "docs/review/index.json": {
+   "blob": "2c4afb7fa11b0c23fc3ebd58ab79705e5ac30efb",
+   "mode": "100644"
+  },
+  "docs/review/ocr_check_2026-11-07.json": {
+   "blob": "54a14323707619ef3db5eec0e7da16a9fda53800",
+   "mode": "100644"
+  },
+  "docs/review/primaries_round_2026-10-21.json": {
+   "blob": "a3d0125cc4afd247b6f0c8bd94abd90353420a31",
+   "mode": "100644"
+  },
+  "docs/review/prose_review_2026-10-06.json": {
+   "blob": "cb88489a4d9191853dbcd4321652cdb7401b107d",
+   "mode": "100644"
+  },
+  "docs/review/qa_queue_2026-10-19.json": {
+   "blob": "e033b3abf6c1d80240acddd939043b2ddd797be2",
+   "mode": "100644"
+  },
+  "docs/review/ratings_agroforestry_2026-11-12.json": {
+   "blob": "6478c1b5cec60f6d2569d9fb1919ffc778db8cba",
+   "mode": "100644"
+  },
+  "docs/review/ratings_agroforestry_2026-11-13.json": {
+   "blob": "b0dad422ebad92941400354210431c23ca66ad00",
+   "mode": "100644"
+  },
+  "docs/review/ratings_forest_restoration_2026-11-12.json": {
+   "blob": "3d0cc25c37f4a9643dfc5ab6bd8be21165e0be7f",
+   "mode": "100644"
+  },
+  "docs/review/ratings_forest_restoration_2026-11-13.json": {
+   "blob": "74f76943ac446d9859085e47b940236fac21ec91",
+   "mode": "100644"
+  },
+  "docs/review/ratings_fr_poverty_2026-11-13.json": {
+   "blob": "496e593bc080103d897ffa59e5b719c682120e22",
+   "mode": "100644"
+  },
+  "docs/review/ratings_mangrove_restoration_2026-11-12.json": {
+   "blob": "d10b6a9187eea68c371671a50127e8c29e9218f2",
+   "mode": "100644"
+  },
+  "docs/review/ratings_mangrove_restoration_2026-11-13.json": {
+   "blob": "4563a725063adc6f9ee8521683234ac8839a3d3d",
+   "mode": "100644"
+  },
+  "docs/review/ratings_next60_2026-11-13.json": {
+   "blob": "04c78ca516de458015976f3af46a56cad77b3f44",
+   "mode": "100644"
+  },
+  "docs/review/ratings_riparian_buffer_2026-11-12.json": {
+   "blob": "24e520d128c6b7af46b74b29e37c1f7e769efe5b",
+   "mode": "100644"
+  },
+  "docs/review/ratings_riparian_buffer_2026-11-13.json": {
+   "blob": "2daa4835240e386509ac4f5b55c8de7786ae3357",
+   "mode": "100644"
+  },
+  "docs/review/ratings_top60_2026-11-12.json": {
+   "blob": "04674157925c3d477e62c09315f5fd183f0cf127",
+   "mode": "100644"
+  },
+  "docs/review/ratings_top60_holds_answered_2026-11-13.json": {
+   "blob": "1925218d46bf6e37d41268485d769f4c74e8ce2b",
+   "mode": "100644"
+  },
+  "docs/review/ratings_water_harvesting_conservation_2026-11-12.json": {
+   "blob": "1992cda02a4e0a31c8e0b6028cc30e5a6ccaac9b",
+   "mode": "100644"
+  },
+  "docs/review/ratings_water_harvesting_conservation_2026-11-13.json": {
+   "blob": "3d4a7cc2dffff03e3c3ef6dac782b8f9c03c6c25",
+   "mode": "100644"
+  },
+  "docs/review/ratings_wetland_management_2026-11-12.json": {
+   "blob": "4b6ba726d0462d50a1676fbc78363df1e62cc39f",
+   "mode": "100644"
+  },
+  "docs/review/ratings_wetland_management_2026-11-13.json": {
+   "blob": "8f4a7d09cb19aa3ac5b0799019f7f6099e1322a2",
+   "mode": "100644"
+  },
+  "docs/review/recovered_2026-10-08.json": {
+   "blob": "e4067eeef0c13c709b36f8b25b35dbcfbf0f1c36",
+   "mode": "100644"
+  },
+  "docs/review/sign_defects_2026-10-16.json": {
+   "blob": "b6c2895b6607feabb8d3157f0be3e7af729129c3",
+   "mode": "100644"
+  },
+  "docs/review/t4_limits_2026-11-10.json": {
+   "blob": "2fdb3d24f12cba5ff3e478a5ccb666f451768d4c",
+   "mode": "100644"
+  },
+  "docs/review/wocat_mechanism_2026-10-24.json": {
+   "blob": "1be83343df8a7504a70abfb318f37485d3c34d5b",
+   "mode": "100644"
+  },
+  "pipeline/README.md": {
+   "blob": "a477266f3acbbe6f1b75dbb15ddf845645c2df80",
+   "mode": "100644"
+  },
+  "pipeline/acquisition_queue.csv": {
+   "blob": "2a4806f98ea9c89839a6716e08dd0e895baaa0b1",
+   "mode": "100644"
+  },
+  "pipeline/audits/discovery_ingestion_2026-10-28/register_findings.json": {
+   "blob": "ec839877c31f90fd3570507941d7a907655f33c5",
+   "mode": "100644"
+  },
+  "pipeline/cited_originals.csv": {
+   "blob": "9d62d1a92c538eef9d808c29d8d623079a22b60c",
+   "mode": "100644"
+  },
+  "pipeline/gee_app/README.md": {
+   "blob": "f710f295a22d29134bcc34e7b561c9292ed74ecd",
+   "mode": "100644"
+  },
+  "pipeline/metrics/benchmark_divergence_log.csv": {
+   "blob": "a562a37f3da67aeca9edeb61c1da415dd7ca4dec",
+   "mode": "100644"
+  },
+  "pipeline/metrics/clarification_log.json": {
+   "blob": "ddd1bd3b78d82ccb1120f91fc368047867823386",
+   "mode": "100644"
+  },
+  "pipeline/metrics/direction_audit.csv": {
+   "blob": "5eb8b78f27594c6b676a60c2d3a11e675d23a20c",
+   "mode": "100644"
+  },
+  "pipeline/metrics/doi_audit.json": {
+   "blob": "975cef0300cf069e9a2d3a16b119004196036973",
+   "mode": "100644"
+  },
+  "pipeline/metrics/doi_recovery_2026-09.csv": {
+   "blob": "a8d7da75cf45ee25fcb1178b4f4975cc1a3708a6",
+   "mode": "100644"
+  },
+  "pipeline/metrics/gaps.csv": {
+   "blob": "a22ca31a980442a7f36b0b05c9241325018838fc",
+   "mode": "100644"
+  },
+  "pipeline/metrics/learnings_log.csv": {
+   "blob": "2890fabae24356b3974c708336c82ca4242cb2cc",
+   "mode": "100644"
+  },
+  "pipeline/metrics/learnings_log.feedback.json": {
+   "blob": "075efd632bafb4f4ae8331787700db3157fa5890",
+   "mode": "100644"
+  },
+  "pipeline/metrics/learnings_log.feedback.scoped.csv": {
+   "blob": "4877bea2b97548c59934c006312ca1de83f60c2e",
+   "mode": "100644"
+  },
+  "pipeline/metrics/numberprov_triage_2026-10-07.csv": {
+   "blob": "9cd39b9f1e3ca0aac6b5ee35dcf4122bdce30b8e",
+   "mode": "100644"
+  },
+  "pipeline/metrics/oa_websearch_recovery.json": {
+   "blob": "8d0dd4fcebe9f3bf48301aacb33917feeffa36a6",
+   "mode": "100644"
+  },
+  "pipeline/metrics/rating_setters.json": {
+   "blob": "11544f00f18c29cef27d5dfc65da2dc350b144d6",
+   "mode": "100644"
+  },
+  "pipeline/metrics/review_flags.csv": {
+   "blob": "06a666c7f448bc95641fc33f2b73d9cf65604131",
+   "mode": "100644"
+  },
+  "pipeline/metrics/review_log.csv": {
+   "blob": "1198fdf0a2c3199edaf3b14437ac85ec2cc7f637",
+   "mode": "100644"
+  },
+  "pipeline/metrics/review_ranking.csv": {
+   "blob": "4a8188264ebe2fa28788826878325e4200e7c781",
+   "mode": "100644"
+  },
+  "pipeline/metrics/row_fragility_agroforestry.csv": {
+   "blob": "16248950a152b7612475f7a68fa4bb77e2bc9b9e",
+   "mode": "100644"
+  },
+  "pipeline/metrics/row_review_log.csv": {
+   "blob": "db16e483254fe6d24600c66defb2e174021763c4",
+   "mode": "100644"
+  },
+  "pipeline/metrics/row_second_read_agroforestry.json": {
+   "blob": "bc571e5896aa30b573125489e456ba6671621571",
+   "mode": "100644"
+  },
+  "pipeline/metrics/sweep_log.csv": {
+   "blob": "058b96843d0310db45f264274a982880af437316",
+   "mode": "100644"
+  },
+  "pipeline/metrics/unpaywall_recovery.json": {
+   "blob": "9335ef2cd23d69932a4b07657074273491b12f6e",
+   "mode": "100644"
+  },
+  "pipeline/notebooks/README.md": {
+   "blob": "78362e4e29cace0ec8f19c472864aaa044a8a595",
+   "mode": "100644"
+  },
+  "pipeline/progress_ledger.csv": {
+   "blob": "dcc315ac79287ab7e82fa39e163d113bc8e324bc",
+   "mode": "100644"
+  },
+  "pipeline/review_priorities.csv": {
+   "blob": "d40fec6e723cd5fc83adb94b9103f42cade3e884",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/README.md": {
+   "blob": "3bac0452234cb01ad47547898db8481713ef8394",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/answers_2026-10-23.json": {
+   "blob": "6d1a72ec3c19690883efe24cadba9b3d0f49f4e9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__cross_family.json": {
+   "blob": "dfef1b680d336fe7a3bb8d7c54b6bed11c6d7012",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "639704381934b123d1fa5e9ffb9439abe3e3bcb2",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "f858f003e11fde76eebc1b9696dfdb642ee6dcec",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_suitability_mappings.csv": {
+   "blob": "85a36a9013d6802b67c56b2b8e745c6833226ca8",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/report.json": {
+   "blob": "670516d331af8e85544e02b336233c9d98182440",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/baseline.json": {
+   "blob": "f9c78d2776a140713b5ba3451a8b17f66e6e846a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/README.md": {
+   "blob": "2471392bf98dc87b50746084f8ae0c239940df31",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/check_results.json": {
+   "blob": "f2412056c421906dd712671b82eea7a39aa3bb7f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/direction_assessment.json": {
+   "blob": "f0e0f434069abce75f2a455aec8752daff1a146a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/manifest.json": {
+   "blob": "079b24881b459dc98a5c203001d01d7fd3d232d4",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/numeric_review.json": {
+   "blob": "5a0ff7a86251d270f5f0ce80f3448be344fcedc2",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/recovery_review.json": {
+   "blob": "0af1fe34c374bce337e095a0036ba12d6f4ad61e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/remaining_review.json": {
+   "blob": "bdeac69d07a1df4963f970ed917f5e91497f7f58",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/source_dependency_review.json": {
+   "blob": "41d0f6be45da9aaad9cd5c5da3961195b9137a5f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/workflow_review.json": {
+   "blob": "21217c23c559a3574d80e1ed906bfb88bc2e1696",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/cdl_code_predicate_audit_2026-10-23.json": {
+   "blob": "7690180e5876560f2d5540a4fe01e3a9a7d1dbdc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/direction_retention_inventory.json": {
+   "blob": "5d6212c9f66cd1801ba25ac1ead7239b87bd95d2",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__cross_family.json": {
+   "blob": "d4e3a64c033503ed39b3a6b714ce9abc5c22d60d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "1d54d06927a02542a65a10299a397d9de9934301",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "c799f16492c6b47cb73aa78dcc55994f1f4008ca",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__shaded_perennial.json": {
+   "blob": "9e3346ff8c42ec8aa36996a7b331e2b9fafb13b7",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_suitability_mappings.csv": {
+   "blob": "215a45f0fa9c49bfd71c4fad4297d36a204fbaec",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/report.json": {
+   "blob": "fdc5eb93cad2cf08bc584fa3273483a565a58f30",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/README.md": {
+   "blob": "713d59d317480d041a688374db298ebb3adfd197",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__cross_family.json": {
+   "blob": "cd57904ab376b5b10207f2845e9aee8c37dc4762",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "fabee86c7d237d09b5d7b71a77599ce88b77ff63",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_cross_family.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_suitability_mappings.csv": {
+   "blob": "c37cfe50954bf6dfd1cd11eb880997b0bcbdca67",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/report.json": {
+   "blob": "cf06fdc34b521a019dd4ceb6f4489489c132b102",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/categorical_current_t4.csv": {
+   "blob": "1c32915732ff6b38ba65a3585c1b68b0d22d8626",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/categorical_source_classes.csv": {
+   "blob": "417e549fe59812eeaea3c81d9144d6bb13149366",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/class_evidence.csv": {
+   "blob": "4805f43f542846f0262be9b376364c71b4069dc6",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/corrected_units.json": {
+   "blob": "f3bb910069fbfcd6ffca316dc6ef8f1aa258a26f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/corrections.json": {
+   "blob": "5a469ff81a3457e4df2fad27337e58a5241a6cf3",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/decisions.json": {
+   "blob": "c88088939b3e3c0f6c77649d144d84d7e64462ce",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/direction_agreement.json": {
+   "blob": "3bd40fbc9bff22d70fe2b7a12cbc07b8eeba9715",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__cross_family.json": {
+   "blob": "b5c859eac0927c7f3e6b6b141c419ba7c7c8bd6f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "fabee86c7d237d09b5d7b71a77599ce88b77ff63",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_cross_family.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_suitability_mappings.csv": {
+   "blob": "6777b55e7de9d39de3fd86adec63571319061214",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/report.json": {
+   "blob": "7a6cb96f00254764e0a553f4b5be8a53fc545b87",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/boundary_evidence_staging.json": {
+   "blob": "7552f894ed7f1ff8dae06cac01b3999e85138b21",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/dataset_bindings.csv": {
+   "blob": "8d96e9bc79f851ea9d24cb5ac356f103530c154d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/family_execution.csv": {
+   "blob": "880ef404907e7f2f27e9ddb950d07eed5c255722",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/input_decision_cards.csv": {
+   "blob": "ca2cf3670c97fa3b239e0918af51cc8347a9363f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/mapspam_crop_codes.json": {
+   "blob": "95e07892868cc3dcc83072fef44abc966f45983b",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/mapspam_header_verification.json": {
+   "blob": "5a49840a62eb6d7b03374768c965329aab5a8d22",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/metadata_verification.json": {
+   "blob": "88f99098d4d555aeba3709262469bd5cdac1a9e5",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/pilot_input_plan.json": {
+   "blob": "0a1c204fbc16b037687b779554d2844d2853f2a0",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/retired_placeholder.csv": {
+   "blob": "0b88d7118b2c6348513bcaf4ba8094e6981d776c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/review_items.csv": {
+   "blob": "2231b016cab43f37a98fb121139b776798274956",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/harmonization.json": {
+   "blob": "8ad8f5ecb80e95cdfdf70fb7b3db94fcf7f6df8a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/hold_resolution/proposal.json": {
+   "blob": "b45a23e5730dab3045a2fbd4304947aaf8bd9573",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/metadata_verification.json": {
+   "blob": "0774beb0c066bd5350e3694a954ba172240e182e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/parked_mappings.csv": {
+   "blob": "8e1300072b35075ea354a2376d739507f5217eab",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/record_reconciliation.csv": {
+   "blob": "0cd9a6cf2c6c91e0665c7bce011ca0aa6304724d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/review_import/Pete_Steward_2026-10-19.csv": {
+   "blob": "758b2ee79e4f193f6437274f3762cde98cd2b2bb",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/review_items.csv": {
+   "blob": "481f98d50370ddaedacb784bd218367b495c42ba",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/source_inventory.csv": {
+   "blob": "0d53437755025147499fed4bffa9ae7af0436104",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/summary.json": {
+   "blob": "00cb6c5d6af5703587cb97709855bfd3c2c469a5",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/variable_use_summary.csv": {
+   "blob": "26bff3144024aa2a4f05f7006af79d853d0afbc9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/verified_model_use.csv": {
+   "blob": "daae819d7ad331692051ec0ffd1dcebfd0b6aa73",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/five_source_extraction.json": {
+   "blob": "701be8988d45061e01e46c2d6ad858a6c6faca01",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/README.md": {
+   "blob": "d98192540d4ed35721894af7a68eacf8912bd5ed",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__cross_family.json": {
+   "blob": "fbfb78cd3f79c5d88aaf99385f862c43f9a90f1c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "3a053c3ec4f1b255a0b67fdeb422b8eda46ce3bb",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "fd667e8b46a75d0a8fd67ee7cc88cbbd3ad4f741",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_suitability_mappings.csv": {
+   "blob": "f4a80308aa92cadb68f0b3b40e1cc019948c0ec5",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/report.json": {
+   "blob": "9554ef46e5f8d529b90907d9927a2e114ad34354",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__cross_family.json": {
+   "blob": "dfef1b680d336fe7a3bb8d7c54b6bed11c6d7012",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "3a053c3ec4f1b255a0b67fdeb422b8eda46ce3bb",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "fd667e8b46a75d0a8fd67ee7cc88cbbd3ad4f741",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_suitability_mappings.csv": {
+   "blob": "50d672c0ad259bf9038202affe388923f2df243e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/report.json": {
+   "blob": "5258793c3a82c49f26fc1b3f071ae06c617d3dd1",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/corrected_units.json": {
+   "blob": "93de0c46d460e40e2b0b38a060b7fbb468131ac5",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/corrections.json": {
+   "blob": "7ded3be2cd6ce19a157acb5bcf70dfb3888e7ae2",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/decisions.json": {
+   "blob": "c99d753427a90a90137b7f7a918a78b91d176b31",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__cross_family.json": {
+   "blob": "ed6923e898417617a70e6c111e98c054d34bd0e8",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "8ef8a6b27906a81ced8d690395093db29650b67e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "1f83a93a87a1afa67a15e8bfe09b50123023e49e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__shaded_perennial.json": {
+   "blob": "9e3346ff8c42ec8aa36996a7b331e2b9fafb13b7",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_suitability_mappings.csv": {
+   "blob": "d034201e02529910708860afe5a27295afabcd94",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/report.json": {
+   "blob": "37f54c0cfd2f5689e081bf03182eb0aaf65d53dd",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/hwsd_v12_drainage_codebook.json": {
+   "blob": "8820dd1da1e6b8ec041e6c1cc5b6282ec801dd6c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/README.md": {
+   "blob": "0d3ce3926a5ed4a624d8bf50e9c06be6475446e9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/candidate_results.json": {
+   "blob": "116a5c0ed7cd76c4e7ee6661ef4d42807d64e0ff",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/candidate_scenarios.csv": {
+   "blob": "f39bab5520190e2e8e4670b1f6d5e1cfa75677de",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/comparison.csv": {
+   "blob": "8ddc669378ea6912f5ce93866c1c9f7e747526d0",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/family_coverage.json": {
+   "blob": "ebc198d044023dcb6c354f466d3d5f045099bc94",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/nath_concept_mapping.csv": {
+   "blob": "dec142b8e81bcdea0d35e9332452e35b225477e8",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/nath_consolidated.json": {
+   "blob": "967c6262a320d3c3c680e8976d46cc6f555b080d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/results.json": {
+   "blob": "f1a77042cc3b3bcf01412be666cf40e21e14d7af",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/source_weight_trees.csv": {
+   "blob": "1c3739c195354d5b5ede39a92b3622a6ace56862",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/model_use_and_lineage_2026-10-23.json": {
+   "blob": "eb433c8c976f14a744d1e11639d79832eef2c144",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/original_claim_followups_2026-10-23.json": {
+   "blob": "ae452c261cbf43a3c4fde56512ab5884b4a11252",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/README.md": {
+   "blob": "c0d0f8cd84941e6224dbceb51dc8b58956d9f813",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__cross_family.json": {
+   "blob": "dfef1b680d336fe7a3bb8d7c54b6bed11c6d7012",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "3a053c3ec4f1b255a0b67fdeb422b8eda46ce3bb",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "fd667e8b46a75d0a8fd67ee7cc88cbbd3ad4f741",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_suitability_mappings.csv": {
+   "blob": "50d672c0ad259bf9038202affe388923f2df243e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/report.json": {
+   "blob": "bcd3297b593769cd210ec7007b7309e92c8b1ae7",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__cross_family.json": {
+   "blob": "d4e3a64c033503ed39b3a6b714ce9abc5c22d60d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "374cb4cab6c362560a005f32dda3219888bff697",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "c799f16492c6b47cb73aa78dcc55994f1f4008ca",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__shaded_perennial.json": {
+   "blob": "9e3346ff8c42ec8aa36996a7b331e2b9fafb13b7",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_suitability_mappings.csv": {
+   "blob": "60024214487ae755e28f26169d9f1b834c4e1675",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/report.json": {
+   "blob": "3c3fffa3ce66aab7db4360491408e9a11b1235fd",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/remaining_source_limits.md": {
+   "blob": "d2dffc2cbe13cc06a7dc68f1c3dae7a25cd7be24",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/review_followups.json": {
+   "blob": "7ebd204553a7a1fb68b3df364eca093bd22c7d3b",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/review_followups.md": {
+   "blob": "608e5cda3cc9bf31b42b313b0ff96c05536e8837",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/review_items.csv": {
+   "blob": "cbb74055c4df935e2d280e6f39511de1ed2ee037",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/source_context_corrections_2026-10-23.json": {
+   "blob": "61b0eefc7e68d2168c5eb395f13b7937e37f3491",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/source_question_answers.md": {
+   "blob": "cc497f397746659a8d74563f6250bb396ccd981a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/source_scope_closeout_2026-10-23.json": {
+   "blob": "772cedf7c103565d6fb02093c23d6b3dd2a6b232",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/stocktake_coverage_2026-10-20.csv": {
+   "blob": "876912d3847641cc60aa5b07998e8c57832de468",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/table_inventory.json": {
+   "blob": "32e597b46983f21fe74978b50e35aaab05877a3a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/ADVERSARIAL.md": {
+   "blob": "07cf9933773a50580e734b23e6f93295d0f30df9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/RAJAONARIVELO_SOURCE_NOTE.md": {
+   "blob": "5e567227592773d8ac12296700d2490d0ca80939",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/REPORT.md": {
+   "blob": "f9ad17df37bbcf57015eaa26d0d2943a702d3fdf",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/RETROSPECTIVE.md": {
+   "blob": "95d7fd8357e7052c37fc6b64764f8d554d737c6c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/artifact_manifest.json": {
+   "blob": "d4e4911e4ece9ef2b3a3ed7f7d1f87debd67a93f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/caption_inventory.json": {
+   "blob": "5dfb2cbaea939038b164651e6124acb37685600a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/coverage.csv": {
+   "blob": "23b61925deeaa45aa0f610499ed43f5299e2398e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/current_summary.json": {
+   "blob": "0e4028d43916e2d16e461f37ad3ee15a155890ca",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/dataset_requirements.csv": {
+   "blob": "f08e3bbe93a9595f75133ec46f2cf25f32841b92",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/evidence_accounting.csv": {
+   "blob": "1f5c0c08973da995d3d3e4f98dde06f8b03a9999",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/evidence_staging.json": {
+   "blob": "55875ceae97452fc9e55e2c730aef89711f47dcb",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/extract.py": {
+   "blob": "b51bb969afb6fa16992e5b722061b9ba2c1d49d1",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/finish_inventory.py": {
+   "blob": "8355754c94ef4f986fa79d635148310079d13df0",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/held_claims.json": {
+   "blob": "9a0509c81464a6ab8aa52f939e1297a7988924e0",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/inspected_source_inventory.json": {
+   "blob": "d95cdcb221dbbd3310e2cec7e956a468efe4802e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/legacy_T4.csv": {
+   "blob": "d153bbfed8f30d3080359e75d4f93488cd2a85f0",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/queue_existing.csv": {
+   "blob": "d279650b255e9d727fd260b772c097c7a1bc0a69",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/reconcile.py": {
+   "blob": "212448f16e7df2f50910b6dcbf3b1c9eda521f15",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/review_decisions.json": {
+   "blob": "60c5c1c677bea0f372cea07eb4f0dc4ae9b0494c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/search_protocol_existing.csv": {
+   "blob": "047ae9b45bec57332ffab09619c83df38f803b6c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/source_inventory.csv": {
+   "blob": "d5ce18ca03351e7ee0ab7fcb87097f33f132e7ca",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/source_profiles.csv": {
+   "blob": "eaa0bf7efcb4849b3c78bbff18e58a7e2882826d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/stocktake_paths.py": {
+   "blob": "ba142e397317ca9370249cca6b7ebed4413fe6f6",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/stocktake_priority_artifacts.json": {
+   "blob": "6dd59d7d938b91cfc7b8827a16f4c5e290745962",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/stocktake_reconciliation.csv": {
+   "blob": "70d0a07640bac6ffa34b248b12d15930d7549849",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/summary.json": {
+   "blob": "5f370eb4e2f9e01beb4eb19221ef738843c55989",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/validation.json": {
+   "blob": "ecf69344c9253d8b0ce9dd297d4381a784d621f7",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_review_notes.json": {
+   "blob": "b9d018954f1d75fe5810046e0e240eee0434f27d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/ADVERSARIAL.md": {
+   "blob": "07cf9933773a50580e734b23e6f93295d0f30df9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/REPORT.md": {
+   "blob": "ecfd861b3e27e47cb0ba9037679725907849753f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/aduana_inventory.json": {
+   "blob": "5af3c83f78e7293964a53797abbbe86acc94db78",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/artifact_identity.json": {
+   "blob": "f3a9177377a4e06538429b0f54f9406f91dcb61f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/coverage.csv": {
+   "blob": "0bc045e4f1d82491756c3d914021bfd16ece5e16",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/current_summary.json": {
+   "blob": "5e5f719e9286820533829cf2f54336cc3710c6b9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/dataset_requirements.csv": {
+   "blob": "da0dc7a816410f5aef0964fd5c3c17aee6fec603",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/inventory.py": {
+   "blob": "034d511f5e129e4b62fd1f5630810d2a0edda7ef",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/page_inventory.json": {
+   "blob": "9b33717991b99ff5bf1053371d259d78e78ee0f6",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/reconciliation.json": {
+   "blob": "e7814d95511358960260bb5df716b921b8229622",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/reproduce.py": {
+   "blob": "33c168b36e8891fa42bc541affbc5752347d829a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/source_profiles.csv": {
+   "blob": "670a0ea011a7e9ac8bc1f99c6cbc5bfdbe0d5655",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/source_row_inventory.csv": {
+   "blob": "20a260e7ecef56442d516eb6f6ae8b9109763f87",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/source_row_inventory.json": {
+   "blob": "8c2c3f4da2c055af535572b4fca2816f9edc3e46",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/stocktake_locate.py": {
+   "blob": "d924aefc61056ef9661d86751cebe60980f14d75",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/stocktake_located.json": {
+   "blob": "3e3999b264df7fcb366bf6a3274c8bbffbd83af1",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/stocktake_reconciliation.json": {
+   "blob": "58f5b1914b17f4ac68c6a0579f8b471f1f9fce93",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/units.json": {
+   "blob": "8dce33bce977712acc75c872ba1d865a46f1c417",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/validation.json": {
+   "blob": "0967ef424bce6791893e9a57bb952f80fd536e93",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_review_notes.json": {
+   "blob": "2ea629163b2b77edb3f727040d000791d0e15c62",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/source_recovery_2026-10-28/metadata_checks.json": {
+   "blob": "7145ec7e681b62d0b4306dbae0aa0ed01be4f714",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/source_recovery_2026-10-28/recovery_queries.json": {
+   "blob": "85afed9d9e448c8bec99b999d6fb7edb5911003d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/source_recovery_2026-10-28/recovery_results.json": {
+   "blob": "dd975372303d642d57a237abaaacb9f1c99b2fbe",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/t4_eight_applied_20261106/first_pass_review_notes.json": {
+   "blob": "a164155d61abb2b568b84b2138994c4c4acc7eb5",
+   "mode": "100644"
+  },
+  "schema/DEDUP_NOTES.md": {
+   "blob": "1f95a64bcc8a2287b64a02c803ed75f57f85512a",
+   "mode": "100644"
+  },
+  "schema/README.md": {
+   "blob": "b351a3bbd5c9862ffb2207441d846c2f7ec71430",
+   "mode": "100644"
+  },
+  "schema/T1_data_registry.csv": {
+   "blob": "98cf3acc657216e510032940859bf86b2584e5a4",
+   "mode": "100644"
+  },
+  "schema/T1_data_registry.json": {
+   "blob": "aec4f7735ecde3725f0f8ee7caed73e8b58c7c1f",
+   "mode": "100644"
+  },
+  "schema/T2_climate_risk.csv": {
+   "blob": "2a25dc95b55bfde774aded48857927ac40427c36",
+   "mode": "100644"
+  },
+  "schema/T2_climate_risk.json": {
+   "blob": "88cb719f1281e2cd9000481f2d6722d5440ef36d",
+   "mode": "100644"
+  },
+  "schema/T5_opportunity_space.csv": {
+   "blob": "a4633c980b482d763859fbe6e5e759341d98e74a",
+   "mode": "100644"
+  },
+  "schema/T5_opportunity_space.json": {
+   "blob": "e9dd07158dab7a3da4864925fd8135c072568bb6",
+   "mode": "100644"
+  },
+  "schema/T7_geographic_context.csv": {
+   "blob": "a3eb2bb60ffd4b25c5b66961d0e2ad2d7f244a5a",
+   "mode": "100644"
+  },
+  "schema/T7_geographic_context.json": {
+   "blob": "55d769feac129f513b043d46158b9dfd40be9d25",
+   "mode": "100644"
+  },
+  "schema/codelists/README.md": {
+   "blob": "7081c540155b653cf0f2a7483416994a049ca73e",
+   "mode": "100644"
+  },
+  "schema/codelists/cdl.csv": {
+   "blob": "7c7c859b8687f4de048fa341a936429378bb5965",
+   "mode": "100644"
+  },
+  "schema/codelists/hwsd_soil_quality.csv": {
+   "blob": "3b0df7cadfbc557fcb904ee088194a334494e1fb",
+   "mode": "100644"
+  },
+  "schema/design/NbS_ERD_v01.html": {
+   "blob": "85f9f78659edaf983c7aa0526d25585665e41e7a",
+   "mode": "100644"
+  },
+  "schema/design/NbS_Schema_Reference_v01.docx": {
+   "blob": "bb31822b8d044fca3ee03c0f32ef3bf65922b5a5",
+   "mode": "100644"
+  },
+  "schema/design/RuralNbS_Agroforestry_Tables_T0-T7.xlsx": {
+   "blob": "ceee2e99da7d8611909cd5e9647e38101a31e43d",
+   "mode": "100644"
+  },
+  "schema/design/RuralNbS_WaterHarvesting_Tables_T0-T7.xlsx": {
+   "blob": "ce7448ed51a1fd9f7c59f8ef50043c6ca427e809",
+   "mode": "100755"
+  },
+  "schema/design/seed_benchmark/agroforestry_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "359bac455d33026b7395fe24bf2f40e08610677e",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/agroforestry_T6_nbs_scorecard.seed.csv": {
+   "blob": "a2b61a847a42f7eca4cdb34aa84130c65801a248",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/forest_restoration_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "751e47b911d9a9485452717770ca9b607e696bbe",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/forest_restoration_T6_nbs_scorecard.seed.csv": {
+   "blob": "1e390fdfd446b5ae1237cd625962b68bacdd3d41",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/mangrove_restoration_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "0a91e7ece87d6ab39b18abb83f8200eaf90f0d1e",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/mangrove_restoration_T6_nbs_scorecard.seed.csv": {
+   "blob": "1383fc72e5a3dddaaa92bda8c402f3463d7babeb",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/riparian_buffer_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "89bbc6449108fdf6311155d1094e43fd21848989",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/riparian_buffer_T6_nbs_scorecard.seed.csv": {
+   "blob": "539ed63c9804b8f228b8f71683bc69b45228154b",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/water_harvesting_conservation_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "750b1126e699ce1a183fdba6987154d6d7abd42d",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/water_harvesting_conservation_T6_nbs_scorecard.seed.csv": {
+   "blob": "6e9fb309d6c504cd0c7795717e39b4bdd5467072",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/wetland_management_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "52a7dbb19c9be89912790a51787a9b7d91791971",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/wetland_management_T6_nbs_scorecard.seed.csv": {
+   "blob": "73261ad35b47d53908340f516fb963ef6ede71f9",
+   "mode": "100644"
+  },
+  "schema/lookups/README.md": {
+   "blob": "0835078f57907ae132e988453f726ab13637dcab",
+   "mode": "100644"
+  },
+  "schema/lookups/comparator_policy.csv": {
+   "blob": "5c37e527dd0575c390f8503502097b101fa5f8f8",
+   "mode": "100644"
+  },
+  "schema/lookups/crop_scope_policy.csv": {
+   "blob": "48cd2b2e11a8d5d87589bb580431644f8d5d06b2",
+   "mode": "100644"
+  },
+  "schema/lookups/design_weights.csv": {
+   "blob": "126b447251b266927849e067348671bd37df0a9d",
+   "mode": "100644"
+  },
+  "schema/lookups/direction_cue_exceptions.csv": {
+   "blob": "194df95b75b2e870bcf2df5755332c92c3d0b434",
+   "mode": "100644"
+  },
+  "schema/lookups/display_vocab.csv": {
+   "blob": "fb50e356a90a83358f43d4e115aaaf68a65f60fa",
+   "mode": "100644"
+  },
+  "schema/lookups/effect_locus.csv": {
+   "blob": "3a09b04ad1123d142c1c7fa2f6c0e3da97b160d7",
+   "mode": "100644"
+  },
+  "schema/lookups/family_rollup_policy.csv": {
+   "blob": "9f7437d9e836ff60b104592f7ab45506fe743f33",
+   "mode": "100644"
+  },
+  "schema/lookups/ipcc_confidence_matrix.csv": {
+   "blob": "6d3082278f4b8ff61517ce76786e494c39f63c07",
+   "mode": "100644"
+  },
+  "schema/lookups/m2b_variable_policy.csv": {
+   "blob": "4995c3e8aa1b9602f50748f30b4d0a5fa85e78cc",
+   "mode": "100644"
+  },
+  "schema/lookups/scorecard_chip_scale.csv": {
+   "blob": "b372a7a03752621ecffefaa40340878f3ede3d41",
+   "mode": "100644"
+  },
+  "schema/lookups/scorecard_confidence_badge.csv": {
+   "blob": "2dc8e771b0070a16a7e9e126053eabe6bed52f27",
+   "mode": "100644"
+  },
+  "schema/lookups/scorecard_locus.csv": {
+   "blob": "7c0a423260140b3e0ae71c95efd5b68dbad24c1a",
+   "mode": "100644"
+  },
+  "schema/lookups/scorecard_row_tags.csv": {
+   "blob": "939a022511a3f972b050982ddf019c7c2a85cfb5",
+   "mode": "100644"
+  },
+  "schema/lookups/scorecard_rows.csv": {
+   "blob": "5235c06b5a91b1ed0c0382e56a4a10e63141c0ba",
+   "mode": "100644"
+  },
+  "schema/lookups/searched_no_evidence.csv": {
+   "blob": "e19b8460438b20898b7bee48287e3b49e6f22c41",
+   "mode": "100644"
+  },
+  "schema/lookups/t4_numeric_compilation_policy.csv": {
+   "blob": "4371bcebf7779888d7ec1922f63aac49f617cc9b",
+   "mode": "100644"
+  },
+  "schema/lookups/t4_numeric_compilation_policy.json": {
+   "blob": "4f0e112874376fed8d877548ae556209c5eaa9f6",
+   "mode": "100644"
+  },
+  "schema/lookups/variable_direction_sense.csv": {
+   "blob": "42d43f2909ccae669b6315d5cf4989b89344739f",
+   "mode": "100644"
+  },
+  "schema/lookups/wb_income_groups.csv": {
+   "blob": "740834fda5a556c6eb0b307d8510307f2845415f",
+   "mode": "100644"
+  },
+  "schema/lookups/wocat_hazard_map.csv": {
+   "blob": "8109da33e18fb29add52888d205a1ebe5a9e15e2",
+   "mode": "100644"
+  },
+  "schema/lookups/wocat_impact_map.csv": {
+   "blob": "fcc2ca39b734d42098a35ea000cefbd9083e873d",
+   "mode": "100644"
+  },
+  "schema/lookups/xw_route_policy.csv": {
+   "blob": "e5b586ae3614e0ddfbf3621f210d6f77b7f0f7bb",
+   "mode": "100644"
+  },
+  "schema/recipe_inputs/t4/README.md": {
+   "blob": "5518a5f7dad4482b1dfd115ef1a244f3f3d97243",
+   "mode": "100644"
+  },
+  "schema/recipe_inputs/t4/agroforestry/authored_mappings.csv": {
+   "blob": "04e23f002f0de992db1dae07166b819070e298b6",
+   "mode": "100644"
+  },
+  "schema/recipe_inputs/t4/agroforestry/mapping_settings.csv": {
+   "blob": "019b064715ec93eee1f90affbcfeeedb3948eead",
+   "mode": "100644"
+  },
+  "schema/recipe_inputs/t4/agroforestry/review_holds.csv": {
+   "blob": "8096643bfd5bc8a75c3c0a25352ee62e266675f7",
+   "mode": "100644"
+  },
+  "schema/recipe_inputs/t4/forest_restoration/authored_mappings.csv": {
+   "blob": "e221125e1938addb7b6cccb9f396f106c1e4bfc1",
+   "mode": "100644"
+  },
+  "schema/recipe_inputs/t4/practices.csv": {
+   "blob": "9e8e2f9b5ef045703982b38bd23d7f743bf82d43",
+   "mode": "100644"
+  },
+  "schema/recipe_inputs/t4/riparian_buffer/review_holds.csv": {
+   "blob": "285c9fd2ada79e36280b0440994046fe7b4898c4",
+   "mode": "100644"
+  },
+  "schema/recipe_inputs/t4/water_harvesting_conservation/mapping_settings.csv": {
+   "blob": "639e96c52b87538ac79f6800dfbf554c02713043",
+   "mode": "100644"
+  },
+  "schema/recipe_inputs/t4/water_harvesting_conservation/review_holds.csv": {
+   "blob": "71b47328f83cfb40e56db15e485bba67ae9f43af",
+   "mode": "100644"
+  },
+  "schema/recipe_inputs/t4/wetland_management/mapping_settings.csv": {
+   "blob": "bf312c7a2dab45139908535f57167a8b05299ed4",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/README.md": {
+   "blob": "ed48b2b31de200601054d169a38d950d6a0d0352",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T0_nbs_registry.csv": {
+   "blob": "a6ea70092edad38c7577a52c16714687e228fd56",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T0_nbs_registry.json": {
+   "blob": "9fce1a22adb8e0361075573b5693a77194e5c5cd",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T3T6_BENCHMARK.md": {
+   "blob": "57fc84006b87c0acb92b34d12eb62ca16c8da500",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T3T6_prose.json": {
+   "blob": "ebac3a1d9cd1871f7a6f2ede48ca64153aff241a",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T3T6_synthesis_report.json": {
+   "blob": "e0d9fb34f7083086fc742d15ada0960c4bf42b9c",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T3_nbs_hazard_farming.csv": {
+   "blob": "987f197360da8849c8d1a03a4bbb1783f16aec70",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T3_nbs_hazard_farming.json": {
+   "blob": "d0dd7b7b90000847b8ba6151a29403e8fd4741b9",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_agroforestry__cross_family.json": {
+   "blob": "87e88aaa8f9039b772e7db319fa863f359efed03",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "6bc0bd7f66bf7acf6d948038190a15b2936d9aba",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_cross_family.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_run_policy.csv": {
+   "blob": "c52089d7d188ab26718cd935c7abc57b01e254ea",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_run_policy.json": {
+   "blob": "069c3c675be4caa3d5d400639ae31e100fd5df8b",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_suitability_mappings.csv": {
+   "blob": "1e1d7fe01cd536458e564d61f63582eb92096cdb",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_suitability_mappings.json": {
+   "blob": "6904174941590e6252e4211f6b4274d01622e5af",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T4_synthesis_report.json": {
+   "blob": "91e96d2648273d4d3416997f7f3bada99c0e2c13",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T6E_economic_profile.csv": {
+   "blob": "99b7512084b70d7be6d5e18eca1c7f4f11b754a6",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T6E_economic_profile.json": {
+   "blob": "57fad4d03b6ac380d24699c3af169cdc6344a7ad",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T6_nbs_scorecard.csv": {
+   "blob": "c3ded8111b442a2d12acfcb98923ec19ce2df1fd",
+   "mode": "100644"
+  },
+  "schema/recipes/agroforestry/T6_nbs_scorecard.json": {
+   "blob": "27bed5f3d1c49b9515e6e465b0794b07b5b11f12",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/README.md": {
+   "blob": "3d1c7d1ff9489c9043a2a360079e0dadde9fa9ea",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T0_nbs_registry.csv": {
+   "blob": "06ff95a18421f6d564819c8d7663df2f39359e02",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T0_nbs_registry.json": {
+   "blob": "f2c6b9133a4a58f4e4c1c45d78b8b31a61f9c69e",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T3T6_BENCHMARK.md": {
+   "blob": "eed82da3d22b501220946fc91110b06a61e1b1c6",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T3T6_prose.json": {
+   "blob": "395a64f27b84e770a4ffb3341a1cabface50c8eb",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T3T6_synthesis_report.json": {
+   "blob": "a1c35035f680d1e1681d62f544dd6245c6119d6f",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T3_nbs_hazard_farming.csv": {
+   "blob": "25a68f7cf2613d1b0662ece4ecd419fe3f6940fa",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T3_nbs_hazard_farming.json": {
+   "blob": "2b5667b5dfbe1f8e64a9d614cb49198e08cc947f",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T4_forest_restoration__active_planting.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T4_forest_restoration__assisted_regeneration.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T4_forest_restoration__cross_family.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T4_forest_restoration__mangrove_coastal.json": {
+   "blob": "8792190afe731741fd0bdc9b8eb525b928f8a679",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T4_forest_restoration__passive_regeneration.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T4_forest_restoration__plantation.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T4_forest_restoration__protection_cbfm.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T4_suitability_mappings.csv": {
+   "blob": "457b0ac65b4eef9fb9e87c6f82416e59affcf448",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T4_suitability_mappings.json": {
+   "blob": "5a44e816a63f0315d1e7708d0306058abde9e779",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T4_synthesis_report.json": {
+   "blob": "d4232a45835c8cc5db715d6ded2477e68b49841b",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T6E_economic_profile.csv": {
+   "blob": "d24cc8d38a5f55efd5a5a03162e38d1f19f89f70",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T6E_economic_profile.json": {
+   "blob": "b38d9a1f67e90643cfcf14cec5feb39419fd8dab",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T6_nbs_scorecard.csv": {
+   "blob": "6530e4969cc2e6289df0e78ad30db89c081a504a",
+   "mode": "100644"
+  },
+  "schema/recipes/forest_restoration/T6_nbs_scorecard.json": {
+   "blob": "6db504e67d18398d57b8f46cbc48401bfa7f4b7b",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T0_nbs_registry.csv": {
+   "blob": "13c0106562376706ffac41045713a8f6f9a4d99f",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T0_nbs_registry.json": {
+   "blob": "ef790cc830cb27ca4b6efe80a690e93b72bb9da0",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T3T6_BENCHMARK.md": {
+   "blob": "52cc5ece718e510d40cae9c09aa049c4d3ba2b80",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T3T6_prose.json": {
+   "blob": "cd13c290786180ec011bbaf82b64062758dc9b06",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T3T6_synthesis_report.json": {
+   "blob": "e877766fccb7c812da57781d07eb69ffdab25d86",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T3_nbs_hazard_farming.csv": {
+   "blob": "2bc64af2a296e2d62bcdb2facb1777e2db44b4ee",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T3_nbs_hazard_farming.json": {
+   "blob": "2cfee076bcf77ec6864a0dedbcb1350453090482",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T4_mangrove_restoration__tidal_coastal.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T4_suitability_mappings.csv": {
+   "blob": "de57e1ccdff41bf0020be9ae1419ebd17ceb84bd",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T4_suitability_mappings.json": {
+   "blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T4_synthesis_report.json": {
+   "blob": "a69dba9958f2f319942cb4ed3a73506184d69f30",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T6E_economic_profile.csv": {
+   "blob": "cf8c10bdbf72a4eb8a62f21cea624a63df0f4ad4",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T6E_economic_profile.json": {
+   "blob": "ca1908481246f7e2f8ac05ae15edd6752bccc154",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T6_nbs_scorecard.csv": {
+   "blob": "e6d16a19acd8451716a8e97b40ed599026f0704a",
+   "mode": "100644"
+  },
+  "schema/recipes/mangrove_restoration/T6_nbs_scorecard.json": {
+   "blob": "4ed52d5885a24cf5b6892a66285003d9e7545704",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/README.md": {
+   "blob": "d820fb7899403e5c7dcf4b4b9aef7ef47f6ba00b",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T0_nbs_registry.csv": {
+   "blob": "038c696f9b3626aa72c479f1b1c9f7580f90a429",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T0_nbs_registry.json": {
+   "blob": "4e84e4624198fe411064114abd60fb26d85e4667",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T3T6_BENCHMARK.md": {
+   "blob": "977c9f75a5ff9e9c246f44e44903b21f2c6c55ee",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T3T6_prose.json": {
+   "blob": "4005b9f4ca98afe7978f1d25139755e2268640fc",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T3T6_synthesis_report.json": {
+   "blob": "4b52ec0ec47a990d68c8a411fbd770a50cb80f74",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T3_nbs_hazard_farming.csv": {
+   "blob": "ea1fdd3faecaee5a4c6cbed5f9030d5b75f6a3ad",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T3_nbs_hazard_farming.json": {
+   "blob": "69e74649e18ed4210d86a63e5dc776a62399a218",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T4_riparian_buffer__natural_restored.json": {
+   "blob": "562ee3c0cab848ce16612899deb9a7769496a988",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T4_riparian_buffer__planted.json": {
+   "blob": "faea485cab20cfe6880a4a418477b13b487666a9",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T4_suitability_mappings.csv": {
+   "blob": "29986c8807d0853bcd416806f27b7c02e10aadc5",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T4_suitability_mappings.json": {
+   "blob": "79659dcd566db5486fe863ba65a9221e8b1faa18",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T6E_economic_profile.csv": {
+   "blob": "01a16f825c1302d7c40018b6c29a3707a13d90b9",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T6E_economic_profile.json": {
+   "blob": "2f22dcd65c8ebe59acd78792d4bd6fbe5e2b7c1f",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T6_nbs_scorecard.csv": {
+   "blob": "ca9d51c5f879404d2e3f9cff0a640148922ad534",
+   "mode": "100644"
+  },
+  "schema/recipes/riparian_buffer/T6_nbs_scorecard.json": {
+   "blob": "3d1bc230fc2b764baa234b3113f86f0bb4855c60",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/README.md": {
+   "blob": "3a8689ac514366cdd6b7a7cb67fd6c9b4b326e5e",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T0_nbs_registry.csv": {
+   "blob": "6d8e06623f89403fd6f982515f00516bc6af9607",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T0_nbs_registry.json": {
+   "blob": "ab68f25f3baab80c142b1fe0d5da1c1262a6ce58",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T3T6_BENCHMARK.md": {
+   "blob": "a3fe3446ef5520ad2b1893e52cdb4b4223653ca4",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T3T6_prose.json": {
+   "blob": "caf789ad9382e4af45f3504e6a91d31a11bbc3e3",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T3T6_synthesis_report.json": {
+   "blob": "06ce67ace97a87ac858103b0c11a3ac3d1355a6a",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T3_nbs_hazard_farming.csv": {
+   "blob": "bec8b48e7a83bb6f8a000e201c354b3dd5799ff5",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T3_nbs_hazard_farming.json": {
+   "blob": "547a215cab7d7224370dba51159865c38236a9fb",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T4_suitability_mappings.csv": {
+   "blob": "a59c9989b627ee90377118e98fed7b3b5bf885f3",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T4_suitability_mappings.json": {
+   "blob": "41ac2c9809d73a70dc058d379d36b39e1649783c",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T4_water_harvesting__cross_family.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T4_water_harvesting__in_situ.json": {
+   "blob": "48ca7f9ff10f4542c9e285d17a9eb0719a0e2588",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T4_water_harvesting__micro_catchment.json": {
+   "blob": "9798c64d026e880d4ae85adb6b2747a451639a79",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T4_water_harvesting__rooftop.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T4_water_harvesting__runoff_catchment.json": {
+   "blob": "fa3b087345ff51b05ae2564461f6b7232a41cffc",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T4_water_harvesting__spate.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T4_water_harvesting__terracing.json": {
+   "blob": "1be0c9c40a297c6fe01ca319291ca26b67273b58",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T6E_economic_profile.csv": {
+   "blob": "b14fc36a335fab9bfb74d4e3dc93b4b7cd47a293",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T6E_economic_profile.json": {
+   "blob": "2dccf6e47a14a17619e6fb685dbf8712e01df630",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T6_nbs_scorecard.csv": {
+   "blob": "bc1f00328a449a8f37fe63733bec9d0c5c244fd2",
+   "mode": "100644"
+  },
+  "schema/recipes/water_harvesting_conservation/T6_nbs_scorecard.json": {
+   "blob": "f1120148ac22bad0b4b65f86482de17cac49a98c",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T0_nbs_registry.csv": {
+   "blob": "e3fecb3e7cd2d9e7595450ce050b16784c4c8493",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T0_nbs_registry.json": {
+   "blob": "d493af61e910baa5d9d9c96b3ab5e52c23db8b03",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T3T6_BENCHMARK.md": {
+   "blob": "b1925b3e449ffc58ee42d93a96807fe490859016",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T3T6_prose.json": {
+   "blob": "ea4fdcdaa441cd45fc0a8ff9551e8ae159b046e3",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T3T6_synthesis_report.json": {
+   "blob": "16457af52301cc2e305cee0052558044ade1ba6a",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T3_nbs_hazard_farming.csv": {
+   "blob": "22735dc292c450a3f3ae69583af5c4b1bf1fd040",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T3_nbs_hazard_farming.json": {
+   "blob": "a471669b076d7ee4b476a9cf6d7f09a8765f2588",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T4_suitability_mappings.csv": {
+   "blob": "4ecea4c741b4c9552c4b6c1a39263a3ee1502e04",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T4_suitability_mappings.json": {
+   "blob": "8c6fccc39f48ff5a0000291f894d3eb7939dcf3f",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T4_wetland_management__coastal.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T4_wetland_management__constructed.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T4_wetland_management__creation.json": {
+   "blob": "7a40297bca922f00114fa49fcd56b8925b37b932",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T4_wetland_management__peatland.json": {
+   "blob": "959f424ee0a078f65c3c4083670870f3fa9fccb4",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T4_wetland_management__restoration_rewetting.json": {
+   "blob": "1e8716e2f523e0eac15208c27ac1417d8ece7f06",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T6E_economic_profile.csv": {
+   "blob": "1662ba45b0cf30b2b1fd5664c951f4b1c08375cd",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T6E_economic_profile.json": {
+   "blob": "a351e9e28ee6b3f677684acfbbfe5e0a0e3f5889",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T6_nbs_scorecard.csv": {
+   "blob": "cf0b0fb5946b8247700c4068a5d11a2aa3846dfa",
+   "mode": "100644"
+  },
+  "schema/recipes/wetland_management/T6_nbs_scorecard.json": {
+   "blob": "11408a7cf105cc7141def1c5891278690eba7567",
+   "mode": "100644"
+  },
+  "schema/registers/BANDS_magnitude_bands.csv": {
+   "blob": "f5d1bb29b6b83b2dbfe153cbb97931d2cb464cd8",
+   "mode": "100644"
+  },
+  "schema/registers/BANDS_magnitude_bands.json": {
+   "blob": "f1314d7212a8e240bc1df51ff3ab3eaddac54d47",
+   "mode": "100644"
+  },
+  "schema/registers/BIND_dataset_binding.csv": {
+   "blob": "25eb5aee55e95412efabec6a3ab0e6a25c42cdad",
+   "mode": "100644"
+  },
+  "schema/registers/BIND_dataset_binding.json": {
+   "blob": "2488404b2b9cda1ea76ab2d1d72512c467da0caf",
+   "mode": "100644"
+  },
+  "schema/registers/CV_candidate_variables_agroforestry_F1.md": {
+   "blob": "26e703c2bd739215e1e1c9d711811862c2836bcc",
+   "mode": "100644"
+  },
+  "schema/registers/CV_lit_review_agroforestry.csv": {
+   "blob": "93301a553b8703ba32243bb48e1dcaafea845b3e",
+   "mode": "100644"
+  },
+  "schema/registers/CV_per_paper_agroforestry_F1.csv": {
+   "blob": "320782432b0e5e137bc32fb1335798302f3df54f",
+   "mode": "100644"
+  },
+  "schema/registers/EV_evidence_register.csv": {
+   "blob": "83f54f908bc66666fcf930442014d0e1a7586f10",
+   "mode": "100644"
+  },
+  "schema/registers/EV_evidence_register.json": {
+   "blob": "c02eadaff56e986a9ce5bcbb9463dfbf7de7b78b",
+   "mode": "100644"
+  },
+  "schema/registers/FAM_family_registry.csv": {
+   "blob": "0fd4f9224d8550f0831bba888f43c4d3e8be4784",
+   "mode": "100644"
+  },
+  "schema/registers/FAM_family_registry.json": {
+   "blob": "598db1a2c713d316a05aae0d639ab56722d73adf",
+   "mode": "100644"
+  },
+  "schema/registers/FS_DIXON_CROSSWALK.md": {
+   "blob": "cd708b8761e169051087b3149e84955654dcb86b",
+   "mode": "100644"
+  },
+  "schema/registers/SRCH_search_register.csv": {
+   "blob": "c8177be2e4ea1709931a1d479398879016209219",
+   "mode": "100644"
+  },
+  "schema/registers/SRCH_search_register.json": {
+   "blob": "ba8f2a8e284259978e3fd3c099e2e0f4007f20fc",
+   "mode": "100644"
+  },
+  "schema/registers/SRC_source_register.csv": {
+   "blob": "a4769b1270729efa7364ae097335695b4c4641f6",
+   "mode": "100644"
+  },
+  "schema/registers/SRC_source_register.json": {
+   "blob": "8c37e61297325e1fdb8ae823211221dd7c6a5487",
+   "mode": "100644"
+  },
+  "schema/registers/TOOL_tool_registry.csv": {
+   "blob": "aafe147b90b5e9ba8a6df1821a7a03064df100f5",
+   "mode": "100644"
+  },
+  "schema/registers/TOOL_tool_registry.json": {
+   "blob": "f355797e4693ecc3f43ec7a6cd4a2d42da2477b7",
+   "mode": "100644"
+  },
+  "schema/registers/VONT_variable_ontology.csv": {
+   "blob": "dd150933de814380baa409747e8ad4476c1df33d",
+   "mode": "100644"
+  },
+  "schema/registers/VONT_variable_ontology.json": {
+   "blob": "d792adae4f6b251fe72f80376f07849ac507f9b6",
+   "mode": "100644"
+  },
+  "schema/registers/XW_target_crosswalk.csv": {
+   "blob": "7fd72fa94823a3a0f8d181dad3d5e0f611c32481",
+   "mode": "100644"
+  },
+  "schema/registers/XW_target_crosswalk.json": {
+   "blob": "403cc023fe1e1b8c9b97250ea8083072a7543ae8",
+   "mode": "100644"
+  },
+  "schema/registers/_deferred/EV_T3_T6_deferred_2026-09.csv": {
+   "blob": "5b1024889dc4e88d416b71ab95581afc2a500d17",
+   "mode": "100644"
+  },
+  "schema/registers/_deferred/EV_T3_T6_deferred_2026-09.json": {
+   "blob": "4dfde77f08f2463eb656b77fdf0d1bc41e4f5048",
+   "mode": "100644"
+  },
+  "schema/registers/_deferred/README.md": {
+   "blob": "dc24c66fe9afc8d8410a20fcebb3c4b2f64c0b1d",
+   "mode": "100644"
+  },
+  "schema/registers/_deferred/SRCH_T3_T6_deferred_2026-09.csv": {
+   "blob": "4455285b51f4540a1a17196d5294c5217316db19",
+   "mode": "100644"
+  },
+  "schema/registers/_deferred/migrated_2026-09-30.txt": {
+   "blob": "d2bf178d7e05ca59bd0143610900e6a64a33dc58",
+   "mode": "100644"
+  },
+  "schema/registers/_deferred/progress_ledger_T3_T6_deferred_2026-09.csv": {
+   "blob": "c017b192011a51f776c1dbae89f3493ae32fcd76",
+   "mode": "100644"
+  },
+  "schema/registers/_deferred/wh_asset_pending_2026-10/lane_A_asset_no_hazard.json": {
+   "blob": "18cd74a660f964220d7475667a854c8011628812",
+   "mode": "100644"
+  },
+  "schema/registers/_deferred/wh_asset_pending_2026-10/lane_B1_asset_no_hazard.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "schema/spec.md": {
+   "blob": "37e71a03934f6f077560a13afe779d789374cb5b",
+   "mode": "100644"
+  },
+  "schema/structure/columns.json": {
+   "blob": "fcaf8e0fa36b29d355462dfe11b8e2a4906d9066",
+   "mode": "100644"
+  },
+  "scripts/acquire-queue.py": {
+   "blob": "8c4eeadb24b784db52faf6f012016a6adb79ec44",
+   "mode": "100644"
+  },
+  "scripts/apply-bundle-backfill.py": {
+   "blob": "65d2e24590f7e16dc95c4ed81948e356262684ab",
+   "mode": "100644"
+  },
+  "scripts/apply-review-export.py": {
+   "blob": "cff7410ba4314b6eb608301efc5ec1a981b40124",
+   "mode": "100644"
+  },
+  "scripts/apply-row-review-export.py": {
+   "blob": "5387559ddc4eca1218d70fca72a5feabddcbf744",
+   "mode": "100644"
+  },
+  "scripts/apply-severity-tags.py": {
+   "blob": "6ee603c440c02e3eb43d9d83c0ed6d6d0a3d2a11",
+   "mode": "100644"
+  },
+  "scripts/apply-unit-corrections.py": {
+   "blob": "81a6864248203a018f024647919a933b206fb647",
+   "mode": "100644"
+  },
+  "scripts/audit-t4-compilation.py": {
+   "blob": "ba657c6953c4628e2becbcf5f401759426513978",
+   "mode": "100644"
+  },
+  "scripts/backfill_stocktake_geo.py": {
+   "blob": "38e1f3f10b9dbfa5f2c9955b512b50cf043779cb",
+   "mode": "100644"
+  },
+  "scripts/build-rating-setters.py": {
+   "blob": "27e68ac08bf537f64a47ed4a316496c50502db29",
+   "mode": "100644"
+  },
+  "scripts/build-review-batch.py": {
+   "blob": "81c1d23276d827fbdb45ca57bc2b059afedb8ce8",
+   "mode": "100644"
+  },
+  "scripts/build-row-review-batch.py": {
+   "blob": "62c8d3303d51cd15830ccc1d4b4a1193ef0c41f7",
+   "mode": "100644"
+  },
+  "scripts/build-t4-dashboard.py": {
+   "blob": "e55c1d9bf0d5e876db5882e25e51b75644b50d2f",
+   "mode": "100644"
+  },
+  "scripts/build-t4-developer.py": {
+   "blob": "31a1eef2adc833eeccd5838ba734d1b052f352f0",
+   "mode": "100644"
+  },
+  "scripts/build-t4-input-decisions.py": {
+   "blob": "7ad495fc262943b8e539a7ca85430fa8fb9f5866",
+   "mode": "100644"
+  },
+  "scripts/check-runtime-recipe-handoff.py": {
+   "blob": "2a93cc743282b9a266ffa0307110715318a7d03a",
+   "mode": "100644"
+  },
+  "scripts/check-t4-bounded-review.py": {
+   "blob": "f5b08ebbcfd01898307decb53aaf1d6c52a91b39",
+   "mode": "100644"
+  },
+  "scripts/direction-audit.py": {
+   "blob": "c453e16d36c5c7d67522abc2139a5b7d5a24cd97",
+   "mode": "100644"
+  },
+  "scripts/discover-sources.py": {
+   "blob": "10f36a6e2927a3ea14bc2d775cb31974647c2292",
+   "mode": "100644"
+  },
+  "scripts/git-merge-jsonunion.py": {
+   "blob": "104cfbeaddc7e0f793178c285a6308cf21358e40",
+   "mode": "100755"
+  },
+  "scripts/git-merge-keycsv.py": {
+   "blob": "450da11b306f5bfa9c858db03e9c412f71cb6ed4",
+   "mode": "100755"
+  },
+  "scripts/git-merge-regen.sh": {
+   "blob": "0276aa494710fdc24216dcbb19917d3daf304437",
+   "mode": "100755"
+  },
+  "scripts/hydrate-corpus.py": {
+   "blob": "96d2f97cc546045393035a8a2fce918e9e937659",
+   "mode": "100644"
+  },
+  "scripts/ingest-effects-staging.py": {
+   "blob": "511ee5ead13c198691430aa3cec60032b9ec0e45",
+   "mode": "100644"
+  },
+  "scripts/intake-downloads.py": {
+   "blob": "c9380d8f295d2d82ce1ef500e954b884084b08d3",
+   "mode": "100644"
+  },
+  "scripts/log-cited-originals.py": {
+   "blob": "87af5a3bc5cd7864e779c04513dad815ced691ef",
+   "mode": "100644"
+  },
+  "scripts/log-primary-references.py": {
+   "blob": "0b453da00034fa02b99216ddf62f11077895cfda",
+   "mode": "100644"
+  },
+  "scripts/ocr-scan.py": {
+   "blob": "d67b96559edddb423859352e6ca4021f05835083",
+   "mode": "100644"
+  },
+  "scripts/package-t4-handoff.py": {
+   "blob": "b51bebd35cfd2c4c67cd752ce18c365145cdcf97",
+   "mode": "100644"
+  },
+  "scripts/plot-t4-release.py": {
+   "blob": "a370bb7fa4ea371fac9c7e429467a4e0b26c10ce",
+   "mode": "100644"
+  },
+  "scripts/promote-queue-to-src.py": {
+   "blob": "d09e5dd9dce21fe181c0d22592cb8f3f88dee904",
+   "mode": "100644"
+  },
+  "scripts/rank-review-targets.py": {
+   "blob": "517a21b3e179b7b775bf793bcadd06f0c9069f78",
+   "mode": "100644"
+  },
+  "scripts/register-discovery.py": {
+   "blob": "93ae643eb3765cea1d1edf80f6b19efc94d80738",
+   "mode": "100644"
+  },
+  "scripts/release-t4-first-pass.py": {
+   "blob": "80f1552d3acee45d39ebe8523822ceb08b8f8bcb",
+   "mode": "100644"
+  },
+  "scripts/render-crops.py": {
+   "blob": "62fa6ab22f5c0afd00acef58bae09425054cd577",
+   "mode": "100644"
+  },
+  "scripts/render-t4-source-pages.py": {
+   "blob": "d24368ce504bd5cf9d4ebc1bfb784b71d6392e42",
+   "mode": "100644"
+  },
+  "scripts/report-restoration-t4-first-pass.py": {
+   "blob": "777c2e33054d6a7b39afb3d7522c0731c3d6c95b",
+   "mode": "100644"
+  },
+  "scripts/report-t4-bounded-review.py": {
+   "blob": "79060feb9e20c3fc9bd0c49decb4b6c553797311",
+   "mode": "100644"
+  },
+  "scripts/report-t4-candidate-weights.py": {
+   "blob": "1a08b6e0f016af3a1077b0fd01a275a3a15dbd67",
+   "mode": "100644"
+  },
+  "scripts/report-t4-family-coverage.py": {
+   "blob": "a2bccc08be0b9e4b2b16b5d42ee6ee07d1d2cd15",
+   "mode": "100644"
+  },
+  "scripts/report-t4-feedback.py": {
+   "blob": "e1cae753209847459a963066ae0e15c6d7afb421",
+   "mode": "100644"
+  },
+  "scripts/report-t4-harmonization.py": {
+   "blob": "6752cdbaf13d7b3a0debf63b7326f3a96a0293bc",
+   "mode": "100644"
+  },
+  "scripts/report-t4-importance.py": {
+   "blob": "d5c3807ab5049b4b12fc68d972741b7ef0e744a2",
+   "mode": "100644"
+  },
+  "scripts/report-t4-recovery.py": {
+   "blob": "182c6b3fdef26e90313caf128b06f814f26318e5",
+   "mode": "100644"
+  },
+  "scripts/resolve-pr-conflicts.sh": {
+   "blob": "d120837a2884454506fee8760f236639d80cfff0",
+   "mode": "100755"
+  },
+  "scripts/row-fragility.py": {
+   "blob": "f6867832a5423c79a37274e1dc5d63e687798af7",
+   "mode": "100644"
+  },
+  "scripts/setup-repo.sh": {
+   "blob": "578a2a1e57c2b78ccaeea0785a154df1458fe799",
+   "mode": "100755"
+  },
+  "scripts/submit-review.sh": {
+   "blob": "f7ea47d830be00ee36b8c47a032a166d0b27162d",
+   "mode": "100755"
+  },
+  "scripts/synthesise-recipe.py": {
+   "blob": "e3318068cd4dd294f23637701d08ff66f66f5b96",
+   "mode": "100644"
+  },
+  "scripts/synthesise-t3t6.py": {
+   "blob": "bc2f45de57768eeed59ac34f206c106651a57673",
+   "mode": "100644"
+  },
+  "scripts/tabulate-t4-classes.py": {
+   "blob": "bb43056428ee7364b17a0a838b64b8fa36116828",
+   "mode": "100644"
+  },
+  "scripts/templates/t4-feedback.html": {
+   "blob": "078da6fb76bebd4e280b2956fc75b857bb88c84a",
+   "mode": "100644"
+  },
+  "scripts/write-prose.py": {
+   "blob": "308f91d3a2e556cf7dc2ec945858ea5813f69fa5",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/__init__.py": {
+   "blob": "9d82783112de11543e3d7b174f6a2c10964c8600",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/data_loaders/__init__.py": {
+   "blob": "2693402c7908b93ab75ea3d1b09139e3365cd6d7",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/freeze.py": {
+   "blob": "8318f79490c8d42c3944a68e9e71d9af9ef35c77",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/__init__.py": {
+   "blob": "81db26088f2518186ee2758f48e16cedc78a96ff",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/acquire.py": {
+   "blob": "135d94815d67eb3ff8b3089690249ae3a0542ccc",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/acquisition_queue.py": {
+   "blob": "e1320a68283b98295eb6d2e33bd0897bb4f7a3df",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/artifact_publication.py": {
+   "blob": "929421e5bb4ca1126d03197af3ff79654252de8a",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/build.py": {
+   "blob": "7b730fc52eb5616311ff87ee7a2aa3cd25fa4ea6",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/cache.py": {
+   "blob": "ad9bebfe31234b171e0e0a9aec68c0c7a30daf79",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/discovery_sources.py": {
+   "blob": "0963ac9680a5738c367f01898d8282c88a81d345",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/download_intake.py": {
+   "blob": "45a5806c7ccdc3aa73e726047a907065dfca5a10",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/github.py": {
+   "blob": "3221aabc6cb8f2423646540ac6318b6530f384f4",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/html.py": {
+   "blob": "01e742f6be29f7c7aa266f2f354686d9e909ba8e",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/hydration.py": {
+   "blob": "ef0453e0f18b71b81ded9bdb7aa7cde77f312994",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/integrity.py": {
+   "blob": "0bf7429bfdfce28795a293bf06dffbbe2463420a",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/models.py": {
+   "blob": "53453f354009820d17b8665dc88f73b8ad28b489",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/pdf.py": {
+   "blob": "2606c4dd7f7a8c8f4e970958a9331c0c0f0466cc",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/retrieve.py": {
+   "blob": "a45c98ebb8dd2f02906a416505d214fd78ff6268",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/source_publication.py": {
+   "blob": "aed63b43f004470434cfd3babb641c0283ba2089",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/wocat.py": {
+   "blob": "dbc866a3ab524e9d90e200689d8fa825c6c376c8",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/ingest/wocat_approach.py": {
+   "blob": "908521080a712cb184e420c4d4bcac93b61eb215",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/models.py": {
+   "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/__init__.py": {
+   "blob": "431b1d41c60c71704c6ee3bb731fccce15370dbf",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/aggregate_evidence.py": {
+   "blob": "aeb58fe75aca516e5eb045e56ae630c0631921ff",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/binding_requirements.py": {
+   "blob": "2c81c185571179cb391258a51646169036cd6daf",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/calibration_requirements.py": {
+   "blob": "66c66b0bd577b4b3b09b644a95ecfd5950e0770e",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/cell_synthesis.py": {
+   "blob": "592b1525ccea9040426a9879493a82f34ee0f2c1",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/developer_contract.py": {
+   "blob": "79930ebdb0b6b9991c7d0ab645b73ab744dc103c",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/developer_corpus.py": {
+   "blob": "4af2e5169bde09472fd20bb230fd7ce8350dea3f",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/developer_view.py": {
+   "blob": "57cf35e8f378e52a8e2476efdc8b5854a1a1eec0",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/direction_sense.py": {
+   "blob": "b119928c4fadb4144918490e52779a54435c0395",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/direction_usage.py": {
+   "blob": "ad31abaf761298a2f6d103c9f58e86acf2ee9a7a",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/evidence.py": {
+   "blob": "1117ec9a1f38901db0f0647cd511227d24f203e8",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/evidence_assessment.py": {
+   "blob": "cd2cc7965746d75e04e4867590a217fc75ef2a43",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/family.py": {
+   "blob": "e61d83023b5df0502a599ae8cfd1b635a40229df",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/family_coverage.py": {
+   "blob": "a9038afcbc99532eb5f867c5c39c4ad2264ed26b",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/harmonization.py": {
+   "blob": "58ba798a6439ddb18848067ba96d1bcb8de9229c",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/importance.py": {
+   "blob": "9d434ebf790f10c3f71293658a4a5605dd2ff047",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/inclusion.py": {
+   "blob": "753e261d50028ba060dfdf1fa30425965d1341de",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/numeric_bands.py": {
+   "blob": "9d4384820e76720c47e74b7cb1c974932780dff8",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/prose.py": {
+   "blob": "5858d94dbc50001bb6a0a2b4073004187416bf0d",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/publish_release.py": {
+   "blob": "1b679d21171f9967733516744e4e3a6dbff844fc",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/readiness.py": {
+   "blob": "cc21ed12927fb129f8fb8238a68e6ea0f9af76e4",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/relationship_catalogue.py": {
+   "blob": "d7681fc2e28087f714dce0f9aa5512d0f63e8bfa",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/relationship_summary.py": {
+   "blob": "6b08de482cb0d76d7936ce2d52387078a0de116c",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/release_store.py": {
+   "blob": "93e58eb0f868d52dd8a3ef72b11646fcee4eee7a",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/run_policy.py": {
+   "blob": "a5f0eda2b1983c725c4f0f2f246356bad85c78b4",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/support.py": {
+   "blob": "d6bddd0c4c133f84762a45a8550f400783d3cf9f",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/synthesis.py": {
+   "blob": "53772860cdfd6b29b6064d4d44a0e8764d947c70",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/t3t6_build.py": {
+   "blob": "a3fb7488efeb36d091a2568112b90b242934d82c",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/t4_build.py": {
+   "blob": "a5d54a5c84d77e454f30f3be12f7d74b01a6c266",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/t4_dashboard.py": {
+   "blob": "96f4dd028b0fd3c9261d57240dcc455a7143b0c2",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/t4_relationships.py": {
+   "blob": "c21aa504c5c4b1dc044c1741453957049bc1ef55",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/table_fields.py": {
+   "blob": "d8e35dea3a6432e84ed2a292f5966560a70c3baf",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/recipe/variable_usage.py": {
+   "blob": "c38b7da70b41868330298c156d99d174c4277f81",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/__init__.py": {
+   "blob": "876180278ffd1dcbfa964cec5f0bcd11d79944de",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/binding.py": {
+   "blob": "41707eb0b0cad9667fc31681c0f1ff4e1d580ba8",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/categorical.py": {
+   "blob": "bf942b24e78f140d79587b742a4c474c1a71965b",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/codelist.py": {
+   "blob": "838759eda19d0b02d5cb10e34a252754e27fa365",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/effect_rows.py": {
+   "blob": "8d9eb26f5d7924c607688f68c475a0cc6035c6ec",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/farming_system.py": {
+   "blob": "c1dfefa80222d9a1019cf49925161d735a9e075e",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/host_inputs.py": {
+   "blob": "3a759a78668a156f5dcfad1f595b2d295cabbc53",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/mcda.py": {
+   "blob": "b9bd9e764be506888d90a78f499051df5477c948",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/numeric.py": {
+   "blob": "666fe39dd0fda98851b3b9fc2eb5856ff4bb4b42",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/outputs.py": {
+   "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/schema_loader.py": {
+   "blob": "d14eaf3e302dbff9f68ef65aeef53fac6081dbfc",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/runtime/scorecard.py": {
+   "blob": "b6eddf8b3a359f7a950d0589b0732ea1f111dbb9",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/__init__.py": {
+   "blob": "fa9ab1018213d50747633b413cdaad284e09225d",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/access_status.py": {
+   "blob": "021040e317e100db6ab330285bfb2ae83b1def2c",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/build_paths.py": {
+   "blob": "97f8349aa6b15a1206a60cb593edcff90e97e661",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/check_account.py": {
+   "blob": "9350bfc2fbda072c87b97336452f5c306619e747",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/check_alignment.py": {
+   "blob": "3c1c16ccdc8a70a138ca65d0abe7725ace7e5d0e",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/check_bands.py": {
+   "blob": "c87f073a815b95e1de2ae85d8fd2190777a38267",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/check_context.py": {
+   "blob": "f0290a0abc5867ef564aabe97cc47e7fcb6317cb",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/check_direction.py": {
+   "blob": "74e74f2e846108aa2f4fb03e4a378c2d9fc9bc62",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/check_numbers.py": {
+   "blob": "f9170bf39d5b38482b3af832481ddeaf8b50cbe9",
+   "mode": "100644",
+   "upstream": "cadd3868aeb0e406b27d88b2aee867323fbd6abd",
+   "revision": "42c97d9db6cda9dd7eeb87046647f9158bf1d856"
+  },
+  "src/nbs_ruralscan/schema_tools/check_picos.py": {
+   "blob": "99bcd7317fef70af00ff98f0f657706031b19bf2",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/check_quote.py": {
+   "blob": "d8aac1739131def1ebcd4ad4304dba480e24efeb",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/check_scope.py": {
+   "blob": "181e93ecaf9f4bb15b316a40a80a2d1f14392a09",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/check_species.py": {
+   "blob": "caf34fcbb03450abb72889193b4dab0ba0ec7c68",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/check_xw.py": {
+   "blob": "3c6938aa81d5c00f465252d4a7a0e46f82323b3b",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/clarifications.py": {
+   "blob": "f90a3e8cf4133bcc88149cc556685c724f8cec42",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/dashboard_progress.py": {
+   "blob": "9da298882ca613a8d08916edeb30b472dfb372ab",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/dashboard_relationships.py": {
+   "blob": "511754f2a1f2e6029b7ef9c097d8d23a12f6f60c",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/discovery_registration.py": {
+   "blob": "c7cb04996eeec007a7fa31cd574487a741cc593a",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/evidence_intake.py": {
+   "blob": "1c995efef57b8912bbe36843f6ee19650d82bde0",
+   "mode": "100644",
+   "upstream": "3ef238a1a09deb9e951a3b0b4c4ade5205b8ce8e",
+   "revision": "42c97d9db6cda9dd7eeb87046647f9158bf1d856"
+  },
+  "src/nbs_ruralscan/schema_tools/freeze.py": {
+   "blob": "156c9ae74bbed007e5ea4f62cb717f0ed8ade972",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/generate.py": {
+   "blob": "d62614c8010abc873f4efc583049a0938fe4bfcb",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/ingestion_audit.py": {
+   "blob": "0e0d3f6f1c8664c75ebd1c35c832dc237c17d209",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/learnings.py": {
+   "blob": "21eb7da2e0e2ce4670144e1b455ccd4f4702d6cf",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/ledger.py": {
+   "blob": "dfbe8608c340d85ef5342f3bc76715dc34cfc642",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/migrate_effects.py": {
+   "blob": "1dd8cf03ed1d0eea39a4fe22d2ad843cfc458adb",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/publication.py": {
+   "blob": "1ab23b4f965d3845271d15f82b5ff2bd07138937",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/qaqc_stats.py": {
+   "blob": "557152746fa6775b9f6ddc3b7acf60cd395e3a0f",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/quarantine.py": {
+   "blob": "7ac9ad1c3de74660864deae3af02c51dc95fa49e",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/record_publication.py": {
+   "blob": "e6e354fe4af8fd880d7c9409bef2204d67038722",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/review.py": {
+   "blob": "c352fe2cfc30f0ccb72a1036554592fa46c1027d",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/review_batches.py": {
+   "blob": "77a39fc8fbc6a6269ee18a2b1ba87f0ae5f60aee",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/review_exports.py": {
+   "blob": "8098481dd9f025d73cbab47b583045a5f13642f0",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/review_inputs.py": {
+   "blob": "24d4785a552289d6a9ef2d9d49f4a77bff8bdb07",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/review_local.py": {
+   "blob": "0367bb8ce07f4788b518a29991c10964e60d14c9",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/review_notes.py": {
+   "blob": "82224a67c5897a47c534ba2b18c30c5d2fa50569",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/review_priorities.py": {
+   "blob": "2fced22142796a04797c065b17660e30cf4361e6",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/review_server.py": {
+   "blob": "ba2bee7645ba8bc498ad2f2416b8a9a342059159",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/search_log.py": {
+   "blob": "7a60c41fe4f9da84c6dcc309039a1651e88b23e9",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/source_promotion.py": {
+   "blob": "e631164dda341f645313c3384634021af608b81f",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/specialist_records.py": {
+   "blob": "3c22a464bfa21d756209b1da7b1b3e3cfef9b44a",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/status.py": {
+   "blob": "b17e2aff3ba746d36844d54a2d6bd528ba77836b",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/structure.py": {
+   "blob": "1972682a2bebd73a222c3369982463767f7dfa87",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/submit_review.py": {
+   "blob": "94bd0eb124f8cce8b03e477c0361ce7e7a8bc80d",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/sweep_metrics.py": {
+   "blob": "4664db67de6715216416a2add8ae2370075dc0f1",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/t4_coverage.py": {
+   "blob": "b6cf4465016e3261628bb521c531e90ef36cda51",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/t4_review_view.py": {
+   "blob": "1a4c2fe2db4dca522b7a3a64e6f731a7385fe651",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/table_progress.py": {
+   "blob": "595b2205fdc1ed64839d950c95cad6261c758a87",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/validate_sources.py": {
+   "blob": "8499a69a6b8ccfe096ee3c79058bb111a4f4fcaa",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/verify_metadata.py": {
+   "blob": "48688e3cd41b386b4d5df9c8bc1a3f9ca467216f",
+   "mode": "100644"
+  },
+  "src/nbs_ruralscan/schema_tools/weight_norm.py": {
+   "blob": "82bc1872879753cc8d7acf7cc0e7959c5e4257fa",
+   "mode": "100644"
+  }
+ }
+}
