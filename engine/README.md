@@ -41,20 +41,6 @@ In `MANIFEST.json` a changed file keeps the id it had when copied under `upstrea
 When its present content is the upstream file at a later revision, `revision` names
 that revision.
 
-## Rules for changes
-
-- Run `python workflows/local_engine.py verify` to confirm the folder still matches the
-  manifest. The register check runs the same test.
-- A change to a file here must update its entry in `MANIFEST.json` in the same pull
-  request and keep the upstream id under `upstream`, so the change stays visible.
-  List the file under "Changes since the copy" above.
-- A pull request that changes this folder must not also change the registers. The
-  register check refuses the combination, so an engine change and a register change
-  can never hide each other.
-- The copies of register tables under `schema/` and `pipeline/` are the state at the
-  upstream revision. The workflows overlay the current tables from `registers/` and
-  `configuration/` before they run. Do not edit the copies here to change evidence.
-
 ## Archived material omitted from the working engine
 
 This is a derived subset of the upstream tree. The historical project audit files
@@ -71,3 +57,17 @@ scripts that explicitly read those folders require the full archived checkout.
 The current register writer, review queue and recipe candidate do not depend on
 them; before/after builds reproduce the same published bytes. This is not a history
 rewrite or a claim that the removed content has disappeared from earlier commits.
+
+## Rules for changes
+
+- Run `python workflows/local_engine.py verify` to confirm the folder still matches the
+  manifest. The register check runs the same test.
+- A change to a file here must update its entry in `MANIFEST.json` in the same pull
+  request and keep the upstream id under `upstream`, so the change stays visible.
+  List the file under "Changes since the copy" above.
+- A pull request that changes this folder must not also change the registers. The
+  register check refuses the combination, so an engine change and a register change
+  can never hide each other.
+- The copies of register tables under `schema/` and `pipeline/` are the state at the
+  upstream revision. The workflows overlay the current tables from `registers/` and
+  `configuration/` before they run. Do not edit the copies here to change evidence.
