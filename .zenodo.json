@@ -1,0 +1,29 @@
+{
+  "title": "RuralScan evidence workbench: source records, review workflows and candidate analytical tables",
+  "description": "The RuralScan evidence workbench supports discovery, screening, acquisition, extraction, validation, human review and compilation of evidence for nature-based solutions in rural landscapes. It preserves source records, claims, provenance and review history alongside reproducible workflows and candidate analytical tables. Compiled candidates, registered claims and scientific acceptance represent distinct states; archival inclusion does not imply analytical approval. Original code and documentation use MIT; original evidence data and compiled tables identified in the repository README use CC BY 4.0. Source quotations, page previews and other third-party works retain their own terms.",
+  "creators": [
+    {
+      "name": "Steward, Peter Richard"
+    },
+    {
+      "name": "Joshi, Namita"
+    }
+  ],
+  "keywords": [
+    "RuralScan",
+    "nature-based solutions",
+    "rural landscapes",
+    "climate adaptation",
+    "investment scoping"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "communities": [
+    {
+      "identifier": "ruralscan"
+    }
+  ],
+  "upload_type": "software",
+  "license": "other-open",
+  "notes": "Licensing is component-specific. Original code and documentation are licensed under MIT (LICENSE). Original evidence records and compiled tables covered by the repository README are licensed under Creative Commons Attribution 4.0 International (LICENSE-DATA). The Other (Open) label summarizes these original components and is not a replacement licence. Source quotations, publication page previews and other third-party material are excluded from those grants and retain their original terms. Consult README.md, LICENSE and LICENSE-DATA in this archived version for scope and notices."
+}
