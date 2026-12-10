@@ -36,8 +36,8 @@ A curve file is `<practice>/<family>/<variable>.json`:
 - `built_from`, `papers`, `pct_of_papers`, `weight`: where the curve came from.
 
 `gates.json` in the same folder holds pass-or-fail rules: `threshold` gates with `min` and
-`max`, and `classes` gates with `yes` and `no` lists. Leave `override.json` alone: it is a whole rule a
-person approved, not a curve to tune.
+`max`, and `classes` gates with `yes` and `no` lists. A curve with `built_from` = `override` is part of a
+rule a person approved (it names the `override` and its `approval`). Tune it only if the user asks knowingly.
 
 Show the user the current curve in plain words before proposing anything: where it starts,
 where it peaks, where it ends.

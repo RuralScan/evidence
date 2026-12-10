@@ -4,8 +4,9 @@
                                            else score 0 at a hard limit and 1 across the optimum
 <out>/<practice>/<family>/gates.json       hard limits with no optimum, allowed / ruled-out classes,
                                            and the host and legal rules from t4/expert_rules.csv
-<out>/<practice>/<family>/override.json    an approved whole rule that scores the family its own way,
-                                           only in a family that has one
+
+An approved override (t4/expert_rules.csv, Pete's rules in suitability/overrides/candidates/) becomes ordinary
+curve files too: one limiting curve per input it scores, with its screens as hard limits.
 
 Limits withheld in t4/expert_rules.csv are never set. A variable withheld as a whole gets no curve and no gate.
 
@@ -14,6 +15,7 @@ The out folder defaults to t4/curves.
 """
 import csv
 import json
+import math
 import re
 import sys
 from collections import defaultdict
@@ -180,42 +182,111 @@ def class_gates():
     for (nbs_id, family, variable), c in classes.items():
         gates[nbs_id, family].append({"name": variable, "variable": variable, "type": "classes", **c})
     for r in read("expert_rules.csv"):  # hand-written rules no paper states as a number: host crops, legal exclusions
-        if r["kind"] not in ("withhold", "override"):  # withholds act in build.py; overrides get override.json
+        if r["kind"] not in ("withhold", "override"):  # withholds act in build.py; overrides become curves
             rule = {k: v for k, v in r.items() if v and k not in ("nbs_id", "family")}
             gates[r["nbs_id"], r["family"].split("__")[-1]].append({"type": "expert", **rule})
     return gates
 
 
-def write_overrides():
-    """An approved override, copied whole from suitability/overrides/candidates/, as override.json in its family's folder."""
-    overrides = {}
+def s_curve(kind, x20, x80, start, stop):
+    """Points on one of Pete's S-shaped curves (0.2 at x20, 0.8 at x80; log_logistic works in log x), from start to
+    stop. Straight lines between them stay within 0.001 of the curve."""
+    forward, back = (math.log, math.exp) if kind == "log_logistic" else (float, float)
+    lo, hi = forward(x20), forward(x80)
+
+    def score(x):
+        return 1 / (1 + math.exp(-2 * math.log(4) * ((forward(x) - lo) / (hi - lo) - 0.5)))
+
+    def x_at(s):
+        return back(lo + (hi - lo) * (0.5 + math.log(s / (1 - s)) / (2 * math.log(4))))
+
+    start = x_at(0.001) if start is None else start
+    stop = x_at(0.999) if stop is None else min(stop, x_at(0.999))
+    a, b = forward(start), forward(stop)
+    xs = [back(a + (b - a) * i / 80) for i in range(81)]   # spaced evenly where the curve bends
+    return {"x": [float(f"{x:.6g}") for x in xs], "score": [round(score(x), 4) for x in xs]}
+
+
+SIDES = {"lt": "abs_min", "gt": "abs_max"}  # the screens Pete uses; past the threshold the land is ruled out
+
+
+def override_curves():
+    """Each approved override as curve files: {(practice, family, variable): curve}."""
+    curves = {}
     for r in read("expert_rules.csv"):
-        if r["kind"] == "override" and r["status"] == "approved":
-            key = (r["nbs_id"], r["family"].split("__")[-1])
-            if key in overrides:
-                raise SystemExit(f"{key}: more than one approved override")
-            record = json.loads((HERE.parent / "suitability/overrides/candidates" / f"{r['input']}.json").read_text())
-            overrides[key] = {"practice": key[0], "family": key[1], "id": record["id"], "approval": r["basis"],
-                              "profile": record["profile"], "justification": record["justification"],
-                              "evidence_refs": record["evidence_refs"]}
-            write(OUT / key[0] / key[1] / "override.json", overrides[key])
-    return overrides
+        if r["kind"] != "override" or r["status"] != "approved":
+            continue
+        practice, family = r["nbs_id"], r["family"].split("__")[-1]
+        rule = json.loads((HERE.parent / "suitability/overrides/candidates" / f"{r['input']}.json").read_text())
+        profile = rule["profile"]
+        inputs = profile["inputs"]
+        common = {"practice": practice, "family": family, "shape": "linear", "built_from": "override",
+                  "override": rule["id"], "approval": r["basis"], "weight": None, "papers": []}
+        if profile["type"] == "precomputed_unit_index":   # the score is the index itself
+            spec = inputs[profile["score_input"]]
+            new = {spec["variable"]: {**common, "variable": spec["variable"], "unit": spec["unit"],
+                                      "x": [0.0, 1.0], "score": [0.0, 1.0], "valid_range": [None, None],
+                                      "limiting": False}}
+        elif profile["type"] == "composite_scoping":
+            new = composite_curves(profile, common)
+        else:
+            raise SystemExit(f"{rule['id']}: profile type {profile['type']!r} has no curve form")
+        for variable, curve in new.items():
+            if (practice, family, variable) in curves:
+                raise SystemExit(f"{practice}/{family}/{variable}: two overrides score it")
+            curves[practice, family, variable] = curve
+    return curves
 
 
-def check(overrides):
+def composite_curves(profile, common):
+    """A composite rule's curves. Its score is the lowest of its S-curves, which is what limiting curves do."""
+    leaves = []
+
+    def walk(node):
+        if node["kind"] == "minimum":
+            for child in node["children"]:
+                walk(child)
+        else:
+            leaves.append(node)
+
+    walk(profile["score"])
+    limits = {}
+    for screen in profile["screens"]:
+        if screen["operator"] not in SIDES:
+            raise SystemExit(f"screen {screen['id']}: operator {screen['operator']!r} is not a hard limit")
+        limits[screen["input"], SIDES[screen["operator"]]] = screen["threshold"]
+    season = profile.get("thermal_season")
+    curves = {}
+    for leaf in leaves:
+        spec = profile["inputs"][leaf["input"]]
+        low, high = limits.get((leaf["input"], "abs_min")), limits.get((leaf["input"], "abs_max"))
+        if spec["variable"] in curves:
+            raise SystemExit(f"{spec['variable']}: scored twice in one rule")
+        curve = {**common, "variable": spec["variable"], "unit": spec["unit"],
+                 **s_curve(leaf["kind"], leaf["x20"], leaf["x80"], low, high or spec["valid_range"][1]),
+                 "valid_range": [low if low is not None else "none", high if high is not None else "none"],
+                 "limiting": low is not None or high is not None}
+        if season and leaf["input"] in (season["mean_output"], season["days_output"]):
+            # how the runtime makes this variable from the 12 monthly means
+            curve["derived_from"] = {"variable": profile["inputs"][season["input"]]["variable"],
+                                     "kind": season["kind"], "threshold": season["threshold"],
+                                     "operator": season["operator"], "month_lengths": season["month_lengths"]}
+        curves[spec["variable"]] = curve
+    return curves
+
+
+def check():
     """Stop if a withheld variable still scores, or a withheld hard limit is still set, under any unit. Warn about
-    a withhold that matches nothing, and about an override that shares an input with a curve or gate, which would
-    count it twice."""
+    a withhold that matches nothing."""
     scoring, hard = set(), set()      # hard: (practice, family, variable, side) with a hard limit set
     for path in OUT.glob("*/*/*.json"):
-        if path.name != "override.json":
-            data = json.loads(path.read_text())
-            for item in data["gates"] if path.name == "gates.json" else [data]:
-                key = (data["practice"], data["family"], item.get("variable") or item.get("input"))
-                scoring.add(key)
-                low, high = item.get("valid_range") or [item.get("min"), item.get("max")]
-                hard |= {(*key, side) for side, v in (("abs_min", low), ("abs_max", high))
-                         if v is not None and v != "none"}
+        data = json.loads(path.read_text())
+        for item in data["gates"] if path.name == "gates.json" else [data]:
+            key = (data["practice"], data["family"], item.get("variable") or item.get("input"))
+            scoring.add(key)
+            low, high = item.get("valid_range") or [item.get("min"), item.get("max")]
+            hard |= {(*key, side) for side, v in (("abs_min", low), ("abs_max", high))
+                     if v is not None and v != "none"}
     rules = [r for r in read("expert_rules.csv") if r["kind"] == "withhold" and r["status"] == "approved"]
     withheld = {(r["nbs_id"], r["family"].split("__")[-1], r["input"]) for r in rules}
     whole = {(r["nbs_id"], r["family"].split("__")[-1], r["input"]) for r in rules if not r["limits"]}
@@ -228,10 +299,6 @@ def check(overrides):
     in_t4 = {(r["nbs_id"], r["family"].split("__")[-1], r["variable"]) for r in read("t4.csv") + read("t4_categories.csv")}
     for key in sorted(withheld - in_t4):
         print("withheld, and T4 has no row for it yet:", *key)
-    for key, o in overrides.items():
-        twice = {(*key, i["variable"]) for i in o["profile"]["inputs"].values()} & scoring
-        if twice:
-            print(f"override {o['id']} and a curve or gate both use {sorted(v for *_, v in twice)}; withhold one")
 
 
 def main():
@@ -241,12 +308,16 @@ def main():
     shares = weight_shares()
     paper_of = {r["evidence_id"]: r["source_id"] for r in read("trace/thresholds.csv")}
     gates = class_gates()
+    overridden = override_curves()
     seen, skipped, n_curves, n_unknown = set(), [], 0, 0
     # the row with the most sources gets the plain file name when a variable comes in two units
     for r in sorted(read("t4.csv"), key=lambda r: -int(r["n_sources"])):
         if r["withheld"] == "all":
             continue
         family = r["family"].split("__")[-1]
+        if (r["nbs_id"], family, r["variable"]) in overridden:
+            skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): an override scores it")
+            continue
         lo, hi = num(r["abs_min"]), num(r["abs_max"])
         shape = shape_for(r, tables.get((r["nbs_id"], r["family"], r["variable"], r["unit"])), lo, hi)
         if not shape:
@@ -282,8 +353,10 @@ def main():
         write(OUT / nbs_id / family / "gates.json",
               {"practice": nbs_id, "family": family, "gates": sorted(items, key=lambda g: (g["type"], g["name"]))})
 
-    check(write_overrides())
-    print(f"{n_curves} curves and {len(gates)} gate files written to {OUT}")
+    for (practice, family, variable), curve in sorted(overridden.items()):
+        write(OUT / practice / family / f"{variable}.json", curve)
+    check()
+    print(f"{n_curves} curves, {len(overridden)} override curves and {len(gates)} gate files written to {OUT}")
     print(f"{n_unknown} curves have a side where nobody states a limit; the score is held flat there")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
     print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))
