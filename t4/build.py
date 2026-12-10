@@ -10,6 +10,9 @@ Runs with or without the files in t4/ai-skill-output/ (rows, categories, general
 them T4 gains the claims a script cannot parse and the general-knowledge hard limits. In
 general_limits.csv "none" means no limit on that side; blank means nobody said.
 
+A row whose variable is withheld in t4/expert_rules.csv stays in both tables, marked "withheld",
+so its evidence can still be read. t4/curves.py makes no curve or gate from it.
+
 Run from the evidence repo root: python3 t4/build.py [--no-ai]
 """
 import csv
@@ -30,6 +33,11 @@ LISTS = {"included_classes": "included", "excluded_classes": "excluded", "observ
 claims = [{**ev, "rel": json.loads(ev["relationship"] or "{}")}
           for ev in csv.DictReader(open(ROOT / "registers/schema/registers/EV_evidence_register.csv"))
           if ev["use_role"] == "structural_suitability" and ev["review_state"] != "dropped"]
+
+# variables a person ruled out of scoring (kind "withhold" in expert_rules.csv), in every unit and from every
+# source, so neither an AI file, a general limit nor a new unit label can bring the score back
+WITHHELD = {(r["nbs_id"], r["family"], r["input"]) for r in csv.DictReader(open(HERE / "expert_rules.csv"))
+            if r["kind"] == "withhold" and r["status"] == "approved"}
 
 
 def ai_file(name):
@@ -141,7 +149,7 @@ def combine_numbers(numbers):
     for r in numbers:
         groups[r["nbs_id"], r["family"], r["variable"], r["unit"]].append(r)
 
-    cols = ["nbs_id", "family", "variable", "unit", "kind", *PARAMS, "n_sources", "spread", "seen_min", "seen_max",
+    cols = ["nbs_id", "family", "variable", "unit", "kind", "withheld", *PARAMS, "n_sources", "spread", "seen_min", "seen_max",
             "n_observed", "conflict", "general", "mechanism", "n_papers", "pct_of_papers", "n_cases",
             "source_classes", "evidence_ids"]
     table = []
@@ -212,6 +220,8 @@ def combine_numbers(numbers):
                "n_observed": 0, "general": " ".join(s for s in ("abs_min", "abs_max") if g[s]),
                "mechanism": g["mechanism"], **mention_cols(key[0], key[2])}
         table.append({**row, "kind": kind(row)})
+    for row in table:
+        row["withheld"] = "yes" if (row["nbs_id"], row["family"], row["variable"]) in WITHHELD else ""
     write("t4.csv", cols, table)
 
 
@@ -222,13 +232,14 @@ def combine_categories(categories):
         by_source = votes[r["nbs_id"], r["family"], r["variable"], r["category"].strip().lower()][r["status"]]
         by_source[r["source_id"]] = max(float(r["weight"]), by_source.get(r["source_id"], 0))
 
-    cols = ["nbs_id", "family", "variable", "category", "verdict", "included", "excluded", "n_observed", "conflict"]
+    cols = ["nbs_id", "family", "variable", "category", "verdict", "withheld", "included", "excluded", "n_observed", "conflict"]
     table = []
     for key, v in sorted(votes.items()):
         inc, exc = sum(v["included"].values()), sum(v["excluded"].values())
         verdict = "excluded" if exc > inc else "included" if inc > exc else "conflict" if inc else "observed"
         table.append({**dict(zip(cols, key)), "verdict": verdict, "included": round(inc, 4), "excluded": round(exc, 4),
-                      "n_observed": len(v["observed"]), "conflict": "yes" if inc and exc else ""})
+                      "n_observed": len(v["observed"]), "conflict": "yes" if inc and exc else "",
+                      "withheld": "yes" if key[:3] in WITHHELD else ""})
     write("t4_categories.csv", cols, table)
 
 

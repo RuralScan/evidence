@@ -3,16 +3,6 @@
   "family": "runoff_catchment",
   "gates": [
     {
-      "name": "aridity_index",
-      "variable": "aridity_index",
-      "type": "classes",
-      "yes": [
-        "semi-arid",
-        "subhumid"
-      ],
-      "no": []
-    },
-    {
       "name": "clay_content",
       "variable": "clay_content",
       "type": "classes",
@@ -77,15 +67,6 @@
         "water body",
         "wetlands"
       ]
-    },
-    {
-      "name": "slope",
-      "variable": "slope",
-      "type": "classes",
-      "yes": [
-        "moderately steep slopes"
-      ],
-      "no": []
     },
     {
       "name": "soil_texture",

@@ -20,16 +20,6 @@
       "no": []
     },
     {
-      "name": "built_up_areas",
-      "variable": "built_up_areas",
-      "type": "classes",
-      "yes": [],
-      "no": [
-        "communication towers",
-        "solar energy generation"
-      ]
-    },
-    {
       "name": "land_cover",
       "variable": "land_cover",
       "type": "classes",
@@ -100,13 +90,6 @@
         "medium"
       ],
       "no": []
-    },
-    {
-      "name": "built_up_areas",
-      "variable": "built_up_areas",
-      "type": "threshold",
-      "unit": "ft",
-      "min": 100.0
     }
   ]
 }

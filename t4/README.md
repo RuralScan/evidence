@@ -22,8 +22,8 @@ every pull request reruns them and fails if the committed files are out of date.
 | ------------------- | --------------------------------------------------------------------------------------- |
 | `t4.csv`            | The core table for number variables: limits, optimum, where it was seen working         |
 | `t4_categories.csv` | The core table for class variables such as land cover                                   |
-| `expert_rules.csv`  | Written by hand: host crop gates and legal exclusions that no paper states. Has a `status`|
-| `curves/`           | One JSON file per curve plus `gates.json` per family. These are built from above 2 CSVs |
+| `expert_rules.csv`  | Written by hand: host crop gates, legal exclusions, and variables withheld from scoring. Has a `status`|
+| `curves/`           | What the runtime reads: one folder per family with a JSON file per curve and `gates.json` |
 | `ai-skill-output/`  | Written by the AI skills. Kept, and read by a person before commit                      |
 | `trace/`            | Rebuilt every run. One row per claim, to trace a T4 number back to its paper            |
 
@@ -35,6 +35,8 @@ Combine the curves of a family in two steps:
    the other curves score. Curves with a hard limit have `limiting: true`. The gates in
    `gates.json` work the same way.
 2. **Score what is left.** Read each curve's score at the map value and take the weighted average.
+
+A variable a person withheld has no curve or gate, on purpose. See "Withheld variables" below.
 
 Deliberate rules that replace a family's curves, such as the mangrove restoration score, are not
 copied here. They live in `suitability/overrides/overrides.csv`, and none is active yet.
@@ -81,3 +83,23 @@ A person reads the files in `ai-skill-output/` before they are committed. Skills
 identical output on every run, so the saved files are the record.
 
 `review.csv` only flags rows. Nothing reads it, so a review never changes a number.
+
+## Withheld variables
+
+Some pooled rows are not trustworthy: papers from different regions, designs or units averaged
+into one number nobody stated. A person can withhold them. Add a row to `expert_rules.csv` with
+`kind` = `withhold`, `input` = the variable, `status` = `approved`, and the decision and who made
+it in `basis`. The first set came from Pete's review of the flagged rows, in issue #166.
+
+A withhold covers the whole family and variable: every unit, every paper, the AI files and the
+general limits. Then:
+
+- `t4.csv` and `t4_categories.csv` keep the row, marked `withheld`, so the evidence is still there.
+- `curves.py` writes no curve or gate for it.
+- `curves.py` stops with an error if a withheld variable still scores anywhere, and warns about
+  a withhold that matches no T4 row (a typo, or a row that is not built yet).
+
+To bring a variable back, change the row's `status` or delete it, with the reason in the commit.
+The way to replace a withheld pooled curve is a deliberate expert rule, which a person writes and
+approves (see `suitability/overrides/`).
+

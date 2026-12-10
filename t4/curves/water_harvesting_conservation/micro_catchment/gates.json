@@ -13,13 +13,6 @@
       "no": []
     },
     {
-      "name": "catchment_area",
-      "variable": "catchment_area",
-      "type": "threshold",
-      "unit": "m",
-      "max": 100.0
-    },
-    {
       "name": "elevation",
       "variable": "elevation",
       "type": "threshold",
@@ -32,13 +25,6 @@
       "type": "threshold",
       "unit": "degC",
       "min": -5.0
-    },
-    {
-      "name": "soil_depth_to_bedrock",
-      "variable": "soil_depth_to_bedrock",
-      "type": "threshold",
-      "unit": "cm",
-      "min": 10.0
     },
     {
       "name": "soil_ph",

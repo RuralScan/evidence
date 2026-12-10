@@ -36,25 +36,11 @@
       "min": -10.0
     },
     {
-      "name": "regeneration_potential",
-      "variable": "regeneration_potential",
-      "type": "threshold",
-      "unit": "m",
-      "max": 100.0
-    },
-    {
       "name": "slope",
       "variable": "slope",
       "type": "threshold",
       "unit": "percent",
       "max": 100.0
-    },
-    {
-      "name": "soil_depth_to_bedrock",
-      "variable": "soil_depth_to_bedrock",
-      "type": "threshold",
-      "unit": "cm",
-      "min": 10.0
     },
     {
       "name": "soil_ph",

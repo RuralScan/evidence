@@ -14,6 +14,8 @@ labels every limit that came from here.
 
 Run every command from the evidence repo root.
 
+**Withheld variables.** Rows marked `withheld` in `t4/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `t4/expert_rules.csv`). Write no general limit for a withheld family and variable. It would not be used, and must not look like a way back in.
+
 ## 1. See what is missing
 
 ```sh

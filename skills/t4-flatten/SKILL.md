@@ -11,6 +11,8 @@ Nothing is left unread.
 
 Run every command from the evidence repo root.
 
+**Withheld variables.** Rows marked `withheld` in `t4/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `t4/expert_rules.csv`). Still flatten their claims, so the evidence stays on record, but do not try to bring the score back or work around the withhold.
+
 ## 1. List the claims to do
 
 ```sh

@@ -3,7 +3,9 @@
 <out>/<practice>/<family>/<variable>.json  one curve: from the papers' class tables when they have them,
                                            else score 0 at a hard limit and 1 across the optimum
 <out>/<practice>/<family>/gates.json       hard limits with no optimum, allowed / ruled-out classes,
-                                           and the expert rules from t4/expert_rules.csv
+                                           and the host and legal rules from t4/expert_rules.csv
+
+A variable withheld in t4/expert_rules.csv gets no curve and no gate.
 
 Run from the evidence repo root, after t4/build.py: python3 t4/curves.py [out folder]
 The out folder defaults to t4/curves.
@@ -169,16 +171,33 @@ def class_gates():
     """Allowed and ruled-out classes, and the expert rules, as gate entries: {(practice, family): [gate]}."""
     classes = defaultdict(lambda: {"yes": [], "no": []})
     for r in read("t4_categories.csv"):
-        if r["verdict"] in ("included", "excluded"):
+        if r["verdict"] in ("included", "excluded") and not r["withheld"]:
             side = "yes" if r["verdict"] == "included" else "no"
             classes[r["nbs_id"], r["family"].split("__")[-1], r["variable"]][side].append(r["category"])
     gates = defaultdict(list)
     for (nbs_id, family, variable), c in classes.items():
         gates[nbs_id, family].append({"name": variable, "variable": variable, "type": "classes", **c})
     for r in read("expert_rules.csv"):  # hand-written rules no paper states as a number: host crops, legal exclusions
-        rule = {k: v for k, v in r.items() if v and k not in ("nbs_id", "family")}
-        gates[r["nbs_id"], r["family"].split("__")[-1]].append({"type": "expert", **rule})
+        if r["kind"] != "withhold":  # a withheld variable gets nothing
+            rule = {k: v for k, v in r.items() if v and k not in ("nbs_id", "family")}
+            gates[r["nbs_id"], r["family"].split("__")[-1]].append({"type": "expert", **rule})
     return gates
+
+
+def check():
+    """Stop if a withheld variable still scores, under any unit. Warn about a withhold that matches nothing."""
+    scoring = set()
+    for path in OUT.glob("*/*/*.json"):
+        data = json.loads(path.read_text())
+        for item in data["gates"] if path.name == "gates.json" else [data]:
+            scoring.add((data["practice"], data["family"], item.get("variable") or item.get("input")))
+    withheld = {(r["nbs_id"], r["family"].split("__")[-1], r["input"]) for r in read("expert_rules.csv")
+                if r["kind"] == "withhold" and r["status"] == "approved"}
+    if withheld & scoring:
+        raise SystemExit(f"withheld but still scoring: {sorted(withheld & scoring)}")
+    in_t4 = {(r["nbs_id"], r["family"].split("__")[-1], r["variable"]) for r in read("t4.csv") + read("t4_categories.csv")}
+    for key in sorted(withheld - in_t4):
+        print("withheld, and T4 has no row for it yet:", *key)
 
 
 def main():
@@ -191,6 +210,8 @@ def main():
     seen, skipped, n_curves, n_unknown = set(), [], 0, 0
     # the row with the most sources gets the plain file name when a variable comes in two units
     for r in sorted(read("t4.csv"), key=lambda r: -int(r["n_sources"])):
+        if r["withheld"]:
+            continue
         family = r["family"].split("__")[-1]
         lo, hi = num(r["abs_min"]), num(r["abs_max"])
         shape = shape_for(r, tables.get((r["nbs_id"], r["family"], r["variable"], r["unit"])), lo, hi)
@@ -227,6 +248,7 @@ def main():
         write(OUT / nbs_id / family / "gates.json",
               {"practice": nbs_id, "family": family, "gates": sorted(items, key=lambda g: (g["type"], g["name"]))})
 
+    check()
     print(f"{n_curves} curves and {len(gates)} gate files written to {OUT}")
     print(f"{n_unknown} curves have a side where nobody states a limit; the score is held flat there")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
