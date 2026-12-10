@@ -4,13 +4,16 @@ import argparse
 import csv
 from collections import defaultdict
 from difflib import SequenceMatcher
+from functools import lru_cache
 import json
 import math
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
+from types import SimpleNamespace
 
 from classification import normalize
 from tempfile import TemporaryDirectory
@@ -121,6 +124,64 @@ def changed_fields(historical, unit):
     )
 
 
+@lru_cache(maxsize=1)
+def number_checks():
+    """Reuse the repository's arithmetic validator without importing an engine package."""
+    path = (Path(__file__).resolve().parents[2] / "engine/src/nbs_ruralscan"
+            / "schema_tools/check_numbers.py")
+    # run_path executes this standalone validator without creating __pycache__
+    # inside the engine; the register preview requires a clean checkout.
+    return SimpleNamespace(**runpy.run_path(str(path)))
+
+
+def object_field(unit, field):
+    """Read a structured field from a staged unit or a stored CSV row."""
+    value = unit.get(field)
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return None
+    return value if isinstance(value, dict) else None
+
+
+def hazard_reference_pair(left, right):
+    """Recognise only a reproducible increment and its matching ordinary-year effect.
+
+    Call only for the same passage and anchor. This is an append distinction, not
+    source verification or scientific approval; the content gates still apply.
+    """
+    if left.get("use_role") != "nbs_effect" or right.get("use_role") != "nbs_effect":
+        return False
+    lr, rr = object_field(left, "relationship"), object_field(right, "relationship")
+    if not lr or not rr or ("derivation" in lr) == ("derivation" in rr):
+        return False
+    if "derivation" in rr:
+        left, right, lr, rr = right, left, rr, lr
+    lc, rc = object_field(left, "context"), object_field(right, "context")
+    if lc is None or rc is None or number_checks().derivation_problems(lr, lc):
+        return False
+    year_fields = {"hazard_type", "hazard_severity", "hazard_magnitude",
+                   "severity_cue", "normal_year_reference"}
+    if any(rc.get(k) for k in year_fields):
+        return False
+    if not same_value(
+        {k: v for k, v in lc.items() if k not in year_fields | {"note"}},
+        {k: v for k, v in rc.items() if k not in year_fields | {"note"}},
+    ):
+        return False
+    if left.get("attribution") != right.get("attribution"):
+        return False
+    if not lr.get("unit") or any(lr.get(k) != rr.get(k)
+                                 for k in ("metric", "unit", "framing", "design")):
+        return False
+    normal = lr["derivation"]["normal"]
+    expected = ({"magnitude": normal["value"]} if "value" in normal else
+                {"magnitude_low": normal["low"], "magnitude_high": normal["high"]})
+    actual = {k: rr[k] for k in ("magnitude", "magnitude_low", "magnitude_high") if k in rr}
+    return same_value(actual, expected)
+
+
 def check_replays(register, units, *, check_existing=False):
     """A renamed duplicate or a changed/omitted scientific field needs reconciliation."""
     with register.open(newline="", encoding="utf-8") as stream:
@@ -128,7 +189,7 @@ def check_replays(register, units, *, check_existing=False):
     known = {row["evidence_id"]: row for row in rows}
     anchors = defaultdict(list)
     for row in rows:
-        anchors[anchor(row)].append((row["evidence_id"], row["quote"]))
+        anchors[anchor(row)].append(row)
     archived = []
     for unit in units:
         eid = unit["evidence_id"]
@@ -137,13 +198,15 @@ def check_replays(register, units, *, check_existing=False):
             if check_existing:
                 raise ValueError(f"{eid}: no stored row for archived identity check")
             neighbours = anchors[anchor(unit)]
-            for prior, prior_quote in neighbours:
-                reason = overlap(unit["quote"], prior_quote)
+            for prior in neighbours:
+                reason = overlap(unit["quote"], prior["quote"])
+                if reason == "same passage" and hazard_reference_pair(unit, prior):
+                    continue
                 if reason:
                     raise ValueError(
-                        f"{eid}: {reason} and scope as {prior}; hold for claim reconciliation"
+                        f"{eid}: {reason} and scope as {prior['evidence_id']}; hold for claim reconciliation"
                     )
-            neighbours.append((eid, unit["quote"]))
+            neighbours.append(unit)
             continue
         historical = scientific_fields(old)
         differences = changed_fields(historical, unit)
