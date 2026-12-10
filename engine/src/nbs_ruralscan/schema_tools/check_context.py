@@ -56,17 +56,17 @@ ALLOWED_KEYS = {
     "severity_cue",  # v1.6.3: verbatim words that justify hazard_severity
     "hazard_magnitude",  # v1.9.7 (#56): the event's stated size, verbatim with units
     "comparator",  # v1.6.4: what the practice is compared against (existing_forest)
-    # v1.6.9 (Pete 2026-10-12, review theme 2): the SOURCE's own words for what was done,
+    # v1.6.9 (review decision 2026-10-12, review theme 2): the SOURCE's own words for what was done,
     # so a reviewer can see whether the thing measured is really the NbS — supplemental
     # irrigation counted as water harvesting, a plantation counted as restoration and a
     # protected area counted as restoration all passed because the practice test was
     # inferred from the tag rather than read from the paper
     "practice_as_described",
-    # v1.6.11 (Pete 2026-10-16): which greenhouse gas a number refers to. Rewetting lowers
+    # v1.6.11 (review decision 2026-10-16): which greenhouse gas a number refers to. Rewetting lowers
     # CO2 and raises CH4, and without this the two halves of one sentence enter a cell as
     # opposite signs. `net_co2e` is the only value that may SET a carbon class.
     "gas",
-    # v1.6.7 (Pete 2026-10-12, review themes 1/3/7): is the practice isolated or part of a
+    # v1.6.7 (review decision 2026-10-12, review themes 1/3/7): is the practice isolated or part of a
     # bundle, how much of the sample used the NbS component, is there a normal-year
     # reference for a hazard-year claim, and who the value accrues to
     "attribution",
@@ -75,7 +75,7 @@ ALLOWED_KEYS = {
     "component_share_kind",
     "nbs_component",
     "normal_year_reference",
-    # T3/T6 backlog A4 (Pete 2026-11-06): the no-practice case is implied by physics,
+    # T3/T6 backlog A4 (review decision 2026-11-06): the no-practice case is implied by physics,
     # not measured (recharge from a tank: the runoff would otherwise have left)
     "counterfactual",
     # catalogue #57: unreplicated comparison with no statistics → class capped at moderate
@@ -85,7 +85,7 @@ ALLOWED_KEYS = {
     "beneficiary",
     "landscape_scale_only",
     "timescale_of_effect",
-    # 2026-10-19 (Pete, conflict-split ruling 1): the author attributes this measured loss
+    # 2026-10-19 (review decision, conflict-split ruling 1): the author attributes this measured loss
     # to the practice sitting outside its envelope (heavy rainfall → waterlogging). Held out
     # of the T6 production class, kept as a performance caveat and as T3 hazard evidence.
     "envelope_misfit",
@@ -125,21 +125,21 @@ HAZARDS = {
     "wind_cyclone",
     "waterlogging",
     "frost",
-    # asset-threat-only hazards (Pete 2026-10-06): non-climatic / sub-hazard processes that
+    # asset-threat-only hazards (review decision 2026-10-06): non-climatic / sub-hazard processes that
     # damage WH structures (siltation of dams and tanks; storm damage to terraces). Valid in
     # `asset_vulnerability` units and T3 asset_threat rows only — never a T3 livelihood cell
     # and never counted in `asset_risk_weight` completeness.
     "sedimentation",
     "extreme_rainfall",
-    "landslide",  # 8b B (Pete 2026-10-07): asset-threat only, like sedimentation
-    # mangrove die-off drivers (Pete 2026-11-11, t3t6r6_mangrove_hazards A): asset-threat only
+    "landslide",  # 8b B (review decision 2026-10-07): asset-threat only, like sedimentation
+    # mangrove die-off drivers (review decision 2026-11-11, t3t6r6_mangrove_hazards A): asset-threat only
     "low_sea_level",  # extreme low sea level → soil hypersalinity (Lovelock 2017)
     "sea_level_rise",  # relative sea-level rise outpacing surface elevation gain
     "wave_exposure",  # planting on exposed, eroding shores
 }
 SEVERITY = {"mild", "moderate", "severe", "extreme", "unspecified"}
-#: v1.6.11 (Pete 2026-10-16): `reference_*` marks a RECOVERY SHORTFALL — a restored site
-#: measured against an intact one. Pete: "this is not a useful comparison, a more sensible
+#: v1.6.11 (review decision 2026-10-16): `reference_*` marks a RECOVERY SHORTFALL — a restored site
+#: measured against an intact one. review decision: "this is not a useful comparison, a more sensible
 #: baseline is needed." Those units are reported as a recovery note and never set a class.
 COMPARATOR = {
     "existing_forest",
@@ -150,7 +150,7 @@ COMPARATOR = {
     # belongs in the coastal family row rather than the rewetting one
     "existing_wetland_coastal",
     # the practice measured against the UNMANAGED state (silvopasture vs non-grazed forest)
-    # rather than the farming-system counterfactual a T3 cell asks about (Pete 2026-10-19,
+    # rather than the farming-system counterfactual a T3 cell asks about (review decision 2026-10-19,
     # hazard_cell_comparator): such units inform the account but never set a T3 class
     "unmanaged_state",
 }

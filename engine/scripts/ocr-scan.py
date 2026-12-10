@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OCR adapter for scanned PDFs with no text layer (Pete 2026-11-07, decision F1).
+"""OCR adapter for scanned PDFs with no text layer (review decision 2026-11-07, decision F1).
 
     uv run python scripts/ocr-scan.py <source_id> [<source_id> ...] [--lang eng]
 

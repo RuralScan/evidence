@@ -39,8 +39,10 @@ from nbs_ruralscan.schema_tools.build_paths import SchemaBuildPaths
 
 import requests
 
+_CONTACT = os.environ.get("NBS_CONTACT_EMAIL", "").strip()
 UA = {
-    "User-Agent": "Mozilla/5.0 (Macintosh) nbs-ruralscan evidence pipeline (p.steward@cgiar.org)"
+    "User-Agent": "nbs-ruralscan evidence pipeline"
+    + (f" (mailto:{_CONTACT})" if _CONTACT else "")
 }
 
 

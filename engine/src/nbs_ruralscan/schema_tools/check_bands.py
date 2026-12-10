@@ -91,7 +91,7 @@ def check_unit(row: dict, bands: list[dict]) -> list[dict]:
     mag = rel.get("magnitude")
     if mag is None:
         # a RANGE is a quantified claim: check its weakest end, as the engine ranks it
-        # (T3/T6 backlog A3, Pete 2026-11-06: lower end, not midpoint)
+        # (T3/T6 backlog A3, review decision 2026-11-06: lower end, not midpoint)
         lo, hi = rel.get("magnitude_low"), rel.get("magnitude_high")
         nums = [float(x) for x in (lo, hi) if isinstance(x, (int, float))]
         if nums:
@@ -185,7 +185,7 @@ if __name__ == "__main__":
     raise SystemExit(main())
 
 
-# ── plain-words band rule for the review page (theme 4, Pete 2026-10-12) ──────────────
+# ── plain-words band rule for the review page (theme 4, review decision 2026-10-12) ──────────────
 #: "5% to 2.2% loss — what is the logic by which you have inferred this is a large amount?
 #: is there a rule?" There is one, in BANDS, and the review page never showed it. These
 #: helpers turn the matched band row into a sentence a reviewer can check.

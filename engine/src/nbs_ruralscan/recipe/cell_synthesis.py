@@ -59,7 +59,7 @@ NS_FACTOR = 0.5
 #: weaker than an isolated-practice finding, so it votes at half weight (WH prose review
 #: 2026-10-05: a very_high drought class rested entirely on bundles). Pending ratification.
 BUNDLED_W = 0.5
-#: theme 1A (Pete 2026-10-12): an effect measured on a BUNDLE of practices cannot be
+#: theme 1A (review decision 2026-10-12): an effect measured on a BUNDLE of practices cannot be
 #: credited in full to one of them. A stated share of the sample using the NbS component
 #: scales the weight directly (a 34 % ground-cover share → ×0.34, floored); an unstated
 #: share takes the flat discount.
@@ -67,7 +67,7 @@ BUNDLE_W = 0.6
 BUNDLE_SHARE_FLOOR = 0.25
 #: theme 3A: hazard-year claim with no normal-year comparison
 NO_NORMAL_YEAR_W = 0.7
-#: T3/T6 backlog A4 (Pete 2026-11-06): an implied (unmeasured) counterfactual is
+#: T3/T6 backlog A4 (review decision 2026-11-06): an implied (unmeasured) counterfactual is
 #: accepted at low confidence
 IMPLIED_COUNTERFACTUAL_W = 0.7
 #: theme 8B: a class above moderate needs more than one unit that states a size
@@ -76,7 +76,7 @@ SIZE_SPARSE_MIN_UNITS = 3
 
 
 def range_floor(nums: list[float]) -> float:
-    """The weakest end of a reported range (T3/T6 backlog A3, Pete 2026-11-06).
+    """The weakest end of a reported range (T3/T6 backlog A3, review decision 2026-11-06).
 
     A range is classed by its lower end, not its midpoint: 4–56% → 4. A range that
     spans zero has no assured effect, so its floor is 0."""
@@ -159,15 +159,15 @@ T3_HAZARDS = [
     "wind_cyclone",
     "waterlogging",
 ]
-#: frost is out of T3 for every NbS (Pete 2026-10-23 row review: "frost is not a hazard we
+#: frost is out of T3 for every NbS (review decision 2026-10-23 row review: "frost is not a hazard we
 #: are concerned with"). Frost-tagged units stay in the register and feed T6 like any other
 #: unit; they just open no T3 livelihood or asset cell.
 EXCLUDED_T3_HAZARDS = ["frost"]
-#: hazards that exist ONLY as T3 asset_threat rows (Pete 2026-10-06): siltation of dams /
+#: hazards that exist ONLY as T3 asset_threat rows (review decision 2026-10-06): siltation of dams /
 #: tanks and storm damage to structures are threats to the INVESTMENT (M2b Stream A), not
 #: livelihood hazards — no T3 livelihood cell, no XW route, excluded from the 7-hazard
 #: `asset_risk_weight` completeness rule.
-#: + three mangrove die-off drivers (Pete 2026-11-11, t3t6r6_mangrove_hazards A)
+#: + three mangrove die-off drivers (review decision 2026-11-11, t3t6r6_mangrove_hazards A)
 ASSET_ONLY_HAZARDS = [
     "sedimentation",
     "extreme_rainfall",
@@ -302,7 +302,7 @@ def match_band(
     unit's strength instead of having to trust the adjective (review theme 4, 2026-10-12).
 
     ``income_band`` (``lic_lmic`` · ``upper_middle`` · ``high``) selects context-relative
-    rows: an absolute cost is "big or small" only relative to where it is spent (Pete
+    rows: an absolute cost is "big or small" only relative to where it is spent (review decision
     2026-10-05). Rows pinning an ``income_band`` are tried before band-agnostic rows.
 
     ``abs_min`` inclusive, ``abs_max`` exclusive, on |magnitude - centre|. ``centre``
@@ -595,7 +595,7 @@ def unit_rank(
         if nums and str(rel.get("metric") or "") not in ("narrative", ""):
             # a RANGE is a quantified claim: class its weakest end rather than treating
             # the unit as direction-only (43 units; e.g. "seedling mortality 35–40%").
-            # T3/T6 backlog A3 (Pete 2026-11-06): lower end, not midpoint.
+            # T3/T6 backlog A3 (review decision 2026-11-06): lower end, not midpoint.
             cls = classify_magnitude(
                 str(rel.get("metric") or ""),
                 range_floor(nums),
@@ -605,7 +605,7 @@ def unit_rank(
             )
     mag = STRENGTH_RANK.get(cls)
     if mag is not None and (unit.context or {}).get("unreplicated") is True:
-        # catalogue #57 (Pete 2026-11-06, A3): one plot per farm / unreplicated
+        # catalogue #57 (review decision 2026-11-06, A3): one plot per farm / unreplicated
         # before-after with no statistics is capped at moderate, whatever its ratio
         mag = min(mag, STRENGTH_RANK["moderate"])
     if sign == 0:
@@ -613,7 +613,7 @@ def unit_rank(
     return sign, mag
 
 
-#: Study-design weights (Decision D1 revisited, Pete 2026-10-07: "synthesis should be higher
+#: Study-design weights (Decision D1 revisited, review decision 2026-10-07: "synthesis should be higher
 #: weighted than practitioner ratings, the latter will be biased"). Read from
 #: `schema/lookups/design_weights.csv`; these defaults are the fallback when it is absent.
 _DEFAULT_DESIGN_W: dict[str, float] = {
@@ -685,7 +685,7 @@ def unit_weight(
         str((unit.context or {}).get("hazard_type") or "")
         and str((unit.context or {}).get("normal_year_reference") or "") == "absent"
     ):
-        # theme 3A (Pete 2026-10-12): a hazard-year gain with no normal-year comparison
+        # theme 3A (review decision 2026-10-12): a hazard-year gain with no normal-year comparison
         # cannot be separated from an ordinary production gain — it still counts, at a
         # discount, and the account says so.
         w *= NO_NORMAL_YEAR_W
@@ -729,7 +729,7 @@ def _reconcile_rank(contribs: list[_Contrib]) -> tuple[int, float, int, bool]:
     # and floored the WH drought cell at `low` while every quantified positive was
     # strong (2026-10-06; vote-counting separates direction consistency from effect
     # size). Pending ratification.
-    # IPCC outcome distinction (Pete 2026-10-19): a balanced pos/neg pool CONFLICTS —
+    # IPCC outcome distinction (review decision 2026-10-19): a balanced pos/neg pool CONFLICTS —
     # it must not read as a weak signed class, and it must never read as a null
     conflicting = (
         min(pos, neg) / (pos + neg) >= CONFLICT_MIN_SHARE if (pos and neg) else False
@@ -737,7 +737,7 @@ def _reconcile_rank(contribs: list[_Contrib]) -> tuple[int, float, int, bool]:
     sized = [c for c in contribs if c.sign == modal and c.magnitude is not None]
     if not sized:  # direction known, strength never stated → weakest class of that sign
         return modal * 1, agreement, modal, conflicting
-    # scoring_r5_2 B (Pete 2026-11-11): an unreplicated study (#57, capped at moderate)
+    # scoring_r5_2 B (review decision 2026-11-11): an unreplicated study (#57, capped at moderate)
     # still counts for direction but stays OUT of the size vote when any other study states
     # a size; its cap applies only when it is the only one giving a size.
     replicated = [
@@ -745,7 +745,7 @@ def _reconcile_rank(contribs: list[_Contrib]) -> tuple[int, float, int, bool]:
     ]
     if replicated:
         sized = replicated
-    # scoring_r5_3 B (Pete 2026-11-11): one vote per study. A study's lines (its pooled
+    # scoring_r5_3 B (review decision 2026-11-11): one vote per study. A study's lines (its pooled
     # figure, subgroups, restatements) are first reduced to the study's own middle value
     # (an even split → halfway between), then studies vote at their summed weight.
     by_source: dict[str, list[tuple[float, float]]] = defaultdict(list)
@@ -793,7 +793,7 @@ def _median_midpoint(pairs: list[tuple[float, float]]) -> float:
 
 
 def _central_rank(pairs: list[tuple[float, float]]) -> int:
-    """Weighted median of (rank, weight), with the two-camp rule (scoring_r5_5 B, Pete
+    """Weighted median of (rank, weight), with the two-camp rule (scoring_r5_5 B, review decision
     2026-11-11): when the weighted third and two-thirds points sit two or more steps apart
     (at least a third of the size vote is two steps from the rest), the class is the step
     in between, so one source leaving cannot make the class jump two steps."""
@@ -811,7 +811,7 @@ def independent_sources(items: list[Any]) -> int:
     units states) when ``relationship.design == "meta_analysis"`` and ``n >= 2``. Without
     this, a pooled estimate over 12 studies counted as one source and could never satisfy
     the "≥ 2 independent sources" gates on `magnitude_summary` / `economic_value_range`
-    (method §7.7; agreed with Pete 2026-10-05). Lineage dedupe has already run upstream,
+    (method §7.7; agreed with review decision 2026-10-05). Lineage dedupe has already run upstream,
     so re-cited primaries are not double-counted here.
     """
     per_source: dict[str, int] = {}
@@ -844,7 +844,7 @@ def evidence_level(units: list[EvidenceUnit], tiers: dict[str, str]) -> str:
     return "medium"
 
 
-#: Pete 2026-10-19 (IPCC-table outcome): positive and negative votes balancing out is NOT
+#: review decision 2026-10-19 (IPCC-table outcome): positive and negative votes balancing out is NOT
 #: the same finding as null votes agreeing on no effect. When the minority sign carries at
 #: least this share of the SIGNED weight (nulls excluded from the test), the cell states
 #: CONFLICTING EVIDENCE instead of a near-tie class — the IPCC's "conflicting evidence,
@@ -992,7 +992,7 @@ _UNIT_ALIASES = {
     "mg_c_per_ha_yr": "t_c_per_ha_yr",  # 1 Mg = 1 t
     "mg_c_per_ha": "t_c_per_ha",
 }
-#: t3t6r6_drymatter A (Pete 2026-11-11): growth reported as dry plant matter is converted to
+#: t3t6r6_drymatter A (review decision 2026-11-11): growth reported as dry plant matter is converted to
 #: carbon at POOLING time so it can be compared with carbon figures. Factor = 0.47 t C per t
 #: dry matter, the IPCC default carbon fraction of aboveground forest biomass (IPCC 2006
 #: Guidelines, Vol. 4, Ch. 4, Table 4.3; retained in the 2019 Refinement). The quoted number
@@ -1027,7 +1027,7 @@ def magnitude_summary(
 
     ``class`` is the BANDS class of the weighted median, taken relative to the row's
     income band for absolute costs — the scoping answer "big or small given the context"
-    (Pete 2026-10-05). Numbers stay as transparency; the class is what consumers read.
+    (review decision 2026-10-05). Numbers stay as transparency; the class is what consumers read.
 
     ``modal`` (the row's benefit-frame sign) keeps the pool DIRECTION-AWARE: a unit whose
     sign opposes the row's direction is a different finding, not a smaller one — a −34 %
@@ -1308,7 +1308,7 @@ def _reconcile_group(
         "agreement": round(agreement, 3),
         "agreement_undefined": agreement_undefined,
         "modal_sign": modal,
-        # IPCC outcome (Pete 2026-10-19): balanced pos/neg = CONFLICTING, not a weak class
+        # IPCC outcome (review decision 2026-10-19): balanced pos/neg = CONFLICTING, not a weak class
         "conflicting": conflicting,
         "evidence_level": ev_l,
         "agreement_level": ag_l,
@@ -1330,7 +1330,7 @@ def data_deficient_record(
     held_out: dict[str, list[str]],
     target_ctx: dict[str, Any],
 ) -> dict[str, Any]:
-    """A record for a cell that holds evidence but may not state a class (Pete 2026-10-16).
+    """A record for a cell that holds evidence but may not state a class (review decision 2026-10-16).
 
     The row is still published, with its evidence, its sources and its applicability, because
     a blank cell reads as "this does not work" when the truth is "nobody has looked, or what
@@ -1627,7 +1627,7 @@ def apply_proxy_cap(
             rec["rank"] = d_rank
             rec["strength_from"] = "direct"
         return rec
-    # scoring_r5_1 B (Pete 2026-11-11): only a DIRECT unit of the modal sign lifts the cap —
+    # scoring_r5_1 B (review decision 2026-11-11): only a DIRECT unit of the modal sign lifts the cap —
     # a direct 'no effect' or opposite finding no longer unlocks a class built on proxies.
     if (
         not any(
@@ -1700,7 +1700,7 @@ def severity_coverage(measured: list[_Contrib]) -> dict[str, Any]:
 def apply_size_sparse_cap(
     rec: dict[str, Any], contribs: list[_Contrib]
 ) -> dict[str, Any]:
-    """Theme 8B (Pete 2026-10-12): a class above moderate needs more than a single unit
+    """Theme 8B (review decision 2026-10-12): a class above moderate needs more than a single unit
     that states a size. When fewer than a third of the direction-bearing units of the
     majority sign give a magnitude, the class is capped at moderate and flagged
     `size_sparse` — the evidence may all point one way, but only one sentence says how
@@ -1735,7 +1735,7 @@ def apply_intensity_cap(
 
     A strong gain in a rainfall-deficit year does not make a practice a drought
     defence: water harvesting is not irrigation and does not help in a late-onset or
-    extreme drought (Pete, 2026-10-07 — complete crop failure in Mozambique, conventional
+    extreme drought (review decision, 2026-10-07 — complete crop failure in Mozambique, conventional
     tillage beating no-till in Zimbabwe 1991/92 sat in the pool while the cell read
     very_high). A hard "any failure → moderate" rule was rejected the same day ("too
     extreme, I did not want a hard rule"), so the class is discounted by the SHARE of
@@ -1791,7 +1791,7 @@ def _strength_voters(
 def apply_modelled_cap(
     rec: dict[str, Any], contribs: list[_Contrib], xw_by_unit: dict[str, XWRow]
 ) -> dict[str, Any]:
-    """Decision 8a (Pete 2026-10-07, option B): when a model is among the units that set
+    """Decision 8a (review decision 2026-10-07, option B): when a model is among the units that set
     the strength and NO measured unit of the majority direction backs it (ratings may sit
     beside the model), the class is capped at moderate, the same way proxy-only cells are. Direction still comes from
     the whole vote and the model stays in the pool. Caught on forest-restoration water
@@ -1809,7 +1809,7 @@ def apply_modelled_cap(
         or not any(c.unit.claim_basis == "modelled" for c in voters)
     ):
         # a measured unit backs the strength, or no model is among the voters
-        # (rated-only cells are Pete's D1 weighted vote, untouched here)
+        # (rated-only cells are the review's D1 weighted vote, untouched here)
         return rec
     rec = dict(rec)
     rec["rank"] = 2 if rank > 0 else -2
@@ -1819,7 +1819,7 @@ def apply_modelled_cap(
 
 
 def maladaptation_signal(contribs: list[_Contrib], modal: int) -> dict[str, Any] | None:
-    """Pete 2026-10-07 (Decision 6 follow-up): measured HARM in a cell whose majority
+    """review decision 2026-10-07 (Decision 6 follow-up): measured HARM in a cell whose majority
     says benefit — the practice made the outcome worse for some adopters (a reversal,
     not a null). Listed on its own so a reader sees antagonistic results even when the
     class is positive; a majority of harm already yields a negative class."""
@@ -1868,7 +1868,7 @@ def load_family_rollup_policy(path: Path) -> dict[tuple[str, str], dict[str, Any
     """`schema/lookups/family_rollup_policy.csv` → {(nbs_id, family_id): {rollup_included,
     rationale}}.
 
-    Pete 2026-10-19 (`plantation_rollup` = B): a family can be a legitimate practice surface
+    review decision 2026-10-19 (`plantation_rollup` = B): a family can be a legitimate practice surface
     while NOT counting toward the whole-NbS roll-up — plantation forestry is tree farming,
     not restoration toward a natural baseline, so its evidence keeps its own family rows but
     never sets an NbS-level forest-restoration class. Families default to included; the file
@@ -1894,7 +1894,7 @@ def load_xw_route_policy(path: Path) -> set[tuple[str, str, str, str]]:
     An XW route is variable-level, but whether its causal claim holds can be NbS-specific:
     microclimate_buffering → heat_stress presumes the cooled place hosts people or crops,
     which is true of agroforestry shade and false of a wetland cooling its own surface
-    (Pete 2026-10-19). A row with ``included=false`` switches that route off for that NbS;
+    (review decision 2026-10-19). A row with ``included=false`` switches that route off for that NbS;
     every other NbS keeps it. Routes default to included — the file lists exceptions only.
     """
     out: set[tuple[str, str, str, str]] = set()
@@ -1974,7 +1974,7 @@ _LOCUS_TEXT = {
 def apply_effect_locus(
     rows: list[dict[str, Any]], lookup: dict[tuple[str, str], str]
 ) -> list[dict[str, Any]]:
-    """Pete 2026-10-07 (Decision 8): stamp every T3 livelihood row with where the farmer
+    """review decision 2026-10-07 (Decision 8): stamp every T3 livelihood row with where the farmer
     feels the effect (`effect_locus` in the account; `landscape_scale_only = true` for
     off-site practices such as forest restoration) and say so in the statement."""
     for r in rows:
@@ -2005,7 +2005,7 @@ def apply_effect_locus(
 
 
 def conflicting_statement(rec: dict[str, Any], key: str) -> str:
-    """IPCC 'conflicting evidence' wording (Pete 2026-10-19): a balanced positive/negative
+    """IPCC 'conflicting evidence' wording (review decision 2026-10-19): a balanced positive/negative
     pool states the conflict instead of a near-tie class. No numbers here on purpose — the
     agreement note carries the weights and ids."""
     env = rec.get("applicability") or {}
@@ -2020,7 +2020,7 @@ def conflicting_statement(rec: dict[str, Any], key: str) -> str:
 
 
 def data_deficient_statement(rec: dict[str, Any], key: str) -> str:
-    """What a data-deficient cell says instead of a class (Pete 2026-10-16, thin rows = B).
+    """What a data-deficient cell says instead of a class (review decision 2026-10-16, thin rows = B).
 
     Never "no effect": a cell with too little evidence to class is not a cell that found
     nothing. It names what is missing so the gap can be filled.
@@ -2097,7 +2097,7 @@ def traceable_account(
     later REPLACE `evidence_summary`/`agreement_note`/`mechanism` text but never the levels,
     the statement template, or the id lists.
 
-    `voters` are the contributions that actually set the class (Pete 2026-10-16). The
+    `voters` are the contributions that actually set the class (review decision 2026-10-16). The
     evidence summary covers everything in the row; the AGREEMENT note covers the vote, so a
     unit held out of the class is not counted as agreeing or disagreeing with it."""
     env = rec["applicability"]
@@ -2200,7 +2200,7 @@ def traceable_account(
         "evidence_summary": summary,
         "agreement_note": agreement_note,
         "proxies": proxies,
-        # review theme 5 (Pete 2026-10-12): several units from one paper are not several
+        # review theme 5 (review decision 2026-10-12): several units from one paper are not several
         # findings. The engine already weights by SOURCE, not by unit; this says so on the
         # row, in the same words the review page uses.
         "pool_note": (
@@ -2209,7 +2209,7 @@ def traceable_account(
             "sources, not units, so several findings from one paper do not multiply its say."
         ),
         "n_units": len(contribs),
-        # units that are evidence for this row but may not set its class (Pete 2026-10-16):
+        # units that are evidence for this row but may not set its class (review decision 2026-10-16):
         # a single gas without a net CO2e balance, a shortfall against an intact reference,
         # a benefit accruing to society rather than the household
         "held_out_of_class": rec.get("held_out_of_class") or {},
@@ -2222,7 +2222,7 @@ def traceable_account(
     }
 
 
-# ── what may SET a class, vs what is only reported beside it (Pete 2026-10-16) ─────────
+# ── what may SET a class, vs what is only reported beside it (review decision 2026-10-16) ─────────
 #
 # Three rulings from the wetland round, where four rows ended up stating the opposite of
 # their own evidence. Each removes a kind of unit from the SIGN VOTE without deleting it:
@@ -2242,7 +2242,7 @@ def traceable_account(
 
 #: gases whose unit is only one side of the balance
 PARTIAL_GASES = {"co2", "ch4", "n2o"}
-#: the EMISSION side. Pete's question — "does methane emission exceed carbon removal?" —
+#: the EMISSION side. the review's question — "does methane emission exceed carbon removal?" —
 #: only exists where methane (or nitrous oxide) is in the pool, so the net-balance rule fires
 #: on those and not on a cell whose evidence is carbon dioxide removal with no gas trade-off
 #: (forest restoration and agroforestry carbon would otherwise go data-deficient for a
@@ -2253,7 +2253,7 @@ NET_GAS = "net_co2e"
 REFERENCE_COMPARATORS = {"reference_wetland", "reference_forest"}
 #: who the value has to reach before it may set a poverty class
 POVERTY_BENEFICIARIES = {"farm_household", "community"}
-#: Pete 2026-10-16 (decision 2, option A): income households already draw from an EXISTING
+#: review decision 2026-10-16 (decision 2, option A): income households already draw from an EXISTING
 #: wetland or forest is the OPPORTUNITY COST of restoring, not a benefit of it — in a
 #: livelihood cell it is a non-voting note even inside the comparator policy's home family
 #: row, where it previously voted and made the rewetting poverty row read positive against
@@ -2263,7 +2263,7 @@ EXISTING_USE_COMPARATORS = {
     "existing_wetland_coastal",
     "existing_forest",
 }
-#: Pete 2026-10-19 (hazard_cell_comparator, from the batcheler24_6 hold): in a T3 cell a
+#: review decision 2026-10-19 (hazard_cell_comparator, from the batcheler24_6 hold): in a T3 cell a
 #: unit's sign must be read against the cell's FARMING-SYSTEM comparator (silvopasture vs
 #: open pasture), not against the unmanaged state (grazed vs non-grazed forest) — "grazing
 #: may reduce litter build up but we can assume there will be more litter or flammable
@@ -2271,7 +2271,7 @@ EXISTING_USE_COMPARATORS = {
 #: inform the account and prose but never set a T3 class.
 UNMANAGED_COMPARATORS = {"unmanaged_state"}
 LIVELIHOOD_KEYS = {"rural_poverty", "production_gap"}
-#: Pete 2026-10-16 (thin rows, option B): a cell states a class only when its pool clears a
+#: review decision 2026-10-16 (thin rows, option B): a cell states a class only when its pool clears a
 #: floor — two independent sources, OR one MEASURED finding. Below it the row is published as
 #: DATA DEFICIENT, naming what is missing, because a blank reads as "this does not work"
 #: while the truth is "nobody has looked".
@@ -2280,7 +2280,7 @@ MEASURED_BASES = {"primary_measured", "table"}
 
 def meets_evidence_floor(contribs: list["_Contrib"]) -> tuple[bool, str]:
     """(may this cell state a class?, what is missing when it may not)."""
-    # scoring_r5_1 B (Pete 2026-11-11): a 'no effect' finding can lower confidence but never
+    # scoring_r5_1 B (review decision 2026-11-11): a 'no effect' finding can lower confidence but never
     # counts toward the two-source minimum — unless every direction-bearing unit is null
     # (then the nulls ARE the finding).
     directed = [c for c in contribs if c.has_direction]
@@ -2311,7 +2311,7 @@ def meets_evidence_floor(contribs: list["_Contrib"]) -> tuple[bool, str]:
 #: cells the gas rule and the beneficiary rule apply to
 GAS_SENSITIVE_KEYS = {"carbon_sequestration_potential"}
 HOUSEHOLD_KEYS = {"rural_poverty"}
-#: Pete 2026-10-19 (conflict-split ruling 1): a measured LOSS the author attributes to the
+#: review decision 2026-10-19 (conflict-split ruling 1): a measured LOSS the author attributes to the
 #: practice sitting outside its envelope (bunds / zai / mulch under heavy rainfall →
 #: waterlogging) "speaks to where the practice is suitable ... it can be withheld from the
 #: production, but is an important caveat to performance to log if describing the practice."
@@ -2392,7 +2392,7 @@ def partition_voters(
                 keep.append(c)
         voters = keep
     # an unmanaged-state comparison answers a different question than the T3 cell asks
-    # (Pete 2026-10-19, hazard_cell_comparator): it informs the account, never the class
+    # (review decision 2026-10-19, hazard_cell_comparator): it informs the account, never the class
     if table == "T3":
         keep = []
         for c in voters:
@@ -2474,7 +2474,7 @@ def synthesise_cell(
             if isinstance(allow_crop_scope, bool)
             else (u.suitability_family_id or "") in allow_crop_scope
         )
-        # t3t6bl_G1 A (Pete 2026-11-11): per-species results count as practice evidence in
+        # t3t6bl_G1 A (review decision 2026-11-11): per-species results count as practice evidence in
         # T3/T6 (the species name stays on the unit). T4 keeps the species lock.
         if u.claim_scope == "crop_specific" and not crop_ok:
             rep.dropped.append((u.evidence_id, f"claim_scope={u.claim_scope}"))
@@ -2494,7 +2494,7 @@ def synthesise_cell(
             continue
         if table == "T3":
             fs = str((u.context or {}).get("farming_system") or "all")
-            # scoring_r5_4 D (Pete 2026-11-11): a farming-system row is built ONLY from units
+            # scoring_r5_4 D (review decision 2026-11-11): a farming-system row is built ONLY from units
             # that name that system (unstated units belong to the all-systems row)
             if farming_system != "all" and fs != farming_system:
                 continue
@@ -2609,7 +2609,7 @@ def synthesise_cell(
             if xw_by_unit[c.unit.evidence_id].proximity != "direct"
         }
     )
-    # Pete 2026-10-16: some units are evidence for the row but may not SET its class —
+    # review decision 2026-10-16: some units are evidence for the row but may not SET its class —
     # a single gas without the net balance, a shortfall against an intact reference, a
     # benefit that lands on society rather than the household. They stay in the row and
     # in the account; they simply do not vote (see `partition_voters`).
@@ -2727,7 +2727,7 @@ def synthesise_cell(
                 r["asset_risk_weight"] = None
             else:
                 r["risk_role"] = "livelihood_mitigation"
-                # a DATA-DEFICIENT cell states no class at all (Pete 2026-10-16): the row
+                # a DATA-DEFICIENT cell states no class at all (review decision 2026-10-16): the row
                 # carries its evidence and says what is missing, which a blank cell cannot
                 r["mitigation_potential"] = (
                     ""
@@ -2770,7 +2770,7 @@ def synthesise_cell(
                     "effect_mechanism": "[prose pending] "
                     + rec_statement(rec, table, target_key, role),
                     "conditionality": "",
-                    # economics are read ORDINALLY ("big or small given the context", Pete
+                    # economics are read ORDINALLY ("big or small given the context", review decision
                     # 2026-10-05): a single source may still give the class; the confidence
                     # (limited × undefined agreement → very_low) carries the caveat
                     "magnitude_summary": magnitude_summary(
@@ -3002,7 +3002,7 @@ def _unit_fits_econ_cell(unit: EvidenceUnit, target_key: str) -> bool:
         return True  # unconstrained cell (market_access, subsidy_dependency, income…)
     if target_key in _COST_LEVEL_KEYS and (relative or direction == "negative"):
         return False
-    # catalogue #30 (Pete-ratified, 2026-10-19): route a cost by WHAT THE MONEY BUYS, never
+    # catalogue #30 (review-ratified, 2026-10-19): route a cost by WHAT THE MONEY BUYS, never
     # by its denominator alone — Taillardat's "$ ha-1 yr-1 of the restoration event" figures
     # are annualised capital, not maintenance. `context.cost_nature` overrides the
     # denominator heuristic both ways; untagged units keep the denominator routing.
@@ -3038,7 +3038,7 @@ _ECON_KEYS = {
     "cost_per_tco2e_avoided",
     "cost_per_farmer_reached",
 }
-#: economic indicators that belong to feasibility, not scoping (Pete 2026-10-23): their
+#: economic indicators that belong to feasibility, not scoping (review decision 2026-10-23): their
 #: cells are not published; the units stay in the register
 FEASIBILITY_ONLY_ECON = {"cost_per_tco2e_avoided"}
 _T5_LIKE: set[str] = (
@@ -3077,10 +3077,10 @@ def synthesise_cell_with_families(
     policy = kw.pop("comparator_policy", None) or {}
     fam_policy = kw.pop("family_rollup_policy", None) or {}
     nbs_id = str(kw.get("nbs_id") or "")
-    # PICOS B (Pete 2026-10-07): units measured against an existing-forest / forest-loss
+    # PICOS B (review decision 2026-10-07): units measured against an existing-forest / forest-loss
     # comparator leave the roll-up and every family but their own (or the policy's
     # home family when they are cross_family) — see comparator_policy.csv.
-    # Family roll-up policy (Pete 2026-10-19): a whole family can be parked out of the
+    # Family roll-up policy (review decision 2026-10-19): a whole family can be parked out of the
     # NbS roll-up while keeping its own rows — plantation forestry is tree farming, not
     # restoration toward a natural baseline. See family_rollup_policy.csv.
     home_of: dict[str, str] = {}
@@ -3205,11 +3205,11 @@ def _rank_of(row: dict[str, Any]) -> int:
     return _DIR_RANK.get(str(v), 0)
 
 
-#: Family-level roll-up vote (Pete 2026-10-19, `rollup_family_honesty` = "B-ish": "suggest
+#: Family-level roll-up vote (review decision 2026-10-19, `rollup_family_honesty` = "B-ish": "suggest
 #: the roll-up is not at the row level but the sub-practice level, with some weighting for
 #: units (but not simply n, maybe root n or log n or something?)"). The NbS-level class
 #: DEFERS to its family rows: each classed family row votes with weight sqrt(n_sources)
-#: (sources, not units — the engine's independence currency; root-n is Pete's damping);
+#: (sources, not units — the engine's independence currency; root-n is the review's damping);
 #: conflicting families plus the minority sign carrying >= CONFLICT_MIN_SHARE of the signed
 #: weight states conflicting_evidence (one conflict philosophy at both levels), otherwise
 #: the class is the weighted median of the modal-sign family ranks. Guards: at least

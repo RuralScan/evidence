@@ -10,8 +10,7 @@ The files were copied without changes from
 [CIAT/nbs_ruralscan](https://github.com/CIAT/nbs_ruralscan) at revision
 `e43c42bd581dba791ce1f1697b6b41952ab0cfe3`. That is the revision the register
 workflows were already pinned to. The copy covers `src/`, `scripts/`, `schema/`,
-`pipeline/` and the JSON files directly under `docs/review/`. Two files have changed
-since the copy. They are listed below.
+`pipeline/` and the JSON files directly under `docs/review/`. Derived files have changed since the copy. They are listed below.
 
 `MANIFEST.json` lists every file with its Git blob id and file mode. For an unchanged
 file the same id appears in `git ls-tree -r e43c42bd581dba791ce1f1697b6b41952ab0cfe3`
@@ -23,7 +22,7 @@ they were written.
 
 ## Changes since the copy
 
-Two files differ from the copied revision. Both are the upstream files at revision
+Two files were updated to the upstream files at revision
 `42c97d9db6cda9dd7eeb87046647f9158bf1d856`, taken without edits.
 
 | File | What changed |
@@ -54,3 +53,45 @@ that revision.
 - The copies of register tables under `schema/` and `pipeline/` are the state at the
   upstream revision. The workflows overlay the current tables from `registers/` and
   `configuration/` before they run. Do not edit the copies here to change evidence.
+
+## Reusable code clean-up
+
+The following files are derived copies. Personal references in comments and
+docstrings were replaced with neutral review references; scientific decision dates,
+IDs, quoted scientific wording and numerical rules are retained. Runtime provenance
+strings and historical register/review records remain unchanged.
+
+Contact details are operator configuration: `NBS_CONTACT_EMAIL` supplies the
+Crossref contact and acquisition User-Agent. Crossref also works without it.
+Unpaywall requires it (or an explicit `email` argument) and refuses a DOI lookup
+without contact configuration. Discovery no longer defaults to a named assignee;
+use `--assigned` when an assignment is intended. These utilities do not authorise
+register edits outside the protected submission workflow.
+
+- `scripts/build-rating-setters.py`
+- `scripts/build-review-batch.py`
+- `scripts/log-cited-originals.py`
+- `scripts/log-primary-references.py`
+- `scripts/ocr-scan.py`
+- `scripts/rank-review-targets.py`
+- `scripts/render-crops.py`
+- `scripts/synthesise-t3t6.py`
+- `src/nbs_ruralscan/ingest/acquisition_queue.py`
+- `src/nbs_ruralscan/ingest/wocat.py`
+- `src/nbs_ruralscan/recipe/cell_synthesis.py`
+- `src/nbs_ruralscan/recipe/evidence.py`
+- `src/nbs_ruralscan/recipe/prose.py`
+- `src/nbs_ruralscan/recipe/t3t6_build.py`
+- `src/nbs_ruralscan/runtime/scorecard.py`
+- `src/nbs_ruralscan/schema_tools/access_status.py`
+- `src/nbs_ruralscan/schema_tools/check_bands.py`
+- `src/nbs_ruralscan/schema_tools/check_context.py`
+- `src/nbs_ruralscan/schema_tools/check_quote.py`
+- `src/nbs_ruralscan/schema_tools/check_scope.py`
+- `src/nbs_ruralscan/schema_tools/check_species.py`
+- `src/nbs_ruralscan/schema_tools/discovery_registration.py`
+- `src/nbs_ruralscan/schema_tools/evidence_intake.py`
+- `src/nbs_ruralscan/schema_tools/generate.py`
+- `src/nbs_ruralscan/schema_tools/migrate_effects.py`
+- `src/nbs_ruralscan/schema_tools/review_server.py`
+- `src/nbs_ruralscan/schema_tools/verify_metadata.py`

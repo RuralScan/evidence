@@ -59,9 +59,9 @@ REPORT = ROOT / "pipeline" / "metrics" / "doi_audit.json"
 CORPUS = ROOT / ".cache" / "corpus"
 SRC = ROOT / "schema" / "registers" / "SRC_source_register.csv"
 TITLE_THRESH = 0.8
-MAILTO = "p.steward@cgiar.org"
+MAILTO = os.environ.get("NBS_CONTACT_EMAIL", "").strip()
 THRESH = 0.5
-_UA = {"User-Agent": f"nbs-ruralscan/1.0 (mailto:{MAILTO})"}
+_UA = {"User-Agent": "nbs-ruralscan/1.0" + (f" (mailto:{MAILTO})" if MAILTO else "")}
 _STOP = set(
     "the and for with from into their which under across between within based using "
     "study effects impact assessment analysis review journal international climate change".split()
@@ -168,7 +168,9 @@ def _crossref(doi: str) -> tuple[dict | None, str]:
     404 may blank one.
     """
     doi = doi.replace("https://doi.org/", "").strip()
-    url = f"https://api.crossref.org/works/{urllib.parse.quote(doi)}?mailto={MAILTO}"
+    url = f"https://api.crossref.org/works/{urllib.parse.quote(doi)}"
+    if MAILTO:
+        url += "?" + urllib.parse.urlencode({"mailto": MAILTO})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(
