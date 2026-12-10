@@ -1,0 +1,12 @@
+cff-version: "1.2.0"
+message: "If you use this resource, please cite the specific released version."
+title: "RuralScan evidence workbench: source records, review workflows and candidate analytical tables"
+authors:
+  - family-names: "Steward"
+    given-names: "Peter Richard"
+  - family-names: "Joshi"
+    given-names: "Namita"
+abstract: "The RuralScan evidence workbench supports discovery, screening, acquisition, extraction, validation, human review and compilation of evidence for nature-based solutions in rural landscapes. It preserves source records, claims, provenance and review history alongside reproducible workflows and candidate analytical tables. Compiled candidates, registered claims and scientific acceptance represent distinct states; archival inclusion does not imply analytical approval. Original code and documentation use MIT; original evidence data and compiled tables identified in the repository README use CC BY 4.0. Source quotations, page previews and other third-party works retain their own terms."
+repository-code: "https://github.com/RuralScan/evidence"
+keywords: ["RuralScan", "nature-based solutions", "rural landscapes", "climate adaptation", "investment scoping"]
+license: ["MIT", "CC-BY-4.0"]
