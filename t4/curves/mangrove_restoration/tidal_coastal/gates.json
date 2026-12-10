@@ -3,6 +3,16 @@
   "family": "tidal_coastal",
   "gates": [
     {
+      "name": "elevation",
+      "variable": "elevation",
+      "type": "classes",
+      "yes": [],
+      "no": [
+        "above the high tide limit",
+        "below mean sea level"
+      ]
+    },
+    {
       "name": "land_cover",
       "variable": "land_cover",
       "type": "classes",

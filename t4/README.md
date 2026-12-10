@@ -40,7 +40,8 @@ Combine the curves of a family in two steps:
 own way. Evaluate its `profile` as `workflows/t4_synthesis/README.md` describes ("Typed pending
 profiles"). It is not a curve file: skip it when reading curves. See "Overrides" below.
 
-A variable a person withheld has no curve or gate, on purpose. See "Withheld variables" below.
+A limit a person withheld is missing from its curve or gate, on purpose, and a variable withheld
+whole has no curve or gate at all. See "Withheld variables" below.
 
 In `valid_range`, a number is a hard limit. `"none"` means there is no limit on that side.
 `null` means nobody stated one, so the score is held flat beyond the last point.
@@ -92,16 +93,20 @@ into one number nobody stated. A person can withhold them. Add a row to `expert_
 `kind` = `withhold`, `input` = the variable, `status` = `approved`, and the decision and who made
 it in `basis`.
 
+`limits` says what is withheld: one or more of `abs_min opt_low opt_high abs_max`, separated by
+spaces. Leave it blank to withhold the whole variable. A withhold covers the family and variable
+across every unit, every paper, the AI files and the general limits. Then:
+
+- `t4.csv` and `t4_categories.csv` keep the row and its numbers. `withheld` names the limits that
+  are out of scoring, or says `all`.
+- `build.py` leaves the withheld limits out of the merged row, so the curve is drawn from the rest.
+- `curves.py` writes no curve or gate for a variable withheld whole.
+- `curves.py` stops with an error if a variable withheld whole still scores, or a withheld hard
+  limit still cuts, and warns about a withhold that matches no T4 row (a typo, or a row that is
+  not built yet).
+
 `expert_rules.csv` is the one record of what people decided: withholds, overrides, and host and
 legal gates. To change a decision, change its row there, through a pull request.
-
-A withhold covers the whole family and variable: every unit, every paper, the AI files and the
-general limits. Then:
-
-- `t4.csv` and `t4_categories.csv` keep the row, marked `withheld`, so the evidence is still there.
-- `curves.py` writes no curve or gate for it.
-- `curves.py` stops with an error if a withheld variable still scores anywhere, and warns about
-  a withhold that matches no T4 row (a typo, or a row that is not built yet).
 
 To bring a variable back, change the row's `status` or delete it, with the reason in the commit.
 The way to replace a withheld pooled curve is a deliberate expert rule, which a person writes and

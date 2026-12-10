@@ -74,6 +74,18 @@
       ]
     },
     {
+      "name": "topographic_wetness_index",
+      "variable": "topographic_wetness_index",
+      "type": "classes",
+      "yes": [
+        "high",
+        "medium"
+      ],
+      "no": [
+        "low"
+      ]
+    },
+    {
       "name": "built_up_areas",
       "variable": "built_up_areas",
       "type": "threshold",

@@ -3,6 +3,15 @@
   "family": "active_planting",
   "gates": [
     {
+      "name": "elevation",
+      "variable": "elevation",
+      "type": "classes",
+      "yes": [],
+      "no": [
+        "timberline"
+      ]
+    },
+    {
       "name": "land_cover",
       "variable": "land_cover",
       "type": "classes",

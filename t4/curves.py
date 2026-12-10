@@ -7,7 +7,7 @@
 <out>/<practice>/<family>/override.json    an approved whole rule that scores the family its own way,
                                            only in a family that has one
 
-A variable withheld in t4/expert_rules.csv gets no curve and no gate.
+Limits withheld in t4/expert_rules.csv are never set. A variable withheld as a whole gets no curve and no gate.
 
 Run from the evidence repo root, after t4/build.py: python3 t4/curves.py [out folder]
 The out folder defaults to t4/curves.
@@ -173,14 +173,14 @@ def class_gates():
     """Allowed and ruled-out classes, and the expert rules, as gate entries: {(practice, family): [gate]}."""
     classes = defaultdict(lambda: {"yes": [], "no": []})
     for r in read("t4_categories.csv"):
-        if r["verdict"] in ("included", "excluded") and not r["withheld"]:
+        if r["verdict"] in ("included", "excluded") and r["withheld"] != "all":
             side = "yes" if r["verdict"] == "included" else "no"
             classes[r["nbs_id"], r["family"].split("__")[-1], r["variable"]][side].append(r["category"])
     gates = defaultdict(list)
     for (nbs_id, family, variable), c in classes.items():
         gates[nbs_id, family].append({"name": variable, "variable": variable, "type": "classes", **c})
     for r in read("expert_rules.csv"):  # hand-written rules no paper states as a number: host crops, legal exclusions
-        if r["kind"] not in ("withhold", "override"):  # withheld variables get nothing; overrides get override.json
+        if r["kind"] not in ("withhold", "override"):  # withholds act in build.py; overrides get override.json
             rule = {k: v for k, v in r.items() if v and k not in ("nbs_id", "family")}
             gates[r["nbs_id"], r["family"].split("__")[-1]].append({"type": "expert", **rule})
     return gates
@@ -203,18 +203,28 @@ def write_overrides():
 
 
 def check(overrides):
-    """Stop if a withheld variable still scores, under any unit. Warn about a withhold that matches nothing,
-    and about an override that shares an input with a curve or gate, which would count it twice."""
-    scoring = set()
+    """Stop if a withheld variable still scores, or a withheld hard limit is still set, under any unit. Warn about
+    a withhold that matches nothing, and about an override that shares an input with a curve or gate, which would
+    count it twice."""
+    scoring, hard = set(), set()      # hard: (practice, family, variable, side) with a hard limit set
     for path in OUT.glob("*/*/*.json"):
         if path.name != "override.json":
             data = json.loads(path.read_text())
             for item in data["gates"] if path.name == "gates.json" else [data]:
-                scoring.add((data["practice"], data["family"], item.get("variable") or item.get("input")))
-    withheld = {(r["nbs_id"], r["family"].split("__")[-1], r["input"]) for r in read("expert_rules.csv")
-                if r["kind"] == "withhold" and r["status"] == "approved"}
-    if withheld & scoring:
-        raise SystemExit(f"withheld but still scoring: {sorted(withheld & scoring)}")
+                key = (data["practice"], data["family"], item.get("variable") or item.get("input"))
+                scoring.add(key)
+                low, high = item.get("valid_range") or [item.get("min"), item.get("max")]
+                hard |= {(*key, side) for side, v in (("abs_min", low), ("abs_max", high))
+                         if v is not None and v != "none"}
+    rules = [r for r in read("expert_rules.csv") if r["kind"] == "withhold" and r["status"] == "approved"]
+    withheld = {(r["nbs_id"], r["family"].split("__")[-1], r["input"]) for r in rules}
+    whole = {(r["nbs_id"], r["family"].split("__")[-1], r["input"]) for r in rules if not r["limits"]}
+    if whole & scoring:
+        raise SystemExit(f"withheld but still scoring: {sorted(whole & scoring)}")
+    sides = {(r["nbs_id"], r["family"].split("__")[-1], r["input"], side) for r in rules
+             for side in r["limits"].split() if side.startswith("abs")}
+    if sides & hard:
+        raise SystemExit(f"withheld hard limit still set: {sorted(sides & hard)}")
     in_t4 = {(r["nbs_id"], r["family"].split("__")[-1], r["variable"]) for r in read("t4.csv") + read("t4_categories.csv")}
     for key in sorted(withheld - in_t4):
         print("withheld, and T4 has no row for it yet:", *key)
@@ -234,7 +244,7 @@ def main():
     seen, skipped, n_curves, n_unknown = set(), [], 0, 0
     # the row with the most sources gets the plain file name when a variable comes in two units
     for r in sorted(read("t4.csv"), key=lambda r: -int(r["n_sources"])):
-        if r["withheld"]:
+        if r["withheld"] == "all":
             continue
         family = r["family"].split("__")[-1]
         lo, hi = num(r["abs_min"]), num(r["abs_max"])
