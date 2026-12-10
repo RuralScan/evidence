@@ -53,7 +53,7 @@ def _library_root() -> Path | None:
     env = os.environ.get("NBS_LIBRARY_ROOT")
     if env:
         return Path(env).expanduser()
-    # best-effort default: Pete's CGIAR OneDrive mount
+    # best-effort default: the review's CGIAR OneDrive mount
     default = (
         Path.home()
         / "Library/CloudStorage/OneDrive-CGIAR/ClimateActionNetZero/1_Projects"

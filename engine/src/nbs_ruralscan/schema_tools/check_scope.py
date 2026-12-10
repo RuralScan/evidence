@@ -136,7 +136,7 @@ _LC_CLASS = re.compile(
 # STUDY'S OWN SITE / a figure / a region — NOT a generalising suitability RULE. A single
 # study saying "our site is 900 mm, 28 °C, 30 trees/ha" is n=1 CONTEXT (answers "where did
 # you work?"), not a criterion ("where does the practice work?"). The recurring #1 defect
-# Pete flags: study context extracted as biophysical suitability. Net for the classes the
+# Review finding: study context extracted as biophysical suitability. Net for the classes the
 # pure-quote `study_site` signal above misses — the AI's own `direction` tell (site_envelope
 # / fmnr_occurs_on…), figure captions, and region-extent context. GATE: FRAME (or site-
 # occurrence direction) AND NOT a suitability CRITERION AND NOT a distributional

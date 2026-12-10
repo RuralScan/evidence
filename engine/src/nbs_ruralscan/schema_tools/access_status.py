@@ -17,12 +17,13 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-EMAIL = "p.steward@cgiar.org"  # Unpaywall requires a contact email
+EMAIL = os.environ.get("NBS_CONTACT_EMAIL", "").strip()
 _API = "https://api.unpaywall.org/v2/"
 
 
@@ -31,6 +32,8 @@ def lookup(doi: str, email: str = EMAIL, timeout: float = 20.0) -> dict | None:
     doi = (doi or "").strip().removeprefix("https://doi.org/").removeprefix("doi:")
     if not doi:
         return None
+    if not email.strip():
+        raise ValueError("Set NBS_CONTACT_EMAIL or supply email for Unpaywall")
     url = _API + urllib.parse.quote(doi) + "?email=" + urllib.parse.quote(email)
     try:
         with urllib.request.urlopen(url, timeout=timeout) as r:

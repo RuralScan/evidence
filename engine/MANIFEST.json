@@ -1987,12 +1987,14 @@
    "mode": "100644"
   },
   "scripts/build-rating-setters.py": {
-   "blob": "27e68ac08bf537f64a47ed4a316496c50502db29",
-   "mode": "100644"
+   "blob": "5abc23b5146e268cccff99d4269e90af7668292b",
+   "mode": "100644",
+   "upstream": "27e68ac08bf537f64a47ed4a316496c50502db29"
   },
   "scripts/build-review-batch.py": {
-   "blob": "81c1d23276d827fbdb45ca57bc2b059afedb8ce8",
-   "mode": "100644"
+   "blob": "6e697a52394543393195d56356be2668badde72e",
+   "mode": "100644",
+   "upstream": "81c1d23276d827fbdb45ca57bc2b059afedb8ce8"
   },
   "scripts/build-row-review-batch.py": {
    "blob": "62c8d3303d51cd15830ccc1d4b4a1193ef0c41f7",
@@ -2051,16 +2053,19 @@
    "mode": "100644"
   },
   "scripts/log-cited-originals.py": {
-   "blob": "87af5a3bc5cd7864e779c04513dad815ced691ef",
-   "mode": "100644"
+   "blob": "eb85686b6ee91090717fecd6b458cdf00ff04eb4",
+   "mode": "100644",
+   "upstream": "87af5a3bc5cd7864e779c04513dad815ced691ef"
   },
   "scripts/log-primary-references.py": {
-   "blob": "0b453da00034fa02b99216ddf62f11077895cfda",
-   "mode": "100644"
+   "blob": "3c5a083cccfb3cc95990f5ce40060d4c785aa06e",
+   "mode": "100644",
+   "upstream": "0b453da00034fa02b99216ddf62f11077895cfda"
   },
   "scripts/ocr-scan.py": {
-   "blob": "d67b96559edddb423859352e6ca4021f05835083",
-   "mode": "100644"
+   "blob": "c7c99f81e42fb4f7cb2bcec7329c4cec2fb63470",
+   "mode": "100644",
+   "upstream": "d67b96559edddb423859352e6ca4021f05835083"
   },
   "scripts/package-t4-handoff.py": {
    "blob": "b51bebd35cfd2c4c67cd752ce18c365145cdcf97",
@@ -2075,8 +2080,9 @@
    "mode": "100644"
   },
   "scripts/rank-review-targets.py": {
-   "blob": "517a21b3e179b7b775bf793bcadd06f0c9069f78",
-   "mode": "100644"
+   "blob": "401800645e22a0ec0a7e7d4361ceb7187fa7a8e0",
+   "mode": "100644",
+   "upstream": "517a21b3e179b7b775bf793bcadd06f0c9069f78"
   },
   "scripts/register-discovery.py": {
    "blob": "93ae643eb3765cea1d1edf80f6b19efc94d80738",
@@ -2087,8 +2093,9 @@
    "mode": "100644"
   },
   "scripts/render-crops.py": {
-   "blob": "62fa6ab22f5c0afd00acef58bae09425054cd577",
-   "mode": "100644"
+   "blob": "8ec73c66c310b1a0b60da07c40dad118cb35ebd8",
+   "mode": "100644",
+   "upstream": "62fa6ab22f5c0afd00acef58bae09425054cd577"
   },
   "scripts/render-t4-source-pages.py": {
    "blob": "d24368ce504bd5cf9d4ebc1bfb784b71d6392e42",
@@ -2147,8 +2154,9 @@
    "mode": "100644"
   },
   "scripts/synthesise-t3t6.py": {
-   "blob": "bc2f45de57768eeed59ac34f206c106651a57673",
-   "mode": "100644"
+   "blob": "92124a0248a2c9ec32e4c13249f54f76382a208b",
+   "mode": "100644",
+   "upstream": "bc2f45de57768eeed59ac34f206c106651a57673"
   },
   "scripts/tabulate-t4-classes.py": {
    "blob": "bb43056428ee7364b17a0a838b64b8fa36116828",
@@ -2183,8 +2191,9 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/ingest/acquisition_queue.py": {
-   "blob": "e1320a68283b98295eb6d2e33bd0897bb4f7a3df",
-   "mode": "100644"
+   "blob": "8e3264cc2f45d06660b14d6e798ac454ba22718e",
+   "mode": "100644",
+   "upstream": "e1320a68283b98295eb6d2e33bd0897bb4f7a3df"
   },
   "src/nbs_ruralscan/ingest/artifact_publication.py": {
    "blob": "929421e5bb4ca1126d03197af3ff79654252de8a",
@@ -2239,8 +2248,9 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/ingest/wocat.py": {
-   "blob": "dbc866a3ab524e9d90e200689d8fa825c6c376c8",
-   "mode": "100644"
+   "blob": "db798d05ea2d9f2d18bb0fe8829d255ba852b992",
+   "mode": "100644",
+   "upstream": "dbc866a3ab524e9d90e200689d8fa825c6c376c8"
   },
   "src/nbs_ruralscan/ingest/wocat_approach.py": {
    "blob": "908521080a712cb184e420c4d4bcac93b61eb215",
@@ -2267,8 +2277,9 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/recipe/cell_synthesis.py": {
-   "blob": "592b1525ccea9040426a9879493a82f34ee0f2c1",
-   "mode": "100644"
+   "blob": "cdd7aec93f47d2d5c25819e2de384dc6c575da14",
+   "mode": "100644",
+   "upstream": "592b1525ccea9040426a9879493a82f34ee0f2c1"
   },
   "src/nbs_ruralscan/recipe/developer_contract.py": {
    "blob": "79930ebdb0b6b9991c7d0ab645b73ab744dc103c",
@@ -2291,8 +2302,9 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/recipe/evidence.py": {
-   "blob": "1117ec9a1f38901db0f0647cd511227d24f203e8",
-   "mode": "100644"
+   "blob": "a29e723d3ccf741ef102d043193c99f5eec46b1e",
+   "mode": "100644",
+   "upstream": "1117ec9a1f38901db0f0647cd511227d24f203e8"
   },
   "src/nbs_ruralscan/recipe/evidence_assessment.py": {
    "blob": "cd2cc7965746d75e04e4867590a217fc75ef2a43",
@@ -2323,8 +2335,9 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/recipe/prose.py": {
-   "blob": "5858d94dbc50001bb6a0a2b4073004187416bf0d",
-   "mode": "100644"
+   "blob": "62119a9d69f209f7e6d1b6bbfc3f36ac2aebf5e4",
+   "mode": "100644",
+   "upstream": "5858d94dbc50001bb6a0a2b4073004187416bf0d"
   },
   "src/nbs_ruralscan/recipe/publish_release.py": {
    "blob": "1b679d21171f9967733516744e4e3a6dbff844fc",
@@ -2359,8 +2372,9 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/recipe/t3t6_build.py": {
-   "blob": "a3fb7488efeb36d091a2568112b90b242934d82c",
-   "mode": "100644"
+   "blob": "45331b6497b4495a0dc697855f2f23105607ae16",
+   "mode": "100644",
+   "upstream": "a3fb7488efeb36d091a2568112b90b242934d82c"
   },
   "src/nbs_ruralscan/recipe/t4_build.py": {
    "blob": "a5d54a5c84d77e454f30f3be12f7d74b01a6c266",
@@ -2427,16 +2441,18 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/runtime/scorecard.py": {
-   "blob": "b6eddf8b3a359f7a950d0589b0732ea1f111dbb9",
-   "mode": "100644"
+   "blob": "e40bd38ebed6a9470f4d4fb828420c512159421a",
+   "mode": "100644",
+   "upstream": "b6eddf8b3a359f7a950d0589b0732ea1f111dbb9"
   },
   "src/nbs_ruralscan/schema_tools/__init__.py": {
    "blob": "fa9ab1018213d50747633b413cdaad284e09225d",
    "mode": "100644"
   },
   "src/nbs_ruralscan/schema_tools/access_status.py": {
-   "blob": "021040e317e100db6ab330285bfb2ae83b1def2c",
-   "mode": "100644"
+   "blob": "9c5dd6cbea6bc4b8e6dee26dfd101ff01ce7090c",
+   "mode": "100644",
+   "upstream": "021040e317e100db6ab330285bfb2ae83b1def2c"
   },
   "src/nbs_ruralscan/schema_tools/build_paths.py": {
    "blob": "97f8349aa6b15a1206a60cb593edcff90e97e661",
@@ -2451,12 +2467,14 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/schema_tools/check_bands.py": {
-   "blob": "c87f073a815b95e1de2ae85d8fd2190777a38267",
-   "mode": "100644"
+   "blob": "e1078dab58f5d7dabd3583b53d4311371e3a736e",
+   "mode": "100644",
+   "upstream": "c87f073a815b95e1de2ae85d8fd2190777a38267"
   },
   "src/nbs_ruralscan/schema_tools/check_context.py": {
-   "blob": "f0290a0abc5867ef564aabe97cc47e7fcb6317cb",
-   "mode": "100644"
+   "blob": "0db6ae7f45d83252cd27dfb7becc54eb2c83d20c",
+   "mode": "100644",
+   "upstream": "f0290a0abc5867ef564aabe97cc47e7fcb6317cb"
   },
   "src/nbs_ruralscan/schema_tools/check_direction.py": {
    "blob": "74e74f2e846108aa2f4fb03e4a378c2d9fc9bc62",
@@ -2473,16 +2491,19 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/schema_tools/check_quote.py": {
-   "blob": "d8aac1739131def1ebcd4ad4304dba480e24efeb",
-   "mode": "100644"
+   "blob": "b644596942cbf7f2bfa32dab46dc20104e232ed5",
+   "mode": "100644",
+   "upstream": "d8aac1739131def1ebcd4ad4304dba480e24efeb"
   },
   "src/nbs_ruralscan/schema_tools/check_scope.py": {
-   "blob": "181e93ecaf9f4bb15b316a40a80a2d1f14392a09",
-   "mode": "100644"
+   "blob": "43af411033f106407a5ce4be9fbb1366e95e0c25",
+   "mode": "100644",
+   "upstream": "181e93ecaf9f4bb15b316a40a80a2d1f14392a09"
   },
   "src/nbs_ruralscan/schema_tools/check_species.py": {
-   "blob": "caf34fcbb03450abb72889193b4dab0ba0ec7c68",
-   "mode": "100644"
+   "blob": "3f87d7f3d9ee9668a2762cc4ca609fb814f30ba6",
+   "mode": "100644",
+   "upstream": "caf34fcbb03450abb72889193b4dab0ba0ec7c68"
   },
   "src/nbs_ruralscan/schema_tools/check_xw.py": {
    "blob": "3c6938aa81d5c00f465252d4a7a0e46f82323b3b",
@@ -2501,22 +2522,23 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/schema_tools/discovery_registration.py": {
-   "blob": "c7cb04996eeec007a7fa31cd574487a741cc593a",
-   "mode": "100644"
+   "blob": "29057736cfd0e5d2c924cb16b70d1502d35fb8f4",
+   "mode": "100644",
+   "upstream": "c7cb04996eeec007a7fa31cd574487a741cc593a"
   },
   "src/nbs_ruralscan/schema_tools/evidence_intake.py": {
-   "blob": "1c995efef57b8912bbe36843f6ee19650d82bde0",
+   "blob": "5f575dcbebdd7e477fc16c3a2d47c8f5e08b3dc3",
    "mode": "100644",
-   "upstream": "3ef238a1a09deb9e951a3b0b4c4ade5205b8ce8e",
-   "revision": "42c97d9db6cda9dd7eeb87046647f9158bf1d856"
+   "upstream": "3ef238a1a09deb9e951a3b0b4c4ade5205b8ce8e"
   },
   "src/nbs_ruralscan/schema_tools/freeze.py": {
    "blob": "156c9ae74bbed007e5ea4f62cb717f0ed8ade972",
    "mode": "100644"
   },
   "src/nbs_ruralscan/schema_tools/generate.py": {
-   "blob": "d62614c8010abc873f4efc583049a0938fe4bfcb",
-   "mode": "100644"
+   "blob": "9587b8c923c26c1aee7ec93b98b1d486bbd490e1",
+   "mode": "100644",
+   "upstream": "d62614c8010abc873f4efc583049a0938fe4bfcb"
   },
   "src/nbs_ruralscan/schema_tools/ingestion_audit.py": {
    "blob": "0e0d3f6f1c8664c75ebd1c35c832dc237c17d209",
@@ -2531,8 +2553,9 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/schema_tools/migrate_effects.py": {
-   "blob": "1dd8cf03ed1d0eea39a4fe22d2ad843cfc458adb",
-   "mode": "100644"
+   "blob": "3a75be85653c6e67edaf8da856d18ceaefefbdc4",
+   "mode": "100644",
+   "upstream": "1dd8cf03ed1d0eea39a4fe22d2ad843cfc458adb"
   },
   "src/nbs_ruralscan/schema_tools/publication.py": {
    "blob": "1ab23b4f965d3845271d15f82b5ff2bd07138937",
@@ -2579,8 +2602,9 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/schema_tools/review_server.py": {
-   "blob": "ba2bee7645ba8bc498ad2f2416b8a9a342059159",
-   "mode": "100644"
+   "blob": "f6ae4caa38d8353a985b4f3f8a7d52e9b6b78264",
+   "mode": "100644",
+   "upstream": "ba2bee7645ba8bc498ad2f2416b8a9a342059159"
   },
   "src/nbs_ruralscan/schema_tools/search_log.py": {
    "blob": "7a60c41fe4f9da84c6dcc309039a1651e88b23e9",
@@ -2627,8 +2651,9 @@
    "mode": "100644"
   },
   "src/nbs_ruralscan/schema_tools/verify_metadata.py": {
-   "blob": "48688e3cd41b386b4d5df9c8bc1a3f9ca467216f",
-   "mode": "100644"
+   "blob": "71b8989889b9e422ff8aabba9491c4a7e9e24f1d",
+   "mode": "100644",
+   "upstream": "48688e3cd41b386b4d5df9c8bc1a3f9ca467216f"
   },
   "src/nbs_ruralscan/schema_tools/weight_norm.py": {
    "blob": "82bc1872879753cc8d7acf7cc0e7959c5e4257fa",

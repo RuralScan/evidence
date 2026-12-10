@@ -10,7 +10,7 @@ into the practice suitability instead of the species lane. 12 of the 29 July dro
 exactly this (tagged practice_technology).
 
 This flags that mis-tag deterministically, every build (advisory — never fatal). Three
-layers (the first is the strongest; the other two from Pete's 2026-07 note that "the article
+layers (the first is the strongest; the other two from the review's 2026-07 note that "the article
 title/abstract often indicates species-specificity"):
 
 * field-level (`species_mistag_taxon_set`): a `taxon` is FILLED but claim_scope is still

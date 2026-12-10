@@ -516,7 +516,7 @@ def emit_units(
             comment = _en(item.get("comment"))
             if str(m.get("requires_comment") or "").lower() == "true" and not comment:
                 # a bare carbon / biodiversity tick with no stated pathway is not evidence
-                # of a delivered result (Pete D4, 2026-10-06)
+                # of a delivered result (review decision D4, 2026-10-06)
                 continue
             if comment:
                 line += f" — comment: {comment}"
@@ -653,7 +653,7 @@ def emit_units(
         m = _CB_LINE.match(line)
         if m:
             # QT 4.7 cost-benefit ratings ("positive", "very positive") carry no comment and
-            # so no stated mechanism: not evidence of an effect (catalogue #39, Pete 2026-10-24)
+            # so no stated mechanism: not evidence of an effect (catalogue #39, review decision 2026-10-24)
             continue
     return units
 

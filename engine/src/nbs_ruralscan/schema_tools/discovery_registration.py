@@ -114,7 +114,7 @@ def _parser() -> argparse.ArgumentParser:
     ap.add_argument("--reports", nargs="+", default=[], metavar="LANE=PATH")
     ap.add_argument("--log-names", nargs="+", default=[], metavar="LANE=NAME.md")
     ap.add_argument("--ledger", nargs="+", default=[], metavar="PROCESS=STATUS")
-    ap.add_argument("--assigned", default="Namita-J")
+    ap.add_argument("--assigned", default="")
     ap.add_argument("--run-prefix", default="")
     ap.add_argument(
         "--family", default="", help="Actual targeted family; blank is generic"

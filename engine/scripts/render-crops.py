@@ -28,7 +28,7 @@ Usage:
                          manifest (never the image bytes). No-op if the library root
                          can't be resolved.
 
-The library root defaults to Pete's CGIAR OneDrive mount; override with NBS_LIBRARY_ROOT
+The library root defaults to the review's CGIAR OneDrive mount; override with NBS_LIBRARY_ROOT
 (same resolution as scripts/hydrate-corpus.py).
 """
 
