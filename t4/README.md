@@ -113,3 +113,5 @@ the agroforestry climate scores and the mangrove restoration score. The rules th
 and who agreed to it in `basis`, one row per family it covers. `curves.py` copies the rule into
 `override.json` in that family's folder, and warns if a curve or gate uses one of the override's inputs,
 since that would count it twice.
+
+The four overrides in use were agreed by Pete and Brayden on 2026-12-10.
