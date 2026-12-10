@@ -23,6 +23,9 @@ def payload(value):
 
 
 def vote_entry(entry):
+    if entry["kind"] == "reopening":
+        from reopening import payload as reopening_payload
+        return {**entry, "kind": "csv", "payload": reopening_payload(entry["payload"])["votes"]}
     if entry["kind"] != "replacement":
         return entry
     value = payload(entry["payload"])
@@ -97,6 +100,9 @@ def journal_record(number, item, base, retired):
         record["superseded_by"] = retired[number]
     if item["entry"]["kind"] == "replacement":
         record["supersedes"] = payload(item["entry"]["payload"])["supersedes"]
+    if item["entry"]["kind"] == "reopening":
+        value = item["entry"]["payload"]
+        record.update(reopens=value["original"], findings=sorted(value["events"]))
     return record
 
 

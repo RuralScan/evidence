@@ -110,6 +110,48 @@ class RegisterTests(unittest.TestCase):
         self.assertEqual(self.apply(1, 2), [])
         self.assertEqual((self.engine / reg.LOG).read_bytes(), before)
 
+    def test_reopen_applied_drop_preserves_other_votes_and_retries(self):
+        from reopening import history_digest
+        reader = "reader_a"
+        self.receipt(1, reader, "csv", "T4",
+                     f"evidence_id,reviewer,decision,reason\n{self.t4},{reader},reject,wrong_practice\n")
+        self.apply(1)
+        events = [r for r in reg.rows((self.engine / reg.LOG).read_bytes()) if r["evidence_id"] == self.t4]
+        current = reg.index(reg.rows((self.engine / reg.EV).read_bytes()), "evidence_id")
+        with patch.object(reg, "cohort", return_value=(current, self.src)):
+            value = dict(original=1, digest=self.items[1]["digest"], reason="Reassessed scope",
+                         events={self.t4: history_digest(events)},
+                         votes=f"evidence_id,reviewer,decision,note\n{self.t4},{reader},hold,Need [site] context\n")
+            self.receipt(2, reader, "reopening", "T4", value)
+            self.receipt(3, "reader_b", "vote", "T4", dict(evidence_id=self.t4, decision="approve"))
+            before = (self.engine / reg.LOG).read_bytes()
+            with self.assertRaisesRegex(ValueError, "Opposing votes"):
+                self.apply(2, 3)
+            self.assertEqual(before, (self.engine / reg.LOG).read_bytes())
+            del self.items[3]
+            self.apply(2)
+            self.assertEqual(self.journal["2"]["findings"], [self.t4])
+            log = (self.engine / reg.LOG).read_bytes()
+            added = reg.rows(log)[len(reg.rows(before)):]
+            self.assertEqual([(e["decision"], e["reviewer"]) for e in added],
+                             [("reopen", "RuralScan receipt #2"), ("flag", reader)])
+            from reopening import verify_replay
+            after = reg.index(reg.rows((self.engine / reg.EV).read_bytes()), "evidence_id")
+            decisions = {self.t4: added[-1]}
+            args = ({self.t4: 2}, {self.t4: events}, current, after, decisions)
+            verify_replay(*args, added)
+            with self.assertRaisesRegex(ValueError, "history differs"):
+                verify_replay(*args, [dict(added[0], reviewer="someone_else"), added[1]])
+            changed = {self.t4: {**after[self.t4], "attribution": "altered provenance"}}
+            with self.assertRaisesRegex(ValueError, "differs from protected replay"):
+                verify_replay(*args[:3], changed, decisions, added)
+            self.assertEqual(self.apply(2), [])
+            self.assertEqual((self.engine / reg.LOG).read_bytes(), log)
+            self.receipt(4, "reader_b", "vote", "T4", dict(evidence_id=self.t4, decision="hold"))
+            with patch.object(reg, "cohort", return_value=(after, self.src)):
+                self.apply(4)
+            self.assertEqual(reg.rows((self.engine / reg.LOG).read_bytes())[-1]["reviewer"], "reader_a,reader_b")
+
     def test_attached_wetland_votes_use_real_consensus_and_retry(self):
         from test_attachments import body, issue
         operational = "ev_tenure_security_gour20_6"

@@ -61,8 +61,12 @@ def correction_history(repo, review_log):
         match = re.fullmatch(r"RuralScan receipt #(\d+)", row["reviewer"])
         if row["decision"] == "reopen" and match:
             receipt = match[1]
+            record = journal.get(receipt, {})
+            if record.get("kind") == "reopening":
+                require(row["evidence_id"] in record["findings"], "Finding outside applied reopening")
+                continue
             require(
-                journal.get(receipt, {}).get("kind") == "extraction",
+                record.get("kind") == "extraction",
                 f"Reopening has no applied extraction receipt #{receipt}",
             )
             events.append((receipt, row))
