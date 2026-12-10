@@ -90,7 +90,10 @@ identical output on every run, so the saved files are the record.
 Some pooled rows are not trustworthy: papers from different regions, designs or units averaged
 into one number nobody stated. A person can withhold them. Add a row to `expert_rules.csv` with
 `kind` = `withhold`, `input` = the variable, `status` = `approved`, and the decision and who made
-it in `basis`. The first set came from Pete's review of the flagged rows, in issue #166.
+it in `basis`.
+
+`expert_rules.csv` is the one record of what people decided: withholds, overrides, and host and
+legal gates. To change a decision, change its row there, through a pull request.
 
 A withhold covers the whole family and variable: every unit, every paper, the AI files and the
 general limits. Then:
