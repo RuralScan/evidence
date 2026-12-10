@@ -81,6 +81,129 @@ class HandoffTests(unittest.TestCase):
             [changed | {"quote": "Water availability was measured twice annually."}],
         )
 
+    def hazard_year_units(self):
+        quote = "Yield rose 27 to 52 percent in drought years and 13 to 26 percent otherwise."
+        derived = self.unit | {
+            "evidence_id": "derived",
+            "quote": quote,
+            "relationship": {
+                "metric": "pct_change",
+                "magnitude_low": 1,
+                "magnitude_high": 39,
+                "derivation": {
+                    "rule": "t3t6_hazard_year_increment",
+                    "hazard": {"low": 27, "high": 52},
+                    "normal": {"low": 13, "high": 26},
+                },
+            },
+        }
+        plain = self.unit | {
+            "evidence_id": "plain",
+            "quote": quote,
+            "relationship": {
+                "metric": "pct_change",
+                "magnitude": None,
+                "magnitude_low": 13.0,
+                "magnitude_high": 26,
+                "derivation": None,
+            },
+        }
+        return derived, plain
+
+    def test_hazard_year_pair_may_share_a_passage(self):
+        derived, plain = self.hazard_year_units()
+        handoff.check_replays(self.ev, [derived, plain])
+        handoff.check_replays(self.ev, [plain, derived])
+        shorter = plain | {"quote": "13 to 26 percent otherwise."}
+        self.assertEqual(
+            handoff.overlap(derived["quote"], shorter["quote"]), "overlapping passage"
+        )
+        handoff.check_replays(self.ev, [derived, shorter])
+
+        single = derived | {
+            "relationship": derived["relationship"]
+            | {
+                "derivation": {
+                    "rule": "t3t6_hazard_year_increment",
+                    "hazard": {"value": 30},
+                    "normal": {"value": 12},
+                }
+            }
+        }
+        handoff.check_replays(
+            self.ev,
+            [
+                single,
+                plain | {"relationship": {"metric": "pct_change", "magnitude": 12}},
+            ],
+        )
+
+    def test_hazard_year_pair_recognised_against_stored_row(self):
+        derived, plain = self.hazard_year_units()
+        for stored, staged in ((derived, plain), (plain, derived)):
+            with self.ev.open("a", newline="") as f:
+                csv.DictWriter(f, fieldnames=self.unit).writerow(
+                    stored
+                    | {
+                        "evidence_id": f"stored_{stored['evidence_id']}",
+                        "page": 9 if stored is derived else 10,
+                        "relationship": json.dumps(stored["relationship"]),
+                    }
+                )
+            handoff.check_replays(
+                self.ev, [staged | {"page": 9 if stored is derived else 10}]
+            )
+
+    def test_other_shared_passages_stay_held(self):
+        derived, plain = self.hazard_year_units()
+        relationship = plain["relationship"]
+        cases = {
+            "normal-year figures differ": [
+                derived,
+                plain | {"relationship": relationship | {"magnitude_low": 14}},
+            ],
+            "metric differs": [
+                derived,
+                plain | {"relationship": relationship | {"metric": "absolute"}},
+            ],
+            "two derived findings": [derived, derived | {"evidence_id": "again"}],
+            "two plain findings": [plain, plain | {"evidence_id": "again"}],
+            "second companion": [derived, plain, plain | {"evidence_id": "again"}],
+            "another rule": [
+                derived
+                | {
+                    "relationship": derived["relationship"]
+                    | {
+                        "derivation": {
+                            "rule": "other",
+                            "normal": {"low": 13, "high": 26},
+                        }
+                    }
+                },
+                plain,
+            ],
+            "figures are not numbers": [
+                derived
+                | {
+                    "relationship": derived["relationship"]
+                    | {
+                        "derivation": {
+                            "rule": "t3t6_hazard_year_increment",
+                            "hazard": {"value": 30},
+                            "normal": {"value": True},
+                        }
+                    }
+                },
+                plain | {"relationship": {"metric": "pct_change", "magnitude": True}},
+            ],
+        }
+        for label, units in cases.items():
+            with (
+                self.subTest(label),
+                self.assertRaisesRegex(ValueError, "same passage"),
+            ):
+                handoff.check_replays(self.ev, units)
+
     def test_dry_run_isolated_from_supplied_checkout(self):
         engine = self.temp / "engine"
         for path in handoff.INPUTS:
