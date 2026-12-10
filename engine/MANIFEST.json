@@ -290,826 +290,6 @@
    "blob": "d40fec6e723cd5fc83adb94b9103f42cade3e884",
    "mode": "100644"
   },
-  "pipeline/t4_audit/agroforestry/README.md": {
-   "blob": "3bac0452234cb01ad47547898db8481713ef8394",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/answers_2026-10-23.json": {
-   "blob": "6d1a72ec3c19690883efe24cadba9b3d0f49f4e9",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__cross_family.json": {
-   "blob": "dfef1b680d336fe7a3bb8d7c54b6bed11c6d7012",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__homegardens_proximity.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__linear_boundary.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__planted_silvoarable.json": {
-   "blob": "639704381934b123d1fa5e9ffb9439abe3e3bcb2",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__regeneration_farmland.json": {
-   "blob": "f858f003e11fde76eebc1b9696dfdb642ee6dcec",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__shaded_perennial.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__silvopastoral.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/approved/T4_suitability_mappings.csv": {
-   "blob": "85a36a9013d6802b67c56b2b8e745c6833226ca8",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/approved/report.json": {
-   "blob": "670516d331af8e85544e02b336233c9d98182440",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/baseline.json": {
-   "blob": "f9c78d2776a140713b5ba3451a8b17f66e6e846a",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/README.md": {
-   "blob": "2471392bf98dc87b50746084f8ae0c239940df31",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/check_results.json": {
-   "blob": "f2412056c421906dd712671b82eea7a39aa3bb7f",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/direction_assessment.json": {
-   "blob": "f0e0f434069abce75f2a455aec8752daff1a146a",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/manifest.json": {
-   "blob": "079b24881b459dc98a5c203001d01d7fd3d232d4",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/numeric_review.json": {
-   "blob": "5a0ff7a86251d270f5f0ce80f3448be344fcedc2",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/recovery_review.json": {
-   "blob": "0af1fe34c374bce337e095a0036ba12d6f4ad61e",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/remaining_review.json": {
-   "blob": "bdeac69d07a1df4963f970ed917f5e91497f7f58",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/source_dependency_review.json": {
-   "blob": "41d0f6be45da9aaad9cd5c5da3961195b9137a5f",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/workflow_review.json": {
-   "blob": "21217c23c559a3574d80e1ed906bfb88bc2e1696",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/cdl_code_predicate_audit_2026-10-23.json": {
-   "blob": "7690180e5876560f2d5540a4fe01e3a9a7d1dbdc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/direction_retention_inventory.json": {
-   "blob": "5d6212c9f66cd1801ba25ac1ead7239b87bd95d2",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__cross_family.json": {
-   "blob": "d4e3a64c033503ed39b3a6b714ce9abc5c22d60d",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__homegardens_proximity.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__linear_boundary.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__planted_silvoarable.json": {
-   "blob": "1d54d06927a02542a65a10299a397d9de9934301",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__regeneration_farmland.json": {
-   "blob": "c799f16492c6b47cb73aa78dcc55994f1f4008ca",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__shaded_perennial.json": {
-   "blob": "9e3346ff8c42ec8aa36996a7b331e2b9fafb13b7",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__silvopastoral.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/draft/T4_suitability_mappings.csv": {
-   "blob": "215a45f0fa9c49bfd71c4fad4297d36a204fbaec",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/draft/report.json": {
-   "blob": "fdc5eb93cad2cf08bc584fa3273483a565a58f30",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/README.md": {
-   "blob": "713d59d317480d041a688374db298ebb3adfd197",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__cross_family.json": {
-   "blob": "cd57904ab376b5b10207f2845e9aee8c37dc4762",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__homegardens_proximity.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__linear_boundary.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__planted_silvoarable.json": {
-   "blob": "fabee86c7d237d09b5d7b71a77599ce88b77ff63",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__regeneration_farmland.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__shaded_perennial.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__silvopastoral.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_cross_family.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_suitability_mappings.csv": {
-   "blob": "c37cfe50954bf6dfd1cd11eb880997b0bcbdca67",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/approved/report.json": {
-   "blob": "cf06fdc34b521a019dd4ceb6f4489489c132b102",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/categorical_current_t4.csv": {
-   "blob": "1c32915732ff6b38ba65a3585c1b68b0d22d8626",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/categorical_source_classes.csv": {
-   "blob": "417e549fe59812eeaea3c81d9144d6bb13149366",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/class_evidence.csv": {
-   "blob": "4805f43f542846f0262be9b376364c71b4069dc6",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/corrected_units.json": {
-   "blob": "f3bb910069fbfcd6ffca316dc6ef8f1aa258a26f",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/corrections.json": {
-   "blob": "5a469ff81a3457e4df2fad27337e58a5241a6cf3",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/decisions.json": {
-   "blob": "c88088939b3e3c0f6c77649d144d84d7e64462ce",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/direction_agreement.json": {
-   "blob": "3bd40fbc9bff22d70fe2b7a12cbc07b8eeba9715",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__cross_family.json": {
-   "blob": "b5c859eac0927c7f3e6b6b141c419ba7c7c8bd6f",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__homegardens_proximity.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__linear_boundary.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__planted_silvoarable.json": {
-   "blob": "fabee86c7d237d09b5d7b71a77599ce88b77ff63",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__regeneration_farmland.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__shaded_perennial.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__silvopastoral.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_cross_family.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_suitability_mappings.csv": {
-   "blob": "6777b55e7de9d39de3fd86adec63571319061214",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/draft/report.json": {
-   "blob": "7a6cb96f00254764e0a553f4b5be8a53fc545b87",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/boundary_evidence_staging.json": {
-   "blob": "7552f894ed7f1ff8dae06cac01b3999e85138b21",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/dataset_bindings.csv": {
-   "blob": "8d96e9bc79f851ea9d24cb5ac356f103530c154d",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/family_execution.csv": {
-   "blob": "880ef404907e7f2f27e9ddb950d07eed5c255722",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/input_decision_cards.csv": {
-   "blob": "ca2cf3670c97fa3b239e0918af51cc8347a9363f",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/mapspam_crop_codes.json": {
-   "blob": "95e07892868cc3dcc83072fef44abc966f45983b",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/mapspam_header_verification.json": {
-   "blob": "5a49840a62eb6d7b03374768c965329aab5a8d22",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/metadata_verification.json": {
-   "blob": "88f99098d4d555aeba3709262469bd5cdac1a9e5",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/pilot_input_plan.json": {
-   "blob": "0a1c204fbc16b037687b779554d2844d2853f2a0",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/retired_placeholder.csv": {
-   "blob": "0b88d7118b2c6348513bcaf4ba8094e6981d776c",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/review_items.csv": {
-   "blob": "2231b016cab43f37a98fb121139b776798274956",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/harmonization.json": {
-   "blob": "8ad8f5ecb80e95cdfdf70fb7b3db94fcf7f6df8a",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/hold_resolution/proposal.json": {
-   "blob": "b45a23e5730dab3045a2fbd4304947aaf8bd9573",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/metadata_verification.json": {
-   "blob": "0774beb0c066bd5350e3694a954ba172240e182e",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/parked_mappings.csv": {
-   "blob": "8e1300072b35075ea354a2376d739507f5217eab",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/record_reconciliation.csv": {
-   "blob": "0cd9a6cf2c6c91e0665c7bce011ca0aa6304724d",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/review_import/Pete_Steward_2026-10-19.csv": {
-   "blob": "758b2ee79e4f193f6437274f3762cde98cd2b2bb",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/review_items.csv": {
-   "blob": "481f98d50370ddaedacb784bd218367b495c42ba",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/source_inventory.csv": {
-   "blob": "0d53437755025147499fed4bffa9ae7af0436104",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/summary.json": {
-   "blob": "00cb6c5d6af5703587cb97709855bfd3c2c469a5",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/variable_use_summary.csv": {
-   "blob": "26bff3144024aa2a4f05f7006af79d853d0afbc9",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/final_audit/verified_model_use.csv": {
-   "blob": "daae819d7ad331692051ec0ffd1dcebfd0b6aa73",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/five_source_extraction.json": {
-   "blob": "701be8988d45061e01e46c2d6ad858a6c6faca01",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/README.md": {
-   "blob": "d98192540d4ed35721894af7a68eacf8912bd5ed",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__cross_family.json": {
-   "blob": "fbfb78cd3f79c5d88aaf99385f862c43f9a90f1c",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__homegardens_proximity.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__linear_boundary.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__planted_silvoarable.json": {
-   "blob": "3a053c3ec4f1b255a0b67fdeb422b8eda46ce3bb",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__regeneration_farmland.json": {
-   "blob": "fd667e8b46a75d0a8fd67ee7cc88cbbd3ad4f741",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__shaded_perennial.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__silvopastoral.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_suitability_mappings.csv": {
-   "blob": "f4a80308aa92cadb68f0b3b40e1cc019948c0ec5",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/after_approval/report.json": {
-   "blob": "9554ef46e5f8d529b90907d9927a2e114ad34354",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__cross_family.json": {
-   "blob": "dfef1b680d336fe7a3bb8d7c54b6bed11c6d7012",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__homegardens_proximity.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__linear_boundary.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__planted_silvoarable.json": {
-   "blob": "3a053c3ec4f1b255a0b67fdeb422b8eda46ce3bb",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__regeneration_farmland.json": {
-   "blob": "fd667e8b46a75d0a8fd67ee7cc88cbbd3ad4f741",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__shaded_perennial.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__silvopastoral.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_suitability_mappings.csv": {
-   "blob": "50d672c0ad259bf9038202affe388923f2df243e",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/approved/report.json": {
-   "blob": "5258793c3a82c49f26fc1b3f071ae06c617d3dd1",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/corrected_units.json": {
-   "blob": "93de0c46d460e40e2b0b38a060b7fbb468131ac5",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/corrections.json": {
-   "blob": "7ded3be2cd6ce19a157acb5bcf70dfb3888e7ae2",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/decisions.json": {
-   "blob": "c99d753427a90a90137b7f7a918a78b91d176b31",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__cross_family.json": {
-   "blob": "ed6923e898417617a70e6c111e98c054d34bd0e8",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__homegardens_proximity.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__linear_boundary.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__planted_silvoarable.json": {
-   "blob": "8ef8a6b27906a81ced8d690395093db29650b67e",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__regeneration_farmland.json": {
-   "blob": "1f83a93a87a1afa67a15e8bfe09b50123023e49e",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__shaded_perennial.json": {
-   "blob": "9e3346ff8c42ec8aa36996a7b331e2b9fafb13b7",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__silvopastoral.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_suitability_mappings.csv": {
-   "blob": "d034201e02529910708860afe5a27295afabcd94",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/holds_review/draft/report.json": {
-   "blob": "37f54c0cfd2f5689e081bf03182eb0aaf65d53dd",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/hwsd_v12_drainage_codebook.json": {
-   "blob": "8820dd1da1e6b8ec041e6c1cc5b6282ec801dd6c",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/importance_2026-10-21/README.md": {
-   "blob": "0d3ce3926a5ed4a624d8bf50e9c06be6475446e9",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/importance_2026-10-21/candidate_results.json": {
-   "blob": "116a5c0ed7cd76c4e7ee6661ef4d42807d64e0ff",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/importance_2026-10-21/candidate_scenarios.csv": {
-   "blob": "f39bab5520190e2e8e4670b1f6d5e1cfa75677de",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/importance_2026-10-21/comparison.csv": {
-   "blob": "8ddc669378ea6912f5ce93866c1c9f7e747526d0",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/importance_2026-10-21/family_coverage.json": {
-   "blob": "ebc198d044023dcb6c354f466d3d5f045099bc94",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/importance_2026-10-21/nath_concept_mapping.csv": {
-   "blob": "dec142b8e81bcdea0d35e9332452e35b225477e8",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/importance_2026-10-21/nath_consolidated.json": {
-   "blob": "967c6262a320d3c3c680e8976d46cc6f555b080d",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/importance_2026-10-21/results.json": {
-   "blob": "f1a77042cc3b3bcf01412be666cf40e21e14d7af",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/importance_2026-10-21/source_weight_trees.csv": {
-   "blob": "1c3739c195354d5b5ede39a92b3622a6ace56862",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/model_use_and_lineage_2026-10-23.json": {
-   "blob": "eb433c8c976f14a744d1e11639d79832eef2c144",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/original_claim_followups_2026-10-23.json": {
-   "blob": "ae452c261cbf43a3c4fde56512ab5884b4a11252",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/README.md": {
-   "blob": "c0d0f8cd84941e6224dbceb51dc8b58956d9f813",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__cross_family.json": {
-   "blob": "dfef1b680d336fe7a3bb8d7c54b6bed11c6d7012",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__homegardens_proximity.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__linear_boundary.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__planted_silvoarable.json": {
-   "blob": "3a053c3ec4f1b255a0b67fdeb422b8eda46ce3bb",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__regeneration_farmland.json": {
-   "blob": "fd667e8b46a75d0a8fd67ee7cc88cbbd3ad4f741",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__shaded_perennial.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__silvopastoral.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/approved/T4_suitability_mappings.csv": {
-   "blob": "50d672c0ad259bf9038202affe388923f2df243e",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/approved/report.json": {
-   "blob": "bcd3297b593769cd210ec7007b7309e92c8b1ae7",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__cross_family.json": {
-   "blob": "d4e3a64c033503ed39b3a6b714ce9abc5c22d60d",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__homegardens_proximity.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__linear_boundary.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__planted_silvoarable.json": {
-   "blob": "374cb4cab6c362560a005f32dda3219888bff697",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__regeneration_farmland.json": {
-   "blob": "c799f16492c6b47cb73aa78dcc55994f1f4008ca",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__shaded_perennial.json": {
-   "blob": "9e3346ff8c42ec8aa36996a7b331e2b9fafb13b7",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__silvopastoral.json": {
-   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/draft/T4_suitability_mappings.csv": {
-   "blob": "60024214487ae755e28f26169d9f1b834c4e1675",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/post_review/draft/report.json": {
-   "blob": "3c3fffa3ce66aab7db4360491408e9a11b1235fd",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/remaining_source_limits.md": {
-   "blob": "d2dffc2cbe13cc06a7dc68f1c3dae7a25cd7be24",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/review_followups.json": {
-   "blob": "7ebd204553a7a1fb68b3df364eca093bd22c7d3b",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/review_followups.md": {
-   "blob": "608e5cda3cc9bf31b42b313b0ff96c05536e8837",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/review_items.csv": {
-   "blob": "cbb74055c4df935e2d280e6f39511de1ed2ee037",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/source_context_corrections_2026-10-23.json": {
-   "blob": "61b0eefc7e68d2168c5eb395f13b7937e37f3491",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/source_question_answers.md": {
-   "blob": "cc497f397746659a8d74563f6250bb396ccd981a",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/source_scope_closeout_2026-10-23.json": {
-   "blob": "772cedf7c103565d6fb02093c23d6b3dd2a6b232",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/stocktake_coverage_2026-10-20.csv": {
-   "blob": "876912d3847641cc60aa5b07998e8c57832de468",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/agroforestry/table_inventory.json": {
-   "blob": "32e597b46983f21fe74978b50e35aaab05877a3a",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/ADVERSARIAL.md": {
-   "blob": "07cf9933773a50580e734b23e6f93295d0f30df9",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/RAJAONARIVELO_SOURCE_NOTE.md": {
-   "blob": "5e567227592773d8ac12296700d2490d0ca80939",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/REPORT.md": {
-   "blob": "f9ad17df37bbcf57015eaa26d0d2943a702d3fdf",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/RETROSPECTIVE.md": {
-   "blob": "95d7fd8357e7052c37fc6b64764f8d554d737c6c",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/artifact_manifest.json": {
-   "blob": "d4e4911e4ece9ef2b3a3ed7f7d1f87debd67a93f",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/caption_inventory.json": {
-   "blob": "5dfb2cbaea939038b164651e6124acb37685600a",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/coverage.csv": {
-   "blob": "23b61925deeaa45aa0f610499ed43f5299e2398e",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/current_summary.json": {
-   "blob": "0e4028d43916e2d16e461f37ad3ee15a155890ca",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/dataset_requirements.csv": {
-   "blob": "f08e3bbe93a9595f75133ec46f2cf25f32841b92",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/evidence_accounting.csv": {
-   "blob": "1f5c0c08973da995d3d3e4f98dde06f8b03a9999",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/evidence_staging.json": {
-   "blob": "55875ceae97452fc9e55e2c730aef89711f47dcb",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/extract.py": {
-   "blob": "b51bb969afb6fa16992e5b722061b9ba2c1d49d1",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/finish_inventory.py": {
-   "blob": "8355754c94ef4f986fa79d635148310079d13df0",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/held_claims.json": {
-   "blob": "9a0509c81464a6ab8aa52f939e1297a7988924e0",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/inspected_source_inventory.json": {
-   "blob": "d95cdcb221dbbd3310e2cec7e956a468efe4802e",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/legacy_T4.csv": {
-   "blob": "d153bbfed8f30d3080359e75d4f93488cd2a85f0",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/queue_existing.csv": {
-   "blob": "d279650b255e9d727fd260b772c097c7a1bc0a69",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/reconcile.py": {
-   "blob": "212448f16e7df2f50910b6dcbf3b1c9eda521f15",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/review_decisions.json": {
-   "blob": "60c5c1c677bea0f372cea07eb4f0dc4ae9b0494c",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/search_protocol_existing.csv": {
-   "blob": "047ae9b45bec57332ffab09619c83df38f803b6c",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/source_inventory.csv": {
-   "blob": "d5ce18ca03351e7ee0ab7fcb87097f33f132e7ca",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/source_profiles.csv": {
-   "blob": "eaa0bf7efcb4849b3c78bbff18e58a7e2882826d",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/stocktake_paths.py": {
-   "blob": "ba142e397317ca9370249cca6b7ebed4413fe6f6",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/stocktake_priority_artifacts.json": {
-   "blob": "6dd59d7d938b91cfc7b8827a16f4c5e290745962",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/stocktake_reconciliation.csv": {
-   "blob": "70d0a07640bac6ffa34b248b12d15930d7549849",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/summary.json": {
-   "blob": "5f370eb4e2f9e01beb4eb19221ef738843c55989",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/validation.json": {
-   "blob": "ecf69344c9253d8b0ce9dd297d4381a784d621f7",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/forest_restoration/first_pass_review_notes.json": {
-   "blob": "b9d018954f1d75fe5810046e0e240eee0434f27d",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/ADVERSARIAL.md": {
-   "blob": "07cf9933773a50580e734b23e6f93295d0f30df9",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/REPORT.md": {
-   "blob": "ecfd861b3e27e47cb0ba9037679725907849753f",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/aduana_inventory.json": {
-   "blob": "5af3c83f78e7293964a53797abbbe86acc94db78",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/artifact_identity.json": {
-   "blob": "f3a9177377a4e06538429b0f54f9406f91dcb61f",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/coverage.csv": {
-   "blob": "0bc045e4f1d82491756c3d914021bfd16ece5e16",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/current_summary.json": {
-   "blob": "5e5f719e9286820533829cf2f54336cc3710c6b9",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/dataset_requirements.csv": {
-   "blob": "da0dc7a816410f5aef0964fd5c3c17aee6fec603",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/inventory.py": {
-   "blob": "034d511f5e129e4b62fd1f5630810d2a0edda7ef",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/page_inventory.json": {
-   "blob": "9b33717991b99ff5bf1053371d259d78e78ee0f6",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/reconciliation.json": {
-   "blob": "e7814d95511358960260bb5df716b921b8229622",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/reproduce.py": {
-   "blob": "33c168b36e8891fa42bc541affbc5752347d829a",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/source_profiles.csv": {
-   "blob": "670a0ea011a7e9ac8bc1f99c6cbc5bfdbe0d5655",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/source_row_inventory.csv": {
-   "blob": "20a260e7ecef56442d516eb6f6ae8b9109763f87",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/source_row_inventory.json": {
-   "blob": "8c2c3f4da2c055af535572b4fca2816f9edc3e46",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/stocktake_locate.py": {
-   "blob": "d924aefc61056ef9661d86751cebe60980f14d75",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/stocktake_located.json": {
-   "blob": "3e3999b264df7fcb366bf6a3274c8bbffbd83af1",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/stocktake_reconciliation.json": {
-   "blob": "58f5b1914b17f4ac68c6a0579f8b471f1f9fce93",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/units.json": {
-   "blob": "8dce33bce977712acc75c872ba1d865a46f1c417",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/validation.json": {
-   "blob": "0967ef424bce6791893e9a57bb952f80fd536e93",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/mangrove_restoration/first_pass_review_notes.json": {
-   "blob": "2ea629163b2b77edb3f727040d000791d0e15c62",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/source_recovery_2026-10-28/metadata_checks.json": {
-   "blob": "7145ec7e681b62d0b4306dbae0aa0ed01be4f714",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/source_recovery_2026-10-28/recovery_queries.json": {
-   "blob": "85afed9d9e448c8bec99b999d6fb7edb5911003d",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/source_recovery_2026-10-28/recovery_results.json": {
-   "blob": "dd975372303d642d57a237abaaacb9f1c99b2fbe",
-   "mode": "100644"
-  },
-  "pipeline/t4_audit/t4_eight_applied_20261106/first_pass_review_notes.json": {
-   "blob": "a164155d61abb2b568b84b2138994c4c4acc7eb5",
-   "mode": "100644"
-  },
   "schema/DEDUP_NOTES.md": {
    "blob": "1f95a64bcc8a2287b64a02c803ed75f57f85512a",
    "mode": "100644"
@@ -1160,70 +340,6 @@
   },
   "schema/codelists/hwsd_soil_quality.csv": {
    "blob": "3b0df7cadfbc557fcb904ee088194a334494e1fb",
-   "mode": "100644"
-  },
-  "schema/design/NbS_ERD_v01.html": {
-   "blob": "85f9f78659edaf983c7aa0526d25585665e41e7a",
-   "mode": "100644"
-  },
-  "schema/design/NbS_Schema_Reference_v01.docx": {
-   "blob": "bb31822b8d044fca3ee03c0f32ef3bf65922b5a5",
-   "mode": "100644"
-  },
-  "schema/design/RuralNbS_Agroforestry_Tables_T0-T7.xlsx": {
-   "blob": "ceee2e99da7d8611909cd5e9647e38101a31e43d",
-   "mode": "100644"
-  },
-  "schema/design/RuralNbS_WaterHarvesting_Tables_T0-T7.xlsx": {
-   "blob": "ce7448ed51a1fd9f7c59f8ef50043c6ca427e809",
-   "mode": "100755"
-  },
-  "schema/design/seed_benchmark/agroforestry_T3_nbs_hazard_farming.seed.csv": {
-   "blob": "359bac455d33026b7395fe24bf2f40e08610677e",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/agroforestry_T6_nbs_scorecard.seed.csv": {
-   "blob": "a2b61a847a42f7eca4cdb34aa84130c65801a248",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/forest_restoration_T3_nbs_hazard_farming.seed.csv": {
-   "blob": "751e47b911d9a9485452717770ca9b607e696bbe",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/forest_restoration_T6_nbs_scorecard.seed.csv": {
-   "blob": "1e390fdfd446b5ae1237cd625962b68bacdd3d41",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/mangrove_restoration_T3_nbs_hazard_farming.seed.csv": {
-   "blob": "0a91e7ece87d6ab39b18abb83f8200eaf90f0d1e",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/mangrove_restoration_T6_nbs_scorecard.seed.csv": {
-   "blob": "1383fc72e5a3dddaaa92bda8c402f3463d7babeb",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/riparian_buffer_T3_nbs_hazard_farming.seed.csv": {
-   "blob": "89bbc6449108fdf6311155d1094e43fd21848989",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/riparian_buffer_T6_nbs_scorecard.seed.csv": {
-   "blob": "539ed63c9804b8f228b8f71683bc69b45228154b",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/water_harvesting_conservation_T3_nbs_hazard_farming.seed.csv": {
-   "blob": "750b1126e699ce1a183fdba6987154d6d7abd42d",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/water_harvesting_conservation_T6_nbs_scorecard.seed.csv": {
-   "blob": "6e9fb309d6c504cd0c7795717e39b4bdd5467072",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/wetland_management_T3_nbs_hazard_farming.seed.csv": {
-   "blob": "52a7dbb19c9be89912790a51787a9b7d91791971",
-   "mode": "100644"
-  },
-  "schema/design/seed_benchmark/wetland_management_T6_nbs_scorecard.seed.csv": {
-   "blob": "73261ad35b47d53908340f516fb963ef6ede71f9",
    "mode": "100644"
   },
   "schema/lookups/README.md": {
@@ -2632,6 +1748,892 @@
   },
   "src/nbs_ruralscan/schema_tools/weight_norm.py": {
    "blob": "82bc1872879753cc8d7acf7cc0e7959c5e4257fa",
+   "mode": "100644"
+  }
+ },
+ "omitted": {
+  "pipeline/t4_audit/agroforestry/README.md": {
+   "blob": "3bac0452234cb01ad47547898db8481713ef8394",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/answers_2026-10-23.json": {
+   "blob": "6d1a72ec3c19690883efe24cadba9b3d0f49f4e9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__cross_family.json": {
+   "blob": "dfef1b680d336fe7a3bb8d7c54b6bed11c6d7012",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "639704381934b123d1fa5e9ffb9439abe3e3bcb2",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "f858f003e11fde76eebc1b9696dfdb642ee6dcec",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/T4_suitability_mappings.csv": {
+   "blob": "85a36a9013d6802b67c56b2b8e745c6833226ca8",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/approved/report.json": {
+   "blob": "670516d331af8e85544e02b336233c9d98182440",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/baseline.json": {
+   "blob": "f9c78d2776a140713b5ba3451a8b17f66e6e846a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/README.md": {
+   "blob": "2471392bf98dc87b50746084f8ae0c239940df31",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/check_results.json": {
+   "blob": "f2412056c421906dd712671b82eea7a39aa3bb7f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/direction_assessment.json": {
+   "blob": "f0e0f434069abce75f2a455aec8752daff1a146a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/manifest.json": {
+   "blob": "079b24881b459dc98a5c203001d01d7fd3d232d4",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/numeric_review.json": {
+   "blob": "5a0ff7a86251d270f5f0ce80f3448be344fcedc2",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/recovery_review.json": {
+   "blob": "0af1fe34c374bce337e095a0036ba12d6f4ad61e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/remaining_review.json": {
+   "blob": "bdeac69d07a1df4963f970ed917f5e91497f7f58",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/source_dependency_review.json": {
+   "blob": "41d0f6be45da9aaad9cd5c5da3961195b9137a5f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/bounded_review_2026-10-21/workflow_review.json": {
+   "blob": "21217c23c559a3574d80e1ed906bfb88bc2e1696",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/cdl_code_predicate_audit_2026-10-23.json": {
+   "blob": "7690180e5876560f2d5540a4fe01e3a9a7d1dbdc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/direction_retention_inventory.json": {
+   "blob": "5d6212c9f66cd1801ba25ac1ead7239b87bd95d2",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__cross_family.json": {
+   "blob": "d4e3a64c033503ed39b3a6b714ce9abc5c22d60d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "1d54d06927a02542a65a10299a397d9de9934301",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "c799f16492c6b47cb73aa78dcc55994f1f4008ca",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__shaded_perennial.json": {
+   "blob": "9e3346ff8c42ec8aa36996a7b331e2b9fafb13b7",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/T4_suitability_mappings.csv": {
+   "blob": "215a45f0fa9c49bfd71c4fad4297d36a204fbaec",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/draft/report.json": {
+   "blob": "fdc5eb93cad2cf08bc584fa3273483a565a58f30",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/README.md": {
+   "blob": "713d59d317480d041a688374db298ebb3adfd197",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__cross_family.json": {
+   "blob": "cd57904ab376b5b10207f2845e9aee8c37dc4762",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "fabee86c7d237d09b5d7b71a77599ce88b77ff63",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_cross_family.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/T4_suitability_mappings.csv": {
+   "blob": "c37cfe50954bf6dfd1cd11eb880997b0bcbdca67",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/approved/report.json": {
+   "blob": "cf06fdc34b521a019dd4ceb6f4489489c132b102",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/categorical_current_t4.csv": {
+   "blob": "1c32915732ff6b38ba65a3585c1b68b0d22d8626",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/categorical_source_classes.csv": {
+   "blob": "417e549fe59812eeaea3c81d9144d6bb13149366",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/class_evidence.csv": {
+   "blob": "4805f43f542846f0262be9b376364c71b4069dc6",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/corrected_units.json": {
+   "blob": "f3bb910069fbfcd6ffca316dc6ef8f1aa258a26f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/corrections.json": {
+   "blob": "5a469ff81a3457e4df2fad27337e58a5241a6cf3",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/decisions.json": {
+   "blob": "c88088939b3e3c0f6c77649d144d84d7e64462ce",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/direction_agreement.json": {
+   "blob": "3bd40fbc9bff22d70fe2b7a12cbc07b8eeba9715",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__cross_family.json": {
+   "blob": "b5c859eac0927c7f3e6b6b141c419ba7c7c8bd6f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "fabee86c7d237d09b5d7b71a77599ce88b77ff63",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_cross_family.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/T4_suitability_mappings.csv": {
+   "blob": "6777b55e7de9d39de3fd86adec63571319061214",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/draft/report.json": {
+   "blob": "7a6cb96f00254764e0a553f4b5be8a53fc545b87",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/boundary_evidence_staging.json": {
+   "blob": "7552f894ed7f1ff8dae06cac01b3999e85138b21",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/dataset_bindings.csv": {
+   "blob": "8d96e9bc79f851ea9d24cb5ac356f103530c154d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/family_execution.csv": {
+   "blob": "880ef404907e7f2f27e9ddb950d07eed5c255722",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/input_decision_cards.csv": {
+   "blob": "ca2cf3670c97fa3b239e0918af51cc8347a9363f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/mapspam_crop_codes.json": {
+   "blob": "95e07892868cc3dcc83072fef44abc966f45983b",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/mapspam_header_verification.json": {
+   "blob": "5a49840a62eb6d7b03374768c965329aab5a8d22",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/metadata_verification.json": {
+   "blob": "88f99098d4d555aeba3709262469bd5cdac1a9e5",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/pilot_input_plan.json": {
+   "blob": "0a1c204fbc16b037687b779554d2844d2853f2a0",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/retired_placeholder.csv": {
+   "blob": "0b88d7118b2c6348513bcaf4ba8094e6981d776c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/executable_categories/review_items.csv": {
+   "blob": "2231b016cab43f37a98fb121139b776798274956",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/harmonization.json": {
+   "blob": "8ad8f5ecb80e95cdfdf70fb7b3db94fcf7f6df8a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/hold_resolution/proposal.json": {
+   "blob": "b45a23e5730dab3045a2fbd4304947aaf8bd9573",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/metadata_verification.json": {
+   "blob": "0774beb0c066bd5350e3694a954ba172240e182e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/parked_mappings.csv": {
+   "blob": "8e1300072b35075ea354a2376d739507f5217eab",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/record_reconciliation.csv": {
+   "blob": "0cd9a6cf2c6c91e0665c7bce011ca0aa6304724d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/review_import/Pete_Steward_2026-10-19.csv": {
+   "blob": "758b2ee79e4f193f6437274f3762cde98cd2b2bb",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/review_items.csv": {
+   "blob": "481f98d50370ddaedacb784bd218367b495c42ba",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/source_inventory.csv": {
+   "blob": "0d53437755025147499fed4bffa9ae7af0436104",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/summary.json": {
+   "blob": "00cb6c5d6af5703587cb97709855bfd3c2c469a5",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/variable_use_summary.csv": {
+   "blob": "26bff3144024aa2a4f05f7006af79d853d0afbc9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/final_audit/verified_model_use.csv": {
+   "blob": "daae819d7ad331692051ec0ffd1dcebfd0b6aa73",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/five_source_extraction.json": {
+   "blob": "701be8988d45061e01e46c2d6ad858a6c6faca01",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/README.md": {
+   "blob": "d98192540d4ed35721894af7a68eacf8912bd5ed",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__cross_family.json": {
+   "blob": "fbfb78cd3f79c5d88aaf99385f862c43f9a90f1c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "3a053c3ec4f1b255a0b67fdeb422b8eda46ce3bb",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "fd667e8b46a75d0a8fd67ee7cc88cbbd3ad4f741",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/T4_suitability_mappings.csv": {
+   "blob": "f4a80308aa92cadb68f0b3b40e1cc019948c0ec5",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/after_approval/report.json": {
+   "blob": "9554ef46e5f8d529b90907d9927a2e114ad34354",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__cross_family.json": {
+   "blob": "dfef1b680d336fe7a3bb8d7c54b6bed11c6d7012",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "3a053c3ec4f1b255a0b67fdeb422b8eda46ce3bb",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "fd667e8b46a75d0a8fd67ee7cc88cbbd3ad4f741",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/T4_suitability_mappings.csv": {
+   "blob": "50d672c0ad259bf9038202affe388923f2df243e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/approved/report.json": {
+   "blob": "5258793c3a82c49f26fc1b3f071ae06c617d3dd1",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/corrected_units.json": {
+   "blob": "93de0c46d460e40e2b0b38a060b7fbb468131ac5",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/corrections.json": {
+   "blob": "7ded3be2cd6ce19a157acb5bcf70dfb3888e7ae2",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/decisions.json": {
+   "blob": "c99d753427a90a90137b7f7a918a78b91d176b31",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__cross_family.json": {
+   "blob": "ed6923e898417617a70e6c111e98c054d34bd0e8",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "8ef8a6b27906a81ced8d690395093db29650b67e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "1f83a93a87a1afa67a15e8bfe09b50123023e49e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__shaded_perennial.json": {
+   "blob": "9e3346ff8c42ec8aa36996a7b331e2b9fafb13b7",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/T4_suitability_mappings.csv": {
+   "blob": "d034201e02529910708860afe5a27295afabcd94",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/holds_review/draft/report.json": {
+   "blob": "37f54c0cfd2f5689e081bf03182eb0aaf65d53dd",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/hwsd_v12_drainage_codebook.json": {
+   "blob": "8820dd1da1e6b8ec041e6c1cc5b6282ec801dd6c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/README.md": {
+   "blob": "0d3ce3926a5ed4a624d8bf50e9c06be6475446e9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/candidate_results.json": {
+   "blob": "116a5c0ed7cd76c4e7ee6661ef4d42807d64e0ff",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/candidate_scenarios.csv": {
+   "blob": "f39bab5520190e2e8e4670b1f6d5e1cfa75677de",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/comparison.csv": {
+   "blob": "8ddc669378ea6912f5ce93866c1c9f7e747526d0",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/family_coverage.json": {
+   "blob": "ebc198d044023dcb6c354f466d3d5f045099bc94",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/nath_concept_mapping.csv": {
+   "blob": "dec142b8e81bcdea0d35e9332452e35b225477e8",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/nath_consolidated.json": {
+   "blob": "967c6262a320d3c3c680e8976d46cc6f555b080d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/results.json": {
+   "blob": "f1a77042cc3b3bcf01412be666cf40e21e14d7af",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/importance_2026-10-21/source_weight_trees.csv": {
+   "blob": "1c3739c195354d5b5ede39a92b3622a6ace56862",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/model_use_and_lineage_2026-10-23.json": {
+   "blob": "eb433c8c976f14a744d1e11639d79832eef2c144",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/original_claim_followups_2026-10-23.json": {
+   "blob": "ae452c261cbf43a3c4fde56512ab5884b4a11252",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/README.md": {
+   "blob": "c0d0f8cd84941e6224dbceb51dc8b58956d9f813",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__cross_family.json": {
+   "blob": "dfef1b680d336fe7a3bb8d7c54b6bed11c6d7012",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "3a053c3ec4f1b255a0b67fdeb422b8eda46ce3bb",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "fd667e8b46a75d0a8fd67ee7cc88cbbd3ad4f741",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__shaded_perennial.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/T4_suitability_mappings.csv": {
+   "blob": "50d672c0ad259bf9038202affe388923f2df243e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/approved/report.json": {
+   "blob": "bcd3297b593769cd210ec7007b7309e92c8b1ae7",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__cross_family.json": {
+   "blob": "d4e3a64c033503ed39b3a6b714ce9abc5c22d60d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__homegardens_proximity.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__linear_boundary.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__planted_silvoarable.json": {
+   "blob": "374cb4cab6c362560a005f32dda3219888bff697",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__regeneration_farmland.json": {
+   "blob": "c799f16492c6b47cb73aa78dcc55994f1f4008ca",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__shaded_perennial.json": {
+   "blob": "9e3346ff8c42ec8aa36996a7b331e2b9fafb13b7",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_agroforestry__silvopastoral.json": {
+   "blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/T4_suitability_mappings.csv": {
+   "blob": "60024214487ae755e28f26169d9f1b834c4e1675",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/post_review/draft/report.json": {
+   "blob": "3c3fffa3ce66aab7db4360491408e9a11b1235fd",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/remaining_source_limits.md": {
+   "blob": "d2dffc2cbe13cc06a7dc68f1c3dae7a25cd7be24",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/review_followups.json": {
+   "blob": "7ebd204553a7a1fb68b3df364eca093bd22c7d3b",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/review_followups.md": {
+   "blob": "608e5cda3cc9bf31b42b313b0ff96c05536e8837",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/review_items.csv": {
+   "blob": "cbb74055c4df935e2d280e6f39511de1ed2ee037",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/source_context_corrections_2026-10-23.json": {
+   "blob": "61b0eefc7e68d2168c5eb395f13b7937e37f3491",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/source_question_answers.md": {
+   "blob": "cc497f397746659a8d74563f6250bb396ccd981a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/source_scope_closeout_2026-10-23.json": {
+   "blob": "772cedf7c103565d6fb02093c23d6b3dd2a6b232",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/stocktake_coverage_2026-10-20.csv": {
+   "blob": "876912d3847641cc60aa5b07998e8c57832de468",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/agroforestry/table_inventory.json": {
+   "blob": "32e597b46983f21fe74978b50e35aaab05877a3a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/ADVERSARIAL.md": {
+   "blob": "07cf9933773a50580e734b23e6f93295d0f30df9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/RAJAONARIVELO_SOURCE_NOTE.md": {
+   "blob": "5e567227592773d8ac12296700d2490d0ca80939",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/REPORT.md": {
+   "blob": "f9ad17df37bbcf57015eaa26d0d2943a702d3fdf",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/RETROSPECTIVE.md": {
+   "blob": "95d7fd8357e7052c37fc6b64764f8d554d737c6c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/artifact_manifest.json": {
+   "blob": "d4e4911e4ece9ef2b3a3ed7f7d1f87debd67a93f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/caption_inventory.json": {
+   "blob": "5dfb2cbaea939038b164651e6124acb37685600a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/coverage.csv": {
+   "blob": "23b61925deeaa45aa0f610499ed43f5299e2398e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/current_summary.json": {
+   "blob": "0e4028d43916e2d16e461f37ad3ee15a155890ca",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/dataset_requirements.csv": {
+   "blob": "f08e3bbe93a9595f75133ec46f2cf25f32841b92",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/evidence_accounting.csv": {
+   "blob": "1f5c0c08973da995d3d3e4f98dde06f8b03a9999",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/evidence_staging.json": {
+   "blob": "55875ceae97452fc9e55e2c730aef89711f47dcb",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/extract.py": {
+   "blob": "b51bb969afb6fa16992e5b722061b9ba2c1d49d1",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/finish_inventory.py": {
+   "blob": "8355754c94ef4f986fa79d635148310079d13df0",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/held_claims.json": {
+   "blob": "9a0509c81464a6ab8aa52f939e1297a7988924e0",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/inspected_source_inventory.json": {
+   "blob": "d95cdcb221dbbd3310e2cec7e956a468efe4802e",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/legacy_T4.csv": {
+   "blob": "d153bbfed8f30d3080359e75d4f93488cd2a85f0",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/queue_existing.csv": {
+   "blob": "d279650b255e9d727fd260b772c097c7a1bc0a69",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/reconcile.py": {
+   "blob": "212448f16e7df2f50910b6dcbf3b1c9eda521f15",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/review_decisions.json": {
+   "blob": "60c5c1c677bea0f372cea07eb4f0dc4ae9b0494c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/search_protocol_existing.csv": {
+   "blob": "047ae9b45bec57332ffab09619c83df38f803b6c",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/source_inventory.csv": {
+   "blob": "d5ce18ca03351e7ee0ab7fcb87097f33f132e7ca",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/source_profiles.csv": {
+   "blob": "eaa0bf7efcb4849b3c78bbff18e58a7e2882826d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/stocktake_paths.py": {
+   "blob": "ba142e397317ca9370249cca6b7ebed4413fe6f6",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/stocktake_priority_artifacts.json": {
+   "blob": "6dd59d7d938b91cfc7b8827a16f4c5e290745962",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/stocktake_reconciliation.csv": {
+   "blob": "70d0a07640bac6ffa34b248b12d15930d7549849",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/summary.json": {
+   "blob": "5f370eb4e2f9e01beb4eb19221ef738843c55989",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_2026-10-28/validation.json": {
+   "blob": "ecf69344c9253d8b0ce9dd297d4381a784d621f7",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/forest_restoration/first_pass_review_notes.json": {
+   "blob": "b9d018954f1d75fe5810046e0e240eee0434f27d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/ADVERSARIAL.md": {
+   "blob": "07cf9933773a50580e734b23e6f93295d0f30df9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/REPORT.md": {
+   "blob": "ecfd861b3e27e47cb0ba9037679725907849753f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/aduana_inventory.json": {
+   "blob": "5af3c83f78e7293964a53797abbbe86acc94db78",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/artifact_identity.json": {
+   "blob": "f3a9177377a4e06538429b0f54f9406f91dcb61f",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/coverage.csv": {
+   "blob": "0bc045e4f1d82491756c3d914021bfd16ece5e16",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/current_summary.json": {
+   "blob": "5e5f719e9286820533829cf2f54336cc3710c6b9",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/dataset_requirements.csv": {
+   "blob": "da0dc7a816410f5aef0964fd5c3c17aee6fec603",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/inventory.py": {
+   "blob": "034d511f5e129e4b62fd1f5630810d2a0edda7ef",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/page_inventory.json": {
+   "blob": "9b33717991b99ff5bf1053371d259d78e78ee0f6",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/reconciliation.json": {
+   "blob": "e7814d95511358960260bb5df716b921b8229622",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/reproduce.py": {
+   "blob": "33c168b36e8891fa42bc541affbc5752347d829a",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/source_profiles.csv": {
+   "blob": "670a0ea011a7e9ac8bc1f99c6cbc5bfdbe0d5655",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/source_row_inventory.csv": {
+   "blob": "20a260e7ecef56442d516eb6f6ae8b9109763f87",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/source_row_inventory.json": {
+   "blob": "8c2c3f4da2c055af535572b4fca2816f9edc3e46",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/stocktake_locate.py": {
+   "blob": "d924aefc61056ef9661d86751cebe60980f14d75",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/stocktake_located.json": {
+   "blob": "3e3999b264df7fcb366bf6a3274c8bbffbd83af1",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/stocktake_reconciliation.json": {
+   "blob": "58f5b1914b17f4ac68c6a0579f8b471f1f9fce93",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/units.json": {
+   "blob": "8dce33bce977712acc75c872ba1d865a46f1c417",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_2026-10-28/validation.json": {
+   "blob": "0967ef424bce6791893e9a57bb952f80fd536e93",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/mangrove_restoration/first_pass_review_notes.json": {
+   "blob": "2ea629163b2b77edb3f727040d000791d0e15c62",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/source_recovery_2026-10-28/metadata_checks.json": {
+   "blob": "7145ec7e681b62d0b4306dbae0aa0ed01be4f714",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/source_recovery_2026-10-28/recovery_queries.json": {
+   "blob": "85afed9d9e448c8bec99b999d6fb7edb5911003d",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/source_recovery_2026-10-28/recovery_results.json": {
+   "blob": "dd975372303d642d57a237abaaacb9f1c99b2fbe",
+   "mode": "100644"
+  },
+  "pipeline/t4_audit/t4_eight_applied_20261106/first_pass_review_notes.json": {
+   "blob": "a164155d61abb2b568b84b2138994c4c4acc7eb5",
+   "mode": "100644"
+  },
+  "schema/design/NbS_ERD_v01.html": {
+   "blob": "85f9f78659edaf983c7aa0526d25585665e41e7a",
+   "mode": "100644"
+  },
+  "schema/design/NbS_Schema_Reference_v01.docx": {
+   "blob": "bb31822b8d044fca3ee03c0f32ef3bf65922b5a5",
+   "mode": "100644"
+  },
+  "schema/design/RuralNbS_Agroforestry_Tables_T0-T7.xlsx": {
+   "blob": "ceee2e99da7d8611909cd5e9647e38101a31e43d",
+   "mode": "100644"
+  },
+  "schema/design/RuralNbS_WaterHarvesting_Tables_T0-T7.xlsx": {
+   "blob": "ce7448ed51a1fd9f7c59f8ef50043c6ca427e809",
+   "mode": "100755"
+  },
+  "schema/design/seed_benchmark/agroforestry_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "359bac455d33026b7395fe24bf2f40e08610677e",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/agroforestry_T6_nbs_scorecard.seed.csv": {
+   "blob": "a2b61a847a42f7eca4cdb34aa84130c65801a248",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/forest_restoration_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "751e47b911d9a9485452717770ca9b607e696bbe",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/forest_restoration_T6_nbs_scorecard.seed.csv": {
+   "blob": "1e390fdfd446b5ae1237cd625962b68bacdd3d41",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/mangrove_restoration_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "0a91e7ece87d6ab39b18abb83f8200eaf90f0d1e",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/mangrove_restoration_T6_nbs_scorecard.seed.csv": {
+   "blob": "1383fc72e5a3dddaaa92bda8c402f3463d7babeb",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/riparian_buffer_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "89bbc6449108fdf6311155d1094e43fd21848989",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/riparian_buffer_T6_nbs_scorecard.seed.csv": {
+   "blob": "539ed63c9804b8f228b8f71683bc69b45228154b",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/water_harvesting_conservation_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "750b1126e699ce1a183fdba6987154d6d7abd42d",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/water_harvesting_conservation_T6_nbs_scorecard.seed.csv": {
+   "blob": "6e9fb309d6c504cd0c7795717e39b4bdd5467072",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/wetland_management_T3_nbs_hazard_farming.seed.csv": {
+   "blob": "52a7dbb19c9be89912790a51787a9b7d91791971",
+   "mode": "100644"
+  },
+  "schema/design/seed_benchmark/wetland_management_T6_nbs_scorecard.seed.csv": {
+   "blob": "73261ad35b47d53908340f516fb963ef6ede71f9",
    "mode": "100644"
   }
  }
