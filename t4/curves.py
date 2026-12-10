@@ -4,6 +4,8 @@
                                            else score 0 at a hard limit and 1 across the optimum
 <out>/<practice>/<family>/gates.json       hard limits with no optimum, allowed / ruled-out classes,
                                            and the host and legal rules from t4/expert_rules.csv
+<out>/<practice>/<family>/override.json    an approved whole rule that scores the family its own way,
+                                           only in a family that has one
 
 A variable withheld in t4/expert_rules.csv gets no curve and no gate.
 
@@ -178,19 +180,37 @@ def class_gates():
     for (nbs_id, family, variable), c in classes.items():
         gates[nbs_id, family].append({"name": variable, "variable": variable, "type": "classes", **c})
     for r in read("expert_rules.csv"):  # hand-written rules no paper states as a number: host crops, legal exclusions
-        if r["kind"] != "withhold":  # a withheld variable gets nothing
+        if r["kind"] not in ("withhold", "override"):  # withheld variables get nothing; overrides get override.json
             rule = {k: v for k, v in r.items() if v and k not in ("nbs_id", "family")}
             gates[r["nbs_id"], r["family"].split("__")[-1]].append({"type": "expert", **rule})
     return gates
 
 
-def check():
-    """Stop if a withheld variable still scores, under any unit. Warn about a withhold that matches nothing."""
+def write_overrides():
+    """An approved override, copied whole from suitability/overrides/candidates/, as override.json in its family's folder."""
+    overrides = {}
+    for r in read("expert_rules.csv"):
+        if r["kind"] == "override" and r["status"] == "approved":
+            key = (r["nbs_id"], r["family"].split("__")[-1])
+            if key in overrides:
+                raise SystemExit(f"{key}: more than one approved override")
+            record = json.loads((HERE.parent / "suitability/overrides/candidates" / f"{r['input']}.json").read_text())
+            overrides[key] = {"practice": key[0], "family": key[1], "id": record["id"], "approval": r["basis"],
+                              "profile": record["profile"], "justification": record["justification"],
+                              "evidence_refs": record["evidence_refs"]}
+            write(OUT / key[0] / key[1] / "override.json", overrides[key])
+    return overrides
+
+
+def check(overrides):
+    """Stop if a withheld variable still scores, under any unit. Warn about a withhold that matches nothing,
+    and about an override that shares an input with a curve or gate, which would count it twice."""
     scoring = set()
     for path in OUT.glob("*/*/*.json"):
-        data = json.loads(path.read_text())
-        for item in data["gates"] if path.name == "gates.json" else [data]:
-            scoring.add((data["practice"], data["family"], item.get("variable") or item.get("input")))
+        if path.name != "override.json":
+            data = json.loads(path.read_text())
+            for item in data["gates"] if path.name == "gates.json" else [data]:
+                scoring.add((data["practice"], data["family"], item.get("variable") or item.get("input")))
     withheld = {(r["nbs_id"], r["family"].split("__")[-1], r["input"]) for r in read("expert_rules.csv")
                 if r["kind"] == "withhold" and r["status"] == "approved"}
     if withheld & scoring:
@@ -198,6 +218,10 @@ def check():
     in_t4 = {(r["nbs_id"], r["family"].split("__")[-1], r["variable"]) for r in read("t4.csv") + read("t4_categories.csv")}
     for key in sorted(withheld - in_t4):
         print("withheld, and T4 has no row for it yet:", *key)
+    for key, o in overrides.items():
+        twice = {(*key, i["variable"]) for i in o["profile"]["inputs"].values()} & scoring
+        if twice:
+            print(f"override {o['id']} and a curve or gate both use {sorted(v for *_, v in twice)}; withhold one")
 
 
 def main():
@@ -248,7 +272,7 @@ def main():
         write(OUT / nbs_id / family / "gates.json",
               {"practice": nbs_id, "family": family, "gates": sorted(items, key=lambda g: (g["type"], g["name"]))})
 
-    check()
+    check(write_overrides())
     print(f"{n_curves} curves and {len(gates)} gate files written to {OUT}")
     print(f"{n_unknown} curves have a side where nobody states a limit; the score is held flat there")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")

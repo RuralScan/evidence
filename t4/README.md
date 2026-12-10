@@ -22,8 +22,8 @@ every pull request reruns them and fails if the committed files are out of date.
 | ------------------- | --------------------------------------------------------------------------------------- |
 | `t4.csv`            | The core table for number variables: limits, optimum, where it was seen working         |
 | `t4_categories.csv` | The core table for class variables such as land cover                                   |
-| `expert_rules.csv`  | Written by hand: host crop gates, legal exclusions, and variables withheld from scoring. Has a `status`|
-| `curves/`           | What the runtime reads: one folder per family with a JSON file per curve and `gates.json` |
+| `expert_rules.csv`  | Written by hand: host crop gates, legal exclusions, withheld variables and approved overrides. Has a `status`|
+| `curves/`           | What the runtime reads: one folder per family with a JSON file per curve, `gates.json`, and `override.json` where the family has one |
 | `ai-skill-output/`  | Written by the AI skills. Kept, and read by a person before commit                      |
 | `trace/`            | Rebuilt every run. One row per claim, to trace a T4 number back to its paper            |
 
@@ -36,10 +36,11 @@ Combine the curves of a family in two steps:
    `gates.json` work the same way.
 2. **Score what is left.** Read each curve's score at the map value and take the weighted average.
 
-A variable a person withheld has no curve or gate, on purpose. See "Withheld variables" below.
+`override.json`, in the four families that have one, is a whole rule that scores the family its
+own way. Evaluate its `profile` as `workflows/t4_synthesis/README.md` describes ("Typed pending
+profiles"). It is not a curve file: skip it when reading curves. See "Overrides" below.
 
-Deliberate rules that replace a family's curves, such as the mangrove restoration score, are not
-copied here. They live in `suitability/overrides/overrides.csv`, and none is active yet.
+A variable a person withheld has no curve or gate, on purpose. See "Withheld variables" below.
 
 In `valid_range`, a number is a hard limit. `"none"` means there is no limit on that side.
 `null` means nobody stated one, so the score is held flat beyond the last point.
@@ -103,3 +104,12 @@ To bring a variable back, change the row's `status` or delete it, with the reaso
 The way to replace a withheld pooled curve is a deliberate expert rule, which a person writes and
 approves (see `suitability/overrides/`).
 
+## Overrides
+
+An override is a whole rule, written and checked by a person, that scores a family its own way:
+the agroforestry climate scores and the mangrove restoration score. The rules themselves live in
+`suitability/overrides/` (Pete's files, with their own checks). To use one, add a row to
+`expert_rules.csv` with `kind` = `override`, `input` = the override's id, `status` = `approved`,
+and who agreed to it in `basis`, one row per family it covers. `curves.py` copies the rule into
+`override.json` in that family's folder, and warns if a curve or gate uses one of the override's inputs,
+since that would count it twice.
