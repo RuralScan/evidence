@@ -106,8 +106,23 @@ jobs:
       - name: Install workflow dependencies
         run: python -m pip install 'pymupdf==1.27.2.3' 'pillow==12.2.0' 'requests==2.34.2' 'numpy==2.4.6' 'jsonschema==4.25.1'
       - name: Fetch the archived CIAT/nbs_ruralscan history
+        env:
+          ARCHIVE_KEY: ${{ secrets.CIAT_ARCHIVE_READ_KEY }}
         run: |
-          git clone --bare --single-branch --branch main --no-tags https://github.com/CIAT/nbs_ruralscan.git "$RUNNER_TEMP/ciat-history.git"
+          set -euo pipefail
+          # RuralScan/nbs_ruralscan-archive is the private copy of the CIAT/nbs_ruralscan
+          # history. The key can only read it. Runs from forks do not receive the key.
+          if [ -z "$ARCHIVE_KEY" ]; then
+            echo "::error title=Archive key missing::CIAT_ARCHIVE_READ_KEY is not available to this run."
+            exit 1
+          fi
+          access=$(mktemp -d "$RUNNER_TEMP/archive-access.XXXXXX")
+          trap 'rm -rf -- "$access"' EXIT
+          (umask 077; printf '%s\n' "$ARCHIVE_KEY" > "$access/key")
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$access/known_hosts"
+          GIT_SSH_COMMAND="ssh -i $access/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$access/known_hosts" \
+            git clone --bare --single-branch --branch main --no-tags \
+            git@github.com:RuralScan/nbs_ruralscan-archive.git "$RUNNER_TEMP/ciat-history.git"
           echo "CIAT_TEST_REPO=$RUNNER_TEMP/ciat-history.git" >> "$GITHUB_ENV"
       - name: Replay pre-migration reviews and compare the engine copy with its origin
         run: |
