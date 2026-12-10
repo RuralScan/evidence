@@ -1,36 +1,25 @@
 """Run authenticated-receipt fixtures against the real register schema and reducer."""
 
 import hashlib
-import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import local_engine
 import registers as reg
 
 
-@unittest.skipUnless(
-    os.environ.get("CIAT_TEST_REPO"),
-    "Set CIAT_TEST_REPO to the pinned producer history",
-)
 class RegisterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = TemporaryDirectory()
         cls.root = Path(cls.temp.name).resolve()
         cls.engine = cls.root / "engine"
-        cls.ciat = Path(os.environ["CIAT_TEST_REPO"]).resolve()
-        reg.snapshot(
-            cls.engine,
-            "",
-            reg.SEED,
-            ["/src/", "/schema/", "/scripts/", "/pipeline/"],
-            cls.ciat,
-        )
+        local_engine.materialize(cls.engine, scripts=True)
         sys.path.insert(0, str(cls.engine / "src"))
-        cls.ev, cls.src = reg.cohort(reg.ROOT, reg.FIRST, cls.ciat, reg.SEED)
+        cls.ev, cls.src = reg.cohort(reg.ROOT, reg.FIRST, reg.SEED)
         cls.original_corpus = cls.root / "corpus"
         cls.original_corpus.mkdir()
         log = {r["evidence_id"] for r in reg.rows((cls.engine / reg.LOG).read_bytes())}
@@ -55,7 +44,9 @@ class RegisterTests(unittest.TestCase):
 
     def setUp(self):
         for path in (reg.EV, reg.LOG, reg.SRC):
-            (self.engine / path).write_bytes(reg.blob(self.ciat, reg.SEED, path))
+            (self.engine / path).write_bytes(
+                reg.blob(reg.ROOT, reg.FIRST, "registers/" + path)
+            )
         self.items = {}
         self.journal = {}
         mock = patch.object(reg, "cohort", return_value=(self.ev, self.src))
@@ -75,7 +66,6 @@ class RegisterTests(unittest.TestCase):
     def apply(self, *numbers):
         return reg.apply_batch(
             reg.ROOT,
-            self.ciat,
             reg.FIRST,
             self.engine,
             self.items,

@@ -29,13 +29,13 @@ import local_engine
 MUTABLE = {EV, SRC, LOG}
 
 
-def check(ciat, *, base=None):
+def check(*, base=None):
     with TemporaryDirectory() as tmp:
         producer = Path(tmp).resolve() / "engine"
         local_engine.materialize(producer)
         sys.path.insert(0, str(producer / "src"))
         try:
-            check_snapshot(producer, ciat, base)
+            check_snapshot(producer, base)
         finally:
             sys.path.remove(str(producer / "src"))
 
@@ -52,7 +52,7 @@ def separate_engine_change(root, base):
     )
 
 
-def check_snapshot(producer, ciat, base):
+def check_snapshot(producer, base):
     from registration import RECORDS, TRACKED, checked_source_base
 
     import recipe_rows
@@ -167,7 +167,7 @@ def check_snapshot(producer, ciat, base):
                 entry = item["entry"]
                 pin = entry["revision"]
                 if pin not in cohorts:
-                    cohorts[pin] = cohort(ROOT, base, ciat, pin)
+                    cohorts[pin] = cohort(ROOT, base, pin)
                 seen_ev, seen_src = cohorts[pin]
                 if entry["kind"] == "extraction":
                     require(
@@ -240,7 +240,7 @@ def check_snapshot(producer, ciat, base):
                 entry = public[n]["entry"]
                 pin = entry["revision"]
                 if pin not in cohorts:
-                    cohorts[pin] = cohort(ROOT, base, ciat, pin)
+                    cohorts[pin] = cohort(ROOT, base, pin)
                 ballots = checked_votes(
                     entry, public[n]["actor"], cohorts[pin][0], REASON_CODES
                 )
@@ -432,7 +432,6 @@ def check_snapshot(producer, ciat, base):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ciat-repo", required=True, type=Path)
     parser.add_argument("--base")
     args = parser.parse_args()
-    check(args.ciat_repo, base=args.base)
+    check(base=args.base)

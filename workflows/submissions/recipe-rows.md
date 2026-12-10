@@ -30,8 +30,8 @@ The last two commands preview the exact receipt; add `--submit` only to send it.
 git fetch origin main
 base=$(git rev-parse origin/main)
 writer=workflows/submissions/register_operation.py
-python "$writer" --ciat-repo "$ciat" --base "$base" row "$receipt"
-python "$writer" --ciat-repo "$ciat" --base "$base" --open-pr row "$receipt"
+python "$writer" --base "$base" row "$receipt"
+python "$writer" --base "$base" --open-pr row "$receipt"
 ```
 
 Use the merged writer in a clean checkout. Replay requires an open, unedited issue by an eligible GitHub contributor. The required check independently reads that issue. A receipt from an earlier merged revision can still apply if the actual row and its evidence match both revisions; otherwise re-inspect and file a new one. An exact retry produces no second event. Use one protected PR per receipt. Finding consensus and method decisions follow their own routes.
@@ -45,7 +45,7 @@ Use the merged writer in a clean checkout. Replay requires an open, unedited iss
 
 ```sh
 python workflows/submissions/recipe_candidate.py "$earlier_evidence_sha" "$candidate_evidence_sha"
-python workflows/submissions/check_registers.py --ciat-repo "$ciat" --base "$parent_evidence_sha"
+python workflows/submissions/check_registers.py --base "$parent_evidence_sha"
 git show "$candidate_evidence_sha:publication/recipe-candidate.json" | shasum -a 256
 git show "$earlier_evidence_sha:publication/review-queue.json" > earlier-queue.json
 ```

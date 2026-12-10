@@ -66,17 +66,13 @@ def main():
     for key in ("practice", "family", "id", "task"):
         p.add_argument("--" + key, required=True)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--ciat-repo", type=Path, required=True)
     for name in ("validate", "stage"):
         p = sub.add_parser(name)
         p.add_argument("proposal", type=Path)
-        p.add_argument("--ciat-repo", type=Path, required=True)
     p = sub.add_parser("decision")
     p.add_argument("receipt", type=int)
-    p.add_argument("--ciat-repo", type=Path, required=True)
     p = sub.add_parser("package")
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--ciat-repo", type=Path, required=True)
     args = parser.parse_args()
     root = core.ROOT
     from t4_synthesis.contract_pin import verify
@@ -86,7 +82,7 @@ def main():
     verify(root)
     with TemporaryDirectory() as temp:
         producer = Path(temp) / "producer"
-        configuration.engine(args.ciat_repo, producer, root=root)
+        configuration.engine(producer, root=root)
         sys.path.insert(0, str(producer / "src"))
         queue, _ = compile_candidate(producer, root)
         if args.command == "prepare":

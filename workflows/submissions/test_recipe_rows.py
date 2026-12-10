@@ -1,7 +1,6 @@
 """Replay synthetic row receipts against disposable copies. No GitHub writes."""
 
 import json
-import os
 from pathlib import Path
 import shutil
 import sys
@@ -9,6 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import local_engine
 import recipe_rows as rr
 import recipe_candidate as rc
 import registers as reg
@@ -117,27 +117,12 @@ class RowContract(unittest.TestCase):
         send.assert_not_called()
 
 
-@unittest.skipUnless(
-    os.environ.get("CIAT_TEST_REPO"), "Requires pinned compiler history"
-)
 class CompiledRows(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
         cls.engine = Path(cls.temp.name).resolve() / "engine"
-        reg.snapshot(
-            cls.engine,
-            "",
-            reg.SEED,
-            [
-                "/src/",
-                "/schema/",
-                "/pipeline/",
-                "/docs/review/*.json",
-                "!/docs/review/*/",
-            ],
-            Path(os.environ["CIAT_TEST_REPO"]),
-        )
+        local_engine.materialize(cls.engine)
         cls.prior_modules = {
             k: v for k, v in sys.modules.items() if k.split(".")[0] == "nbs_ruralscan"
         }

@@ -22,14 +22,14 @@ Existing pending rows keep their recorded status. A registered tool or source ma
 
 ## Adopt a method release
 
-Start a branch from current evidence main. Use a full method SHA containing the reviewed release. Use the CIAT checkout solely to reproduce the pinned engine.
+Start a branch from current evidence main. Use a full method SHA containing the reviewed release. The pinned engine is kept in [`engine/`](../engine/README.md), so no other checkout is needed.
 
 ```sh
 git fetch origin main
 git switch -c config/adopt-method origin/main
 python3 workflows/submissions/configuration.py pin "$method_sha"
-python3 workflows/submissions/configuration.py build --ciat-repo "$ciat_checkout"
-python3 workflows/submissions/check_registers.py --base origin/main --ciat-repo "$ciat_checkout"
+python3 workflows/submissions/configuration.py build
+python3 workflows/submissions/check_registers.py --base origin/main
 git diff origin/main --stat
 ```
 
@@ -44,9 +44,9 @@ Use the Python environment documented in [the register operator guide](../workfl
 ```sh
 python3 workflows/submissions/configuration.py row schema/registers/TOOL_tool_registry.csv \
   '{"tool_id":"saraheb3_af_midwest"}'
-python3 workflows/submissions/configuration.py record /path/to/event.json --ciat-repo "$ciat_checkout"
-python3 workflows/submissions/configuration.py build --ciat-repo "$ciat_checkout"
-python3 workflows/submissions/check_registers.py --base origin/main --ciat-repo "$ciat_checkout"
+python3 workflows/submissions/configuration.py record /path/to/event.json
+python3 workflows/submissions/configuration.py build
+python3 workflows/submissions/check_registers.py --base origin/main
 git add configuration registers publication/recipe-candidate.json publication/review-queue.json
 git commit -m "Update the source-backed compiler input"
 git push -u origin HEAD
@@ -58,7 +58,7 @@ gh pr create --base main --fill
 At the chosen evidence Git commit, export a new disposable engine checkout. Its `schema/` includes the selected method definitions, WOCAT mappings, direction exceptions and TOOL register. `configuration-inputs.json` records the evidence commit, method commit and input hashes. WOCAT source adapters and QA checks can use this checkout. Review submissions still go through RuralScan/evidence.
 
 ```sh
-python3 workflows/submissions/configuration.py checkout /path/to/new-engine --ciat-repo "$ciat_checkout"
+python3 workflows/submissions/configuration.py checkout /path/to/new-engine
 ```
 
 Historical editions remain available at their evidence Git commits. To restore an earlier method release, adopt its full SHA in a new evidence PR and verify the candidate against current evidence-owned records. To correct an evidence-owned entry, append a new source-backed change against its current hash.

@@ -244,7 +244,19 @@ def reviewer_eligible(issue):
     )
 
 
+def reason_codes(review_source):
+    """Read REASON_CODES from the text of a review.py module without importing it."""
+    return next(
+        ast.literal_eval(n.value)
+        for n in ast.parse(review_source).body
+        if isinstance(n, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "REASON_CODES" for t in n.targets)
+    )
+
+
 class Cohort:
+    """Findings, lanes and reason codes at a pre-migration source-repository revision."""
+
     def __init__(self, repo, pin):
         require(re.fullmatch("[0-9a-f]{40}", pin), "Invalid cohort revision")
         self.pin = pin
@@ -253,15 +265,7 @@ class Cohort:
             return subprocess.check_output(["git", "-C", repo, "show", f"{pin}:{path}"])
 
         records = json.loads(blob("docs/dashboard_data.json"))
-        source = ast.parse(blob("src/nbs_ruralscan/schema_tools/review.py"))
-        self.reasons = next(
-            ast.literal_eval(n.value)
-            for n in source.body
-            if isinstance(n, ast.Assign)
-            and any(
-                isinstance(t, ast.Name) and t.id == "REASON_CODES" for t in n.targets
-            )
-        )
+        self.reasons = reason_codes(blob("src/nbs_ruralscan/schema_tools/review.py"))
         self.evidence = {
             row["evidence_id"]: row
             for row in records["registers"]["EV_evidence_register"]
@@ -390,6 +394,11 @@ def extraction(entry, checkout, corpus, folder):
 
 
 def collect(issues, repo, pin, out, corpus=None, test=False):
+    """Preview receipts pinned to a pre-migration revision of the archived source repository.
+
+    ``repo`` is a local clone of that archived repository. Receipts filed against a
+    RuralScan/evidence revision are applied by ``registers.py`` instead.
+    """
     from csv_votes import publish_copy
 
     require(
@@ -540,8 +549,16 @@ def main():
         )
         cmd.add_argument("--revision", required=True)
         cmd.add_argument("--test", action="store_true")
-    cmd = sub.add_parser("collect")
-    cmd.add_argument("--ciat-repo", required=True, type=Path)
+    cmd = sub.add_parser(
+        "collect",
+        help="Preview receipts pinned to a pre-migration revision (historical replay only)",
+    )
+    cmd.add_argument(
+        "--ciat-repo",
+        required=True,
+        type=Path,
+        help="Local clone of the archived CIAT/nbs_ruralscan repository",
+    )
     cmd.add_argument("--revision", required=True)
     cmd.add_argument("--out", required=True, type=Path)
     cmd.add_argument("--corpus", type=Path)

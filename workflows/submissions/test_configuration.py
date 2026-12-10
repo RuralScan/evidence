@@ -2,7 +2,6 @@
 
 import copy
 import json
-import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -17,7 +16,6 @@ METHOD_PIN = "e50a3a01b6b164bebed8dfd09229c4df83086c01"
 POLICY = "schema/lookups/family_rollup_policy.csv"
 
 
-@unittest.skipUnless(os.environ.get("CIAT_TEST_REPO"), "Requires pinned CIAT history")
 class ConfigurationRoute(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -33,7 +31,7 @@ class ConfigurationRoute(unittest.TestCase):
             config.local_method(),
         )
         cls.engine = base / "engine"
-        config.engine(Path(os.environ["CIAT_TEST_REPO"]), cls.engine)
+        config.engine(cls.engine)
         src = str(cls.engine / "src")
         prior = {
             k: v for k, v in sys.modules.items() if k.split(".")[0] == "nbs_ruralscan"

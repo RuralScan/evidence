@@ -2,12 +2,11 @@
 
 Run the operator from a RuralScan/evidence checkout. It prepares the data change on a disposable copy of the selected RuralScan revision. Preview prints the diff summary. Add `--open-pr` before the subcommand to push the proposal and print its GitHub PR link. Review the changed records and merge through the protected branch. The official data revision is the merge into RuralScan/evidence `main`.
 
-Use Python 3.12 with the [evidence check dependencies](../../.github/workflows/evidence-checks.yml), Git, an authenticated GitHub CLI and a CIAT clone containing the pinned compiler revision. From the evidence checkout:
+Use Python 3.12 with the [evidence check dependencies](../../.github/workflows/evidence-checks.yml), Git and an authenticated GitHub CLI. The writer uses the compiler kept in [`engine/`](../../engine/README.md). From the evidence checkout:
 
 ```sh
 git fetch origin main
 base=$(git rev-parse origin/main)
-ciat=/path/to/nbs_ruralscan
 writer=workflows/submissions/register_operation.py
 ```
 
@@ -16,7 +15,7 @@ Keep the full `base` you inspected. If main advances, inspect the intervening ch
 ## Record a discovery run
 
 ```sh
-python "$writer" --ciat-repo "$ciat" --base "$base" discovery \
+python "$writer" --base "$base" discovery \
   --plan "$run/plan.json" --decisions "$run/decisions.json" --stamp
 ```
 
@@ -27,7 +26,7 @@ The PR includes the SRCH row, any newly queued candidates, the report under `met
 ## Register an acquired source
 
 ```sh
-python "$writer" --ciat-repo "$ciat" --base "$base" source \
+python "$writer" --base "$base" source \
   --candidates "$run/screened/candidates.json" --plan "$run/acquire.json" \
   --bundle "$run/acquired" --assessment "$run/assessment.json" \
   --library-root "$synced_library" --library-path "$team_library_path"
@@ -69,7 +68,7 @@ Use `source-batch` for several verified bundles against one inspected base. Path
 ```
 
 ```sh
-python "$writer" --ciat-repo "$ciat" --base "$base" source-batch --manifest "$run/sources.json"
+python "$writer" --base "$base" source-batch --manifest "$run/sources.json"
 # After inspecting the preview, add --open-pr before source-batch.
 ```
 
@@ -93,7 +92,7 @@ Use `queue --corrections` for one JSON object or a list of corrections in one PR
 ```
 
 ```sh
-python "$writer" --ciat-repo "$ciat" --base "$base" queue --corrections "$run/queue-corrections.json"
+python "$writer" --base "$base" queue --corrections "$run/queue-corrections.json"
 # Add --open-pr before queue to submit the recorded repairs for approval.
 ```
 
@@ -108,7 +107,7 @@ For a title-only source whose discovery URL is an OpenAlex record, retain that d
 ## Record verification progress
 
 ```sh
-python "$writer" --ciat-repo "$ciat" --base "$base" verification \
+python "$writer" --base "$base" verification \
   --practice "$practice" --family "$family" --table "$table" --process "$process" \
   --run-id "$verification_run" --date "$step_date" --operator "$operator" \
   --status in_progress --receipts "$extraction_receipt"

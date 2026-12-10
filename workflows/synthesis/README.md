@@ -17,14 +17,14 @@ outputs only and therefore need not be complete recipes.
 
 Run from this repository, with Python 3.12 and the workflow dependencies used by CI
 (numpy, requests, PyMuPDF, Pillow), plus Git and authenticated `gh` for acceptance.
-The read-only producer clone supplies pinned structural validators and definitions;
-it performs no scientific scoring. `--ciat-repo` can be a bare clone with the pinned
-history. Use the commands below with your actual paths and proposal ID.
+The engine kept in [`engine/`](../../engine/README.md) supplies pinned structural
+validators and definitions; it performs no scientific scoring. Use the commands below
+with your actual paths and proposal ID.
 
 ```sh
 python workflows/synthesis/run.py prepare --practice agroforestry --table T6 \
   --id agroforestry-t6-20261120 --task 'Review the authorised T6 cells' \
-  --out /tmp/agroforestry-t6-proposal --ciat-repo /path/to/nbs_ruralscan
+  --out /tmp/agroforestry-t6-proposal
 ```
 
 This writes exactly four files:
@@ -64,8 +64,8 @@ p["rows_sha256"] = hashlib.sha256((folder / "rows.csv").read_bytes()).hexdigest(
 ```
 
 ```sh
-python workflows/synthesis/run.py validate /tmp/agroforestry-t6-proposal --ciat-repo /path/to/nbs_ruralscan
-python workflows/synthesis/run.py stage /tmp/agroforestry-t6-proposal --ciat-repo /path/to/nbs_ruralscan
+python workflows/synthesis/run.py validate /tmp/agroforestry-t6-proposal
+python workflows/synthesis/run.py stage /tmp/agroforestry-t6-proposal
 ```
 
 Both print the proposal SHA-256 (a canonical hash of the four file hashes). Commit
@@ -86,7 +86,7 @@ For a group summary, add the pinned group ID when preparing the proposal:
 python workflows/synthesis/run.py prepare --practice agroforestry --table T6 \
   --group agroforestry__linear_plantings --id linear-effects-example \
   --task 'Assess shared effects and unresolved differences across linear plantings' \
-  --out /tmp/linear-effects-proposal --ciat-repo /path/to/nbs_ruralscan
+  --out /tmp/linear-effects-proposal
 ```
 
 The proposal carries `evidence_group_id`. Keep each output row's
@@ -156,7 +156,7 @@ bodies and bot receipts are rejected. A `hold` receipt uses the same proposal pi
 an explicit reason. Acceptance occurs once; after a hold use a new proposal.
 
 ```sh
-python workflows/synthesis/run.py decision 123 --ciat-repo /path/to/nbs_ruralscan
+python workflows/synthesis/run.py decision 123
 ```
 
 This appends `synthesis/acceptances.jsonl` and rebuilds the publication queue. Submit
@@ -168,8 +168,7 @@ scientific synthesis proposal. The agent must not invent a human acceptance.
 ## Package and consume
 
 ```sh
-python workflows/synthesis/run.py package --out /tmp/accepted-effects \
-  --ciat-repo /path/to/nbs_ruralscan
+python workflows/synthesis/run.py package --out /tmp/accepted-effects
 ```
 
 Publication re-authenticates scientific receipts and validates current inputs. Any held
