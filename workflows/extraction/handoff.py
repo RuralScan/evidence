@@ -3,6 +3,7 @@
 import argparse
 import csv
 from collections import defaultdict
+from decimal import Decimal
 from difflib import SequenceMatcher
 import json
 import math
@@ -78,6 +79,61 @@ def overlap(a, b):
     return None
 
 
+HAZARD_YEAR_RULE = "t3t6_hazard_year_increment"
+
+
+def relationship_of(unit):
+    """Relationship of a staged unit (object) or a stored register row (JSON text)."""
+    value = unit.get("relationship")
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return {}
+    return value if isinstance(value, dict) else {}
+
+
+def figures(low, high):
+    """Two source figures as exact decimals, or None when either is not a plain number."""
+    if any(type(x) not in (int, float) or not math.isfinite(x) for x in (low, high)):
+        return None
+    return Decimal(str(low)), Decimal(str(high))
+
+
+def hazard_year_pair(a, b):
+    """True when one relationship is a hazard-year difference and the other its normal-year finding.
+
+    Method decision t3t6_hazard_year_increment files two findings from one passage: the
+    derived hazard-year benefit and the plain normal-year effect it was measured against.
+    Only that pair may share a passage: exactly one side records the derivation, the other
+    records none, both use the same metric, and the plain side's stored magnitude equals
+    the derivation's normal-year figures.
+    """
+    for derived, plain in ((a, b), (b, a)):
+        rule = derived.get("derivation")
+        if not isinstance(rule, dict) or rule.get("rule") != HAZARD_YEAR_RULE:
+            continue
+        if plain.get("derivation") is not None:
+            return False
+        if derived.get("metric") != plain.get("metric"):
+            return False
+        normal = rule.get("normal")
+        if not isinstance(normal, dict):
+            return False
+        if set(normal) == {"value"}:
+            expected = figures(normal["value"], normal["value"])
+        elif set(normal) == {"low", "high"}:
+            expected = figures(normal["low"], normal["high"])
+        else:
+            return False
+        if plain.get("magnitude") is not None:
+            stored = figures(plain["magnitude"], plain["magnitude"])
+        else:
+            stored = figures(plain.get("magnitude_low"), plain.get("magnitude_high"))
+        return expected is not None and stored == expected
+    return False
+
+
 def scientific_fields(row):
     """Decode stored CSV values to intake types, excluding review fields owned by the register workflow."""
     values = {}
@@ -128,7 +184,9 @@ def check_replays(register, units, *, check_existing=False):
     known = {row["evidence_id"]: row for row in rows}
     anchors = defaultdict(list)
     for row in rows:
-        anchors[anchor(row)].append((row["evidence_id"], row["quote"]))
+        anchors[anchor(row)].append(
+            (row["evidence_id"], row["quote"], relationship_of(row))
+        )
     archived = []
     for unit in units:
         eid = unit["evidence_id"]
@@ -137,13 +195,14 @@ def check_replays(register, units, *, check_existing=False):
             if check_existing:
                 raise ValueError(f"{eid}: no stored row for archived identity check")
             neighbours = anchors[anchor(unit)]
-            for prior, prior_quote in neighbours:
+            relationship = relationship_of(unit)
+            for prior, prior_quote, prior_relationship in neighbours:
                 reason = overlap(unit["quote"], prior_quote)
-                if reason:
+                if reason and not hazard_year_pair(relationship, prior_relationship):
                     raise ValueError(
                         f"{eid}: {reason} and scope as {prior}; hold for claim reconciliation"
                     )
-            neighbours.append((eid, unit["quote"]))
+            neighbours.append((eid, unit["quote"], relationship))
             continue
         historical = scientific_fields(old)
         differences = changed_fields(historical, unit)
