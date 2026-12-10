@@ -2,14 +2,16 @@
 name: source-command-t4-synthesise
 description: Author and validate a source-provenanced T4 mapping proposal for explicit human acceptance in RuralScan/evidence.
 metadata:
-  version: "1.1.2"
+  version: "1.1.3"
 ---
 
 # T4 scientific synthesis
 
 Use `workflows/t4_synthesis/README.md` and its pinned contract. This route authors
-proposals, not human approvals. CIAT is a read-only source of pinned history and
-structural readers. Never run the retired scientific compiler or write CIAT registers.
+proposals, not human approvals. Current structural readers and definitions come from
+the local `engine/` copy, overlaid with this repository's current registers and
+configuration. CIAT is archived, read-only history for explicitly pinned replays.
+Never run the retired scientific compiler or write CIAT registers.
 
 1. Confirm the authorised practice, current family, quantity and context. Prepare
    frozen inputs. Discovery and extraction require their own authorisation.
