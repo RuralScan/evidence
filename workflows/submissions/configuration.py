@@ -477,12 +477,9 @@ def record(root, producer, event):
     (root / cache_path(event["table"])).write_bytes(material[event["table"]])
 
 
-def engine(repo, dest, root=ROOT):
-    """Write a working engine with the current registers laid over it.
-
-    ``repo`` is no longer read. It stays until the callers drop their CIAT options.
-    """
-    local_engine.materialize(dest)
+def engine(dest, root=ROOT, *, scripts=False):
+    """Write a working engine with the current registers laid over it."""
+    local_engine.materialize(dest, scripts=scripts)
     for p in (root / "registers").rglob("*"):
         to = dest / p.relative_to(root / "registers")
         if p.is_file() and to.is_file():
@@ -508,8 +505,6 @@ def main():
             )
         elif cmd == "record":
             p.add_argument("event", type=Path)
-        if cmd != "row":
-            p.add_argument("--ciat-repo", required=True, type=Path)
     args = parser.parse_args()
     if args.command == "pin":
         pin(ROOT, args.method_revision, args.method_repo or local_method())
@@ -541,7 +536,7 @@ def main():
             ),
             "Commit configuration and registers before exporting an edition",
         )
-        engine(args.ciat_repo, dest)
+        engine(dest, scripts=True)
         receipt = overlay(dest, ROOT)
         receipt["evidence_revision"] = (
             git("rev-parse", "HEAD", cwd=ROOT).decode().strip()
@@ -550,7 +545,7 @@ def main():
         return
     with TemporaryDirectory() as tmp:
         producer = Path(tmp).resolve() / "engine"
-        engine(args.ciat_repo, producer)
+        engine(producer)
         if args.command == "record":
             record(ROOT, producer, json.loads(args.event.read_bytes()))
         else:

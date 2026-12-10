@@ -76,18 +76,23 @@ def member(repo, child, parent):
     )
 
 
-def cohort(repo, base, ciat, pin):
+def cohort(repo, base, pin):
     require(re.fullmatch("[0-9a-f]{40}", pin), "Invalid receipt revision")
-    if pin in {SEED, OLD_QUEUE}:
-        producer, prefix = ciat, ""
+    require(
+        pin != OLD_QUEUE,
+        "This receipt names a retired review queue revision. "
+        "Refile it against a RuralScan/evidence revision.",
+    )
+    if pin == SEED:
+        # The migration commit holds the seed EV and SRC files byte for byte.
+        pin = FIRST
     else:
         require(
             member(repo, pin, base) and member(repo, FIRST, pin),
             "Unknown or unmerged RuralScan revision",
         )
-        producer, prefix = repo, "registers/"
     return tuple(
-        index(rows(blob(producer, pin, prefix + p)), key)
+        index(rows(blob(repo, pin, "registers/" + p)), key)
         for p, key in [(EV, "evidence_id"), (SRC, "source_id")]
     )
 
@@ -192,7 +197,7 @@ def check_applied_decision(events, eid, decision):
             f"Late challenge to applied finding {eid}; reconcile with its recorded decision")
 
 
-def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus):
+def apply_batch(repo, base, producer, receipts, selected, journal, corpus):
     from nbs_ruralscan.schema_tools import evidence_intake, review
     from nbs_ruralscan.schema_tools.migrate_effects import _cell, resync_vars_extracted
     from nbs_ruralscan.schema_tools.submit_review import consensus_decisions
@@ -216,7 +221,7 @@ def apply_batch(repo, ciat, base, producer, receipts, selected, journal, corpus)
 
     def pinned(pin):
         if pin not in cohorts:
-            cohorts[pin] = cohort(repo, base, ciat, pin)
+            cohorts[pin] = cohort(repo, base, pin)
         return cohorts[pin]
 
     raw_votes = participants(receipts, selected, set())
@@ -404,7 +409,7 @@ def scientific_fields_dict(unit):
     }
 
 
-def prepare(ciat, corpus, selected, *, publish=False):
+def prepare(corpus, selected, *, publish=False):
     require(
         not git("status", "--porcelain", cwd=ROOT).strip(),
         "Use a clean RuralScan/evidence checkout",
@@ -443,7 +448,7 @@ def prepare(ciat, corpus, selected, *, publish=False):
         ledger = dest / JOURNAL
         journal = json.loads(ledger.read_bytes()) if ledger.exists() else {}
         applied = apply_batch(
-            ROOT, ciat, base, producer, receipts, selected, journal, corpus
+            ROOT, base, producer, receipts, selected, journal, corpus
         )
         if not applied:
             print("Receipts already applied.")
@@ -480,12 +485,6 @@ def prepare(ciat, corpus, selected, *, publish=False):
                 member(ROOT, git("rev-parse", "HEAD", cwd=ROOT).decode().strip(), base),
                 "Pull the merged register writer before opening an official PR",
             )
-            # CIAT archival certification must already be on its public main. A
-            # held register delta or a missing retirement commit stops the switch.
-            authority = intake.gh(
-                "repos/CIAT/nbs_ruralscan/contents/.ciat-evidence-readonly?ref=main"
-            )
-            require(see_authority(authority), "CIAT write retirement has not landed")
             branch = "registers/" + base[:12] + "-" + "-".join(map(str, applied))
             title = "Apply RuralScan receipts " + ", ".join(f"#{n}" for n in applied)
             git("commit", "-qm", title, cwd=dest)
@@ -545,31 +544,14 @@ def prepare(ciat, corpus, selected, *, publish=False):
             )
 
 
-def see_authority(response):
-    import base64
-
-    marker = json.loads(base64.b64decode(response["content"]))
-    return (
-        marker["source_revision"] == SEED
-        and marker["destination"] == "https://github.com/RuralScan/evidence"
-    )
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("receipts", nargs="+", type=int)
-    parser.add_argument(
-        "--ciat-repo",
-        type=Path,
-        required=True,
-        help="Local immutable compiler/history checkout",
-    )
     parser.add_argument("--corpus", type=Path)
     parser.add_argument("--open-pr", action="store_true")
     args = parser.parse_args()
     try:
         prepare(
-            args.ciat_repo.resolve(),
             args.corpus.resolve() if args.corpus else None,
             args.receipts,
             publish=args.open_pr,

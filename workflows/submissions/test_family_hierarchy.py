@@ -2,7 +2,6 @@
 
 import copy
 import json
-import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -170,9 +169,6 @@ class Coverage(unittest.TestCase):
         self.assertNotIn(LEGACY, {r["suitability_family_id"] for r in migrated})
 
 
-@unittest.skipUnless(
-    os.environ.get("CIAT_TEST_REPO"), "Requires local integration history"
-)
 class AdoptionRoute(unittest.TestCase):
     def test_pin_retry_restore_and_immutable_history(self):
         with tempfile.TemporaryDirectory() as tmp:

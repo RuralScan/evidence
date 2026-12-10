@@ -13,8 +13,7 @@ From a clean checkout of merged RuralScan/evidence main, inspect the reason, req
 ```sh
 git fetch origin main
 pin=$(git rev-parse origin/main)
-python3 workflows/submissions/register_operation.py \
-  --ciat-repo /path/to/nbs_ruralscan --base "$pin" priority ISSUE_NUMBER
+python3 workflows/submissions/register_operation.py --base "$pin" priority ISSUE_NUMBER
 ```
 
 Add `--open-pr` before `priority` to open the protected PR. Existing receipts are idempotent; duplicate submissions from the same author do not append again. A newer status for any target, or a change to its request, source, evidence or linked rating, rejects a stale submission. Reopen the current queue and submit a new receipt. CI re-fetches the original receipt and replays the append against the protected base.

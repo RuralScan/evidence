@@ -10,10 +10,9 @@ The [contract](contract.json) is pinned to its immutable method origin in
 and contract must be used together.
 
 Use Python 3.12 with the dependencies in the Evidence checks workflow, Git and
-authenticated `gh`. `--ciat-repo` points to a read-only clone/bare repository with
-the pinned historical reader and structural definitions. Its dirty working files
-are not input. Current official registers and method configuration come from this
-RuralScan/evidence checkout.
+authenticated `gh`. The pinned historical reader and structural definitions come
+from the engine kept in [`engine/`](../../engine/README.md). Current official
+registers and method configuration come from this RuralScan/evidence checkout.
 
 ## 1. Prepare the evidence and prior mapping
 
@@ -22,7 +21,7 @@ python workflows/t4_synthesis/run.py prepare \
   --practice water_harvesting_conservation \
   --family water_harvesting__terracing \
   --id terracing-slope-proposal --task 'Assess the authorised terracing slope mapping' \
-  --out /tmp/terracing-slope-proposal --ciat-repo /path/to/nbs_ruralscan
+  --out /tmp/terracing-slope-proposal
 ```
 
 Use a family ID present in the current FAM register. Preparation checks that ID;
@@ -126,8 +125,8 @@ p['rows_sha256'] = hashlib.sha256((folder / 'rows.csv').read_bytes()).hexdigest(
 ```
 
 ```sh
-python workflows/t4_synthesis/run.py validate /tmp/terracing-slope-proposal --ciat-repo /path/to/nbs_ruralscan
-python workflows/t4_synthesis/run.py stage /tmp/terracing-slope-proposal --ciat-repo /path/to/nbs_ruralscan
+python workflows/t4_synthesis/run.py validate /tmp/terracing-slope-proposal
+python workflows/t4_synthesis/run.py stage /tmp/terracing-slope-proposal
 ```
 
 Both print the proposal SHA-256. Stage copies immutable files to
@@ -159,7 +158,7 @@ an accepted one, using the same proposal pin and a reason. An initially held pro
 applies no output. Once held, use a new proposal for renewed acceptance.
 
 ```sh
-python workflows/t4_synthesis/run.py decision 123 --ciat-repo /path/to/nbs_ruralscan
+python workflows/t4_synthesis/run.py decision 123
 ```
 
 This appends `suitability/acceptances.jsonl` and rebuilds publication files. Failure
@@ -177,8 +176,7 @@ bytes also blocks packaging. Editorial wording cannot mutate accepted science.
 ## 4. Package for the separate runtime consumer
 
 ```sh
-python workflows/t4_synthesis/run.py package --out /tmp/accepted-t4 \
-  --ciat-repo /path/to/nbs_ruralscan
+python workflows/t4_synthesis/run.py package --out /tmp/accepted-t4
 ```
 
 Packaging re-authenticates receipts and refuses held or stale active mappings.

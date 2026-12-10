@@ -1,4 +1,4 @@
-"""Check staged units against a private copy of the CIAT intake registers."""
+"""Check staged units against a private copy of an engine working copy and its intake registers."""
 
 import argparse
 import csv
@@ -141,14 +141,14 @@ def check_replays(register, units, *, check_existing=False):
                 reason = overlap(unit["quote"], prior_quote)
                 if reason:
                     raise ValueError(
-                        f"{eid}: {reason} and scope as {prior}; hold for claim reconciliation in CIAT"
+                        f"{eid}: {reason} and scope as {prior}; hold for claim reconciliation"
                     )
             neighbours.append((eid, unit["quote"]))
             continue
         historical = scientific_fields(old)
         differences = changed_fields(historical, unit)
         if differences:
-            msg = f"{eid}: existing {', '.join(differences)} differs; proposed change held for the CIAT correction process"
+            msg = f"{eid}: existing {', '.join(differences)} differs; proposed change held for audited correction"
             if not check_existing:
                 raise ValueError(msg)
             print(msg, flush=True)
@@ -173,16 +173,16 @@ sys.exit(1 if problems else 0)
 
 
 def check(
-    ciat, staging, corpus, flags=(), *, check_existing=False, validate_only=False
+    engine, staging, corpus, flags=(), *, check_existing=False, validate_only=False
 ):
     if check_existing and validate_only:
         raise ValueError("Choose one check mode")
-    ciat = ciat.resolve()
+    engine = engine.resolve()
     corpus = corpus.resolve()
-    script = ciat / "scripts/ingest-effects-staging.py"
+    script = engine / "scripts/ingest-effects-staging.py"
     if not script.is_file() or not corpus.is_dir():
         raise ValueError(
-            "Supply a CIAT checkout with evidence intake and an acquired corpus directory"
+            "Supply an engine working copy with evidence intake scripts and an acquired corpus directory"
         )
     payload = staging.read_bytes()
     units = json.loads(
@@ -211,15 +211,15 @@ def check(
         for relative in INPUTS:
             target = data / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ciat / relative, target)
+            shutil.copyfile(engine / relative, target)
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from submissions.family_hierarchy import intake_family_bytes
 
         input_file = data / "units.json"
-        env = {**os.environ, "PYTHONPATH": str(ciat / "src")}
+        env = {**os.environ, "PYTHONPATH": str(engine / "src")}
         if validate_only:
             (data / "schema/registers/FAM_family_registry.csv").write_bytes(
-                intake_family_bytes(ciat, units)
+                intake_family_bytes(engine, units)
             )
             input_file.write_bytes(payload)
             roles = ["nbs_effect", "asset_vulnerability"]
@@ -240,7 +240,7 @@ def check(
             return subprocess.run(args, cwd=data, env=env).returncode
         if check_existing:
             print(
-                "Archived identity check: validating stored CIAT scientific fields. This mode does not validate a changed proposal.",
+                "Archived identity check: validating stored scientific fields. This mode does not validate a changed proposal.",
                 flush=True,
             )
         archived = check_replays(data / EV, units, check_existing=check_existing)
@@ -251,7 +251,7 @@ def check(
         else:
             input_file.write_bytes(payload)
         (data / "schema/registers/FAM_family_registry.csv").write_bytes(
-            intake_family_bytes(ciat, archived if check_existing else units)
+            intake_family_bytes(engine, archived if check_existing else units)
         )
         args = [
             sys.executable,
@@ -270,14 +270,21 @@ def check(
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--ciat", type=Path, required=True)
+    p.add_argument(
+        "--engine",
+        "--ciat",
+        dest="engine",
+        type=Path,
+        required=True,
+        help="Engine working copy with the registers laid over it (--ciat is an older name)",
+    )
     p.add_argument("--staging", type=Path, required=True)
     p.add_argument("--corpus-dir", type=Path, required=True)
     modes = p.add_mutually_exclusive_group()
     modes.add_argument(
         "--validate-only",
         action="store_true",
-        help="Run CIAT content gates against the staged proposal without evaluating append eligibility",
+        help="Run the engine content gates against the staged proposal without evaluating append eligibility",
     )
     modes.add_argument(
         "--check-existing",
@@ -294,7 +301,7 @@ def main():
         flags.append("--allow-operational")
     try:
         return check(
-            args.ciat,
+            args.engine,
             args.staging,
             args.corpus_dir,
             flags,
