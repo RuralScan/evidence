@@ -4,7 +4,6 @@ import csv
 import hashlib
 import io
 import json
-import os
 from pathlib import Path
 import shutil
 import sys
@@ -12,10 +11,10 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import local_engine
 import registers as reg
 
 
-@unittest.skipUnless(os.environ.get("CIAT_TEST_REPO"), "Set CIAT_TEST_REPO for protected replay")
 class ReplacementReplayTests(unittest.TestCase):
     def test_whole_receipt_replay_forgery_and_late_opposition(self):
         import intake
@@ -23,13 +22,11 @@ class ReplacementReplayTests(unittest.TestCase):
         import check_registers
         from queue_view import publish_files
 
-        ciat = Path(os.environ["CIAT_TEST_REPO"]).resolve()
         base = reg.git("rev-parse", "HEAD", cwd=reg.ROOT).decode().strip()
         with TemporaryDirectory() as tmp:
             dest, engine = Path(tmp).resolve() / "repo", Path(tmp).resolve() / "engine"
             reg.snapshot(dest, "", base, ["/*"], reg.ROOT)
-            reg.snapshot(engine, "", reg.SEED,
-                         ["/src/", "/schema/", "/pipeline/", "/docs/review/*.json", "!/docs/review/*/"], ciat)
+            local_engine.materialize(engine)
             # Other integration fixtures load this package from temporary checkouts.
             # Resolve every lazy submodule from this test's live pinned engine.
             def unload():
@@ -73,7 +70,7 @@ class ReplacementReplayTests(unittest.TestCase):
                 reason="Reassessed source scope", votes=original.replace(f"{ids[1]},fixture_reader,approve,Original",
                     f"{ids[1]},fixture_reader,hold,Scope clarification")))
             before = (engine / reg.EV).read_bytes()
-            reg.apply_batch(reg.ROOT, ciat, base, engine, public, [old, new], journal, None)
+            reg.apply_batch(reg.ROOT, base, engine, public, [old, new], journal, None)
             for p in (reg.EV, reg.SRC, reg.LOG):
                 shutil.copyfile(engine / p, dest / "registers" / p)
             (dest / reg.JOURNAL).write_bytes(reg.json_bytes(journal))
@@ -88,15 +85,15 @@ class ReplacementReplayTests(unittest.TestCase):
             with patch.object(check_registers, "ROOT", dest), \
                  patch.object(reg, "authenticated", return_value=public), \
                  patch.object(intake, "submissions", return_value=[]):
-                check_registers.check_snapshot(engine, ciat, base)
+                check_registers.check_snapshot(engine, base)
                 forged = json.loads(json.dumps(journal))
                 del forged[str(old)]["superseded_by"]
                 (dest / reg.JOURNAL).write_bytes(reg.json_bytes(forged))
                 with self.assertRaisesRegex(ValueError, "replacement history"):
-                    check_registers.check_snapshot(engine, ciat, base)
+                    check_registers.check_snapshot(engine, base)
                 (dest / reg.JOURNAL).write_bytes(reg.json_bytes(journal))
                 late = entry("vote", dict(evidence_id=ids[1], decision="approve"))
                 late["actor"] = "independent_reader"
                 public[new + 1] = late
                 with self.assertRaisesRegex(ValueError, "New related vote"):
-                    check_registers.check_snapshot(engine, ciat, base)
+                    check_registers.check_snapshot(engine, base)

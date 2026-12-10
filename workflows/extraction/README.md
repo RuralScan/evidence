@@ -55,7 +55,7 @@ Expect one proposed unit for `annual_precipitation` in family `water_harvesting_
 
 The existing terrace unit is `ev_wh_precip_wocatgl13_benchterraces`, extracted under v1.6.0. It stores the endpoints in `relationship.abs_min/abs_max`. This exercise uses the archived v1.9.9 instructions and retains observed use as context. Both refer to the same passage and evidence ID. Counting a second source or replacing the historical row would misrepresent the evidence. The [compiled terrace example](../../examples/terrace-rainfall/README.md) independently reproduces the existing recipe row and its calibration hold.
 
-Set `ciat` to a CIAT checkout. For the reproducible comparison, use this revision in a disposable checkout:
+This comparison replays the archived record, so it uses a disposable checkout of the archived CIAT/nbs_ruralscan repository at the revision below as the engine:
 
 ```sh
 ciat="$work/ciat-reference"
@@ -64,14 +64,28 @@ git -C "$ciat" sparse-checkout set --no-cone '/scripts/ingest-effects-staging.py
   '/src/' '/schema/' '/pipeline/acquisition_queue.csv'
 git -C "$ciat" checkout --quiet 157a26c2729c05cccf2b1d9374a63e28c97acac6
 uv run --no-project --python 3.12 --with pymupdf==1.27.2.3 \
-  python workflows/extraction/handoff.py --ciat "$ciat" \
+  python workflows/extraction/handoff.py --engine "$ciat" \
   --staging "$work/extraction/staging.json" --corpus-dir "$work/manual/cache" \
   --allow-structural --check-existing
 ```
 
-To run the current proposal through CIAT’s scientific and provenance checks separately, repeat the command with `--validate-only` in place of `--check-existing`. Passing this check does not approve an update.
+To run the current proposal through the scientific and provenance checks separately, repeat the command with `--validate-only` in place of `--check-existing`. Passing this check does not approve an update.
 
-The archived unit should pass with **zero new units**. The comparison names differences in the current proposal. Normal handoff (omit `--check-existing`) holds a changed existing ID for audited correction. Current proposals and historical records keep their own ruleset versions. The bridge reads the corpus and runs validation against temporary copies of CIAT's registers. It has no publish command.
+The archived unit should pass with **zero new units**. The comparison names differences in the current proposal. Normal handoff (omit `--check-existing`) holds a changed existing ID for audited correction. Current proposals and historical records keep their own ruleset versions. The bridge reads the corpus and runs validation against temporary copies of the engine's registers. It has no publish command. `--ciat` is accepted as an older name for `--engine`.
+
+## Check a new proposal against the current registers
+
+For new work, export an engine working copy with the current registers and method configuration from a clean RuralScan/evidence checkout, then run the handoff against it. No other checkout is needed.
+
+```sh
+engine="$work/engine"
+python3 workflows/submissions/configuration.py checkout "$engine"
+python3 workflows/extraction/handoff.py --engine "$engine" \
+  --staging "$work/extraction/staging.json" --corpus-dir /path/to/acquired/corpus \
+  --allow-structural --validate-only
+```
+
+Omit `--validate-only` to also check append eligibility against the existing findings. Use the role flag for the intended lane; effects use the default.
 
 ## Extract a different claim
 
@@ -79,7 +93,7 @@ The archived unit should pass with **zero new units**. The comparison names diff
 2. **Inspect the source.** Use `inspect --find` for page numbers and `inspect --page` for page text. Read the original PDF for columns, headings, figures, footnotes, tables and continuations. Record coverage gaps, including scans and missing supplements. A search hit or a site description alone cannot justify a suitability claim.
 3. **Fill in a worksheet.** Copy [the terrace worksheet](example/terrace-rainfall.json). Replace the source ID and edition hash with those in the acquisition receipt. Record inspected PDF pages, coverage and a source-purpose disposition. A pass requires a locatable source passage. For T4, explain how the source addresses *where the specified practice can be implemented*. Record holds, exclusions and referrals explicitly.
 4. **Describe one claim per unit.** Give the PDF page and two unambiguous boundary phrases on that page. Preserve original scope, units, raw variable name and attribution. Separate evidence for variable use, direction, reported values and relative importance. A numeric value must be grounded in its own passage. Record the cited primary source for secondary claims, and the taxon for crop- or species-specific claims. If an AI assists, give it the same scoped worksheet and page text, ask for reasons and anchors, then check them against the original page. Archive the prompt/model version privately alongside the worksheet.
-5. **Stage and inspect.** Run `stage` and read both outputs. Confirm what the numbers measure, which practice they apply to and whether the passage supports the proposed interpretation. Local checks catch transcription and formatting problems. CIAT’s central gate also checks identities, vocabularies, context, bands and direction. Use the handoff command above with the applicable role flag for the intended lane; effects use the default. For a new finding, submit the validated proposal. For a correction, retain the evidence ID and original ruleset stamp and identify the fields that changed.
+5. **Stage and inspect.** Run `stage` and read both outputs. Confirm what the numbers measure, which practice they apply to and whether the passage supports the proposed interpretation. Local checks catch transcription and formatting problems. The engine's central gate also checks identities, vocabularies, context, bands and direction. Use the [current-register handoff](#check-a-new-proposal-against-the-current-registers) with the applicable role flag for the intended lane; effects use the default. For a new finding, submit the validated proposal. For a correction, retain the evidence ID and original ruleset stamp and identify the fields that changed.
 
 Explicit historical replay retains v1.9.9. Current PDF staging requires `--inclusion-review` and stages v1.10.3; the inventory preserves the inclusion receipt and conditions. Existing records still require the audited correction route, which preserves their original extraction stamp. [Compare instruction versions](../../rulesets/README.md)
 

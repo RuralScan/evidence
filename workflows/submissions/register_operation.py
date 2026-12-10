@@ -510,7 +510,6 @@ def prepare(args):
 
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ciat-repo", required=True, type=Path)
     parser.add_argument(
         "--base", required=True, help="Full RuralScan revision examined by the operator"
     )

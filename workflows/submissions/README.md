@@ -53,7 +53,7 @@ GitHub account:
 
 ```sh
 python workflows/submissions/intake.py replacement replacement.json --lane T4 --revision "$pin"
-python workflows/submissions/registers.py 123 124 --ciat-repo "$source_repo" --corpus /path/to/corpus
+python workflows/submissions/registers.py 123 124 --corpus /path/to/corpus
 ```
 
 Here the second number is the new receipt. Both receipts need the usual reviewer
@@ -98,7 +98,7 @@ and source records from that revision. Submit the JSON under the original accoun
 
 ```sh
 python workflows/submissions/intake.py reopening reopening.json --lane T4 --revision "$pin"
-python workflows/submissions/registers.py "$new_receipt" --ciat-repo "$source_repo"
+python workflows/submissions/registers.py "$new_receipt"
 ```
 
 The standard reviewer confirmation and protected PR process applies. After
@@ -119,14 +119,13 @@ python workflows/submissions/source_previews.py --corpus /path/to/acquired/corpu
 
 ## Use the local desk for browser or CSV entry
 
-Use a single-user computer with Git, GitHub CLI and Python 3.12. Sign in with your own GitHub account. Run these commands from a checkout of RuralScan/evidence. Set the paths to your own clone and corpus. Use the full register revision shown on the finding or linked from the live queue. The example resolves the current RuralScan main commit. The analytical edition has a separate pin.
+Use a single-user computer with Git, GitHub CLI and Python 3.12. Sign in with your own GitHub account. Run these commands from a checkout of RuralScan/evidence. Use the full register revision shown on the finding or linked from the live queue. The example resolves the current RuralScan main commit. The analytical edition has a separate pin.
 
 ```sh
-source_repo=/path/to/nbs_ruralscan
 git fetch origin main
 pin=$(git rev-parse origin/main)
 gh api user --jq .login
-python3 workflows/submissions/serve.py --ciat-repo "$source_repo" --revision "$pin"
+python3 workflows/submissions/serve.py --revision "$pin"
 ```
 
 Open [the local desk](http://127.0.0.1:8934/) and enter the finding ID from the [review queue](https://ruralscan.github.io/method/#review-queue). Check the cited source. The form checks the lane, revision and account. **Drop** requires a coded reason. **My reviewed** in the desk lists your submissions. A receipt records submission. Applied history still comes from the edition's evidence register and decision log.
@@ -145,9 +144,10 @@ python3 workflows/submissions/intake.py extraction effects.json --lane T3/T6 --r
 
 ## Preview receipts pinned to a historical CIAT revision
 
-Run in the evidence pipeline's Python environment with its intake dependencies and acquired corpus. For this historical preview, set the pin to the CIAT revision on the original receipt. Choose a fresh private output directory outside Git each time. The command reads open and closed receipts, checks GitHub's original author and edit history, and processes the requested revision. Organization members and repository collaborators enter the consensus preview. Other signed-in users can submit public receipts. A maintainer can confirm the reviewer for that receipt by applying the `confirmed-reviewer` issue label. Unconfirmed submissions stay visible and pending. An edited receipt requires a new original. Keep previous receipts for audit. Reconcile revisions before joining results across cohorts.
+This preview is a historical replay tool for receipts filed before the registers moved to RuralScan/evidence. It reads a local clone of the archived CIAT/nbs_ruralscan repository (`source_repo` below). Receipts pinned to a RuralScan/evidence revision are applied with the writer under [Apply approved submissions](#apply-approved-submissions). Run in the evidence pipeline's Python environment with its intake dependencies and acquired corpus. For this historical preview, set the pin to the CIAT revision on the original receipt. Choose a fresh private output directory outside Git each time. The command reads open and closed receipts, checks GitHub's original author and edit history, and processes the requested revision. Organization members and repository collaborators enter the consensus preview. Other signed-in users can submit public receipts. A maintainer can confirm the reviewer for that receipt by applying the `confirmed-reviewer` issue label. Unconfirmed submissions stay visible and pending. An edited receipt requires a new original. Keep previous receipts for audit. Reconcile revisions before joining results across cohorts.
 
 ```sh
+source_repo=/path/to/archived/nbs_ruralscan
 python3 workflows/submissions/intake.py collect --ciat-repo "$source_repo" \
   --revision "$pin" --corpus /path/to/private/corpus --out /private/work/batch-01
 ```
@@ -172,10 +172,10 @@ does not create new register columns or bypass receipt confirmation and protecte
 
 The live queue reads the live RuralScan register revision. A finding vote (dashboard or CSV) is attributable to its signed-in GitHub author. A maintainer who has reviewed an extraction marks its original issue **approved-extraction**. Review the cited source and the exact proposed changes before applying that label. The correction path preserves the original extraction stamp and reopens a changed finding for review.
 
-From a clean checkout, run the command below with the issue numbers to process and your local corpus. Use the Python environment from the evidence checks (PyMuPDF, requests and NumPy). Preview is the default. Add `--open-pr` to open a normal, protected register PR with traceable receipts. The command reads current RuralScan main and refuses publication until the CIAT retirement marker is present on CIAT main.
+From a clean checkout, run the command below with the issue numbers to process and your local corpus. Use the Python environment from the evidence checks (PyMuPDF, requests and NumPy). Preview is the default. Add `--open-pr` to open a normal, protected register PR with traceable receipts. The command reads current RuralScan main and uses the compiler kept in [`engine/`](../../engine/README.md); it needs no other checkout. A receipt must name a RuralScan/evidence revision; one that names a retired pre-migration review queue revision is refused and must be filed again.
 
 ```sh
-python3 workflows/submissions/registers.py 29 --ciat-repo /path/to/nbs_ruralscan --corpus /path/to/acquired/corpus
+python3 workflows/submissions/registers.py 29 --corpus /path/to/acquired/corpus
 ```
 
 The local operator can process accepted votes in either lane. Allowlisted or maintainer-confirmed reviewer identity, original issue body, matching finding and source, and agreement across eligible ballots are checked. An opposing vote, including a late challenge, remains on its public receipt for reconciliation. The receipt ledger prevents duplicate application. A newly created register PR needs GitHub approval and current CI checks. The merge publishes new register bytes and the regenerated six-practice review queue as one Git revision. Reload the live queue to see the applied result. Each corrected T4 or T3/T6 finding shows the changed fields before and after application, the date and the receipt. Earlier corrections remain on the card after later edits or reviews. Historical analytical editions retain their original data.

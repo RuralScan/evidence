@@ -12,11 +12,11 @@ import unittest
 from unittest.mock import patch
 
 import pymupdf
+import local_engine
 import register_operation as cli
 import registration as reg
 from registers import (
     ROOT,
-    SEED,
     EV,
     SRC,
     JOURNAL,
@@ -32,23 +32,13 @@ TITLE = "Annual rainfall guidance for dryland bench terraces"
 QUOTE = "Bench terraces were used on sites with seasonal rainfall."
 
 
-@unittest.skipUnless(
-    os.environ.get("CIAT_TEST_REPO"),
-    "Set CIAT_TEST_REPO to the pinned compiler repository",
-)
 class RegistrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = TemporaryDirectory()
         cls.addClassCleanup(cls.temp.cleanup)
         cls.engine = Path(cls.temp.name).resolve() / "compiler"
-        snapshot(
-            cls.engine,
-            "",
-            SEED,
-            ["/src/", "/schema/"],
-            Path(os.environ["CIAT_TEST_REPO"]),
-        )
+        local_engine.materialize(cls.engine)
         # Other suites load the same compiler from their own short-lived checkouts.
         package = "nbs_ruralscan"
 
@@ -476,7 +466,6 @@ class RegistrationTests(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0)
             return real_run(command, *pargs, **kwargs)
 
-        args.ciat_repo = Path(os.environ["CIAT_TEST_REPO"])
         args.base, args.open_pr = self.base, True
         with (
             patch.dict(
@@ -515,7 +504,6 @@ class RegistrationTests(unittest.TestCase):
                 Namespace(
                     kind="queue",
                     corrections=corrections,
-                    ciat_repo=args.ciat_repo,
                     base=self.base,
                     open_pr=True,
                 )

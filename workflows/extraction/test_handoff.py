@@ -82,14 +82,14 @@ class HandoffTests(unittest.TestCase):
         )
 
     def test_dry_run_isolated_from_supplied_checkout(self):
-        ciat = self.temp / "ciat"
+        engine = self.temp / "engine"
         for path in handoff.INPUTS:
-            target = ciat / path
+            target = engine / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(
                 self.ev.read_bytes() if path == handoff.EV else b"untouched"
             )
-        script = ciat / "scripts/ingest-effects-staging.py"
+        script = engine / "scripts/ingest-effects-staging.py"
         script.parent.mkdir()
         script.write_text(
             "import sys\nfrom pathlib import Path\n"
@@ -103,13 +103,13 @@ class HandoffTests(unittest.TestCase):
         staging.write_text(json.dumps([self.unit]))
         corpus = self.temp / "cache"
         corpus.mkdir()
-        result = handoff.check(ciat, staging, corpus, ["--allow-structural"])
+        result = handoff.check(engine, staging, corpus, ["--allow-structural"])
         self.assertEqual(result, 7)
-        self.assertEqual((ciat / handoff.EV).read_bytes(), self.ev.read_bytes())
+        self.assertEqual((engine / handoff.EV).read_bytes(), self.ev.read_bytes())
         self.assertEqual(json.loads(staging.read_bytes()), [self.unit])
         self.assertEqual(list(corpus.iterdir()), [])
         # The content-only mode calls gate(), never the intake writer script.
-        package = ciat / "src/nbs_ruralscan/schema_tools"
+        package = engine / "src/nbs_ruralscan/schema_tools"
         package.mkdir(parents=True)
         (package.parent / "__init__.py").touch()
         (package / "__init__.py").touch()
@@ -123,7 +123,7 @@ class HandoffTests(unittest.TestCase):
         staging.write_text(json.dumps([self.unit | {"quote": "Changed."}]))
         self.assertEqual(
             handoff.check(
-                ciat, staging, corpus, ["--allow-structural"], validate_only=True
+                engine, staging, corpus, ["--allow-structural"], validate_only=True
             ),
             0,
         )
@@ -135,7 +135,7 @@ class HandoffTests(unittest.TestCase):
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(
                     handoff.check(
-                        ciat,
+                        engine,
                         staging,
                         corpus,
                         ["--allow-structural"],
@@ -145,7 +145,16 @@ class HandoffTests(unittest.TestCase):
                 )
             self.assertEqual(families.call_args.args[1][0]["quote"], self.unit["quote"])
         with self.assertRaisesRegex(ValueError, "scope option"):
-            handoff.check(ciat, staging, corpus, ["--run-id=bad"])
+            handoff.check(engine, staging, corpus, ["--run-id=bad"])
+
+    def test_engine_option_and_older_name(self):
+        for option in ("--engine", "--ciat"):
+            argv = ["handoff.py", option, "/e", "--staging", "/s", "--corpus-dir", "/c"]
+            with patch("sys.argv", argv), patch.object(
+                handoff, "check", return_value=0
+            ) as check:
+                self.assertEqual(handoff.main(), 0)
+            self.assertEqual(check.call_args.args[0], Path("/e"))
 
 
 if __name__ == "__main__":

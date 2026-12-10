@@ -607,7 +607,7 @@ class T4Route(unittest.TestCase):
         external = Path(self.tmp.name) / "authored"
         shutil.move(self.folder, external)
 
-        def engine(repo, dest, root):
+        def engine(dest, root):
             shutil.copytree(self.producer, dest)
 
         def queue(producer, root):
@@ -620,9 +620,7 @@ class T4Route(unittest.TestCase):
                 p.write_bytes(core.encoded(self.queue()))
 
         def command(*argv):
-            with patch.object(
-                sys, "argv", ["run.py", *argv, "--ciat-repo", str(self.producer)]
-            ):
+            with patch.object(sys, "argv", ["run.py", *argv]):
                 run.main()
 
         with patch.object(core, "ROOT", self.root), patch.object(

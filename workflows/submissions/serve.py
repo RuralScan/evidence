@@ -13,7 +13,6 @@ import subprocess
 from urllib.parse import parse_qs, urlsplit
 
 from intake import (
-    Cohort,
     FIXTURES,
     LANES,
     REVIEW_ROLES,
@@ -28,31 +27,34 @@ from intake import (
     INBOX,
     submissions,
     original,
+    reason_codes,
 )
+import local_engine
 
 HERE = Path(__file__).resolve().parent
 
 
 class Desk:
-    def __init__(self, repo, pin, sandbox=None, test_inbox=False):
-        from registers import FIRST, ROOT, SEED, member
+    def __init__(self, pin, sandbox=None, test_inbox=False):
+        from types import SimpleNamespace
+        from registers import FIRST, ROOT, EV, blob, member, rows
 
-        if member(ROOT, FIRST, pin) and member(ROOT, pin, "origin/main"):
-            from types import SimpleNamespace
-            from registers import blob, rows, EV
-
-            records = rows(blob(ROOT, pin, "registers/" + EV))
-            self.cohort = SimpleNamespace(
-                pin=pin,
-                reasons=Cohort(repo, SEED).reasons,
-                evidence={r["evidence_id"]: r for r in records},
-                lanes={
-                    lane: {r["evidence_id"] for r in records if r["use_role"] in roles}
-                    for lane, roles in REVIEW_ROLES.items()
-                },
-            )
-        else:
-            self.cohort = Cohort(repo, pin)
+        require(
+            member(ROOT, FIRST, pin) and member(ROOT, pin, "origin/main"),
+            "Use a full RuralScan/evidence revision that is on origin/main",
+        )
+        records = rows(blob(ROOT, pin, "registers/" + EV))
+        self.cohort = SimpleNamespace(
+            pin=pin,
+            reasons=reason_codes(
+                local_engine.original("src/nbs_ruralscan/schema_tools/review.py")
+            ),
+            evidence={r["evidence_id"]: r for r in records},
+            lanes={
+                lane: {r["evidence_id"] for r in records if r["use_role"] in roles}
+                for lane, roles in REVIEW_ROLES.items()
+            },
+        )
         self.pin = pin
         self.sandbox = sandbox
         self.test = bool(sandbox) or test_inbox
@@ -334,7 +336,6 @@ def handler(desk, origin):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--ciat-repo", type=Path, required=True)
     p.add_argument("--revision", required=True)
     modes = p.add_mutually_exclusive_group()
     modes.add_argument(
@@ -350,7 +351,7 @@ def main():
     p.add_argument("--port", type=int, default=8934)
     args = p.parse_args()
     os.umask(0o077)
-    desk = Desk(args.ciat_repo, args.revision, args.sandbox, args.test_inbox)
+    desk = Desk(args.revision, args.sandbox, args.test_inbox)
     origin = f"http://127.0.0.1:{args.port}"
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler(desk, origin)) as server:
         print(

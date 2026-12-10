@@ -126,19 +126,18 @@ class Priorities(unittest.TestCase):
         with patch.object(p,'fetch',return_value=event),self.assertRaisesRegex(ValueError,'scientific'):p.verify(self.root,self.pin)
 
 
-@unittest.skipUnless(__import__('os').environ.get('CIAT_TEST_REPO'), 'Requires pinned compiler history')
 class WetlandRehearsal(unittest.TestCase):
     def test_real_wetland_requests_apply_restore_and_rebuild_without_science_changes(self):
-        import os
         import shutil
         import sys
+        import local_engine
         import registers as reg
         from queue_view import publish_files
         with tempfile.TemporaryDirectory() as tmp:
             folder=Path(tmp).resolve();dest=folder/'evidence';engine=folder/'engine'
             base='cd90e45ea26fec558859bb0d643effb779bc0bac'
             reg.snapshot(dest,'',base,['/*'],reg.ROOT)
-            reg.snapshot(engine,'',reg.SEED,['/src/','/schema/','/pipeline/','/docs/review/*.json','!/docs/review/*/'],Path(os.environ['CIAT_TEST_REPO']))
+            local_engine.materialize(engine)
             previous={k:v for k,v in sys.modules.items() if k.split('.')[0]=='nbs_ruralscan'}
             for name in previous:del sys.modules[name]
             sys.path.insert(0,str(engine/'src'))
