@@ -64,3 +64,17 @@ Every workflow stage must state its inputs, outputs, permitted writes, checks, h
 AI authors T3/T6 scientific proposals from pinned definitions and evidence snapshots. The [synthesis workflow](workflows/synthesis/README.md) validates exact scientific acceptance and packages current accepted outputs; runtime reads them without re-rating. Historical rows remain historical. Human review, source credibility and runtime readiness are separate judgements.
 
 Keep source PDFs, restricted content, credentials, local decisions and recovery backups in approved external or ignored storage. Preserve stable source/evidence IDs, soft deletions and audit events. Public workbook builds use publication-approved material and expose no review submission route.
+
+## Licence
+
+Code and data carry different licences.
+
+| What | Licence | Full text |
+|---|---|---|
+| Code and its documentation: every program file (`.py`), the `workflows/`, `examples/`, `skills/` and `rulesets/` folders, the handbook, and anything not listed in the rows below | MIT | [LICENSE](LICENSE) |
+| The `engine/` folder, as a whole, as received from its upstream repository | MIT | [engine/LICENSE](engine/LICENSE) |
+| Data: the evidence records and compiled tables (CSV and JSON files, and the workbook) in `registers/`, `publication/`, `configuration/`, `operations/`, `suitability/`, `t4/` and `weights/` | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSE-DATA](LICENSE-DATA) |
+
+Data copyright (c) 2026 International Center for Tropical Agriculture (CIAT). To reuse the data, credit "RuralScan evidence base, International Center for Tropical Agriculture (CIAT)", link to this repository, name the commit or release you used, and say if you changed anything.
+
+Neither licence covers other people's work. Passages quoted from a source, the page images in `publication/source-previews/` and source titles stay under the terms of their publishers. They are included so that each record can be checked against its source.
