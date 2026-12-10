@@ -14,6 +14,20 @@ authenticated `gh`. The pinned historical reader and structural definitions come
 from the engine kept in [`engine/`](../../engine/README.md). Current official
 registers and method configuration come from this RuralScan/evidence checkout.
 
+## Instruction versions
+
+Adapter 1.1.3 corrects the operating location of structural readers: use the local
+engine and current RuralScan inputs. It changes no scientific rule or acceptance gate.
+The preceding [1.1.2 instructions](https://github.com/RuralScan/evidence/blob/f8cf37045f7dd04fbace552633d9d3404ed69b65/.agents/skills/source-command-t4-synthesise/SKILL.md)
+remain immutable at that revision, with SHA-256
+`86ef17cd329f3933d04fce20399f4ef41d31f021b66ad315a2c70cf7a2ae21a7`. Earlier proposal folders retain their exact
+`skill.md`, version and hash; never restamp them to imply use of the new instructions.
+
+Preparation snapshots the current adapter and includes its hash in the input packet.
+A new instruction version therefore changes the packet hash: reprepare any proposal
+that needs to become current, under a new proposal ID and the existing acceptance
+route. Do not edit an accepted snapshot or weaken the staleness check to hide this.
+
 ## 1. Prepare the evidence and prior mapping
 
 ```sh
