@@ -51,7 +51,6 @@
         "agriculture",
         "bare land",
         "bare soil",
-        "barren",
         "barren and shrub land",
         "degraded",
         "degraded forest",
@@ -107,15 +106,12 @@
       "no": []
     },
     {
-      "name": "soil_texture_hsg",
-      "variable": "soil_texture_hsg",
-      "type": "classes",
-      "yes": [
-        "b",
-        "c",
-        "d"
-      ],
-      "no": []
+      "name": "stream_order",
+      "variable": "stream_order",
+      "type": "threshold",
+      "unit": "ordinal",
+      "min": 1.0,
+      "max": 4.0
     }
   ]
 }
