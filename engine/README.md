@@ -10,8 +10,8 @@ The files were copied without changes from
 [CIAT/nbs_ruralscan](https://github.com/CIAT/nbs_ruralscan) at revision
 `e43c42bd581dba791ce1f1697b6b41952ab0cfe3`. That is the revision the register
 workflows were already pinned to. The copy covers `src/`, `scripts/`, `schema/`,
-`pipeline/` and the JSON files directly under `docs/review/`. Two files have changed
-since the copy. They are listed below.
+`pipeline/` and the JSON files directly under `docs/review/`. Files changed since
+the copy are listed below.
 
 `MANIFEST.json` lists every file with its Git blob id and file mode. For an unchanged
 file the same id appears in `git ls-tree -r e43c42bd581dba791ce1f1697b6b41952ab0cfe3`
@@ -23,13 +23,15 @@ they were written.
 
 ## Changes since the copy
 
-Two files differ from the copied revision. Both are the upstream files at revision
-`42c97d9db6cda9dd7eeb87046647f9158bf1d856`, taken without edits.
+The number checker is the upstream file at revision
+`42c97d9db6cda9dd7eeb87046647f9158bf1d856`. The identity and intake files are
+derived copies with the local chapter-verification changes described below.
 
 | File | What changed |
 |---|---|
 | `src/nbs_ruralscan/schema_tools/check_numbers.py` | Adds the hazard-year benefit rule (method decision `t3t6_hazard_year_increment`). |
-| `src/nbs_ruralscan/schema_tools/evidence_intake.py` | Applies that rule when a finding is submitted. |
+| `src/nbs_ruralscan/schema_tools/evidence_intake.py` | Applies that rule when a finding is submitted; checks every primary and supplementary quote page against its verified chapter. |
+| `src/nbs_ruralscan/ingest/integrity.py` | Recognises a unique exact title immediately beneath a numbered chapter heading, and returns its page scope up to the next different chapter. Body and bibliography mentions cannot establish chapter identity. |
 
 The rule covers a source that reports the same practice and outcome in a hazard year
 and in normal years. The hazard benefit is the hazard-year effect minus the normal-year
