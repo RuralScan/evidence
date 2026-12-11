@@ -19,6 +19,17 @@ These are deterministic checks of authored rules. They do not fit ecological thr
 
 ## Pending rules created
 
+**Forest restoration review (11 December 2026):** [three pending proposals with
+evidence, mechanisms and approval gaps](reviews/forest-restoration-2026-12-11/README.md).
+They cover a context-mismatch cold fallback, a held moisture calibration and spatial
+ecosystem safeguards. These are non-executable review records, outside the typed
+candidate catalogue below: a cold-only score must not be presented as complete
+climate suitability. Existing adoption of the qualitative planting no-conversion
+safeguard is preserved; its spatial implementation and regeneration extension remain
+pending. The proposed context policy uses matching evidence first, then approved
+global relationships/fallbacks; it does not replace transferable slope/soil rules
+automatically.
+
 | Rule | Proposed function and scope | Mechanism and interpretation |
 |---|---|---|
 | Planted silvoarable agroforestry | Moisture log-logistic: membership 0.20 at AI 0.20 and 0.80 at AI 0.46. Explicitly planted alley cropping/tree intercropping. | Long-term water supply relative to atmospheric demand constrains establishment and persistent growth. Ecological transition anchors are transferred into a scoping convention, not fitted planting success. |
