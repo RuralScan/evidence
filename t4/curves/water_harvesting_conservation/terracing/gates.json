@@ -20,16 +20,6 @@
       ]
     },
     {
-      "name": "soil_depth_to_bedrock",
-      "variable": "soil_depth_to_bedrock",
-      "type": "classes",
-      "yes": [],
-      "no": [
-        "shallow soils",
-        "very shallow"
-      ]
-    },
-    {
       "name": "soil_permeability",
       "variable": "soil_permeability",
       "type": "classes",
@@ -37,15 +27,6 @@
         "permeable soils"
       ],
       "no": []
-    },
-    {
-      "name": "soil_texture",
-      "variable": "soil_texture",
-      "type": "classes",
-      "yes": [],
-      "no": [
-        "sandy"
-      ]
     },
     {
       "name": "elevation",
