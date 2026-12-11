@@ -1,0 +1,22 @@
+{
+  "practice": "water_harvesting_conservation",
+  "family": "spate",
+  "variable": "mean_annual_temperature",
+  "unit": "degC",
+  "shape": "linear",
+  "x": [
+    -5.0
+  ],
+  "score": [
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    -5.0,
+    "none"
+  ],
+  "limiting": true,
+  "weight": null,
+  "pct_of_papers": 0,
+  "papers": []
+}

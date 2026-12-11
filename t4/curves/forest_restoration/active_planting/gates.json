@@ -42,42 +42,6 @@
       "no": [
         "protected areas"
       ]
-    },
-    {
-      "name": "annual_precipitation",
-      "variable": "annual_precipitation",
-      "type": "threshold",
-      "unit": "mm",
-      "min": 200.0
-    },
-    {
-      "name": "mean_annual_temperature",
-      "variable": "mean_annual_temperature",
-      "type": "threshold",
-      "unit": "degC",
-      "min": -10.0
-    },
-    {
-      "name": "slope",
-      "variable": "slope",
-      "type": "threshold",
-      "unit": "percent",
-      "max": 75.0
-    },
-    {
-      "name": "soil_ph",
-      "variable": "soil_ph",
-      "type": "threshold",
-      "unit": "pH",
-      "min": 3.0,
-      "max": 10.0
-    },
-    {
-      "name": "tree_canopy_cover",
-      "variable": "tree_canopy_cover",
-      "type": "threshold",
-      "unit": "percent",
-      "max": 30.0
     }
   ]
 }

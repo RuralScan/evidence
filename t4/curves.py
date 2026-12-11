@@ -1,14 +1,16 @@
 """Turn the T4 tables into the curve and gate files the runtime reads.
 
 <out>/<practice>/<family>/<variable>.json  one curve: from the papers' class tables when they have them,
-                                           else score 0 at a hard limit and 1 across the optimum
-<out>/<practice>/<family>/gates.json       hard limits with no optimum, allowed / ruled-out classes,
-                                           and the host and legal rules from t4/expert_rules.csv
+                                           else score 0 at a hard limit and 1 across the optimum,
+                                           or, with hard limits and no optimum, 1 up to the limits
+<out>/<practice>/<family>/gates.json       allowed / ruled-out classes, and the host and legal rules
+                                           from t4/expert_rules.csv
 
 An approved override (t4/expert_rules.csv, Pete's rules in suitability/overrides/candidates/) becomes ordinary
 curve files too: one limiting curve per input it scores, with its screens as hard limits.
 
 Limits withheld in t4/expert_rules.csv are never set, and a withheld row's class tables make no curve.
+A row with limits a person set by hand (kind "adjust") is drawn from its limits, not the class tables.
 A variable withheld as a whole gets no curve and no gate.
 
 Run from the evidence repo root, after t4/build.py: python3 t4/curves.py [out folder]
@@ -120,8 +122,10 @@ def class_shape(papers, lo, hi):
 
 
 def limit_shape(r, lo, hi):
-    """Score 0 at a hard limit and 1 across the optimum. None when the limits are out of order."""
-    points = [(lo, 0.0), (num(r["opt_low"]), 1.0), (num(r["opt_high"]), 1.0), (hi, 0.0)]
+    """Score 0 at a hard limit and 1 across the optimum, or 1 up to the hard limits when there is no optimum
+    (valid_range then rules out the land past them). None when the limits are out of order."""
+    edge = 1.0 if r["kind"] == "gate" else 0.0
+    points = [(lo, edge), (num(r["opt_low"]), 1.0), (num(r["opt_high"]), 1.0), (hi, edge)]
     points = [(x, y) for x, y in points if x is not None]
     # where a hard limit equals the optimum, keep the optimum; valid_range still cuts the score off
     points = [p for p in points if p[1] == 1.0 or all(q[0] != p[0] for q in points if q[1] == 1.0)]
@@ -168,7 +172,7 @@ def shape_for(r, papers, lo, hi):
     shape = class_shape(papers, lo, hi) if papers else None
     if shape:
         return {**shape, "built_from": "class tables"}
-    shape = limit_shape(r, lo, hi) if r["kind"] == "curve" else None
+    shape = limit_shape(r, lo, hi) if r["kind"] in ("curve", "gate") else None
     return shape and {**shape, "built_from": "limits"}
 
 
@@ -285,7 +289,7 @@ def check():
         for item in data["gates"] if path.name == "gates.json" else [data]:
             key = (data["practice"], data["family"], item.get("variable") or item.get("input"))
             scoring.add(key)
-            low, high = item.get("valid_range") or [item.get("min"), item.get("max")]
+            low, high = item.get("valid_range", [None, None])
             hard |= {(*key, side) for side, v in (("abs_min", low), ("abs_max", high))
                      if v is not None and v != "none"}
     rules = [r for r in read("expert_rules.csv") if r["kind"] == "withhold" and r["status"] == "approved"]
@@ -321,14 +325,11 @@ def main():
             continue
         lo, hi = num(r["abs_min"]), num(r["abs_max"])
         # regional class tables need a basis for use across the whole family, so a withheld row does not use them
-        papers = None if r["withheld"] else tables.get((r["nbs_id"], r["family"], r["variable"], r["unit"]))
+        # and limits set by hand replace them
+        papers = None if r["withheld"] or r["adjusted"] else tables.get((r["nbs_id"], r["family"], r["variable"], r["unit"]))
         shape = shape_for(r, papers, lo, hi)
         if not shape:
-            if r["kind"] == "gate":
-                gate = {"name": r["variable"], "variable": r["variable"], "type": "threshold", "unit": r["unit"]}
-                gate.update({k: v for k, v in (("min", lo), ("max", hi)) if v is not None})
-                gates[r["nbs_id"], family].append(gate)
-            elif r["kind"] == "curve":
+            if r["kind"] in ("curve", "gate"):
                 skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): limits out of order")
             continue  # a seen range or "no limit" gives nothing to score
         name = r["variable"]

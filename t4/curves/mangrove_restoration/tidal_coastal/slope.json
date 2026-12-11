@@ -1,0 +1,25 @@
+{
+  "practice": "mangrove_restoration",
+  "family": "tidal_coastal",
+  "variable": "slope",
+  "unit": "percent",
+  "shape": "linear",
+  "x": [
+    30.0
+  ],
+  "score": [
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    "none",
+    30.0
+  ],
+  "limiting": true,
+  "weight": null,
+  "pct_of_papers": 17,
+  "papers": [
+    "wocat_1442_2011",
+    "wocat_4300_2019"
+  ]
+}

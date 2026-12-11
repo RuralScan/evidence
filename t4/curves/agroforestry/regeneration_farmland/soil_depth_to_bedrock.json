@@ -1,0 +1,22 @@
+{
+  "practice": "agroforestry",
+  "family": "regeneration_farmland",
+  "variable": "soil_depth_to_bedrock",
+  "unit": "cm",
+  "shape": "linear",
+  "x": [
+    10.0
+  ],
+  "score": [
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    10.0,
+    "none"
+  ],
+  "limiting": true,
+  "weight": null,
+  "pct_of_papers": 2,
+  "papers": []
+}

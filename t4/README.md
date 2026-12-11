@@ -22,8 +22,8 @@ every pull request reruns them and fails if the committed files are out of date.
 | ------------------- | --------------------------------------------------------------------------------------- |
 | `t4.csv`            | The core table for number variables: limits, optimum, where it was seen working         |
 | `t4_categories.csv` | The core table for class variables such as land cover                                   |
-| `expert_rules.csv`  | Written by hand: host crop gates, legal exclusions, withheld variables and approved overrides. Has a `status`|
-| `curves/`           | What the runtime reads: one folder per family with a JSON file per curve and `gates.json` |
+| `expert_rules.csv`  | Written by hand: limits a person set, withheld variables, approved overrides, host crop gates and legal exclusions. Has a `status`|
+| `curves/`           | What the runtime reads: one folder per family with a JSON file per curve, and `gates.json` for classes and expert rules |
 | `ai-skill-output/`  | Written by the AI skills. Kept, and read by a person before commit                      |
 | `trace/`            | Rebuilt every run. One row per claim, to trace a T4 number back to its paper            |
 
@@ -32,9 +32,12 @@ every pull request reruns them and fails if the committed files are out of date.
 Combine the curves of a family in two steps:
 
 1. **Rule land out.** A value outside a curve's `valid_range` makes the land unsuitable, whatever
-   the other curves score. Curves with a hard limit have `limiting: true`. The gates in
-   `gates.json` work the same way.
+   the other curves score. Curves with a hard limit have `limiting: true`. The class lists and
+   expert rules in `gates.json` work the same way.
 2. **Score what is left.** Read each curve's score at the map value and take the weighted average.
+
+A hard limit with no optimum ("slope at most 30%") is a curve too: a flat score of 1, so only its
+`valid_range` does anything. With one limit its `x` has a single point.
 
 A curve with `built_from` = `override` comes from an approved override, not from the papers. It reads
 like any other curve. See "Overrides" below.
@@ -84,6 +87,15 @@ A person reads the files in `ai-skill-output/` before they are committed. Skills
 identical output on every run, so the saved files are the record.
 
 `review.csv` only flags rows. Nothing reads it, so a review never changes a number.
+
+## Changing a limit by hand
+
+`t4.csv` and the curve files are rebuilt on every run, so editing them does nothing lasting. To change a
+number, add a row to `expert_rules.csv` with `kind` = `adjust`, `input` = the variable, `unit` = its unit
+in `t4.csv`, `status` = `approved`, who decided it and why in `basis`, and the new values in `limits`:
+`abs_max=30 opt_high=15` (`none` for no limit). The value replaces what the papers and general limits gave;
+`adjusted` names it, and the row keeps its evidence. The curve is then drawn from the row's limits, not
+the papers' class tables.
 
 ## Withheld variables
 

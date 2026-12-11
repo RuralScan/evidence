@@ -1,0 +1,24 @@
+{
+  "practice": "mangrove_restoration",
+  "family": "tidal_coastal",
+  "variable": "distance_to_forest",
+  "unit": "km",
+  "shape": "linear",
+  "x": [
+    10.0
+  ],
+  "score": [
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    "none",
+    10.0
+  ],
+  "limiting": true,
+  "weight": null,
+  "pct_of_papers": 25,
+  "papers": [
+    "wb_2025_mangroves_coastal_resilience_bangladesh"
+  ]
+}

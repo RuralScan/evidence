@@ -1,0 +1,24 @@
+{
+  "practice": "agroforestry",
+  "family": "homegardens_proximity",
+  "variable": "soil_ph",
+  "unit": "pH",
+  "shape": "linear",
+  "x": [
+    3.5,
+    10.0
+  ],
+  "score": [
+    1.0,
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    3.5,
+    10.0
+  ],
+  "limiting": true,
+  "weight": null,
+  "pct_of_papers": 20,
+  "papers": []
+}

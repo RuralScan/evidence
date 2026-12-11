@@ -1,0 +1,22 @@
+{
+  "practice": "agroforestry",
+  "family": "shaded_perennial",
+  "variable": "annual_precipitation",
+  "unit": "mm",
+  "shape": "linear",
+  "x": [
+    500.0
+  ],
+  "score": [
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    500.0,
+    "none"
+  ],
+  "limiting": true,
+  "weight": null,
+  "pct_of_papers": 45,
+  "papers": []
+}

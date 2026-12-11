@@ -2,10 +2,10 @@
   "practice": "forest_restoration",
   "family": "passive_regeneration",
   "variable": "distance_to_forest",
-  "unit": "m",
+  "unit": "km",
   "shape": "linear",
   "x": [
-    100.0
+    5.0
   ],
   "score": [
     1.0
@@ -13,12 +13,12 @@
   "built_from": "limits",
   "valid_range": [
     "none",
-    null
+    5.0
   ],
-  "limiting": false,
+  "limiting": true,
   "weight": null,
   "pct_of_papers": 19,
   "papers": [
-    "crouzeilles_2016_btp_nr_tool"
+    "bukoski_2024_ncc_cost_effectiveness"
   ]
 }

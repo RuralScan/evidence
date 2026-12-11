@@ -84,20 +84,6 @@
       "no": [
         "low"
       ]
-    },
-    {
-      "name": "built_up_areas",
-      "variable": "built_up_areas",
-      "type": "threshold",
-      "unit": "m",
-      "min": 500.0
-    },
-    {
-      "name": "slope",
-      "variable": "slope",
-      "type": "threshold",
-      "unit": "degrees",
-      "max": 5.0
     }
   ]
 }

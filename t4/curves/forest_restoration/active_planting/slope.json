@@ -1,0 +1,28 @@
+{
+  "practice": "forest_restoration",
+  "family": "active_planting",
+  "variable": "slope",
+  "unit": "percent",
+  "shape": "linear",
+  "x": [
+    75.0
+  ],
+  "score": [
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    "none",
+    75.0
+  ],
+  "limiting": true,
+  "weight": null,
+  "pct_of_papers": 42,
+  "papers": [
+    "fr_semiarid_reforestation_spatial_planning_2026",
+    "wocat_1509_2011",
+    "wocat_1529_2012",
+    "wocat_4367_2019",
+    "wocat_750_2016"
+  ]
+}

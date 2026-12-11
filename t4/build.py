@@ -15,6 +15,9 @@ never set, neither from a paper nor from a general limit, or the whole variable 
 t4/curves.py then makes no curve or gate from. The "withheld" column says which. The row stays, so
 its evidence can still be read.
 
+A person can also set limits by hand (kind "adjust", with `limits` like "abs_max=30 opt_high=15" in the row's
+`unit`). They replace what the papers and general limits give; the "adjusted" column names them.
+
 Run from the evidence repo root: python3 t4/build.py [--no-ai]
 """
 import csv
@@ -41,6 +44,11 @@ claims = [{**ev, "rel": json.loads(ev["relationship"] or "{}")}
 WITHHELD = {(r["nbs_id"], r["family"], r["input"]): r["limits"] or "all"
             for r in csv.DictReader(open(HERE / "expert_rules.csv"))
             if r["kind"] == "withhold" and r["status"] == "approved"}
+
+# limits a person set by hand: {(practice, family, variable, unit): {side: value}}
+ADJUSTED = {(r["nbs_id"], r["family"], r["input"], r["unit"]): dict(pair.split("=") for pair in r["limits"].split())
+            for r in csv.DictReader(open(HERE / "expert_rules.csv"))
+            if r["kind"] == "adjust" and r["status"] == "approved"}
 
 
 def held(key):
@@ -158,7 +166,7 @@ def combine_numbers(numbers):
     for r in numbers:
         groups[r["nbs_id"], r["family"], r["variable"], r["unit"]].append(r)
 
-    cols = ["nbs_id", "family", "variable", "unit", "kind", "withheld", *PARAMS, "n_sources", "spread", "seen_min", "seen_max",
+    cols = ["nbs_id", "family", "variable", "unit", "kind", "withheld", "adjusted", *PARAMS, "n_sources", "spread", "seen_min", "seen_max",
             "n_observed", "conflict", "general", "mechanism", "n_papers", "pct_of_papers", "n_cases",
             "source_classes", "evidence_ids"]
     table = []
@@ -234,6 +242,11 @@ def combine_numbers(numbers):
         table.append({**row, "kind": kind(row)})
     for row in table:
         row["withheld"] = WITHHELD.get((row["nbs_id"], row["family"], row["variable"]), "")
+        sides = ADJUSTED.pop((row["nbs_id"], row["family"], row["variable"], row["unit"]), {})
+        row.update(sides, adjusted=" ".join(sides), kind=kind({**row, **sides}))
+        row["general"] = " ".join(s for s in row.get("general", "").split() if s not in sides)
+    if ADJUSTED:
+        raise SystemExit(f"adjust rows that match no T4 row: {sorted(ADJUSTED)}")
     write("t4.csv", cols, table)
 
 

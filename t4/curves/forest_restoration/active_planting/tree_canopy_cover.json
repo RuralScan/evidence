@@ -1,0 +1,24 @@
+{
+  "practice": "forest_restoration",
+  "family": "active_planting",
+  "variable": "tree_canopy_cover",
+  "unit": "percent",
+  "shape": "linear",
+  "x": [
+    30.0
+  ],
+  "score": [
+    1.0
+  ],
+  "built_from": "limits",
+  "valid_range": [
+    "none",
+    30.0
+  ],
+  "limiting": true,
+  "weight": null,
+  "pct_of_papers": 7,
+  "papers": [
+    "fr_zomer_cdm_afforestation_suit_2008"
+  ]
+}

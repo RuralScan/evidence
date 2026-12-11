@@ -35,8 +35,9 @@ A curve file is `<practice>/<family>/<variable>.json`:
 - `low`, `high`: how far the papers disagreed. Present only on some files.
 - `built_from`, `papers`, `pct_of_papers`, `weight`: where the curve came from.
 
-`gates.json` in the same folder holds pass-or-fail rules: `threshold` gates with `min` and
-`max`, and `classes` gates with `yes` and `no` lists. A curve with `built_from` = `override` is part of a
+A hard limit with no optimum is a flat curve (score 1) whose `valid_range` holds the limit.
+`gates.json` in the same folder holds the other pass-or-fail rules: `classes` gates with `yes` and
+`no` lists, and `expert` rules. A curve with `built_from` = `override` is part of a
 rule a person approved (it names the `override` and its `approval`). Tune it only if the user asks knowingly.
 
 Show the user the current curve in plain words before proposing anything: where it starts,
