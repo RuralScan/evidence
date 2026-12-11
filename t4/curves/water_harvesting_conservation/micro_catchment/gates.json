@@ -27,20 +27,6 @@
       "min": -5.0
     },
     {
-      "name": "soil_depth_to_bedrock",
-      "variable": "soil_depth_to_bedrock",
-      "type": "threshold",
-      "unit": "cm",
-      "min": 10.0
-    },
-    {
-      "name": "soil_depth_to_bedrock",
-      "variable": "soil_depth_to_bedrock",
-      "type": "threshold",
-      "unit": "m",
-      "min": 0.1
-    },
-    {
       "name": "soil_ph",
       "variable": "soil_ph",
       "type": "threshold",

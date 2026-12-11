@@ -74,15 +74,6 @@
       ]
     },
     {
-      "name": "slope",
-      "variable": "slope",
-      "type": "classes",
-      "yes": [
-        "moderately steep slopes"
-      ],
-      "no": []
-    },
-    {
       "name": "soil_texture",
       "variable": "soil_texture",
       "type": "classes",

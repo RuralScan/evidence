@@ -34,13 +34,6 @@
       "max": 5200.0
     },
     {
-      "name": "forest_fragment_size",
-      "variable": "forest_fragment_size",
-      "type": "threshold",
-      "unit": "ha",
-      "min": 100.0
-    },
-    {
       "name": "mean_annual_temperature",
       "variable": "mean_annual_temperature",
       "type": "threshold",

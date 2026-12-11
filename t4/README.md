@@ -22,9 +22,9 @@ every pull request reruns them and fails if the committed files are out of date.
 | ------------------- | --------------------------------------------------------------------------------------- |
 | `t4.csv`            | The core table for number variables: limits, optimum, where it was seen working         |
 | `t4_categories.csv` | The core table for class variables such as land cover                                   |
-| `expert_rules.csv`  | Written by hand: host crop gates and legal exclusions that no paper states. Has a `status`|
+| `expert_rules.csv`  | Written by hand: host crop gates, legal exclusions, withheld variables and approved overrides. Has a `status`|
 | `scoring_exclusions.csv` | Reviewed findings held out of shared scoring, with source links, locators, siting notes and restrictions |
-| `curves/`           | One JSON file per curve plus `gates.json` per family. These are built from above 2 CSVs |
+| `curves/`           | What the runtime reads: one folder per family with a JSON file per curve and `gates.json` |
 | `ai-skill-output/`  | Written by the AI skills. Kept, and read by a person before commit                      |
 | `trace/`            | Rebuilt every run. One row per claim, to trace a T4 number back to its paper            |
 
@@ -43,8 +43,11 @@ Combine the curves of a family in two steps:
    `gates.json` work the same way.
 2. **Score what is left.** Read each curve's score at the map value and take the weighted average.
 
-Deliberate rules that replace a family's curves, such as the mangrove restoration score, are not
-copied here. They live in `suitability/overrides/overrides.csv`, and none is active yet.
+A curve with `built_from` = `override` comes from an approved override, not from the papers. It reads
+like any other curve. See "Overrides" below.
+
+A limit a person withheld is missing from its curve or gate, on purpose, and a variable withheld
+whole has no curve or gate at all. See "Withheld variables" below.
 
 In `valid_range`, a number is a hard limit. `"none"` means there is no limit on that side.
 `null` means nobody stated one, so the score is held flat beyond the last point.
@@ -88,3 +91,55 @@ A person reads the files in `ai-skill-output/` before they are committed. Skills
 identical output on every run, so the saved files are the record.
 
 `review.csv` only flags rows. Nothing reads it, so a review never changes a number.
+
+## Withheld variables
+
+Some pooled rows are not trustworthy: papers from different regions, designs or units averaged
+into one number nobody stated. A person can withhold them. Add a row to `expert_rules.csv` with
+`kind` = `withhold`, `input` = the variable, `status` = `approved`, and the decision and who made
+it in `basis`.
+
+`limits` says what is withheld: one or more of `abs_min opt_low opt_high abs_max`, separated by
+spaces. Leave it blank to withhold the whole variable. A withhold covers the family and variable
+across every unit, every paper, the AI files and the general limits. Then:
+
+- `t4.csv` and `t4_categories.csv` keep the row and its numbers. `withheld` names the limits that
+  are out of scoring, or says `all`.
+- `build.py` leaves the withheld limits out of the merged row. `curves.py` draws its curve from the
+  limits left, never from the papers' regional class tables: those need a basis for use across the
+  whole family first. They stay in `trace/` and `t4.csv`.
+- `curves.py` writes no curve or gate for a variable withheld whole.
+- `curves.py` stops with an error if a variable withheld whole still scores, or a withheld hard
+  limit still cuts, and warns about a withhold that matches no T4 row (a typo, or a row that is
+  not built yet).
+
+`expert_rules.csv` is the one record of what people decided: withholds, overrides, and host and
+legal gates. To change a decision, change its row there, through a pull request.
+
+To bring a variable back, change the row's `status` or delete it, with the reason in the commit.
+The way to replace a withheld pooled curve is a deliberate expert rule, which a person writes and
+approves (see `suitability/overrides/`).
+
+## Overrides
+
+An override is a whole rule, written and checked by a person, that scores a family its own way:
+the agroforestry climate scores and the mangrove restoration score. The rules themselves live in
+`suitability/overrides/` (Pete's files, with their own checks). To use one, add a row to
+`expert_rules.csv` with `kind` = `override`, `input` = the override's id, `status` = `approved`,
+and who agreed to it in `basis`, one row per family it covers.
+
+`curves.py` turns the rule into ordinary curve files in that family's folder, so the runtime reads one
+kind of file:
+
+- An agroforestry climate rule scores the lowest of three S-shaped curves, which is what limiting curves
+  do. Each becomes a curve file: `aridity_index`, `temperature_only_thermal_season_mean` and
+  `temperature_only_thermal_day_count`. The S-curves are drawn with 81 points, within 0.001 of Pete's
+  formula. Its screens become hard limits in `valid_range`.
+- The two season variables are worked out from 12 monthly mean temperatures. `derived_from` in their
+  curve files says how: days at or above the threshold, after interpolating the months to 365 days.
+- The mangrove rule's score is the restoration ease index itself, so its curve runs straight from 0 to 1.
+  How it counts restorable area is not a score and is not in the curve.
+- Each override curve names its `override` and its `approval`. A pooled curve for the same variable in
+  that family is left out, since the override scores it.
+
+The four overrides in use were agreed by Pete and Brayden on 2026-12-10.

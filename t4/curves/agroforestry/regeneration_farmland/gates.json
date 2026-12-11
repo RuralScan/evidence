@@ -58,20 +58,6 @@
       "basis": "Shrubland, grassland and bare land count only where they are depleted or degraded farmland. Bare soil alone is not a sign of restoration potential. Based on WOCAT 507. No approval recorded."
     },
     {
-      "name": "annual_precipitation",
-      "variable": "annual_precipitation",
-      "type": "threshold",
-      "unit": "mm",
-      "min": 100.0
-    },
-    {
-      "name": "elevation",
-      "variable": "elevation",
-      "type": "threshold",
-      "unit": "m",
-      "max": 5000.0
-    },
-    {
       "name": "mean_annual_temperature",
       "variable": "mean_annual_temperature",
       "type": "threshold",

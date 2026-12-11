@@ -9,6 +9,8 @@ The curve files are global. They come from papers across many countries. A user 
 region can make them better for that region. This skill helps them do that, one approved
 change at a time, with every change written down.
 
+**Withheld variables.** Rows marked `withheld` in `t4/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `t4/expert_rules.csv`). `withheld` names the limits that are out (`all` for the whole variable). Those limits are missing from the curve or gate on purpose, and a variable withheld whole has no curve file; why is recorded in `t4/expert_rules.csv`. Do not put a withheld limit back unless the user asks for it knowingly; record that in the file like any other change.
+
 ## 1. Set up
 
 Ask the user, if they have not said:
@@ -34,7 +36,8 @@ A curve file is `<practice>/<family>/<variable>.json`:
 - `built_from`, `papers`, `pct_of_papers`, `weight`: where the curve came from.
 
 `gates.json` in the same folder holds pass-or-fail rules: `threshold` gates with `min` and
-`max`, and `classes` gates with `yes` and `no` lists.
+`max`, and `classes` gates with `yes` and `no` lists. A curve with `built_from` = `override` is part of a
+rule a person approved (it names the `override` and its `approval`). Tune it only if the user asks knowingly.
 
 Show the user the current curve in plain words before proposing anything: where it starts,
 where it peaks, where it ends.

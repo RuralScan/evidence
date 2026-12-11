@@ -24,13 +24,6 @@
       "min": 10.0
     },
     {
-      "name": "soil_drainage",
-      "variable": "soil_drainage",
-      "type": "threshold",
-      "unit": "m",
-      "max": 1.0
-    },
-    {
       "name": "soil_ph",
       "variable": "soil_ph",
       "type": "threshold",

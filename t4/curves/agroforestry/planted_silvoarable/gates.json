@@ -67,13 +67,6 @@
       "basis": "Land is ruled out where a law or project rule forbids the practice there. This needs an assessed yes/no/unknown mask from the target country's rules. A protected-area map alone is not enough: no category or designation means automatic prohibition. The old automatic exclusion of IUCN categories I and II was retired. No approval recorded."
     },
     {
-      "name": "elevation",
-      "variable": "elevation",
-      "type": "threshold",
-      "unit": "m",
-      "max": 5000.0
-    },
-    {
       "name": "soil_depth_to_bedrock",
       "variable": "soil_depth_to_bedrock",
       "type": "threshold",
