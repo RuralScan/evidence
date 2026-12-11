@@ -5181,3 +5181,5 @@ Receipt #127 [confirmed_pass]: Retain conditional inclusion: fuller source expli
 2026-12-11,ev_crop_yield_wei16_4,wei_2016,,drop,other,"Superseded by the original, Posthumus & Stroosnijder 2010 (receipt #84): the 20% terrace yield gain was mostly not significant and disappears once the land taken by terrace risers is counted.",peetmate
 2026-12-11,ev_carbon_sequestration_tan21_2,tan_paludiculture_tropical_review_2020,,drop,other,Neither cited original supports a full methane 'offset': Karki 2014 (receipt #83) puts the methane rise at about 24% of the CO2 fall; in Furukawa 2005 the CO2 change is about 460 times the methane change.,peetmate
 2026-12-11,ev_soil_moisture_arna15_7,arnaez_2015,,drop,other,"Superseded by Posthumus & Stroosnijder 2010 (receipt #84): infiltration was not affected (P = 0.713); 'soil stays humid longer' is a farmers' statement, not a measurement.",peetmate
+2026-12-11,ev_crop_yield_blan22_2,walnut_alley_drought_shade_winterpea_2021,,reopen,,,RuralScan receipt #186
+2026-12-11,ev_crop_yield_botreij09_12,botoni_reij_2009_cilss_fr,mismatch,reopen,,,RuralScan receipt #186
