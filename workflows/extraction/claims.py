@@ -11,6 +11,7 @@ import math
 import re
 
 from classification import FIELDS, new_claim
+from effect_numbers import number_checks
 
 
 RULESET = "v1.9.9"
@@ -109,17 +110,27 @@ def ground(value, anchors, field):
         raise ValueError(f"{field}: expected source text or number")
 
 
-def effect_relationship(rel, quote):
-    subset(rel, EFFECT_TEXT | EFFECT_NUMBERS, "effect relationship")
+def effect_relationship(rel, quote, *, context=None, allow_derivation=False):
+    """Validate an effect and return the fields requiring verbatim numeric proof."""
+    subset(rel, EFFECT_TEXT | EFFECT_NUMBERS | ({"derivation"} if allow_derivation else set()),
+           "effect relationship")
     for key in rel.keys() & EFFECT_TEXT:
         nonempty(rel[key], key)
     for key in rel.keys() & EFFECT_NUMBERS:
-        if type(rel[key]) not in (int, float):
-            raise ValueError(f"{key} must be numeric")
+        numeric(rel[key], key)
+    derived = "derivation" in rel
+    if derived:
+        problems = number_checks().derivation_problems(rel, context)
+        if problems:
+            raise ValueError("; ".join(problems))
+        nonempty(context.get("hazard_type"), "hazard_type")
     if "n" in rel and (type(rel["n"]) is not int or rel["n"] < 1):
         raise ValueError("n must be a positive integer")
     if "direction" in rel:
-        choice(rel["direction"], {"positive", "negative", "none"}, "effect direction")
+        directions = {"positive", "negative", "none"}
+        if derived and rel.get("magnitude_low", 0) < 0 < rel.get("magnitude_high", 0):
+            directions.add("mixed")
+        choice(rel["direction"], directions, "effect direction")
         cue = nonempty(rel.get("direction_cue"), "direction_cue")
         if cue not in quote:
             raise ValueError("Effect direction cue must occur in located quote")
@@ -160,8 +171,14 @@ def effect_relationship(rel, quote):
     ):
         if key in rel:
             choice(rel[key], choices, key)
-    if metric == "pct_change" and "magnitude" in rel:
-        percent_anchor(rel["magnitude"], quote)
+    if metric == "pct_change":
+        if derived:
+            for name in ("hazard", "normal"):
+                side = rel["derivation"][name]
+                # A range may share its percentage unit, as in "17-18%".
+                percent_anchor(side["value"] if "value" in side else side["high"], quote)
+        elif "magnitude" in rel:
+            percent_anchor(rel["magnitude"], quote)
     if metric == "absolute":
         nonempty(rel.get("unit"), "absolute effect unit")
     if metric == "narrative" and (
@@ -181,6 +198,14 @@ def effect_relationship(rel, quote):
         and rel["magnitude_low"] > rel["magnitude_high"]
     ):
         raise ValueError("Effect interval endpoints are reversed")
+    if derived:
+        surface = number_checks().provenance_surface(rel)
+        # The validated rule identifier is provenance, not a source-reported number.
+        # Keep both operand objects and all other fields subject to quote grounding.
+        return {**surface, "derivation": {
+            k: v for k, v in surface["derivation"].items() if k != "rule"
+        }}
+    return rel
 
 
 # Source-only fields from the T4 evidence contract. Runtime mappings are downstream.
@@ -391,14 +416,17 @@ def build_unit(draft, scope, source_id, quote, page, *, ruleset=RULESET):
             and type(context["model_use"]["verified"]) is not bool
         ):
             raise ValueError("model_use.verified must be a boolean")
+    source_numbers = rel
     if role in EFFECTS:
-        effect_relationship(rel, quote)
+        source_numbers = effect_relationship(
+            rel, quote, context=context, allow_derivation=ruleset != RULESET,
+        )
         if role == "asset_vulnerability":
             nonempty(context.get("hazard_type"), "hazard_type")
     elif role == "structural_suitability":
         check_t4(rel, context, quote, draft["evidence_type"])
     anchors = numbers(quote)
-    ground(rel, anchors, "relationship")
+    ground(source_numbers, anchors, "relationship")
     if "reported_values" in context:
         ground(context["reported_values"], anchors, "context.reported_values")
     return {

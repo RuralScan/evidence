@@ -3,15 +3,6 @@
   "family": "in_situ",
   "gates": [
     {
-      "name": "aridity_index",
-      "variable": "aridity_index",
-      "type": "classes",
-      "yes": [
-        "semi-arid zones"
-      ],
-      "no": []
-    },
-    {
       "name": "elevation",
       "variable": "elevation",
       "type": "threshold",

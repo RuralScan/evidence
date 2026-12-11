@@ -16,7 +16,7 @@ import fitz
 
 from nbs_ruralscan.ingest.integrity import (
     identity_error,
-    pdf_title_error,
+    pdf_title_scope,
     source_identity_differs,
     validate_source_id,
 )
@@ -247,6 +247,8 @@ def gate(
         exceptions_path=paths.direction_sense.parent / "direction_cue_exceptions.csv"
     )
     docs: dict[str, fitz.Document | None] = {}
+    document_scopes: dict[str, tuple[int, int] | None] = {}
+    document_errors: dict[str, str | None] = {}
     seen: set[str] = set()
     with ExitStack() as stack:
         for u in units:
@@ -328,11 +330,9 @@ def gate(
                 pdf = paths.corpus / f"{sid}.pdf"
                 try:
                     if pdf.exists() and source:
-                        problem = pdf_title_error(pdf, source.get("citation") or "")
-                        if problem:
-                            errs.append(
-                                f"{eid}: source document identity hold: {problem}"
-                            )
+                        document_scopes[sid], document_errors[sid] = pdf_title_scope(
+                            pdf, source.get("citation") or ""
+                        )
                     docs[sid] = (
                         stack.enter_context(fitz.open(pdf)) if pdf.exists() else None
                     )
@@ -340,6 +340,16 @@ def gate(
                     errs.append(f"{eid}: unreadable cached PDF ({exc})")
                     docs[sid] = None
             d = docs.get(sid)
+            if unit.locator_type == "page":
+                problem = document_errors.get(sid)
+                scope = document_scopes.get(sid)
+                if problem:
+                    errs.append(f"{eid}: source document identity hold: {problem}")
+                elif scope and not scope[0] <= u["page"] <= scope[1]:
+                    errs.append(
+                        f"{eid}: page {u['page']} is outside verified source pages "
+                        f"{scope[0]}-{scope[1]}"
+                    )
             if (u.get("locator_type") or "page") == "section":
                 # section locator → the rendered snapshot (.md/.txt/.html) is the artefact,
                 # exactly as validate_sources resolves it (WOCAT adapter, 2026-10-06)
@@ -411,6 +421,12 @@ def gate(
                         f"{eid}: {quote_key} needs cached PDF for its page locator"
                     )
                     continue
+                scope = document_scopes.get(sid)
+                if scope and not scope[0] <= supplementary_page <= scope[1]:
+                    errs.append(
+                        f"{eid}: {page_key} {supplementary_page} is outside verified "
+                        f"source pages {scope[0]}-{scope[1]}"
+                    )
                 try:
                     supplementary_text = " ".join(
                         d[supplementary_page - 1].get_text().split()

@@ -51,9 +51,7 @@
         "agriculture",
         "bare land",
         "bare soil",
-        "barren",
         "barren and shrub land",
-        "crop land",
         "degraded",
         "degraded forest",
         "fallow land",
@@ -61,13 +59,10 @@
         "forest",
         "moderately cultivated",
         "mountain",
-        "residential",
         "river bed",
-        "savana",
         "scrub land",
         "settlement",
         "shrub land",
-        "shrubland",
         "wasteland",
         "water bodies"
       ],
@@ -102,15 +97,12 @@
       "no": []
     },
     {
-      "name": "soil_texture_hsg",
-      "variable": "soil_texture_hsg",
-      "type": "classes",
-      "yes": [
-        "b",
-        "c",
-        "d"
-      ],
-      "no": []
+      "name": "stream_order",
+      "variable": "stream_order",
+      "type": "threshold",
+      "unit": "ordinal",
+      "min": 1.0,
+      "max": 4.0
     }
   ]
 }
