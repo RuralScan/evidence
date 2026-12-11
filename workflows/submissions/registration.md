@@ -116,3 +116,7 @@ python "$writer" --base "$base" verification \
 Supply one or more applied extraction receipt numbers. The writer checks their original content against the applied journal, the cited source edition, and the current scoped findings. Search and screening must already be recorded as complete in that scope. Use `done` when the receipts cover every active finding in it. An incomplete set can support `in_progress`. This step records technical verification. Human finding decisions still go through the review queue. Extracted and reviewed counts come from EV and finding reviews.
 
 Each operation is recorded under `operations/` and travels in the same commit as its register changes. Plain CSV edits cannot substitute for the operation. The [other write routes](README.md#which-records-can-i-update) list the remaining method and evidence work.
+
+## Recover an identity for a registered historical PDF
+
+Use `legacy-identity --corpus PATH SOURCE_ID [SOURCE_ID ...]` when SRC contains the registered edition and the acquisition queue lacks its identity. The operator checks the live Crossref record, opening PDF title and registered file hash. CI replays the bibliographic facts and queue-row projection. A missing edition hash, existing queue identity or ambiguous DOI stops the operation. The operation retains the existing citation and team locator and adds no search or scientific approval.

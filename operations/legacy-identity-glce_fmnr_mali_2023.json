@@ -1,0 +1,56 @@
+{
+  "base": "436a25f6b2f2dd4ca0ef7547af28d8e24518209a",
+  "operation": {
+    "kind": "legacy_identity",
+    "metadata": {
+      "doi": "10.47852/bonviewglce3202698",
+      "submitted_doi": "10.47852/bonviewglce3202698",
+      "citation": "Nkonya et al. (2023). Impact of Farmer-Managed Natural Regeneration on Resilience and Welfare in Mali. Green and Low-Carbon Economy.",
+      "title": "Impact of Farmer-Managed Natural Regeneration on Resilience and Welfare in Mali",
+      "crossref": {
+        "outcome": "ok",
+        "record": {
+          "DOI": "10.47852/bonviewglce3202698",
+          "title": [
+            "Impact of Farmer-Managed Natural Regeneration on Resilience and Welfare in Mali"
+          ],
+          "container-title": [
+            "Green and Low-Carbon Economy"
+          ],
+          "author": [
+            {
+              "family": "Nkonya"
+            },
+            {
+              "family": "Kato"
+            },
+            {
+              "family": "Kabore"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2023
+              ]
+            ]
+          }
+        }
+      },
+      "crossref_title": "Impact of Farmer-Managed Natural Regeneration on Resilience and Welfare in Mali",
+      "title_overlap": 1.0,
+      "status": "doi_verified",
+      "reason": "Crossref DOI and citation title match."
+    },
+    "document": {
+      "pages": 15,
+      "needs_ocr": false,
+      "verified": true,
+      "reason": "Opening PDF title matches."
+    },
+    "sha256": "a1d3d05bc63aa20dd13475b50461008b7a26c7f2e6d6ff39ced74bef6e34db44",
+    "source_id": "glce_fmnr_mali_2023",
+    "title": "Impact of Farmer-Managed Natural Regeneration on Resilience and Welfare in Mali",
+    "sha1": "af878dfadf2a7c986298478d21d4f2793496f9f2"
+  }
+}
