@@ -62,10 +62,9 @@
     null
   ],
   "limiting": false,
-  "weight": 0.476,
+  "weight": 0.391,
   "pct_of_papers": 16,
   "papers": [
-    "karimi_2019_runoff_map_rwh_zones",
     "wh_stocktake_adham_2018",
     "wh_stocktake_bera_2023"
   ]
