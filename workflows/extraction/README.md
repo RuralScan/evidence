@@ -97,6 +97,15 @@ Omit `--validate-only` to also check append eligibility against the existing fin
 
 Explicit historical replay retains v1.9.9. Current PDF staging requires `--inclusion-review` and stages v1.10.3; the inventory preserves the inclusion receipt and conditions. Existing records still require the audited correction route, which preserves their original extraction stamp. [Compare instruction versions](../../rulesets/README.md)
 
+Current effect staging accepts the existing `t3t6_hazard_year_increment` derivation
+contract. Record hazard and normal-year operands, `context.hazard_type`, and
+`context.normal_year_reference = "present"`. The engine checks the exact subtraction
+and conservative interval bounds. Only the calculated magnitude is exempt from
+verbatim numeric grounding: both source operands must appear in the located quote,
+with percentage units for percentage changes. A derived interval spanning zero may
+carry `direction = "mixed"`; staging does not infer direction or approve the finding.
+Historical v1.9.9 replay retains its original relationship fields.
+
 The executable handles page-anchored PDF passages. Web sections, code lines, specialised questionnaire transcripts and table cells needing multiple distinct anchors use their established source-specific procedures. An unreadable page, ambiguous anchor or unsupported relationship belongs on hold. Scientific acceptance and synthesis remain separate from extraction. [Versioned extraction instructions](https://github.com/CIAT/nbs_ruralscan/blob/157a26c2729c05cccf2b1d9374a63e28c97acac6/.agents/skills/_versions/v1.9.9/SKILL.md) · [T4 contract](https://github.com/CIAT/nbs_ruralscan/blob/157a26c2729c05cccf2b1d9374a63e28c97acac6/.agents/skills/_versions/v1.9.9/contracts/T4_review_contract.md) · [Effect contract](https://github.com/CIAT/nbs_ruralscan/blob/157a26c2729c05cccf2b1d9374a63e28c97acac6/.agents/skills/_versions/v1.9.9/contracts/T3_T6_extraction_contract.md)
 
 For an explicitly reported T4 threshold, class table or weight, put the source-defined value in `relationship` and the supporting verbatim group excerpt in `context.source_check` under `parameters`, `classes` or `weight`. Supply the scale for a weight. Use `context.calibration_hold` to explain limits on transfer. Ordinary observations remain in `context.reported_values`.
