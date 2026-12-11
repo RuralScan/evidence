@@ -39,6 +39,8 @@ def records(root, name):
 
 
 def stem(op):
+    if op["kind"] == "legacy_identity":
+        return "legacy-identity-" + screen.identifier(op["source_id"])
     if op["kind"] == "queue":
         from queue_corrections import name
 
@@ -445,6 +447,9 @@ def verification(root, op, repo):
 
 
 def apply(root, op, engine, repo):
+    if op["kind"] == "legacy_identity":
+        from legacy_identity import apply as recover_identity
+        return recover_identity(root, op)
     if op["kind"] == "queue":
         from queue_corrections import apply as correct_queue
 
