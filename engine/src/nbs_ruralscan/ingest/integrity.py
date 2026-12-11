@@ -42,12 +42,43 @@ def validate_body(body: bytes, kind: str) -> None:
         raise ValueError("PDF signature missing; response may be an HTML error page")
 
 
-def pdf_title_error(path: Path, citation: str) -> str | None:
-    """Conservative document-binding gate, separate from DOI metadata verification.
+def _chapter_heading(page) -> tuple[str | None, str]:
+    """Read a numbered chapter opener, not a title mentioned in body text.
 
-    A resolved DOI verifies citation metadata, not arbitrary downloaded bytes.
-    Scans and chapters lacking an opening-title match remain identity holds;
-    callers must not mistake this for evidence of a paywall or source absence.
+    Deliberately narrow: the first nonempty text block must be a chapter label
+    near the top, followed by a separate title in the upper half of the page.
+    Adjacent title lines may be separate PDF blocks. Other layouts stay held.
+    Running chapter labels also identify where a different chapter begins.
+    """
+    blocks = [b for b in page.get_text("blocks", sort=True)
+              if b[6] == 0 and b[4].strip()]
+    if not blocks or blocks[0][1] > page.rect.height / 4:
+        return None, ""
+    label = re.fullmatch(r"chapter\s+([0-9]+|[ivxlcdm]+)",
+                         blocks[0][4].strip(), re.IGNORECASE)
+    if not label:
+        return None, ""
+    lines = []
+    previous = None
+    for block in blocks[1:]:
+        if block[3] > page.rect.height / 2:
+            break
+        if previous and block[1] - previous[3] > 1.5 * max(
+            previous[3] - previous[1], block[3] - block[1]
+        ):
+            break
+        lines.append(block[4])
+        previous = block
+    return label[1].casefold(), " ".join(lines)
+
+
+def pdf_title_scope(path: Path, citation: str) -> tuple[tuple[int, int] | None, str | None]:
+    """Return the inclusive PDF-page scope of a document or an exact chapter.
+
+    Chapter identity requires the complete title as a heading, never a body or
+    bibliography match. Its scope ends before the next different chapter label.
+    DOI verification, registered artifact hashes and quoted passages remain
+    separate gates. This function does not grant scientific or human approval.
     """
     import fitz
 
@@ -55,20 +86,39 @@ def pdf_title_error(path: Path, citation: str) -> str | None:
         TITLE_THRESH,
         _title_coverage,
         _title_of,
+        _squash,
     )
 
     try:
         title = _title_of(citation)
         with fitz.open(path) as doc:
+            headings = [_chapter_heading(page) for page in doc]
+            key = _squash(title)
+            matches = [i for i, (chapter, heading) in enumerate(headings)
+                       if chapter and len(key) >= 20 and _squash(heading) == key]
+            if len(matches) > 1:
+                return None, "ambiguous repeated chapter title; verify document identity"
+            if matches:
+                start = matches[0]
+                chapter = headings[start][0]
+                end = next((i for i in range(start + 1, len(doc))
+                            if headings[i][0] and headings[i][0] != chapter), len(doc))
+                return (start + 1, end), None
             head = " ".join(doc[i].get_text() for i in range(min(3, len(doc))))
-        if _title_coverage(title, head) >= TITLE_THRESH:
-            return None
+            if _title_coverage(title, head) >= TITLE_THRESH:
+                return (1, len(doc)), None
     except (OSError, RuntimeError, ValueError) as exc:
-        return f"unreadable PDF: {exc}"
-    return (
+        return None, f"unreadable PDF: {exc}"
+    return None, (
         "downloaded PDF does not match the citation title on its opening pages; "
-        "wrong documents, scans and chapters require document identity verification"
+        "no unique exact numbered chapter heading matches either; "
+        "wrong documents, scans and unsupported chapter layouts require document identity verification"
     )
+
+
+def pdf_title_error(path: Path, citation: str) -> str | None:
+    """Compatibility wrapper for source promotion, which has no claim page yet."""
+    return pdf_title_scope(path, citation)[1]
 
 
 def atomic_write(path: Path, data: bytes) -> None:

@@ -75,6 +75,15 @@ The archived unit should pass with **zero new units**. The comparison names diff
 
 ## Check a new proposal against the current registers
 
+For a chapter inside a registered PDF, intake accepts a unique exact citation title
+immediately beneath a numbered `Chapter` heading near the top of its opening page.
+The title can wrap across adjacent text blocks. Bibliography entries, contents-list
+mentions and partial titles do not establish a chapter match. Every primary and
+supplementary quote must fall within that chapter, ending before the next different
+chapter label. Other layouts remain on document-identity hold. The existing DOI,
+artifact-hash and verbatim-quote checks still apply; this check does not approve the
+science or change the registered PDF. Opening-title document checks remain supported.
+
 For new work, export an engine working copy with the current registers and method configuration from a clean RuralScan/evidence checkout, then run the handoff against it. No other checkout is needed.
 
 ```sh
