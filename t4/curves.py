@@ -8,7 +8,8 @@
 An approved override (t4/expert_rules.csv, Pete's rules in suitability/overrides/candidates/) becomes ordinary
 curve files too: one limiting curve per input it scores, with its screens as hard limits.
 
-Limits withheld in t4/expert_rules.csv are never set. A variable withheld as a whole gets no curve and no gate.
+Limits withheld in t4/expert_rules.csv are never set, and a withheld row's class tables make no curve.
+A variable withheld as a whole gets no curve and no gate.
 
 Run from the evidence repo root, after t4/build.py: python3 t4/curves.py [out folder]
 The out folder defaults to t4/curves.
@@ -319,7 +320,9 @@ def main():
             skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): an override scores it")
             continue
         lo, hi = num(r["abs_min"]), num(r["abs_max"])
-        shape = shape_for(r, tables.get((r["nbs_id"], r["family"], r["variable"], r["unit"])), lo, hi)
+        # regional class tables need a basis for use across the whole family, so a withheld row does not use them
+        papers = None if r["withheld"] else tables.get((r["nbs_id"], r["family"], r["variable"], r["unit"]))
+        shape = shape_for(r, papers, lo, hi)
         if not shape:
             if r["kind"] == "gate":
                 gate = {"name": r["variable"], "variable": r["variable"], "type": "threshold", "unit": r["unit"]}

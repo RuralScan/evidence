@@ -98,7 +98,9 @@ across every unit, every paper, the AI files and the general limits. Then:
 
 - `t4.csv` and `t4_categories.csv` keep the row and its numbers. `withheld` names the limits that
   are out of scoring, or says `all`.
-- `build.py` leaves the withheld limits out of the merged row, so the curve is drawn from the rest.
+- `build.py` leaves the withheld limits out of the merged row. `curves.py` draws its curve from the
+  limits left, never from the papers' regional class tables: those need a basis for use across the
+  whole family first. They stay in `trace/` and `t4.csv`.
 - `curves.py` writes no curve or gate for a variable withheld whole.
 - `curves.py` stops with an error if a variable withheld whole still scores, or a withheld hard
   limit still cuts, and warns about a withhold that matches no T4 row (a typo, or a row that is
