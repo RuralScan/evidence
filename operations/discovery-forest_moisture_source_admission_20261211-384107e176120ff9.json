@@ -1,0 +1,79 @@
+{
+  "base": "5c9967a1652aa11b8f624ca5f082ed24be67806b",
+  "operation": {
+    "kind": "discovery",
+    "plan": {
+      "nbs_id": "forest_restoration",
+      "family": "",
+      "table": "T4",
+      "process": "updated_lit",
+      "run_id": "forest_moisture_source_admission_20261211",
+      "date": "2026-12-11",
+      "purpose": "Register two verified publications behind the pending native forest/woodland global moisture proposal. Bibliographic admission is separate from claim inclusion and relationship approval.",
+      "searched_by": "Codex AI; exact model version unavailable",
+      "screened_by": "Codex AI under discovery adapter 1.9.1 and nbs-inclusion-1.1.0; no human acceptance",
+      "limits": "Bounded title-specific admission follow-up for two already acquired publications; whole-practice T4 context, no quantitative extraction.",
+      "stop_reason": "Both preselected publication identities and editions reconciled; no search saturation claim.",
+      "omissions": "No new broad systematic search, non-English search, grey/tool sweep, outcome calibration or EV extraction. Earlier broader review search remains separately documented. Secondary web hits are not independently counted.",
+      "captures": [
+        "capture.json"
+      ],
+      "inclusion_criteria": "Verified identity and retrievable edition relevant to native dry forest/woodland restoration scope or global dryland forest distribution. Distribution inventory is retained for context only, with intervention-claim inclusion held. Restoration review use is restricted to native ecosystem recovery; no AI membership calibration is inferred."
+    },
+    "captures": [
+      {
+        "channel": "Targeted bibliographic follow-up: web search and verified primary-source editions",
+        "process": "updated_lit",
+        "date": "2026-12-11",
+        "limits": "Two preselected titles from the forest-moisture review; two unique publication records retained and checked. Not a count of all web results. Duplicate repository hits collapsed. No broad discovery or saturation claim.",
+        "query": "\"The extent of forest in dryland biomes\" Bastin 2017; \"Restoration of tropical dry forest\" \"constraints and successes\" Mesa Sierra",
+        "records": [
+          {
+            "record_id": "fr_bastin_dryland_forest_2017",
+            "title": "The extent of forest in dryland biomes",
+            "citation": "Bastin et al. (2017). The extent of forest in dryland biomes. Science.",
+            "url": "https://eprints.whiterose.ac.uk/id/eprint/115833/1/ScienceGDAmainarticleaccepted.pdf",
+            "oa_status": "oa",
+            "doi": "10.1126/science.aam6527",
+            "language": "en"
+          },
+          {
+            "record_id": "fr_mesasierra_dryforest_restoration_2024",
+            "title": "Restoration of tropical dry forest: an analysis of constraints and successes across a highly threatened biome",
+            "citation": "Mesa-Sierra et al. (2025). Restoration of tropical dry forest: an analysis of constraints and successes across a highly threatened biome. Frontiers in Environmental Science.",
+            "url": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2024.1458613/pdf",
+            "oa_status": "oa",
+            "doi": "10.3389/fenvs.2024.1458613",
+            "language": "en"
+          }
+        ]
+      }
+    ],
+    "original_sha256": "d37eb4b724285bb8214d2a17ccd6a15b34fdd61e319044bf47ea14ed57414015",
+    "decisions": {
+      "input_sha256": "d37eb4b724285bb8214d2a17ccd6a15b34fdd61e319044bf47ea14ed57414015",
+      "records": [
+        {
+          "record_id": "fr_bastin_dryland_forest_2017",
+          "title": "The extent of forest in dryland biomes",
+          "disposition": "include",
+          "reason": "Bibliographic admission for global dryland forest-distribution context only. Intervention/NbS claim inclusion remains held: observational inventory does not establish restoration effects, naturalness, water subsidy or an aridity-success function. No structural-suitability claims admitted.",
+          "credibility": "Large multi-region interpreted-image inventory with explicit methods; peer-reviewed journal and agency/university authors. Broad geographic scope but indirect relevance to restoration; historical mapping and forest/dryland definitions limit transfer. No independent validation of proposed 20/80 scores; FAO overlap with guidance acknowledged.",
+          "proposed_benchmark_tier": "medium",
+          "tier_rationale": "Medium for the bounded global moisture-scoping question: useful scope/mechanism or observational context, indirect support for the proposed numerical relationship."
+        },
+        {
+          "record_id": "fr_mesasierra_dryforest_restoration_2024",
+          "title": "Restoration of tropical dry forest: an analysis of constraints and successes across a highly threatened biome",
+          "disposition": "include",
+          "reason": "Bibliographic admission; conditional use of native tropical dry-forest restoration synthesis for scope and mechanism only. Retain native baseline, no-conversion and ecosystem-function conditions; mixed interventions are not all included. No quantitative aridity calibration or success probability claimed.",
+          "credibility": "Systematic review and meta-analysis, 187 studies with 64 comparative studies, explicit search and outcome methods in peer-reviewed journal. Multi-region synthesis but variable outcomes and incomplete ecological/social reporting; publication 2025, searched studies end 2020. No annual-AI response calibration.",
+          "proposed_benchmark_tier": "medium",
+          "tier_rationale": "Medium for the bounded global moisture-scoping question: useful scope/mechanism or observational context, indirect support for the proposed numerical relationship."
+        }
+      ]
+    },
+    "ruleset": "v1.8.1",
+    "stamp": false
+  }
+}

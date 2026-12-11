@@ -1,0 +1,110 @@
+{
+  "base": "5c9967a1652aa11b8f624ca5f082ed24be67806b",
+  "operation": {
+    "kind": "source",
+    "plan": {
+      "candidate_id": "fr_mesasierra_dryforest_restoration_2024",
+      "kind": "pdf",
+      "artifact_url": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2024.1458613/pdf",
+      "expected_sha256": "214c5df09f78cc4b7bb427d1bade8086f46cb638c2181e442bb5598b064fb4c9"
+    },
+    "candidate": {
+      "candidate_id": "fr_mesasierra_dryforest_restoration_2024",
+      "nbs_id": "forest_restoration",
+      "title": "Restoration of tropical dry forest: an analysis of constraints and successes across a highly threatened biome",
+      "citation": "Mesa-Sierra et al. (2025). Restoration of tropical dry forest: an analysis of constraints and successes across a highly threatened biome. Frontiers in Environmental Science.",
+      "url": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2024.1458613/pdf",
+      "process": "updated_lit",
+      "tables": "T4",
+      "families": [],
+      "relevance_note": "Bibliographic admission; conditional use of native tropical dry-forest restoration synthesis for scope and mechanism only. Retain native baseline, no-conversion and ecosystem-function conditions; mixed interventions are not all included. No quantitative aridity calibration or success probability claimed.",
+      "doi": "10.3389/fenvs.2024.1458613",
+      "language": "en",
+      "oa_status": "oa",
+      "proposed_benchmark_tier": "medium",
+      "tier_rationale": "Medium for the bounded global moisture-scoping question: useful scope/mechanism or observational context, indirect support for the proposed numerical relationship."
+    },
+    "receipt": {
+      "format_version": 1,
+      "status": "acquired",
+      "candidate_id": "fr_mesasierra_dryforest_restoration_2024",
+      "candidate_sha256": "bd7dc40cd0a245135a1be2bc0ca4a607365d86ca09f765edd6acf564890c5752",
+      "source_id": "fr_mesasierra_dryforest_restoration_2024",
+      "kind": "pdf",
+      "plan_sha256": "37d4440991eb85cc1d7a7f428ea7540c23713eee70ecfb88d91633f69d041f0a",
+      "checked_at": "2026-12-11T12:47:18.254180+00:00",
+      "canonical_source": null,
+      "metadata": {
+        "doi": "10.3389/fenvs.2024.1458613",
+        "submitted_doi": "10.3389/fenvs.2024.1458613",
+        "citation": "Mesa-Sierra et al. (2025). Restoration of tropical dry forest: an analysis of constraints and successes across a highly threatened biome. Frontiers in Environmental Science.",
+        "title": "Restoration of tropical dry forest: an analysis of constraints and successes across a highly threatened biome",
+        "crossref": {
+          "outcome": "ok",
+          "record": {
+            "DOI": "10.3389/fenvs.2024.1458613",
+            "title": [
+              "Restoration of tropical dry forest: an analysis of constraints and successes across a highly threatened biome"
+            ],
+            "container-title": [
+              "Frontiers in Environmental Science"
+            ],
+            "author": [
+              {
+                "family": "Mesa-Sierra"
+              },
+              {
+                "family": "de la Peña-Domene"
+              },
+              {
+                "family": "Campo"
+              },
+              {
+                "family": "Giardina"
+              }
+            ],
+            "issued": {
+              "date-parts": [
+                [
+                  2025
+                ]
+              ]
+            }
+          }
+        },
+        "crossref_title": "Restoration of tropical dry forest: an analysis of constraints and successes across a highly threatened biome",
+        "title_overlap": 1.0,
+        "status": "doi_verified",
+        "reason": "Crossref DOI and citation title match."
+      },
+      "artifact": {
+        "source_id": "fr_mesasierra_dryforest_restoration_2024",
+        "kind": "pdf",
+        "url": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2024.1458613/pdf",
+        "requested_url": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2024.1458613/pdf",
+        "route": "local_hash_replay",
+        "fetched_at": null,
+        "http_status": null,
+        "content_type": null,
+        "commit_sha": null,
+        "bytes": 2401062,
+        "sha1": "de1b2db99285235a53400686f10299e0b6816b97",
+        "sha256": "214c5df09f78cc4b7bb427d1bade8086f46cb638c2181e442bb5598b064fb4c9"
+      },
+      "document": {
+        "pages": 13,
+        "needs_ocr": false,
+        "verified": true,
+        "reason": "Opening PDF title matches."
+      }
+    },
+    "assessment": {
+      "benchmark_tier": "medium",
+      "venue_type": "peer_reviewed_journal",
+      "method_type": "meta_analysis",
+      "region": "Tropical dry forests across multiple regions",
+      "license": "CC BY"
+    },
+    "library_path": "library/2_ForestRestoration/tree_climate_review/fr_mesasierra_dryforest_restoration_2024.pdf"
+  }
+}
