@@ -1,5 +1,12 @@
 # Forest restoration: global fallback and ecosystem safeguard review
 
+**Follow-up:** the [forest moisture review](../forest-moisture-2026-12-11/README.md)
+now proposes a complete climate candidate with AI 0.05/0.20 moisture anchors. It
+remains pending as an explicit planning convention. This earlier worksheet is
+preserved as review history; its absence of a numerical moisture proposal is no
+longer the latest proposal status. Ecosystem binding and prior safeguard decisions
+retain the distinctions below.
+
 **Recommendation:** transfer the cold-growth mechanism and submit its existing smooth
 20/80 convention for forest-specific review. Do not copy either agroforestry moisture
 curve into forest restoration. Preserve the adopted no-conversion principle and

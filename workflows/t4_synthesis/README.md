@@ -332,3 +332,21 @@ reasoning; pending presence never authorizes application. Candidate-only source
 references remain explicitly unregistered until source admission. Changes to the
 catalog or any referenced registered source make the input snapshot stale. Neither
 this projection nor source verification adds EV or accepts a numerical rule.
+
+### Append-only catalogue additions
+
+Scientific-history verification freezes existing files under `suitability/`, including
+the original override CSV and README. Add new candidate records in a new uniquely
+named `suitability/overrides/catalogues/<addition-id>/overrides.csv`, using the same
+header; do not rewrite the original catalogue. The reader combines the original
+CSV and these additions, rejects duplicate IDs across files, and generates the flat
+candidate JSON view. Input preparation fingerprints the original catalogue and
+every addition applicable to the requested practice. An unrelated practice's new
+addition does not invalidate existing input packets. Existing
+candidate bytes remain unchanged; the scientific-history guard is not relaxed.
+Changing a proposed rule after it enters main requires a new ID/addition and explicit
+review of its relationship to the earlier record, never silent replacement.
+
+The [forest and woodland moisture proposal](../../suitability/overrides/reviews/forest-moisture-2026-12-11/README.md)
+is the first addition. It remains pending/inactive. The context fallback policy and
+ecosystem bindings are proposed method requirements, not runtime implementations.
