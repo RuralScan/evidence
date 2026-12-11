@@ -23,9 +23,16 @@ every pull request reruns them and fails if the committed files are out of date.
 | `t4.csv`            | The core table for number variables: limits, optimum, where it was seen working         |
 | `t4_categories.csv` | The core table for class variables such as land cover                                   |
 | `expert_rules.csv`  | Written by hand: host crop gates and legal exclusions that no paper states. Has a `status`|
+| `scoring_exclusions.csv` | Reviewed findings held out of shared scoring, with source links, locators, siting notes and restrictions |
 | `curves/`           | One JSON file per curve plus `gates.json` per family. These are built from above 2 CSVs |
 | `ai-skill-output/`  | Written by the AI skills. Kept, and read by a person before commit                      |
 | `trace/`            | Rebuilt every run. One row per claim, to trace a T4 number back to its paper            |
+
+Each row of `scoring_exclusions.csv` lists the space-separated finding IDs covered by one
+source note. The build applies these holds before combining numeric evidence, categories
+and within-paper weights, including inputs supplied by the AI skills. The evidence register
+and descriptive paper counts retain these findings. A reviewed decision to release an
+individual finding removes its ID from the scoring exclusions.
 
 ## Using the curve files
 

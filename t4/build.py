@@ -26,10 +26,37 @@ NUMS = [*PARAMS, "seen_min", "seen_max"]
 UNITS = {"%": "percent", "mm/year": "mm", "degrees_C": "degC"}  # same unit, different spelling
 LISTS = {"included_classes": "included", "excluded_classes": "excluded", "observed_classes": "observed"}
 
-# every live suitability claim, with its relationship parsed
-claims = [{**ev, "rel": json.loads(ev["relationship"] or "{}")}
-          for ev in csv.DictReader(open(ROOT / "registers/schema/registers/EV_evidence_register.csv"))
-          if ev["use_role"] == "structural_suitability" and ev["review_state"] != "dropped"]
+def load_claims():
+    """Keep live findings for coverage; use only eligible findings for scoring."""
+    exclusions = {}
+    with (HERE / "scoring_exclusions.csv").open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            ids = row["evidence_ids"].split()
+            if not ids or not row["source_note"].strip() or not row["restriction"].strip():
+                raise ValueError("A scoring exclusion needs evidence IDs, a source note and a restriction")
+            for eid in ids:
+                if eid in exclusions:
+                    raise ValueError(f"Duplicate scoring exclusion: {eid}")
+                exclusions[eid] = row["source_id"]
+
+    live, eligible = [], []
+    with (ROOT / "registers/schema/registers/EV_evidence_register.csv").open(newline="") as stream:
+        for ev in csv.DictReader(stream):
+            eid = ev["evidence_id"]
+            excluded_source = exclusions.pop(eid, None)
+            if excluded_source is not None and excluded_source != ev["source_id"]:
+                raise ValueError(f"Scoring exclusion source does not match register: {eid}")
+            if ev["use_role"] == "structural_suitability" and ev["review_state"] != "dropped":
+                ev["rel"] = json.loads(ev["relationship"] or "{}")
+                live.append(ev)
+                if excluded_source is None:
+                    eligible.append(ev)
+    if exclusions:
+        raise ValueError(f"Unknown evidence IDs in scoring exclusions: {', '.join(sorted(exclusions))}")
+    return live, eligible
+
+
+claims, scoring_claims = load_claims()
 
 
 def ai_file(name):
@@ -60,7 +87,7 @@ def flatten():
         ai_cats[r["evidence_id"]].append(r)
 
     numbers, categories = [], []
-    for ev in claims:
+    for ev in scoring_claims:
         eid = ev["evidence_id"]
         base = {**ev, "family": ev["suitability_family_id"], "weight": weights[eid], "flattened_by": "script"}
         rel = dict(ev["rel"])
@@ -235,7 +262,7 @@ def combine_categories(categories):
 def importance():
     """Weights are ranked inside one paper, never compared between papers."""
     rows, fields = [], defaultdict(set)
-    for ev in claims:
+    for ev in scoring_claims:
         for field, weight in ev["rel"].items():
             # "normalized" fields restate another weight field of the same claim
             if "weight" in field.lower() and "normalized" not in field and isinstance(weight, (int, float)):
