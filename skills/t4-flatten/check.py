@@ -69,7 +69,8 @@ for r in cats:
 done = {r["evidence_id"] for r in rows + cats}
 errors += [f"{r['evidence_id']}: both flattened and skipped" for r in skipped if r["evidence_id"] in done]
 
-handled = done | {r["evidence_id"] for r in skipped}
+held = {eid for row in read("scoring_exclusions.csv") for eid in row["evidence_ids"].split()}
+handled = done | {r["evidence_id"] for r in skipped} | held
 for ev in todo.values():
     if ev["evidence_id"] not in handled:
         print(json.dumps({k: ev[k] for k in ("evidence_id", "nbs_id", "suitability_family_id", "variable",
