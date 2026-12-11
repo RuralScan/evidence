@@ -201,3 +201,7 @@ acceptance route remains to be implemented; AI prose does not replace that engin
 The old T4 compiler and whole-recipe rebuild entrypoints are retired. Historical
 Git editions remain readable; the current release checker requires an existing store.
 See the [decision audit](https://github.com/RuralScan/method/issues/85#issuecomment-7049325204).
+
+### Apply a correction with its restrictive review
+
+A T4 extraction correction and a separate CSV ballot can be submitted together for a previously reviewed finding. Both receipts must name the same actor, lane and revision. The extraction must have scientific approval. The CSV note must end with `Correction <SHA-256>, prior review <SHA-256>`, computed from the exact proposed unit with `registers.content_digest(registers.json_bytes(unit))` and ordered prior events with `reopening.history_digest(events)`. The permitted decisions are hold and reversible wrong-table rejection. Reopening precedes the restrictive decision. CI replays both events and the complete final record. Only an already unmapped historical variable on a wrong-table rejection can survive in quarantine, with its corrected relationship confined to a source profile. Other provenance checks continue to apply.
