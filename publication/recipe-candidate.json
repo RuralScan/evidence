@@ -67,9 +67,9 @@
     "schema/lookups/xw_route_policy.csv": "72add2e55951c90fcd4b727d1aa03b88485f7edb3963a9a93bcf7b1888c97bef",
     "schema/registers/BANDS_magnitude_bands.csv": "3be4a86b555e6f94a5662b5ab16d9173149cb72dcf8b72326a7a4f3bfe13c3bb",
     "schema/registers/BIND_dataset_binding.csv": "6aeb5481a121cca768efd69ebe277b95a85e2c7f1ef9941e9cc74536c9bcfa35",
-    "schema/registers/EV_evidence_register.csv": "a8d20bfa827327030efa4b98bdef31fc697f4f0c8d82a7f231edeba5e50be898",
+    "schema/registers/EV_evidence_register.csv": "1282853431b7fe822f04318b3bb00bc69aa4d67d540cd6ff0ec5735feb62bb99",
     "schema/registers/FAM_family_registry.csv": "c9117feae1fd9d39a099fbfcc172e32daa845596e8cad80cbde93a00851d07c8",
-    "schema/registers/SRC_source_register.csv": "a32aa84b5c65c2168b65b5421384deb983f7f6aea211e81d6f2c6807389e1646",
+    "schema/registers/SRC_source_register.csv": "46ca4a4059505a0f8bafb3719c175ce65094d5657aa6a7df5523df9c2d8aedfe",
     "schema/registers/TOOL_tool_registry.csv": "e6f623e5b734060fb0f75249219878bff849f36f0daf35a9d8c68c10627fb6f6",
     "schema/registers/VONT_variable_ontology.csv": "c9ea583a49df91220ad2737acfcee9bf0943af04ed158f40d9bbee10dc349b42",
     "schema/registers/XW_target_crosswalk.csv": "7ef316003b4a7b2c244fc3ae2d1895975cb0e812f876b80d1b380cd3135d6b4c"
@@ -99,6 +99,11 @@
       {
         "reason": "Evidence changed since archived wording",
         "record": "agroforestry__planted_silvoarable__drought__all",
+        "table": "T3"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__regeneration_farmland__drought__all",
         "table": "T3"
       },
       {
@@ -163,6 +168,11 @@
       },
       {
         "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__regeneration_farmland__drought_hazard",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
         "record": "agroforestry__flood_hazard",
         "table": "T6"
       },
@@ -213,6 +223,11 @@
       },
       {
         "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__regeneration_farmland__production_gap",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
         "record": "agroforestry__soil_erosion_risk",
         "table": "T6"
       },
@@ -259,6 +274,16 @@
       },
       {
         "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__water_harvesting__in_situ__drought__all",
+        "table": "T3"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__water_harvesting__runoff_catchment__drought__all",
+        "table": "T3"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
         "record": "water_harvesting_conservation__water_harvesting__terracing__drought__all",
         "table": "T3"
       },
@@ -274,7 +299,37 @@
       },
       {
         "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__water_harvesting__in_situ__production_gap",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__water_harvesting__runoff_catchment__production_gap",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
         "record": "water_harvesting_conservation__water_harvesting__terracing__production_gap",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__rural_poverty",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__rural_poverty__aez-semi_arid",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__rural_poverty__farming_system-mixed_crop_livestock",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__water_harvesting__in_situ__rural_poverty",
         "table": "T6"
       },
       {
@@ -289,11 +344,26 @@
       },
       {
         "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__water_harvesting__in_situ__water_stress",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
         "record": "water_harvesting_conservation__water_harvesting__terracing__water_stress",
         "table": "T6"
       }
     ],
     "wetland_management": [
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "wetland_management__flood__all",
+        "table": "T3"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "wetland_management__restoration_rewetting__flood__all",
+        "table": "T3"
+      },
       {
         "reason": "Evidence changed since archived wording",
         "record": "wetland_management__carbon_sequestration_potential",
@@ -307,6 +377,16 @@
       {
         "reason": "Evidence changed since archived wording",
         "record": "wetland_management__peatland__carbon_sequestration_potential",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "wetland_management__flood_hazard",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "wetland_management__restoration_rewetting__flood_hazard",
         "table": "T6"
       }
     ]
