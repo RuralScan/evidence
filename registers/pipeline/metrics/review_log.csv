@@ -5183,3 +5183,14 @@ Receipt #127 [confirmed_pass]: Retain conditional inclusion: fuller source expli
 2026-12-11,ev_soil_moisture_arna15_7,arnaez_2015,,drop,other,"Superseded by Posthumus & Stroosnijder 2010 (receipt #84): infiltration was not affected (P = 0.713); 'soil stays humid longer' is a farmers' statement, not a measurement.",peetmate
 2026-12-11,ev_crop_yield_blan22_2,walnut_alley_drought_shade_winterpea_2021,,reopen,,,RuralScan receipt #186
 2026-12-11,ev_crop_yield_botreij09_12,botoni_reij_2009_cilss_fr,mismatch,reopen,,,RuralScan receipt #186
+2026-12-13,ev_crop_yield_mazv09_2,era_nn0305_mazvimavi_2009,mismatch,reopen,,,RuralScan receipt #192
+2026-12-13,ev_economic_return_mazv09_3,era_nn0305_mazvimavi_2009,mismatch,reopen,,,RuralScan receipt #192
+2026-12-13,ev_flood_hazard_feder22_2,floodplain_stage0_flood_attenuation_2022,,reopen,,,RuralScan receipt #192
+2026-12-13,ev_crop_yield_sida18_2,sida_2018_faidherbia_wheat,mismatch,reopen,,,RuralScan receipt #192
+2026-12-13,ev_drought_hazard_welc02_2,welchez_cherrett_2002_quesungual_leisa,mismatch,reopen,,,RuralScan receipt #192
+2026-12-13,ev_yield_stability_kahi07_2,kahinda_2007_rwh_water_productivity,mismatch,reopen,,,RuralScan receipt #192
+2026-12-13,ev_crop_yield_kahi07_4,kahinda_2007_rwh_water_productivity,mismatch,reopen,,,RuralScan receipt #192
+2026-12-13,ev_soil_moisture_mhiz13_2,nyamadzawo_contour_ridges_zimbabwe_2013,mismatch,reopen,,,RuralScan receipt #192
+2026-12-13,ev_crop_yield_kosm18_4,terraces_mitigate_2015_drought_ethiopia_2018,,reopen,,,RuralScan receipt #192
+2026-12-13,ev_crop_yield_kosm18_5,terraces_mitigate_2015_drought_ethiopia_2018,mismatch,reopen,,,RuralScan receipt #192
+2026-12-13,ev_crop_yield_kosm18_7,terraces_mitigate_2015_drought_ethiopia_2018,,reopen,,,RuralScan receipt #192
