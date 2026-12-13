@@ -73,6 +73,29 @@ Both print the proposal SHA-256 (a canonical hash of the four file hashes). Comm
 Validation does not accept science. New evidence or definitions require preparation
 again, not editing the input snapshot to make an old proposal pass.
 
+## Source verification for T3 and T6
+
+Preparation records the verification basis for each source in
+`inputs.json.source_identity`. No source or finding is edited. Use a checkout with
+full Git history for the register migration and source operations.
+
+- For new sources, replay the same committed acquisition record as the T4
+  workflow. A changed or deleted admission cannot fall back to migration proof.
+- For migrated sources, compare the current registered identity and committed
+  acquisition row with the [protected migration](https://github.com/RuralScan/evidence/commit/3d734daa5cf5452b69a5a63c6815efae7be0181d).
+  Require a full registered artifact SHA-1, matching citation, DOI, library
+  path and URL, and a unique, acquired or extracted queue record without a
+  duplicate marker. Require verified DOI when present. A title-only record
+  requires a matching URL and verified title. The snapshot pins the migration
+  revision and row hashes. Queue status or a source ID alone cannot verify a source.
+- Existing literal boolean verification on older inputs remains supported.
+  Earlier snapshots retain their validation rules. Prepare again if the current
+  inputs differ, including when the verification basis changes.
+
+An unverified source remains visible for disposition but cannot support an
+included finding. Identity checks do not replace practice inclusion, scientific
+review, hold checks or human acceptance of ratings.
+
 ## Broader effect summaries
 
 New input packets include [evidence coverage and original scope](../../handbook/evidence-hierarchy.md).
