@@ -1,0 +1,12 @@
+{
+  "practice": "forest_restoration",
+  "family": "active_planting",
+  "variable": "tree_canopy_cover",
+  "unit": "percent",
+  "source": "Limits in fr_zomer_cdm_afforestation_suit_2008 (read by AI); abs_min from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [30.0],
+  "score": [1.0],
+  "valid_range": ["none", 30.0],
+  "weight": null
+}

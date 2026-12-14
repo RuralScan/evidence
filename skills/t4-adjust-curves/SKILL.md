@@ -9,14 +9,14 @@ The curve files are global. They come from papers across many countries. A user 
 region can make them better for that region. This skill helps them do that, one approved
 change at a time, with every change written down.
 
-**Withheld variables.** Rows marked `withheld` in `t4/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `t4/expert_rules.csv`). `withheld` names the limits that are out (`all` for the whole variable). Those limits are missing from the curve on purpose, and a variable withheld whole has no curve file; why is recorded in `t4/expert_rules.csv`. Do not put a withheld limit back unless the user asks for it knowingly; record that in the file like any other change.
+**Withheld variables.** Rows marked `withheld` in `runtime_inputs/runtime_inputs/t4/trace/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `runtime_inputs/t4/expert_rules.csv`). `withheld` names the limits that are out (`all` for the whole variable). Those limits are missing from the curve on purpose, and a variable withheld whole has no curve file; why is recorded in `runtime_inputs/t4/expert_rules.csv`. Do not put a withheld limit back unless the user asks for it knowingly; record that in the file like any other change.
 
 ## 1. Set up
 
 Ask the user, if they have not said:
 
 - **Which folder** holds the curve files: the copy the user's runtime reads, made from
-  `runtime_inputs/t4/`. Do not edit `t4/curves/` or `runtime_inputs/` in the evidence repo: the
+  `runtime_inputs/t4/curves/`. Do not edit `runtime_inputs/` in the evidence repo: the
   build rewrites them and the changes would be lost. If that is the folder given, say so and ask
   for a copy.
 - **Which practice and family**, and **which region**.

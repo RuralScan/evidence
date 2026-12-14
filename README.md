@@ -73,7 +73,7 @@ Code and data carry different licences.
 |---|---|---|
 | Code and its documentation: every program file (`.py`), the `workflows/`, `examples/`, `skills/` and `rulesets/` folders, the handbook, and anything not listed in the rows below | MIT | [LICENSE](LICENSE) |
 | The `engine/` folder, as a whole, as received from its upstream repository | MIT | [engine/LICENSE](engine/LICENSE) |
-| Data: the evidence records and compiled tables (CSV and JSON files, and the workbook) in `registers/`, `publication/`, `configuration/`, `operations/`, `suitability/`, `t4/` and `weights/` | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSE-DATA](LICENSE-DATA) |
+| Data: the evidence records and compiled tables (CSV and JSON files, and the workbook) in `registers/`, `publication/`, `configuration/`, `operations/`, `suitability/` and `runtime_inputs/` | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSE-DATA](LICENSE-DATA) |
 
 Data copyright (c) 2026 International Center for Tropical Agriculture (CIAT). To reuse the data, credit "RuralScan evidence base, International Center for Tropical Agriculture (CIAT)", link to this repository, name the commit or release you used, and say if you changed anything.
 

@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "cross_family",
+  "variable": "soil_ph",
+  "unit": "pH units",
+  "source": "Class tables in haile_2024 (read by AI), india_fao_agroforestry_suitability_mapping_2017 (read by AI), nath_2021 (read by AI), singh_2026 (read by AI); abs_min and abs_max from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [3.5, 4.75, 5.0, 5.05, 5.3, 6.0, 6.05, 6.35, 6.95, 7.0, 7.3, 7.5, 7.9, 8.0, 8.15, 10.0],
+  "score": [0.0, 0.581, 0.604, 0.618, 0.709, 0.871, 0.889, 0.97, 1.0, 0.997, 0.872, 0.695, 0.578, 0.451, 0.503, 0.0],
+  "valid_range": [3.5, 10.0],
+  "weight": 0.625
+}
