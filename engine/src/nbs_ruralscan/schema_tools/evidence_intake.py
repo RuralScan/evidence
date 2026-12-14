@@ -92,6 +92,8 @@ _RULESETS = {
     "v1.10.0",
     # v1.10.1: catalogue #59-#62, inferred limits, design geometry, one dataset one unit
     "v1.10.1",
+    # Current PDF staging after the nbs-inclusion-1.1.0 assessment.
+    "v1.10.3",
 }
 
 

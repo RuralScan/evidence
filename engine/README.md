@@ -30,7 +30,7 @@ derived copies with the local chapter-verification changes described below.
 | File | What changed |
 |---|---|
 | `src/nbs_ruralscan/schema_tools/check_numbers.py` | Adds the hazard-year benefit rule (method decision `t3t6_hazard_year_increment`). |
-| `src/nbs_ruralscan/schema_tools/evidence_intake.py` | Applies that rule when a finding is submitted; checks every primary and supplementary quote page against its verified chapter. |
+| `src/nbs_ruralscan/schema_tools/evidence_intake.py` | Applies the hazard-year rule, checks primary and supplementary quote pages against the verified chapter and accepts the [current PDF extraction stamp](../rulesets/README.md) v1.10.3. Private inclusion checks remain part of staging. |
 | `src/nbs_ruralscan/ingest/integrity.py` | Recognises a unique exact title immediately beneath a numbered chapter heading, and returns its page scope up to the next different chapter. Body and bibliography mentions cannot establish chapter identity. |
 
 The rule covers a source that reports the same practice and outcome in a hazard year
