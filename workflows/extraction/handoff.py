@@ -4,18 +4,16 @@ import argparse
 import csv
 from collections import defaultdict
 from difflib import SequenceMatcher
-from functools import lru_cache
 import json
 import math
 import os
 from pathlib import Path
-import runpy
 import shutil
 import subprocess
 import sys
-from types import SimpleNamespace
 
 from classification import normalize
+from effect_numbers import number_checks
 from tempfile import TemporaryDirectory
 
 EV = "schema/registers/EV_evidence_register.csv"
@@ -122,16 +120,6 @@ def changed_fields(historical, unit):
         for k in historical.keys() | proposed.keys()
         if not same_value(historical.get(k), proposed.get(k))
     )
-
-
-@lru_cache(maxsize=1)
-def number_checks():
-    """Reuse the repository's arithmetic validator without importing an engine package."""
-    path = (Path(__file__).resolve().parents[2] / "engine/src/nbs_ruralscan"
-            / "schema_tools/check_numbers.py")
-    # run_path executes this standalone validator without creating __pycache__
-    # inside the engine; the register preview requires a clean checkout.
-    return SimpleNamespace(**runpy.run_path(str(path)))
 
 
 def object_field(unit, field):

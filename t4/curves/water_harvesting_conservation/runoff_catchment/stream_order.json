@@ -6,13 +6,11 @@
   "shape": "linear",
   "x": [
     1.0,
-    2.0,
     4.0
   ],
   "score": [
-    0.0,
     1.0,
-    0.0
+    1.0
   ],
   "built_from": "limits",
   "valid_range": [
@@ -24,7 +22,6 @@
   "pct_of_papers": 10,
   "papers": [
     "mahmoud_2016_mcda_gis_wh_recharge",
-    "mahmoud_2021_checkdam_suitability_topo_drainage_morocco",
     "wh_stocktake_alene_2022",
     "wh_stocktake_bera_2023",
     "wh_stocktake_jha_2014"
