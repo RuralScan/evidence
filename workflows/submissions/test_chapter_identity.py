@@ -128,6 +128,18 @@ class ChapterIdentity(LocalEngine):
         self.document()
         self.assertEqual(self.gate([self.unit()]), [])
 
+    def test_current_extraction_stamp_still_requires_verified_pages(self):
+        self.document()
+        unit = self.unit() | {"ruleset_version": "v1.10.3"}
+        self.assertEqual(self.gate([unit]), [])
+        self.assertTrue(any("outside verified source pages" in problem
+                            for problem in self.gate([unit | {"page": 8}])))
+
+    def test_unrecognised_extraction_stamp_is_rejected(self):
+        self.document()
+        problems = self.gate([self.unit() | {"ruleset_version": "v99.0.0"}])
+        self.assertTrue(any("ruleset_version 'v99.0.0' not in" in p for p in problems))
+
     def test_every_unit_is_bound_to_chapter_even_after_document_cached(self):
         self.document()
         units = [self.unit(), self.unit(8, "ev_fixture_other_chapter")]
