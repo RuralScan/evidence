@@ -1,6 +1,7 @@
 """Build the T4 suitability tables from the evidence register.
 
-t4/t4.csv             one row per family, variable and unit: limits plus where it was seen working
+t4/t4.csv             one row per family, variable and unit (converted to the variable's canonical unit
+                      where t4/units.py can): limits plus where it was seen working
 t4/t4_categories.csv  one row per family, variable and category: included or excluded
 t4/trace/             rebuilt every run, to trace a T4 row back: thresholds.csv and categories.csv
                       (one row per claim, before combining) and importance.csv (one row per paper
@@ -25,6 +26,8 @@ import json
 import sys
 from collections import defaultdict
 from pathlib import Path
+
+from units import canonical
 
 csv.field_size_limit(10**9)
 HERE = Path(__file__).resolve().parent
@@ -131,18 +134,18 @@ def flatten():
         # an AI row replaces what the script read: it corrects guidance the register stores as a hard limit
         if nums and eid not in ai_rows:
             observed = "seen_min" in nums or "seen_max" in nums
-            numbers.append({**base, **nums, "unit": UNITS.get(rel.get("unit"), rel.get("unit")),
-                            "basis": "observed" if observed else "stated"})
+            numbers.append(canonical({**base, **nums, "unit": UNITS.get(rel.get("unit"), rel.get("unit")),
+                                      "basis": "observed" if observed else "stated"}, NUMS))
         elif cats and not nums:  # category labels on a numeric claim only repeat its numbers, so skip those
             categories += [{**base, "category": category, "status": status} for category, status in cats]
         by = "ai, replaces script" if nums else "ai"
-        numbers += [{**base, **row, "unit": UNITS.get(row["unit"], row["unit"]), "flattened_by": by}
+        numbers += [canonical({**base, **row, "unit": UNITS.get(row["unit"], row["unit"]), "flattened_by": by}, NUMS)
                     for row in ai_rows.get(eid, [])]
         if not cats:
             categories += [{**base, **row, "flattened_by": "ai"} for row in ai_cats[eid]]
 
     shared = ["weight", "claim_scope", "taxon", "source_id", "evidence_id", "flattened_by", "reason"]
-    write("trace/thresholds.csv", ["nbs_id", "family", "variable", "unit", "basis", *NUMS, "classes", *shared], numbers)
+    write("trace/thresholds.csv", ["nbs_id", "family", "variable", "unit", "unit_stated", "basis", *NUMS, "classes", *shared], numbers)
     write("trace/categories.csv", ["nbs_id", "family", "variable", "category", "status", *shared], categories)
     return numbers, categories
 
@@ -173,6 +176,7 @@ def combine_numbers(numbers):
         [float(v) for v in sides if v != "none"]  # note: a bad number stops the build here
         if not sides or not g["mechanism"]:
             raise SystemExit(f"general_limits.csv: {g['family']} {g['variable']} needs a limit and a mechanism")
+        g = canonical(g, ("abs_min", "abs_max"))
         general[g["nbs_id"], g["family"], g["variable"], g["unit"]] = g
 
     # how many of a practice's papers report each variable at all, whether or not it gave a usable number

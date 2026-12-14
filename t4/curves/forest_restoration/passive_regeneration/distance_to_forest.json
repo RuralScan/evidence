@@ -5,10 +5,12 @@
   "unit": "km",
   "shape": "linear",
   "x": [
+    0.1,
     5.0
   ],
   "score": [
-    1.0
+    1.0,
+    0.0
   ],
   "built_from": "limits",
   "valid_range": [
@@ -19,6 +21,7 @@
   "weight": null,
   "pct_of_papers": 19,
   "papers": [
-    "bukoski_2024_ncc_cost_effectiveness"
+    "bukoski_2024_ncc_cost_effectiveness",
+    "crouzeilles_2016_btp_nr_tool"
   ]
 }

@@ -24,6 +24,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from units import converter
+
 HERE = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "curves"
 
@@ -143,6 +145,9 @@ def class_tables():
     for r in read("trace/thresholds.csv"):
         if r["classes"] and r["claim_scope"] == "practice_technology":
             points = class_points(r["classes"])
+            found = converter(r["variable"], r["unit_stated"])
+            if points and found:  # the table is in the unit the paper used
+                points = [(found[1](x), score) for x, score in points]
             if points:
                 paper = tables[r["nbs_id"], r["family"], r["variable"], r["unit"]][r["source_id"]]
                 paper["tables"].append(points)

@@ -28,6 +28,11 @@ every pull request reruns them and fails if the committed files are out of date.
 | `ai-skill-output/`  | Written by the AI skills. Kept, and read by a person before commit                      |
 | `trace/`            | Rebuilt every run. One row per claim, to trace a T4 number back to its paper            |
 
+Each variable has one unit: numbers a paper gives in another unit are converted to the variable's canonical
+unit in the variable ontology, when the conversion is exact (`units.py`: percent slope to degrees, m to cm or
+km, the aridity index x 10000). `unit_stated` in `trace/thresholds.csv` keeps the paper's own unit. A unit
+with no exact conversion ("not stated", a rainy-season total) stays a row of its own.
+
 Each row of `scoring_exclusions.csv` lists the space-separated finding IDs covered by one
 source note. The build applies these holds before combining numeric evidence, categories
 and within-paper weights, including inputs supplied by the AI skills. The evidence register

@@ -2,10 +2,10 @@
   "practice": "agroforestry",
   "family": "regeneration_farmland",
   "variable": "slope",
-  "unit": "percent",
+  "unit": "degrees",
   "shape": "linear",
   "x": [
-    100.0
+    45.0
   ],
   "score": [
     1.0
@@ -13,7 +13,7 @@
   "built_from": "limits",
   "valid_range": [
     "none",
-    100.0
+    45.0
   ],
   "limiting": true,
   "weight": null,

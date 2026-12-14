@@ -2,10 +2,10 @@
   "practice": "water_harvesting_conservation",
   "family": "spate",
   "variable": "slope",
-  "unit": "percent",
+  "unit": "degrees",
   "shape": "linear",
   "x": [
-    3.0
+    1.71836
   ],
   "score": [
     1.0
