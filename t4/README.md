@@ -10,10 +10,11 @@ Run from the evidence repo root.
 ```sh
 python3 weights/build.py   # source-quality weight per claim
 python3 t4/build.py        # the T4 tables (add --no-ai to ignore the AI files)
-python3 t4/curves.py       # generate curve and gate files for the runtime
+python3 t4/curves.py       # generate the curve and gate files
+python3 runtime_inputs/build.py   # the curves the runtime reads (runtime_inputs/README.md)
 ```
 
-Run all three and commit the result whenever the registers or the AI files change. A check on
+Run all four and commit the result whenever the registers or the AI files change. A check on
 every pull request reruns them and fails if the committed files are out of date.
 
 ## What is here
@@ -24,7 +25,7 @@ every pull request reruns them and fails if the committed files are out of date.
 | `t4_categories.csv` | The core table for class variables such as land cover                                   |
 | `expert_rules.csv`  | Written by hand: limits a person set, withheld variables, approved overrides, host crop gates and legal exclusions. Has a `status`|
 | `scoring_exclusions.csv` | Reviewed findings held out of shared scoring, with source links, locators, siting notes and restrictions |
-| `curves/`           | What the runtime reads: one folder per family with a JSON file per curve, and `gates.json` for classes and expert rules |
+| `curves/`           | Every curve and gate T4 gives: one folder per family with a JSON file per curve, and `gates.json` for classes and expert rules. The runtime reads the cleaned copy in `runtime_inputs/t4/` |
 | `ai-skill-output/`  | Written by the AI skills. Kept, and read by a person before commit                      |
 | `trace/`            | Rebuilt every run. One row per claim, to trace a T4 number back to its paper            |
 
@@ -83,17 +84,17 @@ They live in `skills/`. In Claude Code, ask for one by name, such as "run the t4
 | **`t4-flatten`**        | Claims with numbers or classes buried in wording or class tables           | the register has new claims  | `rows.csv`, `categories.csv`, `skipped.csv` |
 | **`t4-general-limits`** | Hard limits no paper states, from general knowledge, each with a reason    | T4 has new blank hard limits | `general_limits.csv`                        |
 | **`t4-expert`**         | A verdict per row: does this limit make sense, in general or for a region? | you want T4 sanity-checked   | `review.csv`                                |
-| **`t4-adjust-curves`** | Changes to curve and gate files for a region or project, each approved by the user and recorded in the file | a user wants to adapt the curves to what they know | the user's own copy of `curves/` |
+| **`t4-adjust-curves`** | Changes to curve and gate files for a region or project, each approved by the user and recorded in the file | a user wants to adapt the curves to what they know | the runtime's curve files |
 
 To enhance the data, run in this order:
 1. `python3 t4/build.py`
 2. the `t4-flatten` skill
 3. the `t4-general-limits` skill
-4. `python3 t4/build.py && python3 t4/curves.py`
+4. `python3 t4/build.py && python3 t4/curves.py && python3 runtime_inputs/build.py`
 5. the `t4-expert` skill, to review the result
 
 `t4-adjust-curves` is different from the other three. It is for whoever uses the curves, not for
-building them. It works on a copy, because `curves.py` rewrites `t4/curves/` on every run.
+building them. It works on the runtime's copy of the curves, because the build rewrites `t4/curves/` and `runtime_inputs/` on every run.
 
 A person reads the files in `ai-skill-output/` before they are committed. Skills do not give
 identical output on every run, so the saved files are the record.
@@ -155,7 +156,8 @@ kind of file:
 - The two season variables are worked out from 12 monthly mean temperatures. `derived_from` in their
   curve files says how: days at or above the threshold, after interpolating the months to 365 days.
 - The mangrove rule's score is the restoration ease index itself, so its curve runs straight from 0 to 1.
-  How it counts restorable area is not a score and is not in the curve.
+  It is the family's whole score: no other curve or gate is written for it. How it counts restorable area is
+  not a score and is not in the curve.
 - Each override curve names its `override` and its `approval`. A pooled curve for the same variable in
   that family is left out, since the override scores it.
 

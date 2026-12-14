@@ -7,7 +7,9 @@
                                            from t4/expert_rules.csv
 
 An approved override (t4/expert_rules.csv, Pete's rules in suitability/overrides/candidates/) becomes ordinary
-curve files too: one limiting curve per input it scores, with its screens as hard limits.
+curve files too: one limiting curve per input it scores, with its screens as hard limits. An override whose
+score is a ready-made index (the mangrove restoration index) is the family's whole score: it gets no other curve
+or gate.
 
 Limits withheld in t4/expert_rules.csv are never set, and a withheld row's class tables make no curve.
 A row with limits a person set by hand (kind "adjust") is drawn from its limits, not the class tables.
@@ -221,8 +223,9 @@ SIDES = {"lt": "abs_min", "gt": "abs_max"}  # the screens Pete uses; past the th
 
 
 def override_curves():
-    """Each approved override as curve files: {(practice, family, variable): curve}."""
-    curves = {}
+    """Each approved override as curve files, {(practice, family, variable): curve}, and the families an index
+    scores whole."""
+    curves, whole = {}, set()
     for r in read("expert_rules.csv"):
         if r["kind"] != "override" or r["status"] != "approved":
             continue
@@ -237,6 +240,7 @@ def override_curves():
             new = {spec["variable"]: {**common, "variable": spec["variable"], "unit": spec["unit"],
                                       "x": [0.0, 1.0], "score": [0.0, 1.0], "valid_range": [None, None],
                                       "limiting": False}}
+            whole.add((practice, family))
         elif profile["type"] == "composite_scoping":
             new = composite_curves(profile, common)
         else:
@@ -245,7 +249,7 @@ def override_curves():
             if (practice, family, variable) in curves:
                 raise SystemExit(f"{practice}/{family}/{variable}: two overrides score it")
             curves[practice, family, variable] = curve
-    return curves
+    return curves, whole
 
 
 def composite_curves(profile, common):
@@ -318,13 +322,16 @@ def main():
     shares = weight_shares()
     paper_of = {r["evidence_id"]: r["source_id"] for r in read("trace/thresholds.csv")}
     gates = class_gates()
-    overridden = override_curves()
+    overridden, whole = override_curves()
     seen, skipped, n_curves, n_unknown = set(), [], 0, 0
     # the row with the most sources gets the plain file name when a variable comes in two units
     for r in sorted(read("t4.csv"), key=lambda r: -int(r["n_sources"])):
         if r["withheld"] == "all":
             continue
         family = r["family"].split("__")[-1]
+        if (r["nbs_id"], family) in whole:
+            skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): an index override scores the family")
+            continue
         if (r["nbs_id"], family, r["variable"]) in overridden:
             skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): an override scores it")
             continue
@@ -359,6 +366,8 @@ def main():
         n_unknown += "" in (r["abs_min"], r["abs_max"])
 
     for (nbs_id, family), items in sorted(gates.items()):
+        if (nbs_id, family) in whole:
+            continue
         write(OUT / nbs_id / family / "gates.json",
               {"practice": nbs_id, "family": family, "gates": sorted(items, key=lambda g: (g["type"], g["name"]))})
 
