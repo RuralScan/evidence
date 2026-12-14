@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "cross_family",
+  "variable": "soil_organic_carbon",
+  "unit": "g/kg",
+  "source": "Class tables in india_fao_agroforestry_suitability_mapping_2017; abs_min from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [5.0, 6.25, 7.5],
+  "score": [0.333, 0.667, 1.0],
+  "valid_range": ["none", null],
+  "weight": 0.647
+}

@@ -1,0 +1,12 @@
+{
+  "practice": "forest_restoration",
+  "family": "plantation",
+  "variable": "annual_precipitation",
+  "unit": "mm/year",
+  "source": "Limits in wocat_1533_2011, wocat_1577_2013; abs_min and abs_max from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [200.0],
+  "score": [1.0],
+  "valid_range": [200.0, "none"],
+  "weight": null
+}

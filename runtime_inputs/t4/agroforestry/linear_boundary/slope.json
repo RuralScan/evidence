@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "linear_boundary",
+  "variable": "slope",
+  "unit": "degrees",
+  "source": "Hard limits from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [45.0],
+  "score": [1.0],
+  "valid_range": ["none", 45.0],
+  "weight": null
+}

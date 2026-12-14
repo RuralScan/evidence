@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "regeneration_farmland",
+  "variable": "mean_annual_temperature",
+  "unit": "degC",
+  "source": "Limits in chomba_2020; abs_min and abs_max from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [-5.0],
+  "score": [1.0],
+  "valid_range": [-5.0, "none"],
+  "weight": null
+}

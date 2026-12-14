@@ -1,0 +1,13 @@
+variable,unit
+annual_precipitation,mm/year
+aridity_index,dimensionless
+elevation,m
+mangrove_restoration_ease_index,dimensionless
+mean_annual_temperature,degC
+ndvi,unitless
+slope,degrees
+soil_organic_carbon,g/kg
+soil_ph,pH units
+temperature_only_thermal_day_count,days
+temperature_only_thermal_season_mean,degC
+tree_canopy_cover,percent

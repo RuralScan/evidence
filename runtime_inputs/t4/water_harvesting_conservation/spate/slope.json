@@ -1,0 +1,12 @@
+{
+  "practice": "water_harvesting_conservation",
+  "family": "spate",
+  "variable": "slope",
+  "unit": "degrees",
+  "source": "Limits in wocat_6715_2023, wocat_wh_guidelines_2013; abs_min from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [1.71836],
+  "score": [1.0],
+  "valid_range": ["none", null],
+  "weight": null
+}
