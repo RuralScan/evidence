@@ -311,7 +311,7 @@ EV_ijbcs_rna_mali_2020_007,ijbcs_rna_mali_2020,agroforestry,soil_fertility,,medi
 EV_weston_2015_001,weston_2015,agroforestry,annual_precipitation,,high,,adoption_study,updated_lit,cited_secondary,1.0,0.4,1.0,0.4
 EV_weston_2015_002,weston_2015,agroforestry,annual_precipitation,,high,,adoption_study,updated_lit,expert_assertion,1.0,0.5,1.0,0.5
 EV_weston_2015_003,weston_2015,agroforestry,rootstock_presence,dropped,high,,adoption_study,updated_lit,primary_measured,1.0,1.0,1.0,1.0
-EV_glce_fmnr_mali_2023_007,glce_fmnr_mali_2023,agroforestry,carbon_biomass,,medium,,adoption_study,updated_lit,expert_assertion,0.6,0.5,1.0,0.3
+EV_glce_fmnr_mali_2023_007,glce_fmnr_mali_2023,agroforestry,carbon_biomass,dropped,medium,,adoption_study,updated_lit,cited_secondary,0.6,0.4,1.0,0.24
 EV_sendzimir_2011_001,sendzimir_2011,agroforestry,annual_precipitation,,high,,empirical,updated_lit,expert_assertion,1.0,0.5,1.0,0.5
 EV_wri_regreening_2015_001,wri_regreening_2015,agroforestry,annual_precipitation,,medium,,guidance,grey,expert_assertion,0.6,0.5,0.9,0.27
 EV_wri_regreening_2015_002,wri_regreening_2015,agroforestry,soil_texture,,medium,,guidance,grey,expert_assertion,0.6,0.5,0.9,0.27
@@ -1068,3 +1068,4 @@ ev_wet_xiang_slope_modeluse_20261105,wet_potential_distribution_china_ml_2023,we
 ev_wet_xiang_asp_modeluse_20261105,wet_potential_distribution_china_ml_2023,wetland_management,aspect,,low,peer_reviewed_journal,model,updated_lit,modelled,0.35,0.7,1.0,0.245
 ev_wet_xiang_convertible_cover_20261105,wet_potential_distribution_china_ml_2023,wetland_management,land_cover,,low,peer_reviewed_journal,model,updated_lit,modelled,0.35,0.7,1.0,0.245
 ev_fr_aridity_cao2011_t4_20261105,excessive_afforestation_arid_china_2010,forest_restoration,aridity_index,,medium,peer_reviewed_journal,review,updated_lit,cited_secondary,0.6,0.4,1.0,0.24
+ev_af_regen_rainfall_csfd2011_sahel,tree_climate_csfd2011,agroforestry,annual_precipitation,,medium,institutional_report,review,grey,expert_assertion,0.6,0.5,0.9,0.27

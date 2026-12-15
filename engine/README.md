@@ -10,7 +10,8 @@ The files were copied without changes from
 [CIAT/nbs_ruralscan](https://github.com/CIAT/nbs_ruralscan) at revision
 `e43c42bd581dba791ce1f1697b6b41952ab0cfe3`. That is the revision the register
 workflows were already pinned to. The copy covers `src/`, `scripts/`, `schema/`,
-`pipeline/` and the JSON files directly under `docs/review/`. Derived files have changed since the copy. They are listed below.
+`pipeline/` and the JSON files directly under `docs/review/`. Files changed since
+the copy are listed below.
 
 `MANIFEST.json` lists every file with its Git blob id and file mode. For an unchanged
 file the same id appears in `git ls-tree -r e43c42bd581dba791ce1f1697b6b41952ab0cfe3`
@@ -22,13 +23,15 @@ they were written.
 
 ## Changes since the copy
 
-Two files were updated to the upstream files at revision
-`42c97d9db6cda9dd7eeb87046647f9158bf1d856`, taken without edits.
+The number checker is the upstream file at revision
+`42c97d9db6cda9dd7eeb87046647f9158bf1d856`. The identity and intake files are
+derived copies with the local chapter-verification changes described below.
 
 | File | What changed |
 |---|---|
 | `src/nbs_ruralscan/schema_tools/check_numbers.py` | Adds the hazard-year benefit rule (method decision `t3t6_hazard_year_increment`). |
-| `src/nbs_ruralscan/schema_tools/evidence_intake.py` | Applies that rule when a finding is submitted. |
+| `src/nbs_ruralscan/schema_tools/evidence_intake.py` | Applies the hazard-year rule, checks primary and supplementary quote pages against the verified chapter and accepts the [current PDF extraction stamp](../rulesets/README.md) v1.10.3. Private inclusion checks remain part of staging. |
+| `src/nbs_ruralscan/ingest/integrity.py` | Recognises a unique exact title immediately beneath a numbered chapter heading, and returns its page scope up to the next different chapter. Body and bibliography mentions cannot establish chapter identity. |
 
 The rule covers a source that reports the same practice and outcome in a hazard year
 and in normal years. The hazard benefit is the hazard-year effect minus the normal-year
@@ -39,6 +42,23 @@ stored value reproduces exactly.
 In `MANIFEST.json` a changed file keeps the id it had when copied under `upstream`.
 When its present content is the upstream file at a later revision, `revision` names
 that revision.
+
+## Archived material omitted from the working engine
+
+This is a derived subset of the upstream tree. The historical project audit files
+under `pipeline/t4_audit/` (205 files) and design artefacts under `schema/design/`
+(16 files) are omitted from the working engine. `MANIFEST.json.omitted` retains
+each original path, blob ID and mode. Together, active and omitted entries still
+reconcile exactly to the original upstream tree. No source/evidence register,
+review decision, licence or author credit is removed.
+
+The immutable upstream revision above retains the complete scientific and review
+content unchanged. Recover an omitted file from that revision when reproducing an
+old audit; this working engine does not ship project records. Historical audit
+scripts that explicitly read those folders require the full archived checkout.
+The current register writer, review queue and recipe candidate do not depend on
+them; before/after builds reproduce the same published bytes. This is not a history
+rewrite or a claim that the removed content has disappeared from earlier commits.
 
 ## Rules for changes
 

@@ -1,0 +1,190 @@
+{
+  "base": "8efedbdc9b57b1c401edae173ae63a48bf71e9fe",
+  "operation": {
+    "kind": "source",
+    "plan": {
+      "candidate_id": "fr_bastin_dryland_forest_2017",
+      "kind": "pdf",
+      "artifact_url": "https://eprints.whiterose.ac.uk/id/eprint/115833/1/ScienceGDAmainarticleaccepted.pdf",
+      "expected_sha256": "01bfb2be7941001e70714a84fd33ed2b7f593bd74d0aebb8b5e7cf20a274d939"
+    },
+    "candidate": {
+      "candidate_id": "fr_bastin_dryland_forest_2017",
+      "nbs_id": "forest_restoration",
+      "title": "The extent of forest in dryland biomes",
+      "citation": "Bastin et al. (2017). The extent of forest in dryland biomes. Science.",
+      "url": "https://eprints.whiterose.ac.uk/id/eprint/115833/1/ScienceGDAmainarticleaccepted.pdf",
+      "process": "updated_lit",
+      "tables": "T4",
+      "families": [],
+      "relevance_note": "Bibliographic admission for global dryland forest-distribution context only. Intervention/NbS claim inclusion remains held: observational inventory does not establish restoration effects, naturalness, water subsidy or an aridity-success function. No structural-suitability claims admitted.",
+      "doi": "10.1126/science.aam6527",
+      "language": "en",
+      "oa_status": "oa",
+      "proposed_benchmark_tier": "medium",
+      "tier_rationale": "Medium for the bounded global moisture-scoping question: useful scope/mechanism or observational context, indirect support for the proposed numerical relationship."
+    },
+    "receipt": {
+      "format_version": 1,
+      "status": "acquired",
+      "candidate_id": "fr_bastin_dryland_forest_2017",
+      "candidate_sha256": "294ad6798667da14da6d2c4ed166fc5760259d61d69d19406d3d26a63ba6ed3b",
+      "source_id": "fr_bastin_dryland_forest_2017",
+      "kind": "pdf",
+      "plan_sha256": "b8a66fdc060c359701df2caf37ff4fb96320d767da11d1d52bd8e88690788f50",
+      "checked_at": "2026-12-11T12:47:16.797946+00:00",
+      "canonical_source": null,
+      "metadata": {
+        "doi": "10.1126/science.aam6527",
+        "submitted_doi": "10.1126/science.aam6527",
+        "citation": "Bastin et al. (2017). The extent of forest in dryland biomes. Science.",
+        "title": "The extent of forest in dryland biomes",
+        "crossref": {
+          "outcome": "ok",
+          "record": {
+            "DOI": "10.1126/science.aam6527",
+            "title": [
+              "The extent of forest in dryland biomes"
+            ],
+            "container-title": [
+              "Science"
+            ],
+            "author": [
+              {
+                "family": "Bastin"
+              },
+              {
+                "family": "Berrahmouni"
+              },
+              {
+                "family": "Grainger"
+              },
+              {
+                "family": "Maniatis"
+              },
+              {
+                "family": "Mollicone"
+              },
+              {
+                "family": "Moore"
+              },
+              {
+                "family": "Patriarca"
+              },
+              {
+                "family": "Picard"
+              },
+              {
+                "family": "Sparrow"
+              },
+              {
+                "family": "Abraham"
+              },
+              {
+                "family": "Aloui"
+              },
+              {
+                "family": "Atesoglu"
+              },
+              {
+                "family": "Attore"
+              },
+              {
+                "family": "Bassüllü"
+              },
+              {
+                "family": "Bey"
+              },
+              {
+                "family": "Garzuglia"
+              },
+              {
+                "family": "García-Montero"
+              },
+              {
+                "family": "Groot"
+              },
+              {
+                "family": "Guerin"
+              },
+              {
+                "family": "Laestadius"
+              },
+              {
+                "family": "Lowe"
+              },
+              {
+                "family": "Mamane"
+              },
+              {
+                "family": "Marchi"
+              },
+              {
+                "family": "Patterson"
+              },
+              {
+                "family": "Rezende"
+              },
+              {
+                "family": "Ricci"
+              },
+              {
+                "family": "Salcedo"
+              },
+              {
+                "family": "Diaz"
+              },
+              {
+                "family": "Stolle"
+              },
+              {
+                "family": "Surappaeva"
+              },
+              {
+                "family": "Castro"
+              }
+            ],
+            "issued": {
+              "date-parts": [
+                [
+                  2017
+                ]
+              ]
+            }
+          }
+        },
+        "crossref_title": "The extent of forest in dryland biomes",
+        "title_overlap": 1.0,
+        "status": "doi_verified",
+        "reason": "Crossref DOI and citation title match."
+      },
+      "artifact": {
+        "source_id": "fr_bastin_dryland_forest_2017",
+        "kind": "pdf",
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/115833/1/ScienceGDAmainarticleaccepted.pdf",
+        "requested_url": "https://eprints.whiterose.ac.uk/id/eprint/115833/1/ScienceGDAmainarticleaccepted.pdf",
+        "route": "local_hash_replay",
+        "fetched_at": null,
+        "http_status": null,
+        "content_type": null,
+        "commit_sha": null,
+        "bytes": 449544,
+        "sha1": "8385b4efd7221380d3a126dabf5697e5d143c231",
+        "sha256": "01bfb2be7941001e70714a84fd33ed2b7f593bd74d0aebb8b5e7cf20a274d939"
+      },
+      "document": {
+        "pages": 19,
+        "needs_ocr": false,
+        "verified": true,
+        "reason": "Opening PDF title matches."
+      }
+    },
+    "assessment": {
+      "benchmark_tier": "medium",
+      "venue_type": "peer_reviewed_journal",
+      "method_type": "observational_study",
+      "region": "Global drylands"
+    },
+    "library_path": "library/2_ForestRestoration/tree_climate_review/fr_bastin_dryland_forest_2017.pdf"
+  }
+}

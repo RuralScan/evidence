@@ -1,3 +1,4 @@
+from copy import deepcopy
 import unittest
 
 from claims import build_unit, RULESET
@@ -174,6 +175,127 @@ class ClaimTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, "metric"):
             self.build()
+
+
+class HazardYearStagingTests(unittest.TestCase):
+    """Invented passages and figures exercise staging, not scientific evidence."""
+
+    def setUp(self):
+        self.scope = dict(
+            nbs_id="agroforestry",
+            suitability_family_id="agroforestry__wind_shelter",
+            variable="crop_yield", use_role="nbs_effect",
+        )
+        self.quote = "Shelter increased yield by 17-18% in dry years and 13-15% in normal years."
+        self.draft = dict(
+            evidence_id="ev_fixture_increment", raw_name="extra dry-year yield benefit",
+            evidence_type="literature_relationship", claim_scope="practice_technology",
+            claim_basis="primary_measured", extraction_confidence="medium",
+            context=dict(practice_as_described="Fixture shelterbelts", hazard_type="drought",
+                         normal_year_reference="present"),
+            relationship=dict(
+                metric="pct_change", unit="percent", outcome_raw="extra dry-year yield benefit",
+                direction="positive", direction_cue="increased yield",
+                magnitude_low=2, magnitude_high=5,
+                derivation=dict(rule="t3t6_hazard_year_increment",
+                                hazard=dict(low=17, high=18), normal=dict(low=13, high=15)),
+            ),
+        )
+
+    def build(self, ruleset="v1.10.3"):
+        return build_unit(self.draft, self.scope, "fixture_source", self.quote, 1,
+                          ruleset=ruleset)
+
+    def test_valid_range_preserves_draft_and_calculation_without_approval(self):
+        before = deepcopy(self.draft)
+        for ruleset in ("v1.10.2", "v1.10.3"):
+            with self.subTest(ruleset=ruleset):
+                result = self.build(ruleset)
+                self.assertEqual(result["relationship"], before["relationship"])
+                self.assertEqual(result["ruleset_version"], ruleset)
+                self.assertFalse(result["reviewer_ok"])
+                self.assertEqual(self.draft, before)
+                result["relationship"]["derivation"]["normal"]["low"] = 999
+                self.assertEqual(self.draft, before)
+
+    def test_scalar_percentage_derives_unquoted_difference(self):
+        self.quote = "Shelter increased yield by 18% in dry years and 13.5% in normal years."
+        rel = self.draft["relationship"]
+        del rel["magnitude_low"], rel["magnitude_high"]
+        rel.update(magnitude=4.5, derivation=dict(rule="t3t6_hazard_year_increment",
+                                                hazard=dict(value=18), normal=dict(value=13.5)))
+        self.assertEqual(self.build()["relationship"]["magnitude"], 4.5)
+
+    def test_absolute_difference_and_asset_lane_use_same_validator(self):
+        self.quote = "Shelter changed yield by 3 kg/ha in dry years and 5 kg/ha in normal years."
+        self.scope["use_role"] = "asset_vulnerability"
+        rel = self.draft["relationship"]
+        del rel["magnitude_low"], rel["magnitude_high"]
+        rel.update(metric="absolute", unit="kg/ha", magnitude=-2,
+                   direction="negative", direction_cue="changed yield",
+                   derivation=dict(rule="t3t6_hazard_year_increment",
+                                   hazard=dict(value=3), normal=dict(value=5)))
+        self.assertEqual(self.build()["relationship"]["magnitude"], -2)
+
+    def test_mixed_increment_crossing_zero(self):
+        self.quote = "Shelter increased yield by 12-38% in dry years and 11-23% in normal years."
+        self.draft["relationship"].update(
+            direction="mixed", magnitude_low=-11, magnitude_high=27,
+            derivation=dict(rule="t3t6_hazard_year_increment",
+                            hazard=dict(low=12, high=38), normal=dict(low=11, high=23)),
+        )
+        self.assertEqual(self.build()["relationship"]["direction"], "mixed")
+
+    def test_invalid_calculations_remain_held(self):
+        original = deepcopy(self.draft)
+        for value in (4, True, float("inf"), float("nan")):
+            self.draft = deepcopy(original)
+            self.draft["relationship"]["magnitude_high"] = value
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.build()
+        for derivation in (None, {}, {"rule": "other"},
+                           original["relationship"]["derivation"] | {"extra": 1}):
+            self.draft = deepcopy(original)
+            self.draft["relationship"]["derivation"] = derivation
+            with self.subTest(derivation=derivation), self.assertRaises(ValueError):
+                self.build()
+
+    def test_hazard_and_normal_reference_context_required(self):
+        original = deepcopy(self.draft)
+        for key, value in (("hazard_type", ""), ("hazard_type", True),
+                           ("normal_year_reference", "absent")):
+            self.draft = deepcopy(original)
+            self.draft["context"][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                self.build()
+
+    def test_source_operands_and_percentage_unit_must_be_quoted(self):
+        original = self.quote
+        for quote in (original.replace("17-18", "16-18"),
+                      original.replace("13-15", "12-15"),
+                      original.replace("%", "kg/ha")):
+            self.quote = quote
+            with self.subTest(quote=quote), self.assertRaises(ValueError):
+                self.build()
+
+    def test_derivation_does_not_exempt_other_numbers(self):
+        self.draft["relationship"]["n"] = 99
+        with self.assertRaisesRegex(ValueError, "missing from quote"):
+            self.build()
+
+    def test_missing_derivation_does_not_exempt_unquoted_magnitude(self):
+        del self.draft["relationship"]["derivation"]
+        with self.assertRaisesRegex(ValueError, "missing from quote"):
+            self.build()
+
+    def test_mixed_direction_requires_range_crossing_zero(self):
+        self.draft["relationship"]["direction"] = "mixed"
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_historical_replay_still_rejects_derivation(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported fields"):
+            self.build(RULESET)
 
 
 if __name__ == "__main__":

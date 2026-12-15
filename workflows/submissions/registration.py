@@ -21,8 +21,9 @@ from registers import (
 )
 
 sys.path.extend(str(ROOT / "workflows" / lane) for lane in ("discovery", "acquisition"))
+sys.path.append(str(ROOT / "workflows"))
 import screen
-import run as acquisition
+from acquisition import run as acquisition
 
 SEARCH = "schema/registers/SRCH_search_register.csv"
 QUEUE = "pipeline/acquisition_queue.csv"
@@ -39,6 +40,12 @@ def records(root, name):
 
 
 def stem(op):
+    if op["kind"] == "registered_editions":
+        return "registered-editions-kahinda-cole-pauw"
+    if op["kind"] == "registered_metadata":
+        return "registered-metadata-" + screen.identifier(op["source_id"])
+    if op["kind"] == "legacy_identity":
+        return "legacy-identity-" + screen.identifier(op["source_id"])
     if op["kind"] == "queue":
         from queue_corrections import name
 
@@ -445,6 +452,17 @@ def verification(root, op, repo):
 
 
 def apply(root, op, engine, repo):
+    if op["kind"] == "registered_editions":
+        from registered_editions import apply as bind_editions
+
+        return bind_editions(root, op)
+    if op["kind"] == "registered_metadata":
+        from registered_metadata import apply as repair
+
+        return repair(root, op)
+    if op["kind"] == "legacy_identity":
+        from legacy_identity import apply as recover_identity
+        return recover_identity(root, op)
     if op["kind"] == "queue":
         from queue_corrections import apply as correct_queue
 
@@ -515,6 +533,14 @@ def checked_source_base(repo, base, engine):
         for path in ops:
             record = json.loads(current[path])
             op = record["operation"]
+            if op["kind"] == "registered_editions":
+                from registered_editions import verify_plan
+
+                verify_plan(repo, base)
+            if op["kind"] == "registered_metadata":
+                from registered_metadata import verify_plan
+
+                verify_plan(repo, base)
             require(record["base"] == base, "Stale operation. Rebuild on current main.")
             require(
                 path == f"{RECORDS}/{stem(op)}.json",

@@ -7,8 +7,7 @@
       "variable": "land_cover",
       "type": "classes",
       "yes": [
-        "intensively managed farms",
-        "low-productivity pastureland with few cattle"
+        "intensively managed farms"
       ],
       "no": [
         "extensively managed upland grazing",

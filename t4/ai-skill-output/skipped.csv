@@ -4,7 +4,7 @@ EV_chomba_2020_005,"Gives tree density (trees per hectare), which would need con
 EV_crs_fmnr_niger_2025_017,AHP priority weight and rank only; no number range or category.
 EV_eld_fmnr_2020_003,Quote says only that tree establishment is very difficult without irrigation; no aridity number or zone label is in the quote.
 EV_fao_anr_2019_002,Says seedlings respond to fertilizer regardless of soil fertility; no fertility number or category.
-EV_glce_fmnr_mali_2023_007,Age at which Acacia N-fixation matures (5-6 years); not a site suitability condition.
+EV_glce_fmnr_mali_2023_007,Secondary account of nitrogen-fixation maturity in Acacia (p. 8). Species timing only. Exclude from T4.
 EV_ijbcs_rna_mali_2020_002,"20% and 65% are regional degradation statistics motivating FMNR, not a suitability limit."
 EV_ijbcs_rna_mali_2020_007,"Adoption driver (fertilizer use) with direction only; 10% is a significance level, not a limit."
 EV_sendzimir_2011_001,"The 200-900 mm/y band is Niger's whole rainfall gradient (desert included), not the regreening area's rainfall; vegetation zones are not precipitation categories."
@@ -164,7 +164,7 @@ ev_t4_soil_ph_amichev20_coniferous,"Direction only from PCA loading sign; the pr
 ev_t4_soil_ph_amichev20_deciduous,"Direction only from PCA loading sign; the printed range is the study data range, not a limit."
 ev_t4_soil_ph_amichev20_shrub,"Direction only from PCA loading sign; the printed range is the study data range, not a limit."
 ev_t4_soildra_nath21_01,Classes are numeric codes whose meaning is not given in the claim text.
-ev_t4_soildrain_yadav24_9,"Variable is only named as a model input; no direction, number or category."
+ev_t4_soildrain_yadav24_9,Table 2 p. 7 ranks four bulk-density bands for three tree groups in Punjab. Retain group-specific ranks only.
 ev_t4_tcc_kizir_1,"The 10-60% values are thresholds tested in a model sensitivity run, not a suitability limit or observed range."
 ev_t4_temp_kizir_1,"Model input only (MaxEnt predictor); no number, class or direction."
 ev_tree_canopy_cover_sprenkle24_1,The 25% cutoff is an accounting rule to avoid double counting; the paper says agriculture occurs above it.
@@ -200,3 +200,6 @@ ev_wh_soil_depth_kahinda08_2,"Soil depth was left out of the model (shallow suit
 ev_wh_soil_permeability_vema19_1,Fuzzy membership parameters classify the permeability input; the only suitability statement is a direction (lower permeability is better).
 ev_wh_soil_texture_singh17_1,"Structure-specific textures conflict (fine for farm pond and check dam, coarse for percolation tanks); no single category set for the family."
 ev_fr_land_cover_fahrudin24_1,"The classes describe how one regional study picked target areas (low or no forest cover since 2000), not land cover classes suitable for planting."
+ev_t4_soilph_mushtaq2023_1,Mulberry Table 4 p. 13 prints overlapping pH classes. Retain local ranks pending endpoint clarification.
+ev_t4_mat_mushtaq2023_1,Growing-season mean for mulberry (Table 4 p. 13 and p. 17). Hold annual-temperature scoring. The repeated profile counts once.
+ev_t4_mat_mushtaq2023_3,Same mulberry growing-season profile as ev_t4_mat_mushtaq2023_1. Hold annual-temperature scoring.

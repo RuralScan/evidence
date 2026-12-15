@@ -13,6 +13,8 @@ This skill reads every row and says whether it makes sense. It flags. It never c
 
 Run every command from the evidence repo root.
 
+**Withheld variables.** Rows marked `withheld` in `t4/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `t4/expert_rules.csv`). `withheld` names the limits that are out of scoring (`all` for the whole variable). Do not review those limits as if they score. Mention them only if you think a withhold should be lifted, and say why.
+
 ## 1. Build and read
 
 ```sh

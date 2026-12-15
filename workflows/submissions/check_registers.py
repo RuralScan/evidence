@@ -149,6 +149,11 @@ def check_snapshot(producer, base):
             selected_ids = set().union(*participants(public, selected, set()).values())
             replacement_related = participants(public, selected, selected_ids)
             retired = retirements(public, replacement_related, prior)
+            from restricted_corrections import paired, replay
+            prior_events = defaultdict(list)
+            for event in rows(prior_log):
+                prior_events[event["evidence_id"]].append(event)
+            pairs = paired(public, selected, replacement_related, prior_events, old_ev)
             target_ids = set()
             for k, record in new.items():
                 n = int(k)
@@ -197,7 +202,7 @@ def check_snapshot(producer, base):
                         if eid not in old_ev or old_ev[eid] != ev[eid]:
                             require(
                                 ev[eid]["reviewer_ok"].lower() in {"", "false"}
-                                and ev[eid]["review_state"] == "",
+                                and (ev[eid]["review_state"] == "" or eid in pairs),
                                 "Extraction granted sign-off or changed quarantine",
                             )
                         ids.add(eid)
@@ -226,12 +231,9 @@ def check_snapshot(producer, base):
             verdicts = {}
             collected = defaultdict(lambda: defaultdict(list))
             added_events = rows(current_log)[len(rows(prior_log)) :]
-            prior_events = defaultdict(list)
-            for event in rows(prior_log):
-                prior_events[event["evidence_id"]].append(event)
             from reopening import resolve as resolve_reopenings
             inactive, reopened = resolve_reopenings(public, related, target_ids, prior, prior_events, old_ev)
-            require(not (target_ids & ids), "Overlapping finding vote and extraction")
+            require((target_ids & ids) == pairs.keys(), "Overlapping finding vote and extraction")
             for n in sorted(related):
                 if n in retired:
                     continue
@@ -249,7 +251,7 @@ def check_snapshot(producer, base):
                     if eid in target_ids and ballot["decision"].strip() and (n, eid) not in inactive:
                         vote = ballot_verdict(ballot)
                         from registers import check_applied_decision
-                        if eid not in reopened:
+                        if eid not in reopened and eid not in pairs:
                             check_applied_decision(prior_events[eid], eid, vote["decision"])
                         if entry["kind"] == "replacement":
                             from supersession import check_current
@@ -283,7 +285,7 @@ def check_snapshot(producer, base):
                             "attribution",
                         }
                         require(
-                            all(row[f] == old_ev[eid][f] for f in protected),
+                            eid in pairs or all(row[f] == old_ev[eid][f] for f in protected),
                             "Vote changed scientific fields",
                         )
             individual = {
@@ -310,6 +312,9 @@ def check_snapshot(producer, base):
                 def matches(event):
                     return all(event[k] == v for k, v in expected.items())
 
+                if eid in pairs:
+                    replay(eid, pairs[eid], old_ev[eid], ev[eid], prior_events[eid], additions, expected["reviewer"])
+                    additions = additions[1:]
                 if eid in reopened:
                     require(len(additions) == 2 and additions[0]["decision"] == "reopen",
                             "Missing or misplaced reopening event")
