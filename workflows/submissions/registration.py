@@ -21,8 +21,9 @@ from registers import (
 )
 
 sys.path.extend(str(ROOT / "workflows" / lane) for lane in ("discovery", "acquisition"))
+sys.path.append(str(ROOT / "workflows"))
 import screen
-import run as acquisition
+from acquisition import run as acquisition
 
 SEARCH = "schema/registers/SRCH_search_register.csv"
 QUEUE = "pipeline/acquisition_queue.csv"
