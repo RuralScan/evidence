@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 STEPS = [
     "t4/tables.py",  # the claims weighed and combined into one row per family and variable (t4/trace/)
     "t4/curves.py",  # the rows as the curves the runtime reads (t4/curves/)
+    "t3/threats.py",  # how much each hazard threatens each practice, as project-risk actions (t3/threats.csv)
     "t6/weights.py",  # the effect of each practice on each priority and hazard, as starting weights (t6/weights.csv)
 ]
 
