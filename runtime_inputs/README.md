@@ -10,7 +10,6 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
 | Path | What it is |
 |---|---|
 | `build.py` | Runs every step of every table, in order |
-| `variables.csv` | The variables the runtime has data for. Kept by hand, to match the runtime's `config/variables.toml` |
 | `t4/` | The suitability curves and how they are built (`t4/README.md`) |
 | `t4/curves/<practice>/<family>/<variable>.json` | What the runtime reads |
 
@@ -41,12 +40,11 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
 - `source`: where the numbers come from, in one line, including which an AI read or wrote.
 
 A hard limit with no curve is a flat score of 1 whose `valid_range` holds the limit. Whether a variable is
-limiting or modulating is decided in the runtime (`config/roles.toml`), not here.
+limiting or modulating is decided in the runtime (`config/roles.toml`), not here. The runtime leaves out a
+curve whose variable it has no data or role for, with a warning.
 
 ## What is left out
 
-- **Variables the runtime has no data for.** The build lists them. Add the data to the runtime, then the
-  variable to `variables.csv`, and its curves are written.
 - **Category rules** (land cover, soil texture, host crops). Their classes are the papers' words, not classes
   in the runtime's data.
 - **Families scored whole by an expert index.** The mangrove restoration index is the family's whole score.

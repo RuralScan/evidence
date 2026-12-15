@@ -4,8 +4,8 @@ curves/<practice>/<family>/<variable>.json   one curve: from the papers' class t
                                              else score 0 at a hard limit and 1 across the optimum,
                                              or, with hard limits and no optimum, 1 up to the limits
 
-Only variables the runtime has data for get a curve (runtime_inputs/variables.csv). A curve keeps T4's unit;
-the runtime converts its data to it.
+A curve keeps T4's unit; the runtime converts its data to it, and leaves out a variable it has no data or role
+for.
 Each file holds what the runtime reads plus a one-line `source`; which papers, and which numbers an AI read or
 wrote, is said there. The rest stays in trace/.
 
@@ -32,7 +32,6 @@ from units import converter
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "curves"
-RUNTIME_VARIABLES = {r["variable"] for r in csv.DictReader((HERE.parent / "variables.csv").read_text().splitlines())}
 AI = "AI-written, not reviewed"
 
 
@@ -353,12 +352,10 @@ def main():
     curves += [(c, source(c, None, set())) for _, c in sorted(overridden.items())]
     check([c for c, _ in curves])
 
-    written, no_data = set(), set()
+    written = set()
     for curve, text in curves:
         key = (curve["practice"], curve["family"], curve["variable"])
-        if curve["variable"] not in RUNTIME_VARIABLES:
-            no_data.add(curve["variable"])
-        elif key in written:
+        if key in written:
             skipped.append(f"{'/'.join(key)} ({curve['unit']}): a second unit; the row with more sources is used")
         else:
             write(OUT / curve["practice"] / curve["family"] / f"{curve['variable']}.json", for_runtime(curve, text))
@@ -368,7 +365,6 @@ def main():
             folder.rmdir()
     print(f"{len(written)} curves written to {OUT.relative_to(HERE.parents[1])}, "
           f"{sum(c['built_from'] == 'override' for c, _ in curves)} of all curves from overrides")
-    print("not written, the runtime has no data for:", ", ".join(sorted(no_data)) or "-")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
     print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))
 

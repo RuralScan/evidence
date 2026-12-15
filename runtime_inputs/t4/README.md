@@ -16,7 +16,7 @@ It runs two plain scripts, in order. Each can also be run on its own:
 | Step | Reads | Writes |
 |---|---|---|
 | `tables.py` | the source and evidence registers, `scoring_exclusions.csv`, `expert_rules.csv`, `ai-skill-output/` | `trace/evidence_weights.csv`: how credible each claim is; `trace/t4.csv` and `trace/t4_categories.csv`: the claims combined into one row per family and variable; the rest of `trace/`, to trace a row back to its claims |
-| `curves.py` | `trace/`, `expert_rules.csv`, Pete's rules in `suitability/overrides/candidates/`, `../variables.csv` | `curves/`: what the runtime reads |
+| `curves.py` | `trace/`, `expert_rules.csv`, Pete's rules in `suitability/overrides/candidates/` | `curves/`: what the runtime reads |
 
 No step calls an AI. Commit the result whenever the registers, the decisions or the AI files change. A check
 on every pull request reruns the build and fails if the committed files are out of date.
@@ -42,7 +42,7 @@ on every pull request reruns the build and fails if the committed files are out 
 3. **A curve per row.** From the papers' class tables when they have them, else score 0 at a hard limit and 1
    across the optimum. A hard limit with no optimum is a flat score of 1 that only rules land out. Overrides
    replace the pooled curve (see below).
-4. **What the runtime can use.** Only variables in `../variables.csv`. Units stay as in T4; the runtime
+4. **The file.** Only what the runtime reads, plus a one-line `source`. Units stay as in T4; the runtime
    converts its data to them.
 
 `source` in each curve file says which papers it rests on, which of them an AI read ("read by AI"), and which

@@ -1,0 +1,12 @@
+{
+  "practice": "water_harvesting_conservation",
+  "family": "runoff_catchment",
+  "variable": "stream_order",
+  "unit": "ordinal",
+  "source": "Limits in mahmoud_2016_mcda_gis_wh_recharge (read by AI), wh_stocktake_alene_2022 (read by AI), wh_stocktake_bera_2023 (read by AI), wh_stocktake_jha_2014 (read by AI)",
+  "shape": "linear",
+  "x": [1.0, 4.0],
+  "score": [1.0, 1.0],
+  "valid_range": [1.0, 4.0],
+  "weight": null
+}

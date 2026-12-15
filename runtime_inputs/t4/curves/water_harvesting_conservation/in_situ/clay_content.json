@@ -1,0 +1,12 @@
+{
+  "practice": "water_harvesting_conservation",
+  "family": "in_situ",
+  "variable": "clay_content",
+  "unit": "percent",
+  "source": "Limits in kahinda2008_sa_rwh_suitability",
+  "shape": "linear",
+  "x": [15.1, 35.0],
+  "score": [1.0, 1.0],
+  "valid_range": [null, null],
+  "weight": null
+}

@@ -1,0 +1,12 @@
+{
+  "practice": "wetland_management",
+  "family": "peatland",
+  "variable": "groundwater_seepage",
+  "unit": "mm/d",
+  "source": "Class tables in page_nl_paludiculture_crop_suitability_model (read by AI)",
+  "shape": "linear",
+  "x": [-0.1, 0.0, 0.3],
+  "score": [1.0, 0.667, 0.333],
+  "valid_range": [null, null],
+  "weight": null
+}
