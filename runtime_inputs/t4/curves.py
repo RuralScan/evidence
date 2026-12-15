@@ -25,6 +25,7 @@ import json
 import math
 import re
 from collections import defaultdict
+from itertools import pairwise
 from pathlib import Path
 
 from units import converter
@@ -97,7 +98,7 @@ def class_points(text):
 
 def at(points, x):
     """Score at x: straight lines between points, flat beyond the first and last."""
-    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+    for (x0, y0), (x1, y1) in pairwise(points):
         if x0 <= x <= x1:
             return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
     return points[0][1] if x < points[0][0] else points[-1][1]
@@ -118,12 +119,13 @@ def class_shape(papers, lo, hi):
         return None
     # averaging papers that put the best range in different places lowers the peak, so stretch it back to 1
     top = max(score[i] for i in inside)
-    shape = {"x": [xs[i] for i in inside], "score": [min(1.0, round(score[i] / top, 3)) for i in inside]}
-    for key in shape:  # a point at each hard limit, where the score is 0
-        start = [] if lo is None else [lo if key == "x" else 0.0]
-        end = [] if hi is None else [hi if key == "x" else 0.0]
-        shape[key] = start + shape[key] + end
-    return shape
+    x, score = [xs[i] for i in inside], [min(1.0, round(score[i] / top, 3)) for i in inside]
+    # a point at each hard limit, where the score is 0
+    if lo is not None:
+        x, score = [lo, *x], [0.0, *score]
+    if hi is not None:
+        x, score = [*x, hi], [*score, 0.0]
+    return {"x": x, "score": score}
 
 
 def limit_shape(r, lo, hi):
@@ -217,13 +219,12 @@ def override_curves():
         rule = json.loads((HERE.parents[1] / "suitability/overrides/candidates" / f"{r['input']}.json").read_text())
         profile = rule["profile"]
         inputs = profile["inputs"]
-        common = {"practice": practice, "family": family, "shape": "linear", "built_from": "override",
+        common = {"practice": practice, "family": family, "built_from": "override",
                   "override": rule["id"], "approval": r["basis"], "weight": None, "papers": []}
         if profile["type"] == "precomputed_unit_index":   # the score is the index itself
             spec = inputs[profile["score_input"]]
             new = {spec["variable"]: {**common, "variable": spec["variable"], "unit": spec["unit"],
-                                      "x": [0.0, 1.0], "score": [0.0, 1.0], "valid_range": [None, None],
-                                      "limiting": False}}
+                                      "x": [0.0, 1.0], "score": [0.0, 1.0], "valid_range": [None, None]}}
             whole.add((practice, family))
         elif profile["type"] == "composite_scoping":
             new = composite_curves(profile, common)
@@ -253,7 +254,6 @@ def composite_curves(profile, common):
         if screen["operator"] not in SIDES:
             raise SystemExit(f"screen {screen['id']}: operator {screen['operator']!r} is not a hard limit")
         limits[screen["input"], SIDES[screen["operator"]]] = screen["threshold"]
-    season = profile.get("thermal_season")
     curves = {}
     for leaf in leaves:
         spec = profile["inputs"][leaf["input"]]
@@ -262,13 +262,7 @@ def composite_curves(profile, common):
             raise SystemExit(f"{spec['variable']}: scored twice in one rule")
         curve = {**common, "variable": spec["variable"], "unit": spec["unit"],
                  **s_curve(leaf["kind"], leaf["x20"], leaf["x80"], low, high or spec["valid_range"][1]),
-                 "valid_range": [low if low is not None else "none", high if high is not None else "none"],
-                 "limiting": low is not None or high is not None}
-        if season and leaf["input"] in (season["mean_output"], season["days_output"]):
-            # how the runtime makes this variable from the 12 monthly means
-            curve["derived_from"] = {"variable": profile["inputs"][season["input"]]["variable"],
-                                     "kind": season["kind"], "threshold": season["threshold"],
-                                     "operator": season["operator"], "month_lengths": season["month_lengths"]}
+                 "valid_range": [low if low is not None else "none", high if high is not None else "none"]}
         curves[spec["variable"]] = curve
     return curves
 
