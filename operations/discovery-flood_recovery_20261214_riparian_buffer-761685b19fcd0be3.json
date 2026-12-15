@@ -1,0 +1,95 @@
+{
+  "base": "62817374cfdcbb094f601841bc0bf48ea37bb067",
+  "operation": {
+    "kind": "discovery",
+    "plan": {
+      "nbs_id": "riparian_buffer",
+      "family": "riparian_buffer__planted",
+      "table": "T3",
+      "process": "updated_lit",
+      "run_id": "flood_recovery_20261214_riparian_buffer",
+      "date": "2026-12-14",
+      "purpose": "Targeted flood mitigation evidence recovery from existing syntheses plus primary study search.",
+      "searched_by": "Codex",
+      "screened_by": "Codex",
+      "limits": "English primary literature from citation tracing and focused title searches. Up to 3 strong full texts per practice.",
+      "stop_reason": "Three full texts examined in this targeted pass. One citation-only lead unresolved. No saturation claim.",
+      "omissions": "Other languages, full systematic and grey/tool searches omitted. Stock reconciled for duplicates only.",
+      "captures": [
+        "riparian_buffer.capture.json"
+      ],
+      "inclusion_criteria": "Distinct planted streamside vegetation compared with equivalent unbuffered reaches and a quantified flood response. Hydrology alone does not establish livelihood protection."
+    },
+    "captures": [
+      {
+        "channel": "Manually selected references from targeted web and citation search",
+        "process": "updated_lit",
+        "date": "2026-12-14",
+        "limits": "Four selected primary study records only, not the raw web hit count",
+        "query": "See web-inventory.json plus Cole pp 5–6",
+        "records": [
+          {
+            "record_id": "york",
+            "title": "Spatial Layout of Trees on Farms Influences Magnitude and Timing of River Flow Peak",
+            "citation": "Judson et al. (2026). Spatial Layout of Trees on Farms Influences Magnitude and Timing of River Flow Peak. Hydrological Processes.",
+            "url": "https://doi.org/10.1002/hyp.70554",
+            "doi": "10.1002/hyp.70554"
+          },
+          {
+            "record_id": "upland",
+            "title": "Investigating the impact of woodland placement and percentage cover on flood peaks in an upland catchment using spatially distributed TOPMODEL",
+            "citation": "Monger et al. (2024). Investigating the impact of woodland placement and percentage cover on flood peaks in an upland catchment using spatially distributed <scp>TOPMODEL</scp>. Journal of Flood Risk Management.",
+            "url": "https://doi.org/10.1111/jfr3.12977",
+            "doi": "10.1111/jfr3.12977"
+          },
+          {
+            "record_id": "thomas",
+            "title": "An assessment of the impact of floodplain woodland on flood flows",
+            "citation": "Thomas et al. (2006). An assessment of the impact of floodplain woodland on flood flows. Water and Environment Journal.",
+            "url": "https://doi.org/10.1111/j.1747-6593.2006.00056.x",
+            "doi": "10.1111/j.1747-6593.2006.00056.x"
+          },
+          {
+            "record_id": "hec",
+            "title": "Modelling the Hydrological Effects of Woodland Planting on Infiltration and Peak Discharge Using HEC-HMS",
+            "citation": "Revell et al. (2021). Modelling the Hydrological Effects of Woodland Planting on Infiltration and Peak Discharge Using HEC-HMS. Water.",
+            "url": "https://doi.org/10.3390/w13213039",
+            "doi": "10.3390/w13213039"
+          }
+        ]
+      }
+    ],
+    "original_sha256": "aa7ca3284f4e07c050214fb1e24200c9e5a60874276aff0380093d5382037c8f",
+    "decisions": {
+      "input_sha256": "aa7ca3284f4e07c050214fb1e24200c9e5a60874276aff0380093d5382037c8f",
+      "records": [
+        {
+          "record_id": "york",
+          "title": "Spatial Layout of Trees on Farms Influences Magnitude and Timing of River Flow Peak",
+          "disposition": "include",
+          "reason": "pp 6–8, p9 Table 5, p11 Table 6, p12 habitat discussion — Separate 1 ha riparian woodland placement against UKCEH baseline. Calibrated farm catchment model, synthetic storms. Conditional physical evidence only. Retain relative peak runoff and timing together for each design storm. Verify site, age and width before transfer."
+        },
+        {
+          "record_id": "upland",
+          "title": "Investigating the impact of woodland placement and percentage cover on flood peaks in an upland catchment using spatially distributed TOPMODEL",
+          "disposition": "hold",
+          "reason": "pp 2, 5–8, p6 Table 3, pp 10–11 — Naddle distributed model separates mature riparian woodland from other layouts, with no-woodland grassland reference. Title verification unresolved. Resolve tagged title through project workflow. Check biodiversity, maturity, width and downstream implications."
+        },
+        {
+          "record_id": "thomas",
+          "title": "An assessment of the impact of floodplain woodland on flood flows",
+          "disposition": "hold",
+          "reason": "Cole review pp 5–6, bibliography only — Floodplain woodland can involve reconnection or hydraulic storage beyond a planted strip. No primary text confirmed. Acquire original and locate isolated planted streamside treatment and unbuffered comparison."
+        },
+        {
+          "record_id": "hec",
+          "title": "Modelling the Hydrological Effects of Woodland Planting on Infiltration and Peak Discharge Using HEC-HMS",
+          "disposition": "exclude",
+          "reason": "Abstract and modelling scenarios — Generic woodland placement and infiltration model. No distinct planted buffer contrast confirmed. Exclude for this narrow search only."
+        }
+      ]
+    },
+    "ruleset": "v1.8.1",
+    "stamp": false
+  }
+}
