@@ -11,12 +11,11 @@ Run from the evidence repo root:
 python3 runtime_inputs/build.py
 ```
 
-It runs three plain scripts, in order. Each can also be run on its own:
+It runs two plain scripts, in order. Each can also be run on its own:
 
 | Step | Reads | Writes |
 |---|---|---|
-| `weights.py` | the source and evidence registers | `trace/evidence_weights.csv`: how credible each claim is |
-| `tables.py` | the evidence register, the weights, `scoring_exclusions.csv`, `expert_rules.csv`, `ai-skill-output/` | `trace/t4.csv` and `trace/t4_categories.csv`: the claims combined into one row per family and variable; the rest of `trace/`, to trace a row back to its claims |
+| `tables.py` | the source and evidence registers, `scoring_exclusions.csv`, `expert_rules.csv`, `ai-skill-output/` | `trace/evidence_weights.csv`: how credible each claim is; `trace/t4.csv` and `trace/t4_categories.csv`: the claims combined into one row per family and variable; the rest of `trace/`, to trace a row back to its claims |
 | `curves.py` | `trace/`, `expert_rules.csv`, Pete's rules in `suitability/overrides/candidates/`, `../variables.csv` | `curves/`: what the runtime reads |
 
 No step calls an AI. Commit the result whenever the registers, the decisions or the AI files change. A check
@@ -30,7 +29,7 @@ on every pull request reruns the build and fails if the committed files are out 
 | `expert_rules.csv` | People's decisions: limits set by hand, withheld variables, approved overrides, host crop and legal rules. Has a `status` | a person, through a pull request |
 | `scoring_exclusions.csv` | Reviewed findings held out of scoring, with source links, locators and notes | a person |
 | `ai-skill-output/` | What the skills wrote, read by a person before commit | the skills |
-| `trace/` | `t4.csv`, `t4_categories.csv`, one row per claim, and the claim weights. Rebuilt every run | `weights.py`, `tables.py` |
+| `trace/` | `t4.csv`, `t4_categories.csv`, one row per claim, and the claim weights. Rebuilt every run | `tables.py` |
 
 ## How a curve is made
 

@@ -11,9 +11,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STEPS = [
-    "t4/weights.py",  # how credible each claim is
-    "t4/tables.py",   # the claims combined into one row per family and variable (trace/t4.csv)
-    "t4/curves.py",   # the rows as the curves the runtime reads (t4/curves/)
+    "t4/tables.py",  # the claims weighed and combined into one row per family and variable (t4/trace/)
+    "t4/curves.py",  # the rows as the curves the runtime reads (t4/curves/)
 ]
 
 for step in STEPS:

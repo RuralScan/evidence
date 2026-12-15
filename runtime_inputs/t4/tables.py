@@ -2,6 +2,7 @@
 
 Everything is written to runtime_inputs/t4/trace/ and rebuilt every run:
 
+evidence_weights.csv  one row per claim: how credible it is (see claim_weights)
 t4.csv             one row per family, variable and unit (converted to the variable's canonical unit
                    where units.py can): limits plus where it was seen working
 t4_categories.csv  one row per family, variable and category: included or excluded
@@ -36,6 +37,35 @@ PARAMS = ["abs_min", "opt_low", "opt_high", "abs_max"]
 NUMS = [*PARAMS, "seen_min", "seen_max"]
 UNITS = {"%": "percent", "mm/year": "mm", "degrees_C": "degC"}  # same unit, different spelling
 LISTS = {"included_classes": "included", "excluded_classes": "excluded", "observed_classes": "observed"}
+REGISTERS = ROOT / "registers/schema/registers"
+# Credibility weights copied from CIAT/nbs_ruralscan @ 217513d, src/nbs_ruralscan/recipe/synthesis.py
+# (TIER_W, BASIS_W, GREY_DISCOUNT, _weight). Rationale: methodology/T4_generation_method.md, "Credibility scoring"
+# (how a source gets its tier) and sections 5.2 and 6 (how weights are used).
+TIER_W = {"high": 1.0, "medium": 0.6, "low": 0.35}
+BASIS_W = {"primary_measured": 1.0, "table": 0.9, "modelled": 0.7,
+           "figure_read": 0.6, "expert_assertion": 0.5, "cited_secondary": 0.4}
+GREY_W = 0.9  # grey-literature discount for suitability claims
+
+
+def claim_weights():
+    """How credible each suitability claim is: tier_w x basis_w x grey_w. Written to trace/ with its inputs."""
+    sources = {r["source_id"]: r for r in csv.DictReader(open(REGISTERS / "SRC_source_register.csv"))}
+    rows = []
+    for ev in csv.DictReader(open(REGISTERS / "EV_evidence_register.csv")):
+        if ev["use_role"] != "structural_suitability":  # T4 only; other tables need extra factors
+            continue
+        s = sources[ev["source_id"]]
+        tier = s["benchmark_tier"].lower()
+        # an unknown tier or basis raises KeyError; the old code defaulted to 0.5
+        tw, bw = TIER_W[tier], BASIS_W[ev["claim_basis"]]
+        gw = GREY_W if s["source_category"] == "grey" else 1.0
+        rows.append({**ev, **s, "benchmark_tier": tier, "tier_w": tw, "basis_w": bw, "grey_w": gw,
+                     "weight": round(tw * bw * gw, 4)})
+    write("trace/evidence_weights.csv", ["evidence_id", "source_id", "nbs_id", "variable", "review_state",
+          "benchmark_tier", "venue_type", "method_type", "source_category", "claim_basis",
+          "tier_w", "basis_w", "grey_w", "weight"], rows)
+    return {r["evidence_id"]: str(r["weight"]) for r in rows}
+
 
 def load_claims():
     """Keep live findings for coverage; use only eligible findings for scoring."""
@@ -107,7 +137,7 @@ def num(row, col):
 
 def flatten():
     """One row per thing a paper states: numbers in one list, categories in the other."""
-    weights = {r["evidence_id"]: r["weight"] for r in csv.DictReader(open(HERE / "trace/evidence_weights.csv"))}
+    weights = claim_weights()
     ai_rows, ai_cats = defaultdict(list), defaultdict(list)  # a claim can give several rows
     for r in ai_file("rows.csv"):
         ai_rows[r["evidence_id"]].append(r)
