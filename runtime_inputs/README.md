@@ -1,7 +1,8 @@
 # Runtime inputs
 
 What the runtime (RuralScan/runtime) reads from this repository, and how it is built. One folder per table:
-T4 (the suitability curves) and T6 (the starting weights of the hotspots).
+T4 (the suitability curves) and T6 (what each practice does for a place, including the hazards it protects people
+from: the starting weights of the hotspots).
 
 ```sh
 python3 runtime_inputs/build.py   # rebuild everything, from the evidence registers; no AI is called
@@ -13,7 +14,7 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
 | `t4/` | The suitability curves and how they are built (`t4/README.md`) |
 | `t4/curves/<practice>/<family>/<variable>.json` | What the runtime reads |
 | `t6/` | The starting weights of the hotspots and how they are judged (`t6/README.md`) |
-| `t6/weights.csv` | What the runtime reads: per practice, family and priority, the effect, confidence and weight |
+| `t6/weights.csv` | What the runtime reads: per practice, family and priority (hazards included), the effect, confidence and weight |
 
 ## A curve file
 

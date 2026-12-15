@@ -4,6 +4,12 @@ The runtime ranks the opportunity space by how severe each priority is in a plac
 biodiversity and the rest. T6 says how much the practice helps with each priority, so a place ranks high where
 a problem is severe and the practice helps with it. The user can still change the weights in the run file.
 
+The priorities are T5's, plus the hazards a practice can protect people from, named like the runtime's hazard
+maps: `drought_hazard`, `flood_hazard`, `heat_stress_hazard` (already in T5), `fire_hazard`,
+`wind_cyclone_hazard`, `coastal_flood_hazard` and `waterlogging_hazard`. So cyclones in a place and mangroves
+that protect against them make it a good place for mangroves. What a hazard does to the practice itself (fire
+burning a plantation) is T3's, and feeds project risk.
+
 ## How it is built
 
 ```sh
@@ -24,7 +30,10 @@ skill. Without `effects.csv` it still runs, and `weights.csv` is empty.
 One row per claim and priority. A claim that speaks to two priorities has two rows.
 
 - `nbs_id`, `family`: the practice and, where the paper is about one, the family.
-- `priority`: the priority the claim speaks to, as the register's crosswalk routes it.
+- `priority`: the priority the claim speaks to, as the register's crosswalk routes it. The crosswalk sends
+  claims on livelihoods under a hazard (yield in a drought year, cyclone losses) to T3's "livelihood mitigation";
+  they are listed here under the hazard. A yield, income or food claim counts only for the hazard the claim names.
+  `coastal_flood_hazard` has no claims of its own: judge it from the `flood_hazard` claims about the coast.
 - `evidence_id`, `source_id`: the claim and the paper it is from. Claims from one paper are not independent.
 - `variable`: what the paper measured.
 - `helps`: `positive` when the practice helps with the priority, `negative` when it makes it worse, `none` when
@@ -64,12 +73,16 @@ Columns: `nbs_id,family,priority,effect,confidence,evidence_ids,reason`
 - `evidence_ids`: the claims the judgement rests on, separated by `;`.
 - `reason`: one or two sentences: what the key claims found, and why that size and confidence.
 
+For a hazard, judge the protection under the hazard, not the practice's effect in normal years: higher
+yields every year are `production_gap`, not drought protection. A practice that makes things worse under the
+hazard (trees competing with crops for water in a drought) is negative.
+
 Leave a priority out when its claims cannot support a judgement. It then has no weight, which is honest.
 Never choose an effect to get a weight.
 
 Then run `python3 runtime_inputs/t6/weights.py`. It stops on an unknown effect or confidence, a second row for
 the same practice, family and priority, a row with no reason, or an evidence ID that is not a claim on that
-practice and priority. A person reads every new or changed row of `effects.csv` before it is committed; for
+practice and priority (for `coastal_flood_hazard`, on `flood_hazard`). A person reads every new or changed row of `effects.csv` before it is committed; for
 the skill's rows that is the review.
 
 ## The weight
