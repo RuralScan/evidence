@@ -1068,3 +1068,4 @@ ev_wet_xiang_slope_modeluse_20261105,wet_potential_distribution_china_ml_2023,we
 ev_wet_xiang_asp_modeluse_20261105,wet_potential_distribution_china_ml_2023,wetland_management,aspect,,low,peer_reviewed_journal,model,updated_lit,modelled,0.35,0.7,1.0,0.245
 ev_wet_xiang_convertible_cover_20261105,wet_potential_distribution_china_ml_2023,wetland_management,land_cover,,low,peer_reviewed_journal,model,updated_lit,modelled,0.35,0.7,1.0,0.245
 ev_fr_aridity_cao2011_t4_20261105,excessive_afforestation_arid_china_2010,forest_restoration,aridity_index,,medium,peer_reviewed_journal,review,updated_lit,cited_secondary,0.6,0.4,1.0,0.24
+ev_af_regen_rainfall_csfd2011_sahel,tree_climate_csfd2011,agroforestry,annual_precipitation,,medium,institutional_report,review,grey,expert_assertion,0.6,0.5,0.9,0.27
