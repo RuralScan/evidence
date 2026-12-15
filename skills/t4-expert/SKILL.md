@@ -73,7 +73,7 @@ It needs more certainty than an optimum.
   direct measure.
 - **Biome or region only** (`issue` = `biome_specific`). Is the limit true only in some biomes or regions,
   such as a frost limit that only tropical species have, or a rainfall floor written for humid forest? Name
-  where it holds. It belongs in that region's curves, not the shared T4.
+  where it holds. It should not be a hard limit everywhere.
 
 To find out why a row looks wrong, look up its `evidence_ids` in `runtime_inputs/t4/trace/thresholds.csv`, and the
 claim's `quote` in `registers/schema/registers/EV_evidence_register.csv`. Say which it is:
@@ -162,11 +162,10 @@ Look at each family of the practice as a whole, in `runtime_inputs/t4/trace/t4.c
 - **Adjustments.** A limit no practitioner would accept, an optimum in the wrong place, a side with no limit
   where one obviously exists. Write `limits` in the form `expert_rules.csv` uses, in the row's `unit`:
   `abs_max=30 opt_high=15`, or `=none` for no limit. Going beyond the seen range (`seen_min`, `seen_max`) is
-  fine when the mechanism says so; say why. With a region, set `region`: the change then belongs in that
-  region's copy of the curves (the `t4-adjust-curves` skill), not in the shared T4.
+  fine when the mechanism says so; say why.
 
 Write `runtime_inputs/t4/ai-skill-output/proposals.csv` with the columns
-`nbs_id,family,kind,target,unit,limits,replaces,region,basis,rationale,critic,critic_reason`, leaving the
+`nbs_id,family,kind,target,unit,limits,replaces,basis,rationale,critic,critic_reason`, leaving the
 last two blank. `nbs_id`, `family` and `unit` are as in `t4.csv` (`agroforestry__linear_boundary`).
 
 - `basis`: `general knowledge` (common sense, heuristics, how the practice works), `regional knowledge`
@@ -193,7 +192,7 @@ The critic tries to refute each proposal and fills in `critic` and `critic_reaso
 
 - `keep`: the reasoning holds.
 - `revise`: the idea holds but something must change; `critic_reason` says what (a different limit, another
-  variable to replace, a narrower region).
+  variable to replace).
 - `reject`: the reasoning does not hold.
 
 The critic judges the reasoning, not the paperwork:
@@ -228,7 +227,7 @@ reason in `basis` and `status` = `approved`:
 
 - `transfer`: one `override` row for the family with `input` = the rule id, and one `withhold` row (blank
   `limits`) per variable in `replaces`;
-- `adjust` without a region: one `adjust` row with the `limits` and `unit`;
+- `adjust`: one `adjust` row with the `limits` and `unit`;
 - `gap`: nothing to add yet; it needs a limit, evidence or a new rule.
 
 Then `python3 runtime_inputs/build.py`. Review proposals in batches; never write these rows yourself.
