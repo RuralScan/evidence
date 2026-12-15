@@ -28,6 +28,10 @@ def read(path):
 
 
 def operation(args, dest):
+    if args.kind == "registered-editions":
+        from registered_editions import build
+
+        return build(dest, args.corpus, args.library_root, args.corroboration)
     if args.kind == "discovery":
         plan = read(args.plan)
         reg.capture_names(plan)
@@ -385,7 +389,7 @@ def prepare(args):
             return
         if (
             args.kind in {"row", "priority", "source-batch", "queue", "legacy-identity", "registered-metadata"}
-            or op["kind"] == "source"
+            or op["kind"] in {"source", "registered_editions"}
         ):
             from queue_view import publish_files
 
@@ -394,6 +398,10 @@ def prepare(args):
                 if path.is_file() and target.is_file():
                     shutil.copyfile(path, target)
             candidate = publish_files(engine, dest)
+            if args.kind == "registered-editions":
+                from registered_editions import check_publication
+
+                check_publication(json.loads(blob(dest, base, LIVE)), read(dest / LIVE))
             if args.kind == "row":
                 from recipe_candidate import changes
 
@@ -543,6 +551,11 @@ def cli():
         "source-batch", help="Register all verified sources in one manifest atomically"
     )
     batch.add_argument("--manifest", type=Path, required=True)
+    editions = sub.add_parser(
+        "registered-editions", help="Bind the reviewed Kahinda, Cole and Pauw editions"
+    )
+    for field in ("corpus", "library-root", "corroboration"):
+        editions.add_argument("--" + field, required=True, type=Path)
     repair = sub.add_parser(
         "registered-metadata", help="Replay reviewed metadata repairs for existing PDFs"
     )
