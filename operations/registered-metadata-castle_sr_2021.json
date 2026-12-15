@@ -1,0 +1,59 @@
+{
+  "base": "ae0c7322f1fccbabe0e78a27d839069b29e319b9",
+  "operation": {
+    "kind": "registered_metadata",
+    "source_id": "castle_sr_2021",
+    "plan": {
+      "source_sha256": "4760bf94499a8bcfc95e344cecd4803987416ec18d966e23c3be82246578f129",
+      "queue_sha256": null,
+      "pdf_sha256": "2a6e4b24398e6e4ecb60024decc36adcc5508ff1018292507c1ae6fb2241215e",
+      "pages": 52,
+      "crossref": {
+        "DOI": "10.1002/cl2.1167",
+        "title": [
+          "The impacts of agroforestry interventions on agricultural productivity, ecosystem services, and human well-being in low- and middle-income countries: A systematic review"
+        ],
+        "container-title": [
+          "Campbell Systematic Reviews: Better Evidence for a Better World"
+        ],
+        "author": [
+          {
+            "family": "Castle"
+          },
+          {
+            "family": "Miller"
+          },
+          {
+            "family": "Ordonez"
+          },
+          {
+            "family": "Baylis"
+          },
+          {
+            "family": "Hughes"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2021
+            ]
+          ]
+        }
+      },
+      "source_changes": {
+        "citation": "Castle, S. E. et al. (2021). The impacts of agroforestry interventions on agricultural productivity, ecosystem services, and human well‐being in low‐ and middle‐income countries: A systematic review. Campbell Systematic Reviews."
+      },
+      "expected": {
+        "source": "6b8f6283b58970e0812724d6ee750f3e8446fcb725c02feac7eb37f1f19f3b70",
+        "queue": "f4ea87e9c466be7960241c9e696548caa00978af43d9b605d66566292593c72d"
+      }
+    },
+    "document": {
+      "pages": 52,
+      "needs_ocr": false,
+      "verified": true,
+      "reason": "Opening PDF title matches."
+    }
+  }
+}

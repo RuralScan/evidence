@@ -69,7 +69,7 @@
     "schema/registers/BIND_dataset_binding.csv": "6aeb5481a121cca768efd69ebe277b95a85e2c7f1ef9941e9cc74536c9bcfa35",
     "schema/registers/EV_evidence_register.csv": "7244dbcbb93063debc1657e25c699d592e860ff6bb48adaff25abebcb1996e16",
     "schema/registers/FAM_family_registry.csv": "c9117feae1fd9d39a099fbfcc172e32daa845596e8cad80cbde93a00851d07c8",
-    "schema/registers/SRC_source_register.csv": "9d8df9817d48a398819974f86a4523af0c45c04a8e3158c9308416f824a9bf8e",
+    "schema/registers/SRC_source_register.csv": "08cc64d91e7ca0087ae3c6d04735c6f8aba3b4ca39afd4a838a443bacfe7d3d7",
     "schema/registers/TOOL_tool_registry.csv": "e6f623e5b734060fb0f75249219878bff849f36f0daf35a9d8c68c10627fb6f6",
     "schema/registers/VONT_variable_ontology.csv": "c9ea583a49df91220ad2737acfcee9bf0943af04ed158f40d9bbee10dc349b42",
     "schema/registers/XW_target_crosswalk.csv": "7ef316003b4a7b2c244fc3ae2d1895975cb0e812f876b80d1b380cd3135d6b4c"
@@ -183,6 +183,26 @@
       },
       {
         "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__food_insecurity",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__cross_family__food_insecurity",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__planted_silvoarable__food_insecurity",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__silvopastoral__food_insecurity",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
         "record": "agroforestry__heat_stress_hazard",
         "table": "T6"
       },
@@ -218,12 +238,32 @@
       },
       {
         "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__cross_family__production_gap",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
         "record": "agroforestry__planted_silvoarable__production_gap",
         "table": "T6"
       },
       {
         "reason": "Evidence changed since archived wording",
         "record": "agroforestry__regeneration_farmland__production_gap",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__rural_poverty",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__cross_family__rural_poverty",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "agroforestry__planted_silvoarable__rural_poverty",
         "table": "T6"
       },
       {
@@ -289,6 +329,31 @@
       },
       {
         "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__waterlogging__all",
+        "table": "T3"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__water_harvesting__in_situ__waterlogging__all",
+        "table": "T3"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__drought_hazard",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__drought_hazard__farming_system-mixed_crop_livestock",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__water_harvesting__in_situ__drought_hazard",
+        "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
         "record": "water_harvesting_conservation__production_gap",
         "table": "T6"
       },
@@ -351,6 +416,21 @@
         "reason": "Evidence changed since archived wording",
         "record": "water_harvesting_conservation__water_harvesting__terracing__water_stress",
         "table": "T6"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__cost_reduction",
+        "table": "T6E"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__cost_reduction__income_group-lic_lmic",
+        "table": "T6E"
+      },
+      {
+        "reason": "Evidence changed since archived wording",
+        "record": "water_harvesting_conservation__water_harvesting__in_situ__cost_reduction",
+        "table": "T6E"
       }
     ],
     "wetland_management": [
