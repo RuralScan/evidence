@@ -39,6 +39,8 @@ def records(root, name):
 
 
 def stem(op):
+    if op["kind"] == "registered_metadata":
+        return "registered-metadata-" + screen.identifier(op["source_id"])
     if op["kind"] == "legacy_identity":
         return "legacy-identity-" + screen.identifier(op["source_id"])
     if op["kind"] == "queue":
@@ -447,6 +449,10 @@ def verification(root, op, repo):
 
 
 def apply(root, op, engine, repo):
+    if op["kind"] == "registered_metadata":
+        from registered_metadata import apply as repair
+
+        return repair(root, op)
     if op["kind"] == "legacy_identity":
         from legacy_identity import apply as recover_identity
         return recover_identity(root, op)
@@ -520,6 +526,10 @@ def checked_source_base(repo, base, engine):
         for path in ops:
             record = json.loads(current[path])
             op = record["operation"]
+            if op["kind"] == "registered_metadata":
+                from registered_metadata import verify_plan
+
+                verify_plan(repo, base)
             require(record["base"] == base, "Stale operation. Rebuild on current main.")
             require(
                 path == f"{RECORDS}/{stem(op)}.json",

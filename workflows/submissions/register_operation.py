@@ -199,6 +199,10 @@ def install(dest, base, op, engine):
 
 def operations(args, dest):
     """Load a batch without changing the checkout or publishing partial results."""
+    if args.kind == "registered-metadata":
+        from registered_metadata import build
+
+        return [build(dest, sid, args.corpus) for sid in args.source_ids]
     if args.kind == "legacy-identity":
         from legacy_identity import build
         return [build(dest, sid, args.corpus) for sid in args.source_ids]
@@ -342,10 +346,10 @@ def prepare(args):
             )
             added = (
                 install_many(dest, base, ops, engine)
-                if args.kind in {"source-batch", "queue", "legacy-identity"}
+                if args.kind in {"source-batch", "queue", "legacy-identity", "registered-metadata"}
                 else install(dest, base, op, engine)
             )
-            if args.kind in {"source-batch", "queue", "legacy-identity"}:
+            if args.kind in {"source-batch", "queue", "legacy-identity", "registered-metadata"}:
                 details = (
                     "Recorded operations (review each identity and locator):\n\n"
                     + "\n".join("- `" + reg.stem(item) + "`" for item in added)
@@ -380,7 +384,7 @@ def prepare(args):
             print("Already registered. No change.")
             return
         if (
-            args.kind in {"row", "priority", "source-batch", "queue", "legacy-identity"}
+            args.kind in {"row", "priority", "source-batch", "queue", "legacy-identity", "registered-metadata"}
             or op["kind"] == "source"
         ):
             from queue_view import publish_files
@@ -486,7 +490,7 @@ def prepare(args):
             f"Apply the recorded {op['kind']} operation against RuralScan/evidence revision `{base}`.\n"
             + (
                 details[:48000]
-                if args.kind in {"row", "priority", "source-batch", "queue", "legacy-identity"}
+                if args.kind in {"row", "priority", "source-batch", "queue", "legacy-identity", "registered-metadata"}
                 else ""
             )
         )
@@ -539,6 +543,11 @@ def cli():
         "source-batch", help="Register all verified sources in one manifest atomically"
     )
     batch.add_argument("--manifest", type=Path, required=True)
+    repair = sub.add_parser(
+        "registered-metadata", help="Replay reviewed metadata repairs for existing PDFs"
+    )
+    repair.add_argument("--corpus", required=True, type=Path)
+    repair.add_argument("source_ids", nargs="+")
     legacy = sub.add_parser("legacy-identity", help="Verify and recover missing queue identities for registered PDFs")
     legacy.add_argument("--corpus", required=True, type=Path)
     legacy.add_argument("source_ids", nargs="+")
