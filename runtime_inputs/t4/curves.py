@@ -4,7 +4,8 @@ curves/<practice>/<family>/<variable>.json   one curve: from the papers' class t
                                              else score 0 at a hard limit and 1 across the optimum,
                                              or, with hard limits and no optimum, 1 up to the limits
 
-Only variables the runtime has data for get a curve (runtime_inputs/variables.csv), in the unit of that data.
+Only variables the runtime has data for get a curve (runtime_inputs/variables.csv). A curve keeps T4's unit;
+the runtime converts its data to it.
 Each file holds what the runtime reads plus a one-line `source`; which papers, and which numbers an AI read or
 wrote, is said there. The rest stays in trace/.
 
@@ -30,12 +31,7 @@ from units import converter
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "curves"
-RUNTIME_UNITS = {r["variable"]: r["unit"] for r in csv.DictReader((HERE.parent / "variables.csv").read_text().splitlines())}
-TO_RUNTIME = {  # (unit in T4, unit of the runtime's data): conversion
-    ("mm", "mm/year"): lambda v: v,  # T4's rainfall is a yearly total
-    ("pH", "pH units"): lambda v: v,
-    ("percent", "g/kg"): lambda v: v * 10,
-}
+RUNTIME_VARIABLES = {r["variable"] for r in csv.DictReader((HERE.parent / "variables.csv").read_text().splitlines())}
 AI = "AI-written, not reviewed"
 
 
@@ -313,22 +309,13 @@ def source(curve, row, ai_read):
 
 
 def for_runtime(curve, source):
-    """The curve in the unit of the runtime's data, with only the fields the runtime reads. None if the unit does
-    not convert."""
-    unit = RUNTIME_UNITS[curve["variable"]]
-    convert = (lambda v: v) if curve["unit"] == unit else TO_RUNTIME.get((curve["unit"], unit))
-    if not convert:
-        return None
-
-    def number(v):
-        return v if v in (None, "none") else float(f"{convert(v):.6g}")
-
-    return {"practice": curve["practice"], "family": curve["family"], "variable": curve["variable"], "unit": unit,
-            "source": source, "shape": "linear",  # straight lines between points, flat beyond the first and last
-            "x": [number(v) for v in curve["x"]], "score": curve["score"],
+    """The curve with only the fields the runtime reads."""
+    return {"practice": curve["practice"], "family": curve["family"], "variable": curve["variable"],
+            "unit": curve["unit"], "source": source,
+            "shape": "linear",  # straight lines between points, flat beyond the first and last
+            "x": curve["x"], "score": curve["score"],
             # past a number the land is ruled out. "none": no limit on that side. null: nobody said
-            "valid_range": [number(v) for v in curve["valid_range"]],
-            "weight": curve["weight"]}
+            "valid_range": curve["valid_range"], "weight": curve["weight"]}
 
 
 def main():
@@ -375,15 +362,12 @@ def main():
     written, no_data = set(), set()
     for curve, text in curves:
         key = (curve["practice"], curve["family"], curve["variable"])
-        if curve["variable"] not in RUNTIME_UNITS:
+        if curve["variable"] not in RUNTIME_VARIABLES:
             no_data.add(curve["variable"])
         elif key in written:
             skipped.append(f"{'/'.join(key)} ({curve['unit']}): a second unit; the row with more sources is used")
-        elif not (data := for_runtime(curve, text)):
-            skipped.append(f"{'/'.join(key)}: no conversion from {curve['unit']} to the runtime's "
-                           f"{RUNTIME_UNITS[curve['variable']]} (add one to TO_RUNTIME)")
         else:
-            write(OUT / curve["practice"] / curve["family"] / f"{curve['variable']}.json", data)
+            write(OUT / curve["practice"] / curve["family"] / f"{curve['variable']}.json", for_runtime(curve, text))
             written.add(key)
     for folder in sorted(OUT.glob("*/*"), reverse=True):  # families left with no curve
         if not any(folder.iterdir()):

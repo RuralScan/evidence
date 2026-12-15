@@ -2,7 +2,7 @@
   "practice": "agroforestry",
   "family": "planted_silvoarable",
   "variable": "soil_ph",
-  "unit": "pH units",
+  "unit": "pH",
   "source": "Class tables in nath_2021 (read by AI), singh_2026 (read by AI); abs_min and abs_max from general knowledge (AI-written, not reviewed)",
   "shape": "linear",
   "x": [3.5, 5.05, 6.0, 6.35, 7.0, 7.3, 7.5, 8.0, 10.0],

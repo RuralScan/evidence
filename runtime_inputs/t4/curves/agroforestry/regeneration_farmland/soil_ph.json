@@ -2,7 +2,7 @@
   "practice": "agroforestry",
   "family": "regeneration_farmland",
   "variable": "soil_ph",
-  "unit": "pH units",
+  "unit": "pH",
   "source": "Hard limits: abs_min and abs_max from general knowledge (AI-written, not reviewed)",
   "shape": "linear",
   "x": [3.5, 10.0],

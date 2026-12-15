@@ -2,7 +2,7 @@
   "practice": "forest_restoration",
   "family": "active_planting",
   "variable": "annual_precipitation",
-  "unit": "mm/year",
+  "unit": "mm",
   "source": "Limits in wocat_1330_2010, wocat_1509_2011, wocat_1523_2011, wocat_1529_2012; abs_min and abs_max from general knowledge (AI-written, not reviewed)",
   "shape": "linear",
   "x": [200.0],

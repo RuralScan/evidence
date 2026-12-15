@@ -2,7 +2,7 @@
   "practice": "forest_restoration",
   "family": "protection_cbfm",
   "variable": "annual_precipitation",
-  "unit": "mm/year",
+  "unit": "mm",
   "source": "Hard limits: abs_min and abs_max from general knowledge (AI-written, not reviewed)",
   "shape": "linear",
   "x": [200.0],

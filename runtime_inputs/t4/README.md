@@ -26,7 +26,7 @@ on every pull request reruns the build and fails if the committed files are out 
 
 | Path | What it is | Who writes it |
 |---|---|---|
-| `curves/<practice>/<family>/<variable>.json` | One curve, in the runtime's units, with a one-line `source` (see `../README.md`) | `curves.py` |
+| `curves/<practice>/<family>/<variable>.json` | One curve, with a one-line `source` (see `../README.md`) | `curves.py` |
 | `expert_rules.csv` | People's decisions: limits set by hand, withheld variables, approved overrides, host crop and legal rules. Has a `status` | a person, through a pull request |
 | `scoring_exclusions.csv` | Reviewed findings held out of scoring, with source links, locators and notes | a person |
 | `ai-skill-output/` | What the skills wrote, read by a person before commit | the skills |
@@ -43,7 +43,8 @@ on every pull request reruns the build and fails if the committed files are out 
 3. **A curve per row.** From the papers' class tables when they have them, else score 0 at a hard limit and 1
    across the optimum. A hard limit with no optimum is a flat score of 1 that only rules land out. Overrides
    replace the pooled curve (see below).
-4. **What the runtime can use.** Only variables in `../variables.csv`, converted to the runtime's units.
+4. **What the runtime can use.** Only variables in `../variables.csv`. Units stay as in T4; the runtime
+   converts its data to them.
 
 `source` in each curve file says which papers it rests on, which of them an AI read ("read by AI"), and which
 limits an AI wrote from general knowledge ("AI-written, not reviewed").

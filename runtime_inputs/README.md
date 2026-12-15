@@ -10,7 +10,7 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
 | Path | What it is |
 |---|---|
 | `build.py` | Runs every step of every table, in order |
-| `variables.csv` | The variables the runtime has data for, in the unit it reads them. Kept by hand, to match the runtime's `config/variables.toml` |
+| `variables.csv` | The variables the runtime has data for. Kept by hand, to match the runtime's `config/variables.toml` |
 | `t4/` | The suitability curves and how they are built (`t4/README.md`) |
 | `t4/curves/<practice>/<family>/<variable>.json` | What the runtime reads |
 
@@ -37,7 +37,7 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
   `"none"` means no limit on that side; `null` means nobody stated one.
 - `weight`: how much the variable counts among the variables a project can manage; `null` when no paper gives
   one.
-- `unit`: the unit of the runtime's data, so values are scored as they are read.
+- `unit`: the curve's unit. The runtime converts its data to it, and stops if it has no exact conversion.
 - `source`: where the numbers come from, in one line, including which an AI read or wrote.
 
 A hard limit with no curve is a flat score of 1 whose `valid_range` holds the limit. Whether a variable is

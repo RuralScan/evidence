@@ -2,7 +2,7 @@
   "practice": "forest_restoration",
   "family": "protection_cbfm",
   "variable": "soil_ph",
-  "unit": "pH units",
+  "unit": "pH",
   "source": "Hard limits: abs_min and abs_max from general knowledge (AI-written, not reviewed)",
   "shape": "linear",
   "x": [3.0, 10.0],

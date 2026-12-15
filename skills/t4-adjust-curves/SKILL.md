@@ -33,7 +33,7 @@ A curve file is `<practice>/<family>/<variable>.json` (see `runtime_inputs/READM
   score. `"none"` means there is no limit on that side. `null` means nobody stated one, so the
   score is held flat there.
 - `weight`: how much the variable counts among the ones a project can manage.
-- `unit`: the unit of the runtime's data. Keep it.
+- `unit`: the curve's unit. The runtime converts its data to it. Keep it.
 - `source`: where the numbers came from. A source starting with "Expert rule" is a rule a person
   approved. Tune it only if the user asks knowingly.
 

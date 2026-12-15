@@ -2,7 +2,7 @@
   "practice": "agroforestry",
   "family": "cross_family",
   "variable": "soil_ph",
-  "unit": "pH units",
+  "unit": "pH",
   "source": "Class tables in haile_2024 (read by AI), india_fao_agroforestry_suitability_mapping_2017 (read by AI), nath_2021 (read by AI), singh_2026 (read by AI); abs_min and abs_max from general knowledge (AI-written, not reviewed)",
   "shape": "linear",
   "x": [3.5, 4.75, 5.0, 5.05, 5.3, 6.0, 6.05, 6.35, 6.95, 7.0, 7.3, 7.5, 7.9, 8.0, 8.15, 10.0],
