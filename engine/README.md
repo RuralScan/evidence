@@ -43,6 +43,23 @@ In `MANIFEST.json` a changed file keeps the id it had when copied under `upstrea
 When its present content is the upstream file at a later revision, `revision` names
 that revision.
 
+## Archived material omitted from the working engine
+
+This is a derived subset of the upstream tree. The historical project audit files
+under `pipeline/t4_audit/` (205 files) and design artefacts under `schema/design/`
+(16 files) are omitted from the working engine. `MANIFEST.json.omitted` retains
+each original path, blob ID and mode. Together, active and omitted entries still
+reconcile exactly to the original upstream tree. No source/evidence register,
+review decision, licence or author credit is removed.
+
+The immutable upstream revision above retains the complete scientific and review
+content unchanged. Recover an omitted file from that revision when reproducing an
+old audit; this working engine does not ship project records. Historical audit
+scripts that explicitly read those folders require the full archived checkout.
+The current register writer, review queue and recipe candidate do not depend on
+them; before/after builds reproduce the same published bytes. This is not a history
+rewrite or a claim that the removed content has disappeared from earlier commits.
+
 ## Rules for changes
 
 - Run `python workflows/local_engine.py verify` to confirm the folder still matches the
