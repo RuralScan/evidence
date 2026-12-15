@@ -40,6 +40,8 @@ def records(root, name):
 
 
 def stem(op):
+    if op["kind"] == "registered_editions":
+        return "registered-editions-kahinda-cole-pauw"
     if op["kind"] == "registered_metadata":
         return "registered-metadata-" + screen.identifier(op["source_id"])
     if op["kind"] == "legacy_identity":
@@ -450,6 +452,10 @@ def verification(root, op, repo):
 
 
 def apply(root, op, engine, repo):
+    if op["kind"] == "registered_editions":
+        from registered_editions import apply as bind_editions
+
+        return bind_editions(root, op)
     if op["kind"] == "registered_metadata":
         from registered_metadata import apply as repair
 
@@ -527,6 +533,10 @@ def checked_source_base(repo, base, engine):
         for path in ops:
             record = json.loads(current[path])
             op = record["operation"]
+            if op["kind"] == "registered_editions":
+                from registered_editions import verify_plan
+
+                verify_plan(repo, base)
             if op["kind"] == "registered_metadata":
                 from registered_metadata import verify_plan
 
