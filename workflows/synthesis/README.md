@@ -88,6 +88,14 @@ full Git history for the register migration and source operations.
   duplicate marker. Require verified DOI when present. A title-only record
   requires a matching URL and verified title. The snapshot pins the migration
   revision and row hashes. Queue status or a source ID alone cannot verify a source.
+- For the four repaired sources in [#214](https://github.com/RuralScan/evidence/pull/214)
+  and [#216](https://github.com/RuralScan/evidence/pull/216), replay the recorded
+  operation on its merge parent. The current committed source and acquisition
+  rows must match the replay. The packet records the merge revision, operation
+  path and hashes for the operation, source and acquisition row. Validation
+  reconstructs the proof from the pinned history. Later repairs require their own
+  review before adding another batch. A changed or deleted operation cannot
+  confer verification. All finding-level review and scope checks still apply.
 - Existing literal boolean verification on older inputs remains supported.
   Earlier snapshots retain their validation rules. Prepare again if the current
   inputs differ, including when the verification basis changes.
