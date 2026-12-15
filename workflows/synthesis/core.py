@@ -65,6 +65,8 @@ def strings(values):
 
 def inputs(root, producer, practice, registers):
     """Select a broad practice corpus; AI accounts for every included/excluded claim."""
+    from . import source_identity
+
     ev = [
         r
         for r in registers["EV_evidence_register"]
@@ -98,6 +100,7 @@ def inputs(root, producer, practice, registers):
         "review_log": reviews,
         "evidence": sorted(ev, key=lambda r: r["evidence_id"]),
         "sources": sorted(src, key=lambda r: r["source_id"]),
+        "source_identity": source_identity.project(root, src),
         "configuration": files,
         "contract_sha256": digest(CONTRACT.read_bytes()),
     }
@@ -355,6 +358,8 @@ def proposal_digest(folder):
 
 def validate(folder, current_inputs=None, prior=None):
     """Check completeness, types, provenance and holds. Never assign scientific values."""
+    from . import source_identity
+
     contract = policy()
     require(
         folder.is_dir() and not folder.is_symlink(), "Linked/missing proposal directory"
@@ -460,10 +465,9 @@ def validate(folder, current_inputs=None, prior=None):
                 "Supporting evidence needs source passage and locator",
             )
             source = src[unit["source_id"]]
-            identity = "doi_verified" if source.get("doi") else "title_verified"
             require(
-                source.get(identity) is True,
-                "Supporting source identity is not verified",
+                source_identity.verified(source, packet),
+                f"Supporting source identity is not verified: {unit['source_id']}",
             )
             included.add(d["evidence_id"])
     replacements = p.get("replaces")

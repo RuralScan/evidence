@@ -75,6 +75,15 @@ The archived unit should pass with **zero new units**. The comparison names diff
 
 ## Check a new proposal against the current registers
 
+For a chapter inside a registered PDF, intake accepts a unique exact citation title
+immediately beneath a numbered `Chapter` heading near the top of its opening page.
+The title can wrap across adjacent text blocks. Bibliography entries, contents-list
+mentions and partial titles do not establish a chapter match. Every primary and
+supplementary quote must fall within that chapter, ending before the next different
+chapter label. Other layouts remain on document-identity hold. The existing DOI,
+artifact-hash and verbatim-quote checks still apply; this check does not approve the
+science or change the registered PDF. Opening-title document checks remain supported.
+
 For new work, export an engine working copy with the current registers and method configuration from a clean RuralScan/evidence checkout, then run the handoff against it. No other checkout is needed.
 
 ```sh
@@ -96,6 +105,15 @@ Omit `--validate-only` to also check append eligibility against the existing fin
 5. **Stage and inspect.** Run `stage` and read both outputs. Confirm what the numbers measure, which practice they apply to and whether the passage supports the proposed interpretation. Local checks catch transcription and formatting problems. The engine's central gate also checks identities, vocabularies, context, bands and direction. Use the [current-register handoff](#check-a-new-proposal-against-the-current-registers) with the applicable role flag for the intended lane; effects use the default. For a new finding, submit the validated proposal. For a correction, retain the evidence ID and original ruleset stamp and identify the fields that changed.
 
 Explicit historical replay retains v1.9.9. Current PDF staging requires `--inclusion-review` and stages v1.10.3; the inventory preserves the inclusion receipt and conditions. Existing records still require the audited correction route, which preserves their original extraction stamp. [Compare instruction versions](../../rulesets/README.md)
+
+Current effect staging accepts the existing `t3t6_hazard_year_increment` derivation
+contract. Record hazard and normal-year operands, `context.hazard_type`, and
+`context.normal_year_reference = "present"`. The engine checks the exact subtraction
+and conservative interval bounds. Only the calculated magnitude is exempt from
+verbatim numeric grounding: both source operands must appear in the located quote,
+with percentage units for percentage changes. A derived interval spanning zero may
+carry `direction = "mixed"`; staging does not infer direction or approve the finding.
+Historical v1.9.9 replay retains its original relationship fields.
 
 The executable handles page-anchored PDF passages. Web sections, code lines, specialised questionnaire transcripts and table cells needing multiple distinct anchors use their established source-specific procedures. An unreadable page, ambiguous anchor or unsupported relationship belongs on hold. Scientific acceptance and synthesis remain separate from extraction. [Versioned extraction instructions](https://github.com/CIAT/nbs_ruralscan/blob/157a26c2729c05cccf2b1d9374a63e28c97acac6/.agents/skills/_versions/v1.9.9/SKILL.md) · [T4 contract](https://github.com/CIAT/nbs_ruralscan/blob/157a26c2729c05cccf2b1d9374a63e28c97acac6/.agents/skills/_versions/v1.9.9/contracts/T4_review_contract.md) · [Effect contract](https://github.com/CIAT/nbs_ruralscan/blob/157a26c2729c05cccf2b1d9374a63e28c97acac6/.agents/skills/_versions/v1.9.9/contracts/T3_T6_extraction_contract.md)
 

@@ -1,4 +1,5 @@
 import csv
+from copy import deepcopy
 from contextlib import redirect_stdout
 import io
 import json
@@ -80,6 +81,115 @@ class HandoffTests(unittest.TestCase):
             self.ev,
             [changed | {"quote": "Water availability was measured twice annually."}],
         )
+
+    def hazard_pair(self, *, scalar=False):
+        # Invented source and figures: regression fixtures, never evidence.
+        common = dict(
+            source_id="fixture_shelter", nbs_id="agroforestry",
+            suitability_family_id="agroforestry__wind_shelter",
+            variable="crop_yield", use_role="nbs_effect",
+            claim_scope="practice_technology", locator_type="page", page=1,
+            quote="Yield gains were 17-18% in dry years and 13-15% in normal years.",
+            attribution="Fixture trial",
+        )
+        normal = {"value": 13} if scalar else {"low": 13, "high": 15}
+        hazard = {"value": 18} if scalar else {"low": 17, "high": 18}
+        relationship = dict(metric="pct_change", unit="percent", framing="presence",
+                            design="observational")
+        context = dict(country=["XXX"], practice_as_described="Fixture shelterbelt")
+        increment = common | dict(
+            evidence_id="fixture_increment",
+            relationship=relationship | dict(
+                derivation=dict(rule="t3t6_hazard_year_increment",
+                                hazard=hazard, normal=normal),
+                **({"magnitude": 5} if scalar else
+                   {"magnitude_low": 2, "magnitude_high": 5}),
+            ),
+            context=context | dict(hazard_type="drought", normal_year_reference="present"),
+        )
+        reference = common | dict(
+            evidence_id="fixture_reference",
+            relationship=relationship | (
+                {"magnitude": 13} if scalar else
+                {"magnitude_low": 13, "magnitude_high": 15}
+            ),
+            context=context | dict(note="Ordinary-year reference"),
+        )
+        return increment, reference
+
+    def store_fixture(self, unit):
+        with self.ev.open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=unit)
+            writer.writeheader()
+            writer.writerow({k: json.dumps(v) if isinstance(v, (dict, list)) else v
+                             for k, v in unit.items()})
+
+    def test_hazard_increment_and_reference_pass_in_either_order(self):
+        for scalar in (False, True):
+            pair = self.hazard_pair(scalar=scalar)
+            for units in (pair, pair[::-1]):
+                with self.subTest(scalar=scalar, first=units[0]["evidence_id"]):
+                    before_units, before_register = deepcopy(units), self.ev.read_bytes()
+                    handoff.check_replays(self.ev, units)
+                    self.assertEqual(units, before_units)
+                    self.assertEqual(self.ev.read_bytes(), before_register)
+
+    def test_hazard_pair_accepts_existing_csv_member_in_either_order(self):
+        pair = self.hazard_pair()
+        for stored, new in (pair, pair[::-1]):
+            with self.subTest(stored=stored["evidence_id"]):
+                self.store_fixture(stored)
+                before = self.ev.read_bytes()
+                handoff.check_replays(self.ev, [new])
+                self.assertEqual(self.ev.read_bytes(), before)
+
+    def test_hazard_pair_still_refuses_renamed_duplicates(self):
+        pair = self.hazard_pair()
+        for member in pair:
+            duplicate = member | {"evidence_id": "renamed"}
+            for units in ([member, duplicate], [*pair, duplicate]):
+                with self.subTest(duplicate=member["evidence_id"], size=len(units)):
+                    with self.assertRaisesRegex(ValueError, "same passage"):
+                        handoff.check_replays(self.ev, units)
+            self.store_fixture(member)
+            with self.assertRaisesRegex(ValueError, "same passage"):
+                handoff.check_replays(self.ev, [duplicate])
+            # Restore the unrelated register for the next fixture.
+            self.store_fixture(self.unit)
+
+    def test_hazard_pair_requires_valid_derivation_and_matching_reference(self):
+        cases = (
+            (0, "relationship", {"magnitude_high": 6}),
+            (0, "relationship", {"derivation": {"rule": "other"}}),
+            (0, "relationship", {"derivation": None}),
+            (0, "context", {"normal_year_reference": "absent"}),
+            (0, "context", {"hazard_type": ""}),
+            (1, "relationship", {"magnitude_high": 16}),
+            (1, "relationship", {"magnitude": 14}),
+            (1, "relationship", {"magnitude_low": True}),
+            (1, "relationship", {"metric": "absolute"}),
+            (1, "relationship", {"unit": "kg/ha"}),
+            (1, "context", {"hazard_type": "drought"}),
+            (1, "context", {"normal_year_reference": "present"}),
+            (1, "context", {"country": ["YYY"]}),
+        )
+        for index, field, changes in cases:
+            units = deepcopy(self.hazard_pair())
+            units[index][field].update(changes)
+            with self.subTest(index=index, field=field, changes=changes):
+                with self.assertRaisesRegex(ValueError, "same passage"):
+                    handoff.check_replays(self.ev, units)
+
+    def test_hazard_pair_does_not_exempt_partial_quotes_or_other_studies(self):
+        for change in (
+            {"quote": self.hazard_pair()[1]["quote"] + " A separate result followed."},
+            {"attribution": "Another trial"},
+        ):
+            increment, reference = self.hazard_pair()
+            reference.update(change)
+            with self.subTest(change=change):
+                with self.assertRaisesRegex(ValueError, "passage"):
+                    handoff.check_replays(self.ev, [increment, reference])
 
     def test_dry_run_isolated_from_supplied_checkout(self):
         engine = self.temp / "engine"
