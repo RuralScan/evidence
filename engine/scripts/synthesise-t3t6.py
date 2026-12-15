@@ -10,7 +10,7 @@ evidence to, and writes:
   farming_system) + asset-threat rows (per hazard), each as global + scope + family rows
 * `schema/recipes/<nbs_id>/T6_nbs_scorecard.csv` — effect rows (per T5 priority)
 * `schema/recipes/<nbs_id>/T6E_economic_profile.csv` — the cost / economic-indicator rows
-  (same columns as T6; Pete 2026-10-23: cost data feeds the economic profile, not the
+  (same columns as T6; review decision 2026-10-23: cost data feeds the economic profile, not the
   scorecard; cost per tCO2e is feasibility-level and not generated)
 * `schema/recipes/<nbs_id>/T3T6_synthesis_report.json` — the run report (used units, dropped,
   collapsed echoes, unmapped variables, excluded economics, incomplete asset weights)
