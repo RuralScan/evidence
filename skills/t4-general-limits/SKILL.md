@@ -9,12 +9,12 @@ T4 is the suitability table: for each practice family and variable, what turns a
 a 0 to 1 score. Papers often give an optimum but no hard limit, or only one side. This skill
 writes the missing hard limits from general knowledge, each with the reason it exists.
 
-These rows are not evidence. They only fill a side the papers leave blank, and `runtime_inputs/runtime_inputs/t4/trace/t4.csv`
+These rows are not evidence. They only fill a side the papers leave blank, and `runtime_inputs/t4/trace/t4.csv`
 labels every limit that came from here.
 
 Run every command from the evidence repo root.
 
-**Withheld variables.** Rows marked `withheld` in `runtime_inputs/runtime_inputs/t4/trace/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `runtime_inputs/t4/expert_rules.csv`). Write no general limit on a withheld side (`withheld` names the limits, or `all`). It would not be used, and must not look like a way back in.
+**Withheld variables.** Rows marked `withheld` in `runtime_inputs/t4/trace/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `runtime_inputs/t4/expert_rules.csv`). Write no general limit on a withheld side (`withheld` names the limits, or `all`). It would not be used, and must not look like a way back in.
 
 ## 1. See what is missing
 
@@ -22,7 +22,7 @@ Run every command from the evidence repo root.
 python3 runtime_inputs/build.py
 ```
 
-Look at `runtime_inputs/runtime_inputs/t4/trace/t4.csv` for which sides are blank and which units are used. Write a row for:
+Look at `runtime_inputs/t4/trace/t4.csv` for which sides are blank and which units are used. Write a row for:
 
 - every row there with a blank `abs_min` or `abs_max`, when a real physical limit exists;
 - for every practice family, the basics if they have no row yet: `slope`,
@@ -45,8 +45,8 @@ Columns: `nbs_id,family,variable,unit,abs_min,abs_max,mechanism`
   - A row with only `none` in it is fine, and useful.
 - `mechanism`: one sentence saying why the limit exists, in physical or biological terms.
   "Trees die where the soil freezes for most of the year", not "low temperature is unsuitable".
-- `unit`: the unit that row already has in `runtime_inputs/runtime_inputs/t4/trace/t4.csv`. If the cell has rows in two units,
-  write one row per unit. For a new cell, use the spelling `runtime_inputs/runtime_inputs/t4/trace/t4.csv` already has for that
+- `unit`: the unit that row already has in `runtime_inputs/t4/trace/t4.csv`. If the cell has rows in two units,
+  write one row per unit. For a new cell, use the spelling `runtime_inputs/t4/trace/t4.csv` already has for that
   variable in another family (`mm`, `pH`). Failing that, use `canonical_unit` from
   `registers/schema/registers/VONT_variable_ontology.csv`.
 
@@ -80,6 +80,6 @@ Never narrow or drop evidence to clear a conflict.
 
 ## 4. Report
 
-Say how many rows were written, how many sides of `runtime_inputs/runtime_inputs/t4/trace/t4.csv` they filled, how many new rows
+Say how many rows were written, how many sides of `runtime_inputs/t4/trace/t4.csv` they filled, how many new rows
 they added, and every conflict left with a one-line reason. A person with domain knowledge
 reads `runtime_inputs/t4/ai-skill-output/general_limits.csv` before it is committed.

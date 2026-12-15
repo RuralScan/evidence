@@ -12,7 +12,7 @@ Nothing is left unread.
 
 Run every command from the evidence repo root.
 
-**Withheld variables.** Rows marked `withheld` in `runtime_inputs/runtime_inputs/t4/trace/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `runtime_inputs/t4/expert_rules.csv`). `withheld` names the limits that are out (`all` for the whole variable). Still flatten their claims, so the evidence stays on record, but do not try to bring the score back or work around the withhold.
+**Withheld variables.** Rows marked `withheld` in `runtime_inputs/t4/trace/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `runtime_inputs/t4/expert_rules.csv`). `withheld` names the limits that are out (`all` for the whole variable). Still flatten their claims, so the evidence stays on record, but do not try to bring the score back or work around the withhold.
 
 ## 1. List the claims to do
 
@@ -140,6 +140,6 @@ The pass is finished when it reports `0 to do, 0 errors`.
 python3 runtime_inputs/build.py
 ```
 
-Report the rows added, the claims skipped by reason, and any row in `runtime_inputs/runtime_inputs/t4/trace/t4.csv` or
-`runtime_inputs/runtime_inputs/t4/trace/t4_categories.csv` with `conflict` set. A person reviews the three AI files before they
+Report the rows added, the claims skipped by reason, and any row in `runtime_inputs/t4/trace/t4.csv` or
+`runtime_inputs/t4/trace/t4_categories.csv` with `conflict` set. A person reviews the three AI files before they
 are committed.
