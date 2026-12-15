@@ -57,6 +57,24 @@ Ask of every row:
 - **For a region:** would the limit wrongly rule out, or wrongly allow, land where the practice
   is known to work or fail there?
 
+Three checks matter most, because a hard limit rules land out everywhere, whatever the other curves say.
+It needs more certainty than an optimum.
+
+- **Unsupported hard limit** (`issue` = `unsupported_hard_limit`). A hard limit that `general` says came from
+  general knowledge, not a paper, or one that rests on a single paper's study area. Is it a physical limit
+  that holds wherever the practice could be tried, or a rough estimate? Try to name a place where the
+  practice works beyond it. If you can, it is not a global limit. Example: a mean annual temperature floor
+  of -10 C for forest, when larch forest grows on continuous permafrost where the station averages -10.6 C
+  (Wieczorek et al. 2017, Silva Fennica 51(3), 1666). AI-written limits are welcome where they fill a real
+  gap; flag the ones that are guesses dressed as vetoes.
+- **Overlap** (`issue` = `overlap`). Does another row, or an approved rule in the same family, measure the
+  same thing? A proxy next to the real measure counts twice: mean annual temperature or an elevation
+  ceiling next to a seasonal warmth rule, rainfall next to aridity. Say which to keep; usually the more
+  direct measure.
+- **Biome or region only** (`issue` = `biome_specific`). Is the limit true only in some biomes or regions,
+  such as a frost limit that only tropical species have, or a rainfall floor written for humid forest? Name
+  where it holds. It belongs in that region's curves, not the shared T4.
+
 To find out why a row looks wrong, look up its `evidence_ids` in `runtime_inputs/t4/trace/thresholds.csv`, and the
 claim's `quote` in `registers/schema/registers/EV_evidence_register.csv`. Say which it is:
 the paper really says this, the claim was extracted wrongly, sources measure different things,
@@ -64,7 +82,7 @@ or a general limit is off.
 
 ## 3. Write `runtime_inputs/t4/ai-skill-output/review.csv`
 
-Columns: `nbs_id,family,variable,unit,region,verdict,reason,suggestion`
+Columns: `nbs_id,family,variable,unit,region,verdict,issue,reason,suggestion`
 
 One row for every row of `runtime_inputs/t4/trace/t4.csv`, copying the first four columns exactly.
 
@@ -72,6 +90,8 @@ One row for every row of `runtime_inputs/t4/trace/t4.csv`, copying the first fou
   - `ok`: a domain expert would accept it.
   - `suspect`: possible, but unusual enough that a person should look.
   - `wrong`: cannot be right as written.
+- `issue`: `unsupported_hard_limit`, `overlap` or `biome_specific` when one of the three checks above
+  applies (the main one, if several); blank otherwise.
 - `reason`: one or two sentences. Required for `suspect` and `wrong`. For `ok`, a few words on
   why are enough.
 - `suggestion`: what a person should do, such as "check ev_x: paper gives degrees, row says
@@ -94,13 +114,15 @@ import csv
 key = lambda r: (r["nbs_id"], r["family"], r["variable"], r["unit"])
 t4 = {key(r) for r in csv.DictReader(open("runtime_inputs/t4/trace/t4.csv"))}
 rows = list(csv.DictReader(open("runtime_inputs/t4/ai-skill-output/review.csv")))
-bad = [r for r in rows if r["verdict"] not in ("ok", "suspect", "wrong") or (r["verdict"] != "ok" and not r["reason"])]
+bad = [r for r in rows if r["verdict"] not in ("ok", "suspect", "wrong") or (r["verdict"] != "ok" and not r["reason"])
+       or r.get("issue", "") not in ("", "unsupported_hard_limit", "overlap", "biome_specific")]
 print(len(t4 - {key(r) for r in rows}), "rows not reviewed,", len({key(r) for r in rows} - t4), "unknown rows,", len(bad), "bad rows")
 EOF
 ```
 
 All three counts must be 0. Then report the count of each verdict, every `wrong` row with its
-reason, and any pattern that repeats across rows, since one upstream fix may clear many.
+reason, the rows with each `issue`, and any pattern that repeats across rows, since one upstream fix may
+clear many (one general limit is often copied to every family of a practice).
 
 ## 5. Part B: proposals, then a critic
 
