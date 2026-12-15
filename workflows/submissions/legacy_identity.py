@@ -12,6 +12,14 @@ def apply(root, op):
     sources = reg.records(root, reg.SRC)
     source = index(sources, "source_id")[sid]
     queue = reg.records(root, reg.QUEUE)
+    queue.append(recovered_row(source, sources, queue, op))
+    write_csv(root / "registers" / reg.QUEUE, queue)
+    return True
+
+
+def recovered_row(source, sources, queue, op):
+    """Check a legacy identity before either register is written."""
+    sid = source["source_id"]
     doi = source["doi"].casefold()
     require(
         doi
@@ -61,9 +69,7 @@ def apply(root, op):
         title_verified="true",
         note="Existing SRC edition verified against Crossref and opening PDF title.",
     )
-    queue.append(row)
-    write_csv(root / "registers" / reg.QUEUE, queue)
-    return True
+    return row
 
 
 def build(root, sid, corpus):

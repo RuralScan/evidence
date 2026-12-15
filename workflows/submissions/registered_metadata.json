@@ -1,0 +1,173 @@
+{
+  "batcheler_silvopasture_2024": {
+    "source_sha256": "6b665a0f5c5c52fae1ac370f378c684b86fe4b33a9a5f1d3a5007360899a4b52",
+    "queue_sha256": null,
+    "pdf_sha256": "6b3d22fc1aae388241393e9e2dc2973a0555d334c43d581077904c78385de936",
+    "pages": 9,
+    "crossref": {
+      "DOI": "10.1038/s41598-024-56104-3",
+      "title": [
+        "Assessing silvopasture management as a strategy to reduce fuel loads and mitigate wildfire risk"
+      ],
+      "container-title": [
+        "Scientific Reports"
+      ],
+      "author": [
+        {
+          "family": "Batcheler"
+        },
+        {
+          "family": "Smith"
+        },
+        {
+          "family": "Swanson"
+        },
+        {
+          "family": "Ostrom"
+        },
+        {
+          "family": "Carpenter-Boggs"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2024
+          ]
+        ]
+      }
+    },
+    "source_changes": {},
+    "expected": {
+      "source": "6b665a0f5c5c52fae1ac370f378c684b86fe4b33a9a5f1d3a5007360899a4b52",
+      "queue": "c837f61186db773bd92ebb4fe52cabbbee545918a9df8989fc2ac4b1e5a3ea39"
+    }
+  },
+  "castle_sr_2021": {
+    "source_sha256": "4760bf94499a8bcfc95e344cecd4803987416ec18d966e23c3be82246578f129",
+    "queue_sha256": null,
+    "pdf_sha256": "2a6e4b24398e6e4ecb60024decc36adcc5508ff1018292507c1ae6fb2241215e",
+    "pages": 52,
+    "crossref": {
+      "DOI": "10.1002/cl2.1167",
+      "title": [
+        "The impacts of agroforestry interventions on agricultural productivity, ecosystem services, and human well-being in low- and middle-income countries: A systematic review"
+      ],
+      "container-title": [
+        "Campbell Systematic Reviews: Better Evidence for a Better World"
+      ],
+      "author": [
+        {
+          "family": "Castle"
+        },
+        {
+          "family": "Miller"
+        },
+        {
+          "family": "Ordonez"
+        },
+        {
+          "family": "Baylis"
+        },
+        {
+          "family": "Hughes"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2021
+          ]
+        ]
+      }
+    },
+    "source_changes": {
+      "citation": "Castle, S. E. et al. (2021). The impacts of agroforestry interventions on agricultural productivity, ecosystem services, and human well‐being in low‐ and middle‐income countries: A systematic review. Campbell Systematic Reviews."
+    },
+    "expected": {
+      "source": "6b8f6283b58970e0812724d6ee750f3e8446fcb725c02feac7eb37f1f19f3b70",
+      "queue": "f4ea87e9c466be7960241c9e696548caa00978af43d9b605d66566292593c72d"
+    }
+  },
+  "era_an0083_sime_2015": {
+    "source_sha256": "7a621f49500dca3d0f67367e1d131f3d4ff34525dcb1210e34d262b8f2f5ef6c",
+    "queue_sha256": "f89702b343d008f0e77d4ce95064e24e42925d0590a30231171b60016fe9d127",
+    "pdf_sha256": "8ae9d80b34a89ecdaa972ff9659012c5127fcd7c6db7735df5cfdee7c4b87798",
+    "pages": 11,
+    "crossref": {
+      "DOI": "10.1016/j.still.2014.12.001",
+      "title": [
+        "Agronomic and economic response of tillage and water conservation management in maize, central rift valley in Ethiopia"
+      ],
+      "container-title": [
+        "Soil and Tillage Research"
+      ],
+      "author": [
+        {
+          "family": "Sime"
+        },
+        {
+          "family": "Aune"
+        },
+        {
+          "family": "Mohammed"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2015
+          ]
+        ]
+      }
+    },
+    "source_changes": {
+      "url": "https://doi.org/10.1016/j.still.2014.12.001"
+    },
+    "expected": {
+      "source": "c57c57bfac8d18011fe4a29ff4df89ef37b96e80dc1fd586e18f7727a2fe0b8d",
+      "queue": "f89702b343d008f0e77d4ce95064e24e42925d0590a30231171b60016fe9d127"
+    }
+  },
+  "vaast2016_double_dividend": {
+    "source_sha256": "262f211b92cefe08a8f6a6b8dea67ca5cd165ffadda310ca61c0311bb4a5461c",
+    "queue_sha256": "c4c7450e1fb185aad191463be575ed12cb397ee598bea77570495b31fb79471a",
+    "pdf_sha256": "bb1d2c5b371750e79aaf04ce4747c7b3c5ff9be50fc19cc881e69807b5a7254d",
+    "pages": 11,
+    "crossref": {
+      "DOI": "10.1016/j.ecolecon.2017.04.019",
+      "title": [
+        "Shaded Coffee and Cocoa – Double Dividend for Biodiversity and Small-scale Farmers"
+      ],
+      "container-title": [
+        "Ecological Economics"
+      ],
+      "author": [
+        {
+          "family": "Jezeer"
+        },
+        {
+          "family": "Verweij"
+        },
+        {
+          "family": "Santos"
+        },
+        {
+          "family": "Boot"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      }
+    },
+    "source_changes": {},
+    "expected": {
+      "source": "262f211b92cefe08a8f6a6b8dea67ca5cd165ffadda310ca61c0311bb4a5461c",
+      "queue": "65cdde083b85f39405a598a3c68b21c914c957e65e5c97788041a21db2524c57"
+    }
+  }
+}
