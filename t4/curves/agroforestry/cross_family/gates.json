@@ -100,13 +100,6 @@
         "medium"
       ],
       "no": []
-    },
-    {
-      "name": "built_up_areas",
-      "variable": "built_up_areas",
-      "type": "threshold",
-      "unit": "ft",
-      "min": 100.0
     }
   ]
 }

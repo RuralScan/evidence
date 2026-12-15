@@ -51,13 +51,6 @@
       "min": 200.0
     },
     {
-      "name": "elevation",
-      "variable": "elevation",
-      "type": "threshold",
-      "unit": "m",
-      "max": 3500.0
-    },
-    {
       "name": "mean_annual_temperature",
       "variable": "mean_annual_temperature",
       "type": "threshold",
@@ -70,13 +63,6 @@
       "type": "threshold",
       "unit": "percent",
       "max": 75.0
-    },
-    {
-      "name": "soil_depth_to_bedrock",
-      "variable": "soil_depth_to_bedrock",
-      "type": "threshold",
-      "unit": "cm",
-      "min": 10.0
     },
     {
       "name": "soil_ph",

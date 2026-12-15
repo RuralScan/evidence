@@ -6,10 +6,13 @@ description: Turn T4 suitability claims that a script cannot parse (class tables
 # Flatten T4 claims
 
 T4 is the suitability table: for each practice family and variable, what turns a map value into
-a 0 to 1 score. Every live claim must end up as a row or in the skipped list with a reason.
+a 0 to 1 score. Every eligible claim must end up as a row or in the skipped list with a reason.
+Reviewed holds in `t4/scoring_exclusions.csv` already have source notes and stay out of shared scoring.
 Nothing is left unread.
 
 Run every command from the evidence repo root.
+
+**Withheld variables.** Rows marked `withheld` in `t4/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `t4/expert_rules.csv`). `withheld` names the limits that are out (`all` for the whole variable). Still flatten their claims, so the evidence stays on record, but do not try to bring the score back or work around the withhold.
 
 ## 1. List the claims to do
 

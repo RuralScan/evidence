@@ -1,0 +1,62 @@
+{
+  "base": "436a25f6b2f2dd4ca0ef7547af28d8e24518209a",
+  "operation": {
+    "kind": "legacy_identity",
+    "metadata": {
+      "doi": "10.1007/s10668-023-03812-x",
+      "submitted_doi": "10.1007/s10668-023-03812-x",
+      "citation": "Mushtaq et al. (2023). Multi-criteria land suitability assessment for mulberry-based agroforestry using AHP and GIS approach in Anantnag district of the Kashmir valley, India, to achieve sustainable agriculture. Environment, Development and Sustainability.",
+      "title": "Multi-criteria land suitability assessment for mulberry-based agroforestry using AHP and GIS approach in Anantnag district of the Kashmir valley, India, to achieve sustainable agriculture",
+      "crossref": {
+        "outcome": "ok",
+        "record": {
+          "DOI": "10.1007/s10668-023-03812-x",
+          "title": [
+            "Multi-criteria land suitability assessment for mulberry-based agroforestry using AHP and GIS approach in Anantnag district of the Kashmir valley, India, to achieve sustainable agriculture"
+          ],
+          "container-title": [
+            "Environment, Development and Sustainability"
+          ],
+          "author": [
+            {
+              "family": "Mushtaq"
+            },
+            {
+              "family": "Yadav"
+            },
+            {
+              "family": "Fayaz Fayaz"
+            },
+            {
+              "family": "Ahmed"
+            },
+            {
+              "family": "Singh"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2023
+              ]
+            ]
+          }
+        }
+      },
+      "crossref_title": "Multi-criteria land suitability assessment for mulberry-based agroforestry using AHP and GIS approach in Anantnag district of the Kashmir valley, India, to achieve sustainable agriculture",
+      "title_overlap": 1.0,
+      "status": "doi_verified",
+      "reason": "Crossref DOI and citation title match."
+    },
+    "document": {
+      "pages": 23,
+      "needs_ocr": false,
+      "verified": true,
+      "reason": "Opening PDF title matches."
+    },
+    "sha256": "40906e5fabc5daa3cad4d2797b84a182987c705ca97f57cdc0f79ee8e0589ee6",
+    "source_id": "mushtaq_2023",
+    "title": "Multi-criteria land suitability assessment for mulberry-based agroforestry using AHP and GIS approach in Anantnag district of the Kashmir valley, India, to achieve sustainable agriculture",
+    "sha1": "520f4cc7dcd1a493c3d2e0f028c18d8c43899c99"
+  }
+}

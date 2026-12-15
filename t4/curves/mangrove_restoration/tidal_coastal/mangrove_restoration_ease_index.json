@@ -1,0 +1,25 @@
+{
+  "practice": "mangrove_restoration",
+  "family": "tidal_coastal",
+  "shape": "linear",
+  "built_from": "override",
+  "override": "mangrove_restoration__tidal_coastal__archive_override_v1",
+  "approval": "Agreed by Pete Steward and Brayden Youngberg, 2026-12-10. Rule written by Pete Steward in #121.",
+  "weight": null,
+  "papers": [],
+  "variable": "mangrove_restoration_ease_index",
+  "unit": "dimensionless",
+  "x": [
+    0.0,
+    1.0
+  ],
+  "score": [
+    0.0,
+    1.0
+  ],
+  "valid_range": [
+    null,
+    null
+  ],
+  "limiting": false
+}

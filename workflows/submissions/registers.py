@@ -272,8 +272,10 @@ def apply_batch(repo, base, producer, receipts, selected, journal, corpus):
     }
     agreed, conflicts = consensus_decisions(votes)
     require(not conflicts, f"Opposing votes remain pending: {conflicts}")
+    from restricted_corrections import paired, archived_variable
+    pairs = paired(receipts, selected, related, history, current)
     for eid, verdict in agreed.items():
-        if eid not in reopened:
+        if eid not in reopened and eid not in pairs:
             check_applied_decision(history[eid], eid, verdict["decision"])
     extraction_ids = set()
     for n in sorted(selected):
@@ -299,7 +301,7 @@ def apply_batch(repo, base, producer, receipts, selected, journal, corpus):
         old, old_sources = pinned(entry["revision"])
         ids = [u["evidence_id"] for u in units]
         require(
-            len(set(ids)) == len(ids) and not set(ids) & (targets | extraction_ids),
+            len(set(ids)) == len(ids) and not set(ids) & ((targets - pairs.keys()) | extraction_ids),
             "Overlapping evidence IDs in application batch",
         )
         extraction_ids.update(ids)
@@ -342,6 +344,9 @@ def apply_batch(repo, base, producer, receipts, selected, journal, corpus):
                         f"{eid}: ruleset_version '{prev['ruleset_version']}' not in "
                     )
                 ]
+            if prev and archived_variable(u, prev, pairs.get(eid)):
+                # This exact legacy variable is kept only on the quarantined source record.
+                issues = [s for s in issues if s != f"{eid}: variable '{u['variable']}' has no VONT id"]
             require(not issues, f"Content gate #{n}: {issues}")
         new = [u for u in units if u["evidence_id"] not in current]
         changed = [
@@ -352,6 +357,8 @@ def apply_batch(repo, base, producer, receipts, selected, journal, corpus):
                 normalize(scientific_fields(current[u["evidence_id"]])), normalize(scientific_fields_dict(u))
             )
         ]
+        require(not (set(ids) & pairs.keys()) - {u["evidence_id"] for u in changed},
+                "Paired ballot requires a scientific correction")
         for u in changed:
             eid = u["evidence_id"]
             require(

@@ -1,0 +1,56 @@
+{
+  "base": "436a25f6b2f2dd4ca0ef7547af28d8e24518209a",
+  "operation": {
+    "kind": "legacy_identity",
+    "metadata": {
+      "doi": "10.3390/f15071219",
+      "submitted_doi": "10.3390/f15071219",
+      "citation": "Yadav et al. (2024). A Prototype Decision Support System for Tree Selection and Plantation with a Focus on Agroforestry and Ecosystem Services. Forests.",
+      "title": "A Prototype Decision Support System for Tree Selection and Plantation with a Focus on Agroforestry and Ecosystem Services",
+      "crossref": {
+        "outcome": "ok",
+        "record": {
+          "DOI": "10.3390/f15071219",
+          "title": [
+            "A Prototype Decision Support System for Tree Selection and Plantation with a Focus on Agroforestry and Ecosystem Services"
+          ],
+          "container-title": [
+            "Forests"
+          ],
+          "author": [
+            {
+              "family": "Yadav"
+            },
+            {
+              "family": "Rakholia"
+            },
+            {
+              "family": "Yosef"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2024
+              ]
+            ]
+          }
+        }
+      },
+      "crossref_title": "A Prototype Decision Support System for Tree Selection and Plantation with a Focus on Agroforestry and Ecosystem Services",
+      "title_overlap": 1.0,
+      "status": "doi_verified",
+      "reason": "Crossref DOI and citation title match."
+    },
+    "document": {
+      "pages": 17,
+      "needs_ocr": false,
+      "verified": true,
+      "reason": "Opening PDF title matches."
+    },
+    "sha256": "bf34f774195ab2df40faf1d92c8f0dacce61638763f26ebe7a7e85f2e91fc61a",
+    "source_id": "yadav_2024",
+    "title": "A Prototype Decision Support System for Tree Selection and Plantation with a Focus on Agroforestry and Ecosystem Services",
+    "sha1": "1891feef48dc6de7ae1a7431545002dd53b242c6"
+  }
+}
