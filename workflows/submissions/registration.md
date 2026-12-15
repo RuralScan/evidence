@@ -141,3 +141,33 @@ restored first. Sime uses the queued DOI URL. Jezeer retains its historical ID
 and earlier failure note while reconciling the queue citation and DOI flag.
 A drifted input requires a new review. No evidence fields, review decisions or
 synthesis eligibility rules are changed.
+
+## Verify the three existing PDF editions
+
+The one-time `registered-editions` operation fills missing locators for Kahinda,
+Cole and Pauw and binds Cole's existing team PDF to its missing SHA-1. Review
+[the pinned plan](registered_editions.json) on main before submitting the data.
+The writer requires the cached and synced PDFs to agree byte for byte.
+Keep the second copies in a separate directory as `<source_id>.pdf` files.
+
+```sh
+python "$writer" --base "$base" registered-editions \
+  --corpus "$corpus" --library-root "$synced_library" --corroboration "$copies"
+```
+
+Kahinda's CGSpace download matches the 2006 symposium paper exactly, including
+its printed title typo. The 2007 journal article is a separate edition. Cole's
+journal header precedes the title. The verifier checks all 12 pages against the
+library copy from ARLIS. Pauw's title, subtitle and report number appear on the
+second page. Compare pages 2–71 with the VU report, retaining both cover hashes
+through their respective whole-file digests. Text, dimensions and 90 dpi renders
+must match on the compared pages. The alternate Cole and Pauw files have
+different bytes. Neither replaces the team copy.
+
+Inspect the preview, then use the merged writer with `--open-pr` before the
+subcommand. Offline replay verifies the operation against the plan on the
+target revision and checks both register rows before and after each change.
+The public receipt contains bibliographic facts and digests. Checking actual
+PDFs requires the private copies. Review decisions, holds, evidence and ratings
+must be unchanged. Derived source fingerprints and archived wording warnings
+can refresh. Source registration grants no scientific approval or synthesis use.
