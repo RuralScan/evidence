@@ -64,11 +64,12 @@ uses it without calling an AI.
 |---|---|---|---|
 | **`t4-flatten`** | Claims with numbers or classes buried in wording or class tables | the register has new claims | `rows.csv`, `categories.csv`, `skipped.csv` |
 | **`t4-general-limits`** | Hard limits no paper states, from general knowledge, each with a reason | T4 has new blank hard limits | `general_limits.csv` |
-| **`t4-expert`** | A verdict per row: does this limit make sense, in general or for a region? | you want T4 sanity-checked | `review.csv` |
+| **`t4-expert`** | Part A: a verdict per row, does this limit make sense? Part B: a panel of sub-agents proposes missing constraints, approved rules that could transfer to another family, and small adjustments, combined by `skills/t4-expert/panel.py` | you want T4 sanity-checked, or checked for what is missing | `review.csv`; `proposals.csv` |
 | **`t4-adjust-curves`** | Changes to the runtime's curve files for a region or project, each approved by the user and recorded in the file | a user wants to adapt the curves to what they know | the runtime's copy of the curves |
 
 To enhance the data: build, run `t4-flatten`, then `t4-general-limits`, build again, then `t4-expert` to
-review. `review.csv` only flags rows; nothing reads it, so a review never changes a number.
+review. `review.csv` only flags rows and `proposals.csv` only proposes; nothing reads them, so neither changes a
+number until a person writes an approved row into `expert_rules.csv`.
 
 ## Changing a limit by hand
 
