@@ -28,6 +28,10 @@ def read(path):
 
 
 def operation(args, dest):
+    if args.kind == "wocat-transcripts":
+        from wocat_transcripts import build
+
+        return build(dest, args.corpus, args.library_root)
     if args.kind == "registered-editions":
         from registered_editions import build
 
@@ -551,6 +555,11 @@ def cli():
         "source-batch", help="Register all verified sources in one manifest atomically"
     )
     batch.add_argument("--manifest", type=Path, required=True)
+    transcripts = sub.add_parser(
+        "wocat-transcripts", help="Record only the reviewed questionnaire transcript hashes"
+    )
+    for field in ("corpus", "library-root"):
+        transcripts.add_argument("--" + field, required=True, type=Path)
     editions = sub.add_parser(
         "registered-editions", help="Bind the reviewed Kahinda, Cole and Pauw editions"
     )
