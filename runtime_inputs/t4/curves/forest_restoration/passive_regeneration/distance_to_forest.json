@@ -1,0 +1,12 @@
+{
+  "practice": "forest_restoration",
+  "family": "passive_regeneration",
+  "variable": "distance_to_forest",
+  "unit": "km",
+  "source": "Limits in bukoski_2024_ncc_cost_effectiveness (read by AI), crouzeilles_2016_btp_nr_tool (read by AI); abs_min from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [0.1, 5.0],
+  "score": [1.0, 0.0],
+  "valid_range": ["none", 5.0],
+  "weight": null
+}

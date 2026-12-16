@@ -13,15 +13,15 @@ This skill reads every row and says whether it makes sense. It flags. It never c
 
 Run every command from the evidence repo root.
 
-**Withheld variables.** Rows marked `withheld` in `t4/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `t4/expert_rules.csv`). `withheld` names the limits that are out of scoring (`all` for the whole variable). Do not review those limits as if they score. Mention them only if you think a withhold should be lifted, and say why.
+**Withheld variables.** Rows marked `withheld` in `runtime_inputs/t4/trace/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `runtime_inputs/t4/expert_rules.csv`). `withheld` names the limits that are out of scoring (`all` for the whole variable). Do not review those limits as if they score. Mention them only if you think a withhold should be lifted, and say why.
 
 ## 1. Build and read
 
 ```sh
-python3 t4/build.py
+python3 runtime_inputs/build.py
 ```
 
-Read `t4/t4.csv`. One row is one practice family, variable and unit:
+Read `runtime_inputs/t4/trace/t4.csv`. One row is one practice family, variable and unit:
 
 - `abs_min`, `abs_max`: hard limits. Outside them the practice does not work. `none` means no
   limit on that side. Blank means nobody said.
@@ -49,16 +49,16 @@ Ask of every row:
 - **For a region:** would the limit wrongly rule out, or wrongly allow, land where the practice
   is known to work or fail there?
 
-To find out why a row looks wrong, look up its `evidence_ids` in `t4/trace/thresholds.csv`, and the
+To find out why a row looks wrong, look up its `evidence_ids` in `runtime_inputs/t4/trace/thresholds.csv`, and the
 claim's `quote` in `registers/schema/registers/EV_evidence_register.csv`. Say which it is:
 the paper really says this, the claim was extracted wrongly, sources measure different things,
 or a general limit is off.
 
-## 3. Write `t4/ai-skill-output/review.csv`
+## 3. Write `runtime_inputs/t4/ai-skill-output/review.csv`
 
 Columns: `nbs_id,family,variable,unit,region,verdict,reason,suggestion`
 
-One row for every row of `t4/t4.csv`, copying the first four columns exactly.
+One row for every row of `runtime_inputs/t4/trace/t4.csv`, copying the first four columns exactly.
 
 - `verdict`:
   - `ok`: a domain expert would accept it.
@@ -71,7 +71,7 @@ One row for every row of `t4/t4.csv`, copying the first four columns exactly.
 
 Rules:
 
-- Do not edit `t4/t4.csv`, the AI files, `t4/ai-skill-output/general_limits.csv` or the register.
+- Do not edit `runtime_inputs/t4/trace/t4.csv`, the AI files, `runtime_inputs/t4/ai-skill-output/general_limits.csv` or the register.
 - Judge the row as written. Do not guess the "real" value and call the row ok.
 - A row with few sources is not wrong for that reason. Judge the numbers.
 - When you are unsure, use `suspect` and say what you would need to know.
@@ -84,8 +84,8 @@ Rules:
 python3 - <<'EOF'
 import csv
 key = lambda r: (r["nbs_id"], r["family"], r["variable"], r["unit"])
-t4 = {key(r) for r in csv.DictReader(open("t4/t4.csv"))}
-rows = list(csv.DictReader(open("t4/ai-skill-output/review.csv")))
+t4 = {key(r) for r in csv.DictReader(open("runtime_inputs/t4/trace/t4.csv"))}
+rows = list(csv.DictReader(open("runtime_inputs/t4/ai-skill-output/review.csv")))
 bad = [r for r in rows if r["verdict"] not in ("ok", "suspect", "wrong") or (r["verdict"] != "ok" and not r["reason"])]
 print(len(t4 - {key(r) for r in rows}), "rows not reviewed,", len({key(r) for r in rows} - t4), "unknown rows,", len(bad), "bad rows")
 EOF

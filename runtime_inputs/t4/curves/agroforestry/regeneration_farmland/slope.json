@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "regeneration_farmland",
+  "variable": "slope",
+  "unit": "degrees",
+  "source": "Limits in wocat_1358_2017 (read by AI), wocat_507_2019 (read by AI); abs_min and abs_max from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [45.0],
+  "score": [1.0],
+  "valid_range": ["none", 45.0],
+  "weight": null
+}

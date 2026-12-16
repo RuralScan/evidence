@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "planted_silvoarable",
+  "variable": "slope",
+  "unit": "degrees",
+  "source": "Class tables in ahmad_2018 (read by AI), nath_2021 (read by AI), wotlolan_2021; abs_min from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [2.5, 2.86241, 5.71059, 7.5, 8.53077, 12.5, 17.5, 20.0],
+  "score": [1.0, 0.989, 0.776, 0.641, 0.564, 0.439, 0.281, 0.0],
+  "valid_range": ["none", 20.0],
+  "weight": null
+}
