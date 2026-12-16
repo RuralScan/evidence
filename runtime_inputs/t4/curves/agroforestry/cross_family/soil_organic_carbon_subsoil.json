@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "cross_family",
+  "variable": "soil_organic_carbon_subsoil",
+  "unit": "percent",
+  "source": "Class tables in nath_2021 (read by AI); abs_min from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [0.2, 0.3, 0.5, 0.815],
+  "score": [0.25, 0.5, 0.75, 1.0],
+  "valid_range": ["none", null],
+  "weight": null
+}

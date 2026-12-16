@@ -1,0 +1,12 @@
+{
+  "practice": "water_harvesting_conservation",
+  "family": "spate",
+  "variable": "annual_precipitation",
+  "unit": "mm",
+  "source": "Limits in fao_critchley_wh_manual_1991 (read by AI), wocat_wh_guidelines_2013 (read by AI); abs_min and abs_max from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [100.0, 700.0, 1200.0],
+  "score": [1.0, 1.0, 0.0],
+  "valid_range": ["none", 1200.0],
+  "weight": null
+}

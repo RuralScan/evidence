@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "cross_family",
+  "variable": "ndvi",
+  "unit": "unitless",
+  "source": "Class tables in ahmad_2018 (read by AI), nath_2021 (read by AI)",
+  "shape": "linear",
+  "x": [0.1, 0.15, 0.2, 0.3, 0.35, 0.5, 0.75],
+  "score": [0.123, 0.281, 0.333, 0.52, 0.601, 0.842, 1.0],
+  "valid_range": [null, null],
+  "weight": null
+}

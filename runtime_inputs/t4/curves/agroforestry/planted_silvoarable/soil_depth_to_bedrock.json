@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "planted_silvoarable",
+  "variable": "soil_depth_to_bedrock",
+  "unit": "cm",
+  "source": "Limits in inab_landcap_guatemala (read by AI); abs_min and abs_max from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [15.0],
+  "score": [1.0],
+  "valid_range": [15.0, "none"],
+  "weight": null
+}
