@@ -19,6 +19,8 @@ out the land where the rule fails: no host crop, no grazing, a verified legal ex
 Limits withheld in expert_rules.csv are never set, and a withheld row's class tables make no curve.
 A row with limits a person set by hand (kind "adjust") is drawn from its limits, not the class tables.
 A variable withheld as a whole gets no curve.
+A curve that would score 1 everywhere with no hard limit is not written: it neither ranks nor rules out land,
+so the build lists it as a gap.
 
 Run from the evidence repo root, after tables.py: python3 runtime_inputs/t4/curves.py (runtime_inputs/build.py
 runs it)
@@ -372,6 +374,10 @@ def main():
             if r["kind"] in ("curve", "gate"):
                 skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): limits out of order")
             continue  # a seen range or "no limit" gives nothing to score
+        if set(shape["score"]) == {1.0} and lo is None and hi is None:
+            skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): a gap, it scores 1 everywhere and has no "
+                           "hard limit, so it neither ranks nor rules out land")
+            continue
         share = shares.get((r["nbs_id"], r["family"], r["variable"]), {})
         ids = r["evidence_ids"].split()
         curve = {"practice": r["nbs_id"], "family": family, "variable": r["variable"], "unit": r["unit"], **shape,
