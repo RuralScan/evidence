@@ -17,5 +17,6 @@ STEPS = [
 ]
 
 for step in STEPS:
-    print(f"--- {step}")
-    subprocess.run([sys.executable, HERE / step], check=True)
+    print(f"--- {step}", flush=True)
+    if subprocess.run([sys.executable, HERE / step], check=False).returncode:
+        sys.exit(f"stopped at {step}; nothing after it was built")
