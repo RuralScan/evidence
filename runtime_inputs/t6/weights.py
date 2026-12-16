@@ -41,9 +41,13 @@ for r in read(REGISTERS / "XW_target_crosswalk.csv"):
     if r["target_key"] in priorities:
         routes.setdefault(r["ev_variable"], []).append(r)
 
+# a finding is held while its latest review is a flag, query, reopen or drop; held findings support no judgement
+latest = {r["evidence_id"]: r["decision"] for r in read(ROOT / "registers/pipeline/metrics/review_log.csv")}
+held = {i for i, decision in latest.items() if decision in ("flag", "query", "reopen", "drop")}
+
 claims = []
 for r in read(REGISTERS / "EV_evidence_register.csv"):
-    if r["use_role"] != "nbs_effect" or r["review_state"] == "dropped":
+    if r["use_role"] != "nbs_effect" or r["review_state"] == "dropped" or r["evidence_id"] in held:
         continue
     relationship = json.loads(r["relationship"])
     direction = relationship.get("direction") or ""
