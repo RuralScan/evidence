@@ -13,65 +13,17 @@
       "no": []
     },
     {
-      "name": "clay_content",
-      "variable": "clay_content",
-      "type": "classes",
-      "yes": [
-        "clay",
-        "sandy clay",
-        "sandy clayey loam",
-        "sandy loam",
-        "silty clay"
-      ],
-      "no": []
-    },
-    {
-      "name": "geology",
-      "variable": "geology",
-      "type": "classes",
-      "yes": [
-        "basalt",
-        "chotanagpur granite gneiss complex",
-        "epidiorite, hornblende schist",
-        "granite younger intrusive",
-        "mica schist and shale",
-        "phyllite and mica schist",
-        "quartzite",
-        "recent alluvium"
-      ],
-      "no": []
-    },
-    {
       "name": "land_cover",
       "variable": "land_cover",
       "type": "classes",
       "yes": [
-        "agricultural and grazing-land",
-        "agricultural land",
         "agriculture",
-        "bare land",
-        "bare soil",
-        "barren and shrub land",
-        "degraded",
         "degraded forest",
-        "fallow land",
-        "farmland and grass",
-        "forest",
-        "moderately cultivated",
-        "mountain",
         "river bed",
         "scrub land",
-        "settlement",
-        "shrub land",
-        "wasteland",
-        "water bodies"
+        "wasteland"
       ],
-      "no": [
-        "urban",
-        "urban area",
-        "water body",
-        "wetlands"
-      ]
+      "no": []
     },
     {
       "name": "soil_texture",
@@ -79,20 +31,7 @@
       "type": "classes",
       "yes": [
         "clay",
-        "clay loam",
-        "fine",
-        "fine loamy",
-        "fine-textured soil",
-        "light",
-        "loam",
-        "loamy",
-        "loamy sand",
-        "loamy skeletal",
-        "sandy clay",
-        "sandy clay loam",
-        "sandy loam",
-        "silty clay",
-        "silty clay loam"
+        "sandy clay loam"
       ],
       "no": []
     },
@@ -101,8 +40,8 @@
       "variable": "stream_order",
       "type": "threshold",
       "unit": "ordinal",
-      "min": 1.0,
-      "max": 4.0
+      "min": 2.0,
+      "max": 3.0
     }
   ]
 }
