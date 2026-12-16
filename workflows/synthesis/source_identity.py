@@ -99,7 +99,7 @@ def _repair_proof(revision, path, raw, src, queue):
 
 
 def _edition_repairs():
-    """Replay the entire shared operation. Bind only the two reviewed sources."""
+    """Replay the entire shared operation. Bind each reviewed edition separately."""
     import registered_editions as editions
     import registration
 
@@ -124,7 +124,7 @@ def _edition_repairs():
         sources, queue = (_index((stage / name).read_bytes()) for name in (SRC, QUEUE))
     return {
         sid: _repair_proof(EDITION_REVISION, EDITION_PATH, raw, sources[sid], queue[sid])
-        for sid in (editions.COLE, editions.PAUW)
+        for sid in (editions.COLE, editions.PAUW, editions.KAHINDA)
     }
 
 

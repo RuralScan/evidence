@@ -40,6 +40,10 @@ def records(root, name):
 
 
 def stem(op):
+    if op["kind"] == "wocat_transcripts":
+        from wocat_transcripts import STEM
+
+        return STEM
     if op["kind"] == "registered_editions":
         return "registered-editions-kahinda-cole-pauw"
     if op["kind"] == "registered_metadata":
@@ -452,6 +456,10 @@ def verification(root, op, repo):
 
 
 def apply(root, op, engine, repo):
+    if op["kind"] == "wocat_transcripts":
+        from wocat_transcripts import apply as bind_transcripts
+
+        return bind_transcripts(root, op)
     if op["kind"] == "registered_editions":
         from registered_editions import apply as bind_editions
 
@@ -533,6 +541,13 @@ def checked_source_base(repo, base, engine):
         for path in ops:
             record = json.loads(current[path])
             op = record["operation"]
+            if op["kind"] == "wocat_transcripts":
+                from wocat_transcripts import verify_plan
+
+                require(added == {path}, "Transcript operation must stand alone")
+                require(git("diff", "--name-only", base, "--", cwd=repo).decode().splitlines()
+                        == [path], "Only the transcript operation may change")
+                verify_plan(repo, base)
             if op["kind"] == "registered_editions":
                 from registered_editions import verify_plan
 

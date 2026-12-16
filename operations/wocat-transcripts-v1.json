@@ -1,0 +1,9 @@
+{
+  "base": "61fee3225bf3d2892d935ef44da344a3095c115e",
+  "operation": {
+    "kind": "wocat_transcripts",
+    "plan_sha256": "4224c187612aea09e475b33437117e846b14bc2e87f7a06cfc7d57b79b9899c1",
+    "prior_render_status": "unrecovered",
+    "scope": "section_provenance_only"
+  }
+}

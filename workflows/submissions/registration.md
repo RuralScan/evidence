@@ -171,3 +171,28 @@ The public receipt contains bibliographic facts and digests. Checking actual
 PDFs requires the private copies. Review decisions, holds, evidence and ratings
 must be unchanged. Derived source fingerprints and archived wording warnings
 can refresh. Source registration grants no scientific approval or synthesis use.
+
+
+## Record a new transcript for a preserved questionnaire
+
+Review the [transcript plan](wocat_transcripts.json) separately before publishing
+its operation. Use the current private questionnaire payload, historical metadata,
+current transcript and PDF together with the synced PDF library.
+
+```sh
+python "$writer" --base "$base" wocat-transcripts \
+  --corpus "$corpus" --library-root "$synced_library"
+```
+
+The writer re-renders the selected version of each of nine questionnaires.
+It checks each of 202 section quotations against its exact section and field,
+including dropped and unreviewed rows. It fingerprints the 41 page-linked
+records separately. The earlier transcript hashes remain recorded as unrecovered.
+No cached or historical file is overwritten.
+
+Preview must add only the versioned operation. To propose that receipt use the
+merged writer and put `--open-pr` before the subcommand. The public check binds
+the previously reviewed plan, renderer, source and acquisition rows, and both
+sets of linked records. Reproducing the transcripts requires the private files.
+The operation grants no scientific approval or synthesis eligibility. The ten
+target IDs identify scope only. A new edition needs a new reviewed record.
