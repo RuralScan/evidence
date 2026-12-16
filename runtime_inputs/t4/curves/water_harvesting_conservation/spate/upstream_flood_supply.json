@@ -1,0 +1,12 @@
+{
+  "practice": "water_harvesting_conservation",
+  "family": "spate",
+  "variable": "upstream_flood_supply",
+  "unit": "yes/no",
+  "source": "Expert rule; the layer is 1 where upstream_floodwater_reaches_site, else 0. Pete Steward, 2026-12-16: spate harvesting requires evidence that upstream floodwater reaches the site; local rainfall cannot show this (see the withheld rainfall score, #218 Q1). Activate only with suitable spatial data. Missing or inconclusive evidence leaves suitability unknown; show candidate areas only, without ranking, until validated rules exist.",
+  "shape": "linear",
+  "x": [1.0],
+  "score": [1.0],
+  "valid_range": [1.0, "none"],
+  "weight": null
+}
