@@ -267,6 +267,12 @@ def composite_curves(profile, common):
         curve = {**common, "variable": spec["variable"], "unit": spec["unit"],
                  **s_curve(leaf["kind"], leaf["x20"], leaf["x80"], low, high or spec["valid_range"][1]),
                  "valid_range": [low if low is not None else "none", high if high is not None else "none"]}
+        season = profile.get("thermal_season")
+        if season and leaf["input"] in (season["mean_output"], season["days_output"]):
+            # the runtime makes this variable from the 12 monthly means, and must make it the same way
+            curve["derived_from"] = {"variable": profile["inputs"][season["input"]]["variable"],
+                                     "kind": season["kind"], "threshold": season["threshold"],
+                                     "operator": season["operator"], "month_lengths": season["month_lengths"]}
         curves[spec["variable"]] = curve
     return curves
 
@@ -341,7 +347,8 @@ def for_runtime(curve, source):
             "shape": "linear",  # straight lines between points, flat beyond the first and last
             "x": curve["x"], "score": curve["score"],
             # past a number the land is ruled out. "none": no limit on that side. null: nobody said
-            "valid_range": curve["valid_range"], "weight": curve["weight"]}
+            "valid_range": curve["valid_range"], "weight": curve["weight"],
+            **({"derived_from": curve["derived_from"]} if "derived_from" in curve else {})}
 
 
 def main():
