@@ -34,9 +34,13 @@ def write(name, columns, rows):
         writer.writerows(rows)
 
 
+# a finding is held while its latest review is a flag, query, reopen or drop; held findings support no judgement
+latest = {r["evidence_id"]: r["decision"] for r in read(ROOT / "registers/pipeline/metrics/review_log.csv")}
+held = {i for i, decision in latest.items() if decision in ("flag", "query", "reopen", "drop")}
+
 claims = []
 for r in read(ROOT / "registers/schema/registers/EV_evidence_register.csv"):
-    if r["use_role"] != "asset_vulnerability" or r["review_state"] == "dropped":
+    if r["use_role"] != "asset_vulnerability" or r["review_state"] == "dropped" or r["evidence_id"] in held:
         continue
     claims.append({"nbs_id": r["nbs_id"], "family": r["suitability_family_id"],
                    "hazard": json.loads(r["context"]).get("hazard_type") or "", "evidence_id": r["evidence_id"],

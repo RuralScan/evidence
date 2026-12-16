@@ -53,17 +53,26 @@ for r in read(REGISTERS / "XW_target_crosswalk.csv"):
     if r["target_key"] in priorities:
         routes.setdefault(r["ev_variable"], []).append(r)
 
+# a finding is held while its latest review is a flag, query, reopen or drop; held findings support no judgement
+latest = {r["evidence_id"]: r["decision"] for r in read(ROOT / "registers/pipeline/metrics/review_log.csv")}
+held = {i for i, decision in latest.items() if decision in ("flag", "query", "reopen", "drop")}
+
 claims, listed = [], set()
 for r in read(REGISTERS / "EV_evidence_register.csv"):
-    if r["use_role"] != "nbs_effect" or r["review_state"] == "dropped":
+    if r["use_role"] != "nbs_effect" or r["review_state"] == "dropped" or r["evidence_id"] in held:
         continue
-    stated = json.loads(r["context"] or "{}").get("hazard_type")
+    context = json.loads(r["context"] or "{}")
+    stated = context.get("hazard_type")
     relationship = json.loads(r["relationship"])
     direction = relationship.get("direction") or ""
     for route in sorted(routes.get(r["variable"], []), key=lambda route: route["target_table"] != "T6"):
         hazard = route["target_key"].removesuffix("_hazard")
         # a livelihood route sends a yield or income claim to every hazard, so it counts only for the one it names
         if route["target_table"] == "T3" and stated != hazard and (stated or len(hazards_of[r["variable"]]) > 1):
+            continue
+        # an envelope misfit (Pete's ruling 1, 2026-10-19) is the practice used where it should not be: a hazard
+        # warning only, never evidence of how much it helps
+        if context.get("envelope_misfit") and not route["target_key"].endswith("_hazard"):
             continue
         if (r["evidence_id"], route["target_key"]) in listed:  # routed to the priority by both tables
             continue

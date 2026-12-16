@@ -18,7 +18,7 @@ python3 runtime_inputs/build.py   # or only T6: python3 runtime_inputs/t6/weight
 
 | File | Written by | What it is |
 |---|---|---|
-| `claims.csv` | `weights.py` | Every live effect claim, sorted by practice and priority, with its quote. The reading list |
+| `claims.csv` | `weights.py` | Every live effect claim, sorted by practice and priority, with its quote. The reading list. Dropped and held findings (latest review a flag, query, reopen or drop) are left out, so no judgement can rest on them |
 | `ai-skill-output/effects.csv` | a person, or the `t6-effects` skill | One judgement per practice, family and priority |
 | `weights.csv` | `weights.py` | The judgements, checked, with their weight. What the runtime reads |
 

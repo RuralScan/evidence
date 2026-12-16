@@ -21,7 +21,7 @@ python3 runtime_inputs/build.py   # or only T3: python3 runtime_inputs/t3/threat
 
 | File | Written by | What it is |
 |---|---|---|
-| `claims.csv` | `threats.py` | Every live asset-threat claim, sorted by practice and hazard, with its quote. The reading list |
+| `claims.csv` | `threats.py` | Every live asset-threat claim, sorted by practice and hazard, with its quote. The reading list. Dropped and held findings (latest review a flag, query, reopen or drop) are left out, so no judgement can rest on them |
 | `ai-skill-output/threats.csv` | a person, or the `t3-threats` skill | One judgement per practice, family and hazard |
 | `threats.csv` | `threats.py` | The judgements, checked. What the runtime reads |
 
