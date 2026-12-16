@@ -43,6 +43,8 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
   one.
 - `unit`: the curve's unit. The runtime converts its data to it, and stops if it has no exact conversion.
 - `source`: where the numbers come from, in one line, including which an AI read or wrote.
+- `derived_from`: only on a variable the runtime calculates from another, such as the warm-season mean and
+  day count from the 12 monthly mean temperatures: the input, the threshold and the month lengths.
 
 A hard limit with no curve is a flat score of 1 whose `valid_range` holds the limit. Whether a variable is
 limiting or modulating is decided in the runtime (`config/roles.toml`), not here. The runtime leaves out a
