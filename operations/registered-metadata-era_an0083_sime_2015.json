@@ -1,0 +1,53 @@
+{
+  "base": "ae0c7322f1fccbabe0e78a27d839069b29e319b9",
+  "operation": {
+    "kind": "registered_metadata",
+    "source_id": "era_an0083_sime_2015",
+    "plan": {
+      "source_sha256": "7a621f49500dca3d0f67367e1d131f3d4ff34525dcb1210e34d262b8f2f5ef6c",
+      "queue_sha256": "f89702b343d008f0e77d4ce95064e24e42925d0590a30231171b60016fe9d127",
+      "pdf_sha256": "8ae9d80b34a89ecdaa972ff9659012c5127fcd7c6db7735df5cfdee7c4b87798",
+      "pages": 11,
+      "crossref": {
+        "DOI": "10.1016/j.still.2014.12.001",
+        "title": [
+          "Agronomic and economic response of tillage and water conservation management in maize, central rift valley in Ethiopia"
+        ],
+        "container-title": [
+          "Soil and Tillage Research"
+        ],
+        "author": [
+          {
+            "family": "Sime"
+          },
+          {
+            "family": "Aune"
+          },
+          {
+            "family": "Mohammed"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2015
+            ]
+          ]
+        }
+      },
+      "source_changes": {
+        "url": "https://doi.org/10.1016/j.still.2014.12.001"
+      },
+      "expected": {
+        "source": "c57c57bfac8d18011fe4a29ff4df89ef37b96e80dc1fd586e18f7727a2fe0b8d",
+        "queue": "f89702b343d008f0e77d4ce95064e24e42925d0590a30231171b60016fe9d127"
+      }
+    },
+    "document": {
+      "pages": 11,
+      "needs_ocr": false,
+      "verified": true,
+      "reason": "Opening PDF title matches."
+    }
+  }
+}

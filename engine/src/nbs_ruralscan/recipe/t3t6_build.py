@@ -158,7 +158,7 @@ def load_inputs(
     matrix = cs.load_confidence_matrix(inputs.confidence_matrix)
     # a `qualitative_only` family (FAM.spatial_product_type) is parked out of the scored
     # tables: its evidence stays in the register for Module 6 hand-off material but never
-    # sets a T3/T6 class (Pete 2026-10-06: rooftop / household cisterns are a built domestic
+    # sets a T3/T6 class (review decision 2026-10-06: rooftop / household cisterns are a built domestic
     # supply technology, not a landscape NbS)
     parked = {
         r["suitability_family_id"]
@@ -216,7 +216,7 @@ def synthesise(nbs_id: str, inp: dict[str, Any]) -> dict[str, Any]:
         "matrix": inp["matrix"],
         "xw_rows": xw,
         # crop_specific re-inclusion is a per-NbS policy read from the schema, never
-        # hardcoded (schema/lookups/crop_scope_policy.csv; Pete 2026-10-06 for WH)
+        # hardcoded (schema/lookups/crop_scope_policy.csv; review decision 2026-10-06 for WH)
         "allow_crop_scope": inp["crop_policy"],
         "bands": inp["bands"],
         "design_weights": inp["design_weights"],
@@ -345,7 +345,7 @@ def synthesise(nbs_id: str, inp: dict[str, Any]) -> dict[str, Any]:
             ):
                 r["asset_risk_weight"] = weights[r["hazard_type"]]
 
-    # Pete 2026-10-23 (row review D8): cost rows are not scorecard effects — they move to the
+    # review decision 2026-10-23 (row review D8): cost rows are not scorecard effects — they move to the
     # NbS economic profile (T6E, feeds the econometric / economic-archetype profiles), and
     # cost per tCO2e is a feasibility-level figure, not generated at scoping grade
     econ = [r for r in t6_rows if r.get("variable_type") == "economic_indicator"]
@@ -474,7 +474,7 @@ def _summary(out: dict[str, Any]) -> str:
 def _farming_system_rows_that_differ(
     t3_rows: list[dict[str, Any]], report: dict[str, Any]
 ) -> list[dict[str, Any]]:
-    """scoring_r5_4 D (Pete 2026-11-11): show a farming-system row only when its class
+    """scoring_r5_4 D (review decision 2026-11-11): show a farming-system row only when its class
     differs from the all-systems row (same hazard, family). A hidden row means "same as
     overall"; its breakdown rows go with it."""
 

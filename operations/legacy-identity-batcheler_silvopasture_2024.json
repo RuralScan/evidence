@@ -1,0 +1,62 @@
+{
+  "base": "62817374cfdcbb094f601841bc0bf48ea37bb067",
+  "operation": {
+    "kind": "legacy_identity",
+    "source_id": "batcheler_silvopasture_2024",
+    "title": "Assessing silvopasture management as a strategy to reduce fuel loads and mitigate wildfire risk",
+    "metadata": {
+      "doi": "10.1038/s41598-024-56104-3",
+      "submitted_doi": "10.1038/s41598-024-56104-3",
+      "citation": "Batcheler et al. (2024). Assessing silvopasture management as a strategy to reduce fuel loads and mitigate wildfire risk. Scientific Reports.",
+      "title": "Assessing silvopasture management as a strategy to reduce fuel loads and mitigate wildfire risk",
+      "crossref": {
+        "outcome": "ok",
+        "record": {
+          "DOI": "10.1038/s41598-024-56104-3",
+          "title": [
+            "Assessing silvopasture management as a strategy to reduce fuel loads and mitigate wildfire risk"
+          ],
+          "container-title": [
+            "Scientific Reports"
+          ],
+          "author": [
+            {
+              "family": "Batcheler"
+            },
+            {
+              "family": "Smith"
+            },
+            {
+              "family": "Swanson"
+            },
+            {
+              "family": "Ostrom"
+            },
+            {
+              "family": "Carpenter-Boggs"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2024
+              ]
+            ]
+          }
+        }
+      },
+      "crossref_title": "Assessing silvopasture management as a strategy to reduce fuel loads and mitigate wildfire risk",
+      "title_overlap": 1.0,
+      "status": "doi_verified",
+      "reason": "Crossref DOI and citation title match."
+    },
+    "document": {
+      "pages": 9,
+      "needs_ocr": false,
+      "verified": true,
+      "reason": "Opening PDF title matches."
+    },
+    "sha1": "fe693702ab9d5a4b3758fdfcf77c63ebfb53b0a9",
+    "sha256": "6b3d22fc1aae388241393e9e2dc2973a0555d334c43d581077904c78385de936"
+  }
+}

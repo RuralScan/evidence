@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rank T3/T6 review targets by value of information (Pete 2026-11-12).
+"""Rank T3/T6 review targets by value of information (review decision 2026-11-12).
 
     uv run python scripts/rank-review-targets.py [--top 60]
 

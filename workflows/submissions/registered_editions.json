@@ -1,0 +1,84 @@
+{
+  "kahinda_2007_rwh_water_productivity": {
+    "corroboration": {
+      "first_page": 1,
+      "sha256": "a6ec27681ce01f5485f52f01544997fd8ed9a68d698459299110c9eb9bea42e6",
+      "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/e481bb43-58f7-4163-b303-54cc14346958/content"
+    },
+    "expected": {
+      "queue": "425a9a9363245c88ef0fdd3a0b1990ef9b7689f38596c6496b80c9360249bf66",
+      "source": "fe3322809d3490141abef65f829a4969ccab31d5060c7f5e94d9b1780a20e395"
+    },
+    "pages": 9,
+    "pdf_sha1": "ee28af7e22cb8c0c9bf8c3a9781d1b33996a0fdc",
+    "pdf_sha256": "a6ec27681ce01f5485f52f01544997fd8ed9a68d698459299110c9eb9bea42e6",
+    "printed_title": "Rainwater harvesting to enhance water productivity of rainfed agricultire in the semi-arid Zimbabwe",
+    "queue_sha256": "a7973f467b90bd3658d1241bcde739682bb7f32fc6d67450226ba86d27007de7",
+    "source_sha256": "cb8bd6146b681d770b3f3950c5b99b72d8eb68ecf0c834cf3343b4d445816e1f",
+    "url": "https://cgspace.cgiar.org/bitstreams/e481bb43-58f7-4163-b303-54cc14346958/download"
+  },
+  "managing_buffer_strips_es_review_2020": {
+    "corroboration": {
+      "first_page": 1,
+      "sha256": "0d67b0ca6fc6a1fd83033d66f343fba4c038b4d387ebab66f94de87834fad991",
+      "url": "https://www.arlis.org/docs/vol2/reference/Varner/Cole-Stockan-Helliwell_Agriculture-Ecosystems-and-Environment-296_2020.pdf"
+    },
+    "crossref": {
+      "outcome": "ok",
+      "record": {
+        "DOI": "10.1016/j.agee.2020.106891",
+        "author": [
+          {
+            "family": "Cole"
+          },
+          {
+            "family": "Stockan"
+          },
+          {
+            "family": "Helliwell"
+          }
+        ],
+        "container-title": [
+          "Agriculture, Ecosystems &amp; Environment"
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2020
+            ]
+          ]
+        },
+        "title": [
+          "Managing riparian buffer strips to optimise ecosystem services: A review"
+        ]
+      }
+    },
+    "expected": {
+      "queue": "002706228bb7bdb371b0a7b90be36fcca973bccb4e0591be279573fcf412e9d1",
+      "source": "aad3eb727c67de773e4aef6dc1fd1cd3cbd02796b2d882fe9927058c51f891e2"
+    },
+    "pages": 12,
+    "pdf_sha1": "d37fa171e62a4dbbc9cb0f751d487ebd59471da1",
+    "pdf_sha256": "05c4272b493862654d0cbf493326cedf5d6f500cd0340beec102ee47398539c2",
+    "queue_sha256": "002706228bb7bdb371b0a7b90be36fcca973bccb4e0591be279573fcf412e9d1",
+    "source_sha256": "80dd09905a7ce55e48b4d0390f02c973f7b7f4b30ff9fada788a6d337cebd0f0",
+    "url": "https://pure.sruc.ac.uk/en/publications/managing-riparian-buffer-strips-to-optimise-ecosystem-services-a-/"
+  },
+  "pauw_2008_cited": {
+    "corroboration": {
+      "first_page": 2,
+      "sha256": "4e84920801ee41024feb3363172bae0b4596707251e6eaf3adc768027ac7bcbb",
+      "url": "https://research.vu.nl/ws/portalfiles/portal/2415504/R-08-08.pdf"
+    },
+    "expected": {
+      "queue": "3e631f50dac6615e3882bf6cbad8eb23e93a44555f81fde4dcd10d45433d1f5a",
+      "source": "5b385212e0eb0c9296a29394bd1cbb73c0d31e7ae14f14addab22550cf35d2db"
+    },
+    "pages": 71,
+    "pdf_sha1": "f030f6f3ca24cb9283146716c7ce69f0b2e1edb9",
+    "pdf_sha256": "12388b500f41fd916cb127030717c57b83c856993c9333c77aa57fb78680e089",
+    "queue_sha256": "abb0090d4e181324b6329b63ef874e6bb0f74cd3f101b46350540e38a1fb18c0",
+    "source_sha256": "e0a7f17349dd57df4f36128d7e761edfa858ce33642924183738a709b08ff1cc",
+    "url": "https://research.vu.nl/en/publications/f5ee7d63-c0a8-4285-abf1-dae862cbaf3f"
+  }
+}

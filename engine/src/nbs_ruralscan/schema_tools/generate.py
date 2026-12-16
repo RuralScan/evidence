@@ -52,7 +52,7 @@ def _csv_to_rows(path: Path) -> list[dict]:
                 rows.append({k: v for k, v in row.items() if v is not None})
             return rows
     except UnicodeDecodeError as e:
-        # name the offending file (issue: Namita's opaque "utf-8 codec can't decode byte
+        # name the offending file (issue: a reviewer's opaque "utf-8 codec can't decode byte
         # 0xe7" popup gave no filename). A stray non-UTF-8 byte usually means a local cp1252
         # write — re-save the file as UTF-8 or `git restore` it (the committed copy is clean).
         raise ValueError(
@@ -694,7 +694,7 @@ def validate_inputs(paths: SchemaBuildPaths) -> None:
             "crosswalk route — run check_xw.py; unmapped feeds no cell)"
         )
     # Advisory: a quote that swallows a whole table hides the claim and lets number
-    # provenance pass on numbers from other rows (Pete 2026-10-12 review theme).
+    # provenance pass on numbers from other rows (review decision 2026-10-12 review theme).
     from nbs_ruralscan.schema_tools import check_quote as _cq
 
     _wide = [f for f in _cq.check(_ev_csv) if "whole table" in f["why"]]
