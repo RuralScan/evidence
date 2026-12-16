@@ -14,9 +14,9 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
 | `t4/` | The suitability curves and how they are built (`t4/README.md`) |
 | `t4/curves/<practice>/<family>/<variable>.json` | What the runtime reads |
 | `t3/` | The hazards that threaten each practice and how they are judged (`t3/README.md`) |
-| `t3/threats.csv` | What the runtime reads: per practice, family and hazard, the sensitivity, confidence and project-risk action |
+| `t3/threats.csv` | What the runtime reads: per practice, family and hazard, the sensitivity, confidence and reason |
 | `t6/` | The starting weights of the hotspots and how they are judged (`t6/README.md`) |
-| `t6/weights.csv` | What the runtime reads: per practice, family and priority (hazards included), the effect, confidence and weight |
+| `t6/weights.csv` | What the runtime reads: per practice, family and priority (hazards included), the effect, confidence, weight and reason |
 
 ## A curve file
 

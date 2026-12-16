@@ -23,7 +23,7 @@ python3 runtime_inputs/build.py   # or only T3: python3 runtime_inputs/t3/threat
 |---|---|---|
 | `claims.csv` | `threats.py` | Every live asset-threat claim, sorted by practice and hazard, with its quote. The reading list |
 | `ai-skill-output/threats.csv` | a person, or the `t3-threats` skill | One judgement per practice, family and hazard |
-| `threats.csv` | `threats.py` | The judgements, checked, with their action. What the runtime reads |
+| `threats.csv` | `threats.py` | The judgements, checked. What the runtime reads |
 
 The script only sorts and checks. It never judges a threat: that needs the quotes read, by a person or the skill.
 Without `ai-skill-output/threats.csv` it still runs, and `threats.csv` is empty.
@@ -33,7 +33,8 @@ Without `ai-skill-output/threats.csv` it still runs, and `threats.csv` is empty.
 One row per claim.
 
 - `nbs_id`, `family`: the practice and, where the paper is about one, the family.
-- `hazard`: the hazard the claim is about, as the claim records it (`flood`, `wind_cyclone`, `wave_exposure`...).
+- `hazard`: the hazard the claim is about, as the claim records it (`flood`, `wind_cyclone`, `wave_exposure`...),
+  not yet in the runtime's names.
 - `evidence_id`, `source_id`: the claim and the paper it is from. Claims from one paper are not independent.
 - `variable`: what was measured or rated.
 - `quote`: what the source says. Judge from this alone. The register's direction field is left out on purpose:
@@ -52,9 +53,10 @@ Columns: `nbs_id,family,hazard,sensitivity,confidence,evidence_ids,reason`
 
 - `family`: blank for the practice as a whole. Add a family row only where that family's claims clearly differ;
   the runtime uses a family row before the practice row.
-- `hazard`: one of the runtime's hazards: `drought`, `flood`, `coastal_flood`, `fire`, `landslide`,
-  `wind_cyclone`, `heat_stress`. A claim recorded under another name can support the nearest one (storm surge
-  and wave exposure for `coastal_flood`, extreme rainfall for `flood` or `landslide`); say so in `reason`.
+- `hazard`: one of the runtime's hazard maps: `drought_hazard`, `flood_hazard`, `coastal_flood_hazard`,
+  `fire_hazard`, `landslide_hazard`, `wind_cyclone_hazard`, `heat_stress_hazard`. A claim recorded under another
+  name can support the nearest one (storm surge and wave exposure for `coastal_flood_hazard`, extreme rainfall for
+  `flood_hazard` or `landslide_hazard`); say so in `reason`.
 - `sensitivity`: how badly the hazard damages the practice:
   - `none`: the practice withstands it, or needs it (flooding for a wetland);
   - `low`: minor damage that recovers without help;
@@ -76,12 +78,10 @@ for the same practice, family and hazard, a row with no reason, or an evidence I
 on that practice. A person reads every new or changed row before it is committed; for the skill's rows that is
 the review.
 
-## The action
+## How the runtime uses it
 
-| Sensitivity | Action |
-|---|---|
-| `none`, at `medium` confidence or better | `ignore`: the hazard does not threaten this practice |
-| anything else | `warn`: flagged cells stay in, with the sensitivity and reason shown |
+Where a project-risk rule flags a cell, the runtime shows the practice's sensitivity and reason beside the flag.
+What it does with the flag (warn, ignore, exclude) stays the rule's `action` in the run file: the method treats
+this as a screen for feasibility, not a safety verdict.
 
-Nothing here excludes land: the method treats this as a screen for feasibility, not a safety verdict. The user
-can still change the action of any rule in the run file. These judgements are a quick provisional table, not the accepted T3/T6 synthesis in `workflows/synthesis`.
+These judgements are a quick provisional table, not the accepted T3/T6 synthesis in `workflows/synthesis`.

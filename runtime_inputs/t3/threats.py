@@ -1,7 +1,7 @@
-"""T3: how much each hazard threatens the practice itself, and whether the runtime's project-risk flag should warn.
+"""T3: how much each hazard threatens the practice itself, for the runtime's project-risk flags.
 
 Writes claims.csv (the asset-threat claims, sorted by practice and hazard, to read) and threats.csv (the
-judgements in ai-skill-output/threats.csv, checked, with their action: what the runtime reads). See README.md.
+judgements in ai-skill-output/threats.csv, checked: what the runtime reads). See README.md.
 
 Run from the evidence repo root: python3 runtime_inputs/t3/threats.py (runtime_inputs/build.py runs it)
 """
@@ -12,8 +12,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-# the hazards of the runtime's project-risk rules, without its "_hazard" ending
-HAZARDS = ["drought", "flood", "coastal_flood", "fire", "landslide", "wind_cyclone", "heat_stress"]
+# the hazards of the runtime's project-risk rules, named like its hazard maps
+HAZARDS = ["drought_hazard", "flood_hazard", "coastal_flood_hazard", "fire_hazard", "landslide_hazard",
+           "wind_cyclone_hazard", "heat_stress_hazard"]
 SENSITIVITY = ["none", "low", "moderate", "high", "very_high"]
 CONFIDENCE = ["very_low", "low", "medium", "high", "very_high"]
 csv.field_size_limit(10**9)
@@ -63,12 +64,10 @@ for r in read(HERE / "ai-skill-output/threats.csv"):
     errors += [f"{' '.join(cell)}: {problem}" for problem in problems]
     seen.add(cell)
     if not problems:
-        sure = CONFIDENCE.index(r["confidence"]) >= CONFIDENCE.index("medium")
-        rows.append({**r, "action": "ignore" if r["sensitivity"] == "none" and sure else "warn"})
+        rows.append(r)
 if errors:
     sys.exit("ai-skill-output/threats.csv:\n" + "\n".join(errors))
 
 rows.sort(key=lambda r: (r["nbs_id"], r["family"], r["hazard"]))
-write("threats.csv", ["nbs_id", "family", "hazard", "sensitivity", "confidence", "action", "evidence_ids", "reason"],
-      rows)
+write("threats.csv", ["nbs_id", "family", "hazard", "sensitivity", "confidence", "evidence_ids", "reason"], rows)
 print(f"{len(claims)} asset-threat claims, {len(rows)} judgements")

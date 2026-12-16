@@ -72,7 +72,8 @@ for r in read(REGISTERS / "EV_evidence_register.csv"):
         claims.append({"nbs_id": r["nbs_id"], "family": r["suitability_family_id"], "priority": route["target_key"],
                        "evidence_id": r["evidence_id"], "source_id": r["source_id"], "variable": r["variable"],
                        "helps": TURNED.get(direction, direction) if route["polarity"] == "inverted" else direction,
-                       "proximity": route["proximity"], "framing": relationship.get("framing") or "", "quote": " ".join(r["quote"].split())})
+                       "proximity": route["proximity"], "framing": relationship.get("framing") or "",
+                       "quote": " ".join(r["quote"].split())})
 claims.sort(key=lambda c: (c["nbs_id"], c["priority"], c["family"], c["evidence_id"]))
 write("claims.csv", list(claims[0]), claims)
 
