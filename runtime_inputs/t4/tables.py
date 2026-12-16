@@ -117,6 +117,13 @@ def held(key):
     return set(PARAMS) if w == "all" else set(w.split())
 
 
+# an approved adjustment may not set a limit a person withheld
+CLASH = sorted(f"{'/'.join(key)}: {' '.join(sorted(set(sides) & held(key)))}"
+               for key, sides in ADJUSTED.items() if set(sides) & held(key))
+if CLASH:
+    raise SystemExit(f"adjust rows that set a withheld limit: {CLASH}")
+
+
 def ai_file(name):
     """Rows of an AI-written file; none when it is missing."""
     path = HERE / "ai-skill-output" / name
