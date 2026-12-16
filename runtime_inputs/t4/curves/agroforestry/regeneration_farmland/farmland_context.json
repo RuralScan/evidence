@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "regeneration_farmland",
+  "variable": "farmland_context",
+  "unit": "yes/no",
+  "source": "Expert rule; the layer is 1 where farmland_context, else 0. Pete Steward conditionally approved this rule on 2026-12-13. Include shrubland, grassland or bare land only where evidence confirms degraded or depleted farmland. Bare soil alone is insufficient (WOCAT 507). Activate only with suitable spatial data. Missing or inconclusive evidence leaves eligibility unknown.",
+  "shape": "linear",
+  "x": [1.0],
+  "score": [1.0],
+  "valid_range": [1.0, "none"],
+  "weight": null
+}
