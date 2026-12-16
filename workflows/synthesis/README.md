@@ -104,13 +104,26 @@ full Git history for the register migration and source operations.
   variation applies only to the pinned Kahinda PDF. The source ID includes
   2007, but the 2007 publication is a different work.
   The check does not approve any finding or release a hold.
+- For [the WOCAT questionnaire record](https://github.com/RuralScan/evidence/pull/229),
+  preparation stores a separate `section_identity` entry for each matching
+  finding from [the reviewed plan](../submissions/wocat_transcripts.json).
+  Replaying the pinned operation checks the original plan and register
+  fingerprints. The current source, acquisition row and finding must still
+  match. Validation binds the selected version, transcript hash, section and
+  field to the complete typed finding, including its quote, role and scope.
+  Only ten named sections across nine questionnaires are in scope. The
+  source itself remains unverified. PDF page records and other sections
+  cannot inherit a match. The earlier transcript hashes remain unrecovered.
+  Reproducing the transcripts requires the retained private files and the
+  [registration workflow](../submissions/registration.md).
 - Existing literal boolean verification on older inputs remains supported.
   Earlier snapshots retain their validation rules. Prepare again if the current
   inputs differ, including when the verification basis changes.
 
-An unverified source remains visible for disposition but cannot support an
-included finding. Identity checks do not replace practice inclusion, scientific
-review, hold checks or human acceptance of ratings.
+A supporting finding needs a verified source or its own verified questionnaire
+section. Keep other candidates visible for disposition. Practice inclusion,
+scientific review, hold checks and human acceptance of ratings still apply.
+Reprepare affected proposals against the updated inputs.
 
 ## Broader effect summaries
 
