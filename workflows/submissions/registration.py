@@ -21,8 +21,9 @@ from registers import (
 )
 
 sys.path.extend(str(ROOT / "workflows" / lane) for lane in ("discovery", "acquisition"))
+sys.path.append(str(ROOT / "workflows"))
 import screen
-import run as acquisition
+from acquisition import run as acquisition
 
 SEARCH = "schema/registers/SRCH_search_register.csv"
 QUEUE = "pipeline/acquisition_queue.csv"
@@ -39,6 +40,14 @@ def records(root, name):
 
 
 def stem(op):
+    if op["kind"] == "wocat_transcripts":
+        from wocat_transcripts import STEM
+
+        return STEM
+    if op["kind"] == "registered_editions":
+        return "registered-editions-kahinda-cole-pauw"
+    if op["kind"] == "registered_metadata":
+        return "registered-metadata-" + screen.identifier(op["source_id"])
     if op["kind"] == "legacy_identity":
         return "legacy-identity-" + screen.identifier(op["source_id"])
     if op["kind"] == "queue":
@@ -447,6 +456,18 @@ def verification(root, op, repo):
 
 
 def apply(root, op, engine, repo):
+    if op["kind"] == "wocat_transcripts":
+        from wocat_transcripts import apply as bind_transcripts
+
+        return bind_transcripts(root, op)
+    if op["kind"] == "registered_editions":
+        from registered_editions import apply as bind_editions
+
+        return bind_editions(root, op)
+    if op["kind"] == "registered_metadata":
+        from registered_metadata import apply as repair
+
+        return repair(root, op)
     if op["kind"] == "legacy_identity":
         from legacy_identity import apply as recover_identity
         return recover_identity(root, op)
@@ -520,6 +541,21 @@ def checked_source_base(repo, base, engine):
         for path in ops:
             record = json.loads(current[path])
             op = record["operation"]
+            if op["kind"] == "wocat_transcripts":
+                from wocat_transcripts import verify_plan
+
+                require(added == {path}, "Transcript operation must stand alone")
+                require(git("diff", "--name-only", base, "--", cwd=repo).decode().splitlines()
+                        == [path], "Only the transcript operation may change")
+                verify_plan(repo, base)
+            if op["kind"] == "registered_editions":
+                from registered_editions import verify_plan
+
+                verify_plan(repo, base)
+            if op["kind"] == "registered_metadata":
+                from registered_metadata import verify_plan
+
+                verify_plan(repo, base)
             require(record["base"] == base, "Stale operation. Rebuild on current main.")
             require(
                 path == f"{RECORDS}/{stem(op)}.json",

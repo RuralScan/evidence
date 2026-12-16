@@ -419,7 +419,7 @@ def _placements(
 
     Each placement also carries how big the row's pool is — units and distinct sources —
     because several data points from one paper are not several findings (review theme 5,
-    Pete 2026-10-12); the engine weights by source, and the page has to say so."""
+    review decision 2026-10-12); the engine weights by source, and the page has to say so."""
     sources = sources or {}
     out: dict[str, list[dict[str, str]]] = {}
     for d in sorted(RECIPES.glob("*")) if recipe_dirs is None else recipe_dirs:
@@ -599,7 +599,7 @@ def feeds_line(
 
 
 def described_line(ctx: dict, role: str) -> str:
-    """What the SOURCE says was done, in its own words (review theme 2, Pete 2026-10-12).
+    """What the SOURCE says was done, in its own words (review theme 2, review decision 2026-10-12).
 
     Supplemental irrigation counted as water harvesting, a plantation counted as forest
     restoration and a protected area counted as restoration all got through because the
@@ -626,10 +626,10 @@ def identity(
     t5: dict[str, str],
     placements: list[dict] | None = None,
 ) -> dict:
-    """What a reviewer must see first (Pete 2026-10-26): the practice, the outcome variable and
+    """What a reviewer must see first (review decision 2026-10-26): the practice, the outcome variable and
     the table(s) the unit feeds — each a short label.
 
-    Plain words (Pete 2026-11-09, "what does 'no table (dropped or unrouted)' mean?"): the
+    Plain words (review decision 2026-11-09, "what does 'no table (dropped or unrouted)' mean?"): the
     labels name the rating, and an unused unit says WHY it is unused, in one sentence."""
     nbs = r["nbs_id"].replace("_", " ")
     fam = r.get("suitability_family_id") or ""
@@ -865,7 +865,7 @@ def render_crop(pdf: Path, page_no: int, quote: str, dest: Path) -> str:
     q = re.sub(r"\s+", " ", quote).strip()
     # Quotes are sliced from page.get_text(), so their words are the page's words in order:
     # highlight the whole matched word run. (The earlier probe search marked only the first
-    # and last ~50 characters and could hit a repeated phrase elsewhere — Pete, 2026-11-03.)
+    # and last ~50 characters and could hit a repeated phrase elsewhere — review decision, 2026-11-03.)
     rects = _quote_word_rects(page, q)
     if not rects:
         for probe in (q[:50], q[-50:], q[:30]):
@@ -918,7 +918,7 @@ def _section_probes(quote: str) -> list[str]:
 def find_page_by_text(pdf: Path, quote: str) -> tuple[int, str]:
     """(1-based page, probe) where the PDF prints the quoted text; (0, "") if nowhere.
     For sources quoted from a transcript by section (no page number), so the reviewer
-    still gets the printed page beside the claim (Pete 2026-11-09: "there is no image")."""
+    still gets the printed page beside the claim (review decision 2026-11-09: "there is no image")."""
     doc = fitz.open(pdf)
     streams = [_norm_word(pg.get_text()) for pg in doc]
     for probe in _section_probes(quote):
@@ -932,7 +932,7 @@ def find_page_by_text(pdf: Path, quote: str) -> tuple[int, str]:
 def _build_units(item_rows, ev, *, schema, corpus, image_dir, recipe_dirs):
     items = {r["evidence_id"]: (r.get("question") or "") for r in item_rows}
     # optional ai_decision / ai_reason columns: what the AI proposed, so a reviewer who
-    # agrees can reject without re-picking the reason (Pete 2026-10-26)
+    # agrees can reject without re-picking the reason (review decision 2026-10-26)
     ai_of = {
         r["evidence_id"]: {
             "decision": (r.get("ai_decision") or "").strip(),
