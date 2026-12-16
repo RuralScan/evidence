@@ -1,4 +1,4 @@
-"""Regression checks for the two protected source repair batches."""
+"""Regression checks for protected source repairs."""
 
 from copy import deepcopy
 import json
@@ -12,7 +12,11 @@ from synthesis import core, source_identity as identity
 
 
 CASTLE = "castle_sr_2021"
+COLE = "managing_buffer_strips_es_review_2020"
+PAUW = "pauw_2008_cited"
+KAHINDA = "kahinda_2007_rwh_water_productivity"
 SOURCES = {
+    COLE, PAUW,
     CASTLE, "batcheler_silvopasture_2024", "era_an0083_sime_2015",
     "vaast2016_double_dividend",
 }
@@ -69,8 +73,33 @@ class RepairedSources(unittest.TestCase):
             with self.subTest(field=field):
                 self.assertFalse(identity.verified(altered, {"source_identity": {CASTLE: forged}}))
 
+    def test_edition_proofs_cannot_be_swapped_or_extended(self):
+        queue = json.loads((core.ROOT / "publication/review-queue.json").read_bytes())
+        rows = [s for s in queue["registers"]["SRC_source_register"]
+                if s["source_id"] in {COLE, PAUW, KAHINDA}]
+        proofs = identity.project(core.ROOT, rows)
+        self.assertEqual(proofs[KAHINDA]["basis"], "unverified")
+        self.assertEqual(proofs[COLE]["operation_path"], identity.EDITION_PATH)
+        self.assertEqual(proofs[COLE]["operation_sha256"], proofs[PAUW]["operation_sha256"])
+        self.assertNotEqual(proofs[COLE]["registered_sha256"], proofs[PAUW]["registered_sha256"])
+        self.assertTrue(self.sources[COLE]["doi"])
+        self.assertFalse(self.sources[PAUW].get("doi"))
+        for source in rows:
+            sid = source["source_id"]
+            other = PAUW if sid == COLE else COLE
+            swapped = proofs[other] | {"source_sha256": core.digest(source)}
+            self.assertFalse(identity.verified(source, {"source_identity": {sid: swapped}}))
+        altered = self.sources[PAUW] | {"url": "https://example.org/different-edition"}
+        self.assertEqual(identity.project(core.ROOT, [altered])[PAUW]["basis"], "unverified")
+
     def test_queue_drift_and_edited_deleted_or_restored_operation(self):
-        source = self.sources[CASTLE]
+        self.check_history(CASTLE)
+
+    def test_shared_edition_history_and_title_only_queue_drift(self):
+        self.check_history(PAUW)
+
+    def check_history(self, sid):
+        source = self.sources[sid]
         path = identity._repair_basis(source)["operation_path"]
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / "snapshot"
@@ -85,7 +114,7 @@ class RepairedSources(unittest.TestCase):
                          "commit", "-qm", "Fixture")
 
             def basis():
-                return identity.project(repo, [source])[CASTLE]["basis"]
+                return identity.project(repo, [source])[sid]["basis"]
 
             self.assertEqual(basis(), "verified_repair")
             raw = (repo / path).read_bytes()
@@ -95,7 +124,9 @@ class RepairedSources(unittest.TestCase):
             (repo / path).write_bytes(raw)
             queue = repo / identity.QUEUE
             original = queue.read_bytes()
-            queue.write_bytes(original.replace(source["doi"].encode(), b"wrong"))
+            key = (source.get("doi") or source["url"]).encode()
+            self.assertTrue(key)
+            queue.write_bytes(original.replace(key, b"wrong"))
             commit(identity.QUEUE)
             self.assertEqual(basis(), "unverified")
             queue.write_bytes(original)
