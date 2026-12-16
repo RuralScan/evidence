@@ -352,6 +352,15 @@ def main():
     claims = read("trace/thresholds.csv")
     paper_of = {r["evidence_id"]: r["source_id"] for r in claims}
     ai_claims = {r["evidence_id"] for r in claims if r["flattened_by"] == "ai"}
+    # a rule, or a transfer of one, must name a family that exists: in the family registry or with T4 rows
+    registry = read(HERE.parents[1] / "registers/schema/registers/FAM_family_registry.csv")
+    families = ({(r["nbs_id"], r["suitability_family_id"]) for r in registry}
+                | {(r["nbs_id"], r["family"]) for r in read("trace/t4.csv")})
+    unknown = sorted(f"{r['kind']} {r['nbs_id']}/{r['family']}" for r in read("expert_rules.csv")
+                     if r["kind"] in ("override", "host_gate", "legal_exclusion") and r["status"] == "approved"
+                     and (r["nbs_id"], r["family"]) not in families)
+    if unknown:
+        raise SystemExit(f"approved rules for a family that does not exist: {unknown}")
     overridden, whole = override_curves()
     curves, skipped = [], []      # curves: (curve, its source)
     # when a variable comes in two units, the row with the most sources is used

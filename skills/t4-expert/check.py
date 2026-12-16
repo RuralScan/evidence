@@ -9,6 +9,9 @@ T4 = Path(__file__).resolve().parents[2] / "runtime_inputs" / "t4"
 SIDES = ("abs_min", "opt_low", "opt_high", "abs_max")
 
 t4 = {(r["nbs_id"], r["family"], r["variable"], r["unit"]): r for r in csv.DictReader(open(T4 / "trace/t4.csv"))}
+registry = T4.parents[1] / "registers/schema/registers/FAM_family_registry.csv"
+families = ({(r["nbs_id"], r["suitability_family_id"]) for r in csv.DictReader(open(registry))}
+            | {(r["nbs_id"], r["family"]) for r in t4.values()})
 rules = {r["input"] for r in csv.DictReader(open(T4 / "expert_rules.csv"))
          if r["kind"] == "override" and r["status"] == "approved"}
 bad = []
@@ -18,6 +21,8 @@ for line, p in enumerate(csv.DictReader(open(T4 / "ai-skill-output/proposals.csv
         why.append("needs kind gap, transfer or adjust, a target, a basis and a rationale")
     if p["critic"] not in ("keep", "revise", "reject") or (p["critic"] != "keep" and not p["critic_reason"]):
         why.append("needs the critic's verdict, and its reason unless keep")
+    if (p["nbs_id"], p["family"]) not in families:
+        why.append("no such family for this practice (family registry or trace/t4.csv)")
     if p["kind"] == "transfer" and p["target"] not in rules:
         why.append("not an approved rule in expert_rules.csv")
     if p["kind"] == "adjust":
@@ -34,4 +39,6 @@ for line, p in enumerate(csv.DictReader(open(T4 / "ai-skill-output/proposals.csv
                 why.append(f"limits out of order once applied: {merged}")
     if why:
         bad.append(f"line {line}: {p['family']} {p['kind']} {p['target']}: {'; '.join(why)}")
-print(f"{len(bad)} bad rows", *bad, sep="\n")
+if bad:
+    raise SystemExit("\n".join([f"{len(bad)} bad rows", *bad]))
+print("0 bad rows")
