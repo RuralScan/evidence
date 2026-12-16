@@ -95,7 +95,7 @@ class EvidenceUnit:
     # ── paper-first sweep (v0.2.5) — all optional, backwards compatible ──
     raw_name: str | None = None  # surface name from paper before harmonisation
     observed_dataset: str | None = None  # which dataset the paper actually used
-    # Namita's attribution requirement: who the paper cites + the paper's own rationale
+    # a reviewer's attribution requirement: who the paper cites + the paper's own rationale
     attribution: str | None = None  # free-text citation pointer (e.g. "Harrison 2016")
     justification_quote: str | None = (
         None  # second verbatim quote — paper's rationale for the threshold

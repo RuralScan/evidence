@@ -10,7 +10,7 @@ species-envelope defects hide.
 Rule (extract-evidence skill #9): a quote must carry the full threshold SENTENCE plus the
 table caption/header that defines the variable & unit — never a bare cell.
 
-The opposite defect is just as bad (Pete, 2026-10-12, on a unit whose quote was the whole
+The opposite defect is just as bad (review decision, 2026-10-12, on a unit whose quote was the whole
 of Table 2: *"seems to be an issue with the coded field contains a huge amount of text"*).
 A quote that swallows a whole table buries the claim: the reviewer cannot see which row
 was meant, and the number-provenance check passes on numbers that belong to other rows.

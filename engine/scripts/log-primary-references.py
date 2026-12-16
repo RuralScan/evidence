@@ -3,7 +3,7 @@
 
     python3 scripts/log-primary-references.py [--nbs <id>] [--out pipeline/staging/primaries.csv]
 
-Pete, 2026-10-12, on a review citing other people's figures: *"use the publications
+review decision, 2026-10-12, on a review citing other people's figures: *"use the publications
 referenced not a secondary interpretation."* A `claim_basis = cited_secondary` unit already
 carries a lower weight, but the fix is to go and get the original. This lists every active
 cited-secondary unit with the primary it names (`relationship.lineage_of` / the author-year

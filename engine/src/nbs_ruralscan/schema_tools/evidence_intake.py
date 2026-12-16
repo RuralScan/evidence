@@ -68,7 +68,7 @@ _RULESETS = {
     "v1.6.17",
     # v1.6.18: catalogue #39, no mechanism no unit
     "v1.6.18",
-    # v1.9.0: catalogue #50, operational-risk evidence (Pete review 2026-10-22/23)
+    # v1.9.0: catalogue #50, operational-risk evidence (review decision review 2026-10-22/23)
     "v1.9.0",
     # v1.9.1: catalogue #51, significance at the 5% convention
     "v1.9.1",
