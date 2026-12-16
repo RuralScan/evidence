@@ -413,6 +413,10 @@ def main():
     print(f"{len(written)} curves written to {OUT.relative_to(HERE.parents[1])}, "
           f"{sum(c['built_from'] == 'override' for c, _ in curves)} from overrides, "
           f"{sum(c['built_from'] == 'gate' for c, _ in curves)} from host and legal rules")
+    built = {(c["practice"], c["family"]) for c, _ in curves}
+    ranking = {(c["practice"], c["family"]) for c, _ in curves if len(set(c["score"])) > 1}
+    print(f"{len(built - ranking)} families can only show candidate areas, no curve of theirs ranks:",
+          *sorted("/".join(f) for f in built - ranking), sep="\n  ")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
     print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))
 
