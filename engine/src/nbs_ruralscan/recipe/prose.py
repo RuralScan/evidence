@@ -12,7 +12,7 @@ When a writer is unsure whether a phrasing is in the source, it flags the line i
 instead of shipping it; the account check cannot catch semantics, so this rule is on the
 writer.
 
-Every aggregated outcome owes a narrative strongly linked to its evidence chain (Pete
+Every aggregated outcome owes a narrative strongly linked to its evidence chain (review decision
 2026-10-19, conflict-split ruling 5): a ``conflicting_evidence`` row's conditionality must
 name both sides and the separator between them, and any held-out units (reference
 shortfalls, existing-use income, envelope misfits, non-household beneficiaries) are carried
@@ -114,7 +114,7 @@ def apply_prose(
         if sorted(entry.get("evidence_ids") or []) != _ids(r):
             stale += 1
             continue
-        # the family-level vote (Pete 2026-10-19) can change a row's CLASS without touching
+        # the family-level vote (review decision 2026-10-19) can change a row's CLASS without touching
         # its evidence_ids, and prose written for one class must not dress another; entries
         # predating the "class" key fall back to the ids-only rule
         if entry.get("class") is not None and entry["class"] != _class_of(r):

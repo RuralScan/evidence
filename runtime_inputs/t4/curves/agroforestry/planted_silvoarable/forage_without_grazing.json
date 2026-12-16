@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "planted_silvoarable",
+  "variable": "forage_without_grazing",
+  "unit": "yes/no",
+  "source": "Expert rule; the layer is 1 where managed_forage_without_grazing, else 0. Pete Steward conditionally approved this rule on 2026-12-13. Include grassland only where evidence confirms managed forage production without grazing. Grassland classification or livestock density alone is insufficient (Castle 2025, Table 2). Activate only with suitable spatial data. Missing or inconclusive evidence leaves eligibility unknown.",
+  "shape": "linear",
+  "x": [1.0],
+  "score": [1.0],
+  "valid_range": [1.0, "none"],
+  "weight": null
+}

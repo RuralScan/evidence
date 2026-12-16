@@ -7,9 +7,9 @@ import hashlib
 import io
 import json
 import math
-from pathlib import Path
 import re
 import subprocess
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = Path(__file__).with_name("contract.json")
@@ -65,7 +65,7 @@ def strings(values):
 
 def inputs(root, producer, practice, registers):
     """Select a broad practice corpus; AI accounts for every included/excluded claim."""
-    from . import source_identity
+    from . import section_identity, source_identity
 
     ev = [
         r
@@ -104,6 +104,9 @@ def inputs(root, producer, practice, registers):
         "configuration": files,
         "contract_sha256": digest(CONTRACT.read_bytes()),
     }
+    sections = section_identity.project(root, packet)
+    if sections:
+        packet["section_identity"] = sections
     from submissions.family_hierarchy import coverage, load
 
     hierarchy = coverage(root, ev, reviews)
@@ -358,7 +361,7 @@ def proposal_digest(folder):
 
 def validate(folder, current_inputs=None, prior=None):
     """Check completeness, types, provenance and holds. Never assign scientific values."""
-    from . import source_identity
+    from . import section_identity, source_identity
 
     contract = policy()
     require(
@@ -466,7 +469,8 @@ def validate(folder, current_inputs=None, prior=None):
             )
             source = src[unit["source_id"]]
             require(
-                source_identity.verified(source, packet),
+                source_identity.verified(source, packet)
+                or section_identity.verified(source, unit, packet),
                 f"Supporting source identity is not verified: {unit['source_id']}",
             )
             included.add(d["evidence_id"])

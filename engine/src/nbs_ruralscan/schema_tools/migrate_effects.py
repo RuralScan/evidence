@@ -1,7 +1,7 @@
 """Migrate archived T3/T6 evidence units into the v1.6.0 effect-claim shape (PR4).
 
 Method: ``methodology/T3_T6_generation_method.md`` §10. Only units from sources found by a
-**T3/T6-targeted** search re-enter (Pete, 2026-09-30: T4-net effect rows are incidental, not
+**T3/T6-targeted** search re-enter (review decision, 2026-09-30: T4-net effect rows are incidental, not
 evidence-targeted). Everything here is DETERMINISTIC — no model call. Where the archived unit
 carries an authored class (``mitigation_potential``, ``effect_direction``) it is reduced to
 the direction it implies; the class itself is never trusted (defect E1/E3) — it is kept in

@@ -1,6 +1,6 @@
 """NbS scorecard: generated T6 rows → the dashboard's problem/response chips (D3–D7).
 
-Pete, 2026-10-23 (`methodology/decisions/2026-10-22_t3t6_scoring_and_qa.md`): the dashboard
+review decision, 2026-10-23 (`methodology/decisions/2026-10-22_t3t6_scoring_and_qa.md`): the dashboard
 shows, per NbS, **one row per problem** exactly as the mockup's Opportunity Space panels do —
 the problem's spatial distribution (T5 need layer, computed at runtime) beside **how strongly
 this NbS responds** (the T6 evidence row for that problem) — and the NbS Comparison tab shows
@@ -12,7 +12,7 @@ the same rows across NbS. No theme or group chips, no NbS-level number (D3 = pro
   dissent ≥ 1/3 shows ± — the cell rule, one level up.
 * Fire is a project risk (M2b), not an opportunity-space row; production gap is an
   intermediate step to rural poverty and food insecurity, not a row of its own.
-* D6 (revised 2026-10-23, Pete: "moderate positive shows ++ HIGH?"): the symbol matches the
+* D6 (revised 2026-10-23, review decision: "moderate positive shows ++ HIGH?"): the symbol matches the
   evidence class 1:1 (+ slight · ++ moderate · +++ strong; − −− −−− for harm), and confidence
   is shown SEPARATELY from the symbol (●●● high · ●●○ medium · ●○○ low), never inside the
   pill; plus ± (studies disagree), ? (too little evidence) and n/a (not assessed); CAUTION is
@@ -222,7 +222,7 @@ _LOCUS_FROM_EFFECT = {"on_farm": "on_farm", "off_site": "landscape", "mixed": "b
 
 
 def load_locus(schema_root: Path) -> dict[str, Any]:
-    """Where the effect lands, per NbS × row (Pete 2026-10-24): default from the engine's
+    """Where the effect lands, per NbS × row (review decision 2026-10-24): default from the engine's
     `effect_locus.csv` (NbS level, else its cross-family row), overridden per problem by
     `scorecard_locus.csv` (an NbS-specific row beats a `*` row)."""
     lk = schema_root / "lookups"
@@ -309,7 +309,7 @@ def load_rows(schema_root: Path) -> list[dict[str, str]]:
 
 
 def load_searched(schema_root: Path) -> dict[str, set[str]]:
-    """`{nbs_id: {"T6:<key>", "T3:<key>"}}` rows a targeted search found empty (Pete 2026-11-13).
+    """`{nbs_id: {"T6:<key>", "T3:<key>"}}` rows a targeted search found empty (review decision 2026-11-13).
 
     Only livelihood T3 rows feed the scorecard; asset-threat entries are recorded in the
     lookup for the tables and progress page but never reach a chip.

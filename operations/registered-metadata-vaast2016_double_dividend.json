@@ -1,0 +1,54 @@
+{
+  "base": "ae0c7322f1fccbabe0e78a27d839069b29e319b9",
+  "operation": {
+    "kind": "registered_metadata",
+    "source_id": "vaast2016_double_dividend",
+    "plan": {
+      "source_sha256": "262f211b92cefe08a8f6a6b8dea67ca5cd165ffadda310ca61c0311bb4a5461c",
+      "queue_sha256": "c4c7450e1fb185aad191463be575ed12cb397ee598bea77570495b31fb79471a",
+      "pdf_sha256": "bb1d2c5b371750e79aaf04ce4747c7b3c5ff9be50fc19cc881e69807b5a7254d",
+      "pages": 11,
+      "crossref": {
+        "DOI": "10.1016/j.ecolecon.2017.04.019",
+        "title": [
+          "Shaded Coffee and Cocoa – Double Dividend for Biodiversity and Small-scale Farmers"
+        ],
+        "container-title": [
+          "Ecological Economics"
+        ],
+        "author": [
+          {
+            "family": "Jezeer"
+          },
+          {
+            "family": "Verweij"
+          },
+          {
+            "family": "Santos"
+          },
+          {
+            "family": "Boot"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2017
+            ]
+          ]
+        }
+      },
+      "source_changes": {},
+      "expected": {
+        "source": "262f211b92cefe08a8f6a6b8dea67ca5cd165ffadda310ca61c0311bb4a5461c",
+        "queue": "65cdde083b85f39405a598a3c68b21c914c957e65e5c97788041a21db2524c57"
+      }
+    },
+    "document": {
+      "pages": 11,
+      "needs_ocr": false,
+      "verified": true,
+      "reason": "Opening PDF title matches."
+    }
+  }
+}

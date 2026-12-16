@@ -47,9 +47,18 @@ curve whose variable it has no data or role for, with a warning.
 
 ## What is left out
 
-- **Category rules** (land cover, soil texture, host crops). Their classes are the papers' words, not classes
-  in the runtime's data.
-- **Families scored whole by an expert index.** The mangrove restoration index is the family's whole score.
+- **Category rules** (land cover, soil texture). Their classes are the papers' words, not classes in the
+  runtime's data.
+- **Families scored whole by an expert index.** The mangrove restoration index is the family's whole score, used
+  as published. Three AI-written mangrove limits (mean annual temperature below 13 °C, slope above 30 %, soil pH
+  below 3.5) wait for a follow-up review; they are general knowledge of lower reliability and are not applied.
+
+## Host and legal rules
+
+A host crop, grazing, farmland context, field boundaries or a verified legal exclusion is a yes/no layer: 1
+where the condition holds, 0 where it does not. Each is a flat curve whose `valid_range` rules out the failing
+value, `[1, "none"]` when the condition must hold and `["none", 0]` for a legal exclusion. The `source` says
+how to make the layer. Until the runtime has the layer, the family's suitable area is overstated.
 
 ## Changing a curve
 

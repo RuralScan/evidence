@@ -1,0 +1,109 @@
+{
+  "base": "9ac5f1a611f70e0c8530e060c71d350f32c7241f",
+  "operation": {
+    "kind": "source",
+    "plan": {
+      "kind": "pdf",
+      "candidate_id": "york",
+      "artifact_url": "https://eprints.whiterose.ac.uk/id/eprint/242590/7/Hydrological%20Processes%20-%202026%20-%20Judson%20-%20Spatial%20Layout%20of%20Trees%20on%20Farms%20Influences%20Magnitude%20and%20Timing%20of%20River%20Flow.pdf",
+      "expected_sha256": "337d55938ca484353dfed33bacbbcc299b9e41aa7affa6ee2599bb9b0eea3934"
+    },
+    "candidate": {
+      "candidate_id": "york",
+      "nbs_id": "riparian_buffer",
+      "title": "Spatial Layout of Trees on Farms Influences Magnitude and Timing of River Flow Peak",
+      "citation": "Judson et al. (2026). Spatial Layout of Trees on Farms Influences Magnitude and Timing of River Flow Peak. Hydrological Processes.",
+      "url": "https://doi.org/10.1002/hyp.70554",
+      "process": "updated_lit",
+      "tables": "T3",
+      "families": [
+        "riparian_buffer__planted"
+      ],
+      "relevance_note": "pp 6–8, p9 Table 5, p11 Table 6, p12 habitat discussion — Separate 1 ha riparian woodland placement against UKCEH baseline. Calibrated farm catchment model, synthetic storms. Conditional physical evidence only. Retain relative peak runoff and timing together for each design storm. Verify site, age and width before transfer.",
+      "doi": "10.1002/hyp.70554"
+    },
+    "receipt": {
+      "format_version": 1,
+      "status": "acquired",
+      "candidate_id": "york",
+      "candidate_sha256": "58116d353f7a5e4d0df26256ceb05c1434a182ee49b3a7e9084c8c0fe467fdbd",
+      "source_id": "york",
+      "kind": "pdf",
+      "plan_sha256": "3f2c5017fd8c0085da70e5196c7720d3adf69625bdd72a1fcc9307eb986c205a",
+      "checked_at": "2026-12-15T08:23:43.459459+00:00",
+      "canonical_source": null,
+      "metadata": {
+        "doi": "10.1002/hyp.70554",
+        "submitted_doi": "10.1002/hyp.70554",
+        "citation": "Judson et al. (2026). Spatial Layout of Trees on Farms Influences Magnitude and Timing of River Flow Peak. Hydrological Processes.",
+        "title": "Spatial Layout of Trees on Farms Influences Magnitude and Timing of River Flow Peak",
+        "crossref": {
+          "outcome": "ok",
+          "record": {
+            "DOI": "10.1002/hyp.70554",
+            "title": [
+              "Spatial Layout of Trees on Farms Influences Magnitude and Timing of River Flow Peak"
+            ],
+            "container-title": [
+              "Hydrological Processes"
+            ],
+            "author": [
+              {
+                "family": "Judson"
+              },
+              {
+                "family": "Chapman"
+              },
+              {
+                "family": "Galdos"
+              },
+              {
+                "family": "Holden"
+              }
+            ],
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            }
+          }
+        },
+        "crossref_title": "Spatial Layout of Trees on Farms Influences Magnitude and Timing of River Flow Peak",
+        "title_overlap": 1.0,
+        "status": "doi_verified",
+        "reason": "Crossref DOI and citation title match."
+      },
+      "artifact": {
+        "source_id": "york",
+        "kind": "pdf",
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/242590/7/Hydrological%20Processes%20-%202026%20-%20Judson%20-%20Spatial%20Layout%20of%20Trees%20on%20Farms%20Influences%20Magnitude%20and%20Timing%20of%20River%20Flow.pdf",
+        "requested_url": "https://eprints.whiterose.ac.uk/id/eprint/242590/7/Hydrological%20Processes%20-%202026%20-%20Judson%20-%20Spatial%20Layout%20of%20Trees%20on%20Farms%20Influences%20Magnitude%20and%20Timing%20of%20River%20Flow.pdf",
+        "route": "direct",
+        "fetched_at": "2026-12-15T08:23:43.459459+00:00",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "commit_sha": null,
+        "bytes": 1325187,
+        "sha1": "b5c7065a532dd48dea9427560f44b4ae068a0115",
+        "sha256": "337d55938ca484353dfed33bacbbcc299b9e41aa7affa6ee2599bb9b0eea3934"
+      },
+      "document": {
+        "pages": 16,
+        "needs_ocr": false,
+        "verified": true,
+        "reason": "Opening PDF title matches."
+      }
+    },
+    "assessment": {
+      "benchmark_tier": "medium",
+      "method_type": "modelling",
+      "venue_type": "peer_reviewed_journal",
+      "study_country": "United Kingdom",
+      "study_income_group": "high",
+      "license": "CC BY"
+    },
+    "library_path": "D591_Rural-Scan_NBS/2_Technical_&_Data/library/4_Riparian_Buffers/york.pdf"
+  }
+}

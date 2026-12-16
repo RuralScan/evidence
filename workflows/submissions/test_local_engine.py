@@ -79,7 +79,9 @@ class StoredEngine(unittest.TestCase):
                         "blob": meta.get("upstream", meta["blob"]),
                         "mode": meta["mode"],
                     }
-                    for name, meta in record["files"].items()
+                    for name, meta in {
+                        **record["files"], **record.get("omitted", {})
+                    }.items()
                 },
                 upstream,
             )
@@ -167,6 +169,31 @@ class WorkingCopy(unittest.TestCase):
     def test_existing_destination_is_refused(self):
         with self.assertRaisesRegex(ValueError, "new directory"):
             local_engine.materialize(self.home, self.home)
+
+    def test_omitted_archive_is_not_materialized(self):
+        record = local_engine.manifest(self.home)
+        name = "pipeline/t4_audit/example/notes.md"
+        record["omitted"] = {name: {"blob": "a" * 40, "mode": "100644"}}
+        (self.home / local_engine.MANIFEST).write_text(json.dumps(record))
+        dest = local_engine.materialize(Path(self.tmp.name) / "subset", self.home)
+        self.assertFalse((dest / name).exists())
+        self.assertTrue((dest / "src/a.py").exists())
+        # Reintroducing an omitted file must not silently expand the working tree.
+        (self.home / name).parent.mkdir(parents=True)
+        (self.home / name).write_text("old notes")
+        with self.assertRaisesRegex(ValueError, "differ from the manifest"):
+            local_engine.verify(self.home)
+
+    def test_omission_cannot_hide_an_active_or_arbitrary_file(self):
+        record = local_engine.manifest(self.home)
+        record["omitted"] = {"src/a.py": record["files"]["src/a.py"]}
+        (self.home / local_engine.MANIFEST).write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "both active and omitted"):
+            local_engine.verify(self.home)
+        record["omitted"] = {"src/other.py": {"blob": "a" * 40, "mode": "100644"}}
+        (self.home / local_engine.MANIFEST).write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "Invalid omitted archive record"):
+            local_engine.verify(self.home)
 
 
 class SeparateChanges(unittest.TestCase):

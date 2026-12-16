@@ -7,7 +7,7 @@ A `cited_secondary` unit is a paper repeating someone else's finding (Patil 2025
 Beer et al. 1998). Until the original is acquired and read, the claim is credited to the
 paper that repeats it, and two reviews citing the same original count twice. This script
 lists every original, so it can be queued, acquired and verified; the weighting is
-revisited once the originals are in hand (Pete 2026-10-23).
+revisited once the originals are in hand (review decision 2026-10-23).
 
 Per original (author + year key) it records: the label as cited, the full reference
 text found in the host paper's reference list (auto-located in the cached PDF — check
