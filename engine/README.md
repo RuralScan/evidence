@@ -43,6 +43,23 @@ In `MANIFEST.json` a changed file keeps the id it had when copied under `upstrea
 When its present content is the upstream file at a later revision, `revision` names
 that revision.
 
+## Archived material omitted from the working engine
+
+This is a derived subset of the upstream tree. The historical project audit files
+under `pipeline/t4_audit/` (205 files) and design artefacts under `schema/design/`
+(16 files) are omitted from the working engine. `MANIFEST.json.omitted` retains
+each original path, blob ID and mode. Together, active and omitted entries still
+reconcile exactly to the original upstream tree. No source/evidence register,
+review decision, licence or author credit is removed.
+
+The immutable upstream revision above retains the complete scientific and review
+content unchanged. Recover an omitted file from that revision when reproducing an
+old audit; this working engine does not ship project records. Historical audit
+scripts that explicitly read those folders require the full archived checkout.
+The current register writer, review queue and recipe candidate do not depend on
+them; before/after builds reproduce the same published bytes. This is not a history
+rewrite or a claim that the removed content has disappeared from earlier commits.
+
 ## Rules for changes
 
 - Run `python workflows/local_engine.py verify` to confirm the folder still matches the
@@ -56,3 +73,45 @@ that revision.
 - The copies of register tables under `schema/` and `pipeline/` are the state at the
   upstream revision. The workflows overlay the current tables from `registers/` and
   `configuration/` before they run. Do not edit the copies here to change evidence.
+
+## Reusable code clean-up
+
+The following files are derived copies. Personal references in comments and
+docstrings were replaced with neutral review references; scientific decision dates,
+IDs, quoted scientific wording and numerical rules are retained. Runtime provenance
+strings and historical register/review records remain unchanged.
+
+Contact details are operator configuration: `NBS_CONTACT_EMAIL` supplies the
+Crossref contact and acquisition User-Agent. Crossref also works without it.
+Unpaywall requires it (or an explicit `email` argument) and refuses a DOI lookup
+without contact configuration. Discovery no longer defaults to a named assignee;
+use `--assigned` when an assignment is intended. These utilities do not authorise
+register edits outside the protected submission workflow.
+
+- `scripts/build-rating-setters.py`
+- `scripts/build-review-batch.py`
+- `scripts/log-cited-originals.py`
+- `scripts/log-primary-references.py`
+- `scripts/ocr-scan.py`
+- `scripts/rank-review-targets.py`
+- `scripts/render-crops.py`
+- `scripts/synthesise-t3t6.py`
+- `src/nbs_ruralscan/ingest/acquisition_queue.py`
+- `src/nbs_ruralscan/ingest/wocat.py`
+- `src/nbs_ruralscan/recipe/cell_synthesis.py`
+- `src/nbs_ruralscan/recipe/evidence.py`
+- `src/nbs_ruralscan/recipe/prose.py`
+- `src/nbs_ruralscan/recipe/t3t6_build.py`
+- `src/nbs_ruralscan/runtime/scorecard.py`
+- `src/nbs_ruralscan/schema_tools/access_status.py`
+- `src/nbs_ruralscan/schema_tools/check_bands.py`
+- `src/nbs_ruralscan/schema_tools/check_context.py`
+- `src/nbs_ruralscan/schema_tools/check_quote.py`
+- `src/nbs_ruralscan/schema_tools/check_scope.py`
+- `src/nbs_ruralscan/schema_tools/check_species.py`
+- `src/nbs_ruralscan/schema_tools/discovery_registration.py`
+- `src/nbs_ruralscan/schema_tools/evidence_intake.py`
+- `src/nbs_ruralscan/schema_tools/generate.py`
+- `src/nbs_ruralscan/schema_tools/migrate_effects.py`
+- `src/nbs_ruralscan/schema_tools/review_server.py`
+- `src/nbs_ruralscan/schema_tools/verify_metadata.py`
