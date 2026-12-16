@@ -359,6 +359,15 @@ def main():
     claims = read("trace/thresholds.csv")
     paper_of = {r["evidence_id"]: r["source_id"] for r in claims}
     ai_claims = {r["evidence_id"] for r in claims if r["flattened_by"] == "ai"}
+    # a rule, or a transfer of one, must name a family that exists: in the family registry or with T4 rows
+    registry = read(HERE.parents[1] / "registers/schema/registers/FAM_family_registry.csv")
+    families = ({(r["nbs_id"], r["suitability_family_id"]) for r in registry}
+                | {(r["nbs_id"], r["family"]) for r in read("trace/t4.csv")})
+    unknown = sorted(f"{r['kind']} {r['nbs_id']}/{r['family']}" for r in read("expert_rules.csv")
+                     if r["kind"] in ("override", "host_gate", "legal_exclusion") and r["status"] == "approved"
+                     and (r["nbs_id"], r["family"]) not in families)
+    if unknown:
+        raise SystemExit(f"approved rules for a family that does not exist: {unknown}")
     overridden, whole = override_curves()
     curves, skipped = [], []      # curves: (curve, its source)
     # when a variable comes in two units, the row with the most sources is used
@@ -411,6 +420,10 @@ def main():
     print(f"{len(written)} curves written to {OUT.relative_to(HERE.parents[1])}, "
           f"{sum(c['built_from'] == 'override' for c, _ in curves)} from overrides, "
           f"{sum(c['built_from'] == 'gate' for c, _ in curves)} from host and legal rules")
+    built = {(c["practice"], c["family"]) for c, _ in curves}
+    ranking = {(c["practice"], c["family"]) for c, _ in curves if len(set(c["score"])) > 1}
+    print(f"{len(built - ranking)} families can only show candidate areas, no curve of theirs ranks:",
+          *sorted("/".join(f) for f in built - ranking), sep="\n  ")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
     print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))
 

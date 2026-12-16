@@ -1,0 +1,12 @@
+{
+  "practice": "forest_restoration",
+  "family": "protection_cbfm",
+  "variable": "standing_forest",
+  "unit": "yes/no",
+  "source": "Expert rule; the layer is 1 where verified_standing_forest, else 0. Pete Steward, 2026-12-16: protection of existing forest requires verified standing forest. Activate only with suitable spatial data. Missing or inconclusive evidence leaves suitability unknown; show candidate areas only, without ranking, until validated rules exist.",
+  "shape": "linear",
+  "x": [1.0],
+  "score": [1.0],
+  "valid_range": [1.0, "none"],
+  "weight": null
+}
