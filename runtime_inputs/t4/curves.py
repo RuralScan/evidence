@@ -270,8 +270,7 @@ def composite_curves(profile, common):
 
 
 def gate_curves():
-    """Each approved host or legal rule in expert_rules.csv as a flat curve on a yes/no layer,
-    {(practice, family, variable): curve}.
+    """Each approved host or legal rule in expert_rules.csv as a flat curve on a yes/no layer, with its source.
 
     The layer is 1 where the rule's condition holds ("coffee_host_fraction > 0", "grazing_system_present") and 0
     where it does not. A rule that must hold rules out 0; a legal exclusion, which must not hold, rules out 1.
@@ -281,21 +280,20 @@ def gate_curves():
     for r in read("expert_rules.csv"):
         if r["kind"] in ("host_gate", "legal_exclusion") and r["status"] == "approved":
             groups[r["nbs_id"], r["family"].split("__")[-1], r["any_of"] or r["name"]].append(r)
-    curves = {}
+    curves = []
     for (practice, family, variable), rules in groups.items():
-        if any(r["passes_when"] not in ("true", "false", "> 0") for r in rules):
-            raise SystemExit(f"{practice}/{family}/{variable}: passes_when must be true, false or > 0")
-        must_hold = {r["passes_when"] != "false" for r in rules}
-        if len(must_hold) > 1:
-            raise SystemExit(f"{practice}/{family}/{variable}: one any_of group mixes rules that must and must not hold")
-        holds = must_hold.pop()
-        condition = " or ".join(r["input"] if r["passes_when"] in ("true", "false") else f"{r['input']} {r['passes_when']}"
+        tests = {r["passes_when"] for r in rules}
+        if not (tests <= {"true", "> 0"} or tests == {"false"}):
+            raise SystemExit(f"{practice}/{family}/{variable}: passes_when must be true or > 0 (must hold), "
+                             f"or false (must not hold), not both in one layer")
+        holds = tests != {"false"}
+        condition = " or ".join(r["input"] + ("" if r["passes_when"] in ("true", "false") else f" {r['passes_when']}")
                                 for r in rules)
-        curves[practice, family, variable] = {
-            "practice": practice, "family": family, "variable": variable, "unit": "yes/no", "built_from": "gate",
-            "x": [1.0 if holds else 0.0], "score": [1.0],
-            "valid_range": [1.0, "none"] if holds else ["none", 0.0], "weight": None, "papers": [],
-            "layer": f"1 where {condition}, else 0", "approval": " ".join(dict.fromkeys(r["basis"] for r in rules))}
+        basis = " ".join(dict.fromkeys(r["basis"] for r in rules))
+        curve = {"practice": practice, "family": family, "variable": variable, "unit": "yes/no", "built_from": "gate",
+                 "x": [1.0 if holds else 0.0], "score": [1.0],
+                 "valid_range": [1.0, "none"] if holds else ["none", 0.0], "weight": None}
+        curves.append((curve, f"Expert rule; the layer is 1 where {condition}, else 0. {basis}"))
     return curves
 
 
@@ -324,8 +322,6 @@ def source(curve, row, ai_read):
     """Where a curve's numbers come from, in one line, saying which an AI read or wrote."""
     if curve["built_from"] == "override":
         return f"Expert rule {curve['override']}. {curve['approval']}"
-    if curve["built_from"] == "gate":
-        return f"Expert rule; the layer is {curve['layer']}. {curve['approval']}"
     papers = ", ".join(p + (" (read by AI)" if p in ai_read else "") for p in curve["papers"])
     text = f"{'Class tables' if curve['built_from'] == 'class tables' else 'Limits'} in {papers}" if papers else ""
     if row["general"]:
@@ -385,7 +381,7 @@ def main():
                  "papers": sorted({paper_of[e] for e in ids})}
         curves.append((curve, source(curve, r, {paper_of[e] for e in ids if e in ai_claims})))
     curves += [(c, source(c, None, set())) for _, c in sorted(overridden.items())]
-    curves += [(c, source(c, None, set())) for _, c in sorted(gate_curves().items())]
+    curves += gate_curves()
     check([c for c, _ in curves])
 
     written = set()
