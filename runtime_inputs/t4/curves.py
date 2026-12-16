@@ -13,9 +13,14 @@ An approved override (expert_rules.csv, Pete's rules in suitability/overrides/ca
 curve files too: one limiting curve per input it scores, with its screens as hard limits. An override whose
 score is a ready-made index (the mangrove restoration index) is the family's whole score: it gets no other curve.
 
+An approved host or legal rule (expert_rules.csv) becomes a flat curve on a yes/no layer whose valid_range rules
+out the land where the rule fails: no host crop, no grazing, a verified legal exclusion.
+
 Limits withheld in expert_rules.csv are never set, and a withheld row's class tables make no curve.
 A row with limits a person set by hand (kind "adjust") is drawn from its limits, not the class tables.
 A variable withheld as a whole gets no curve.
+A curve that would score 1 everywhere with no hard limit is not written: it neither ranks nor rules out land,
+so the build lists it as a gap.
 
 Run from the evidence repo root, after tables.py: python3 runtime_inputs/t4/curves.py (runtime_inputs/build.py
 runs it)
@@ -266,6 +271,34 @@ def composite_curves(profile, common):
     return curves
 
 
+def gate_curves():
+    """Each approved host or legal rule in expert_rules.csv as a flat curve on a yes/no layer, with its source.
+
+    The layer is 1 where the rule's condition holds ("coffee_host_fraction > 0", "grazing_system_present") and 0
+    where it does not. A rule that must hold rules out 0; a legal exclusion, which must not hold, rules out 1.
+    Rules in one `any_of` group share a layer that is 1 where any of them holds: any one host crop is enough.
+    """
+    groups = defaultdict(list)
+    for r in read("expert_rules.csv"):
+        if r["kind"] in ("host_gate", "legal_exclusion") and r["status"] == "approved":
+            groups[r["nbs_id"], r["family"].split("__")[-1], r["any_of"] or r["name"]].append(r)
+    curves = []
+    for (practice, family, variable), rules in groups.items():
+        tests = {r["passes_when"] for r in rules}
+        if not (tests <= {"true", "> 0"} or tests == {"false"}):
+            raise SystemExit(f"{practice}/{family}/{variable}: passes_when must be true or > 0 (must hold), "
+                             f"or false (must not hold), not both in one layer")
+        holds = tests != {"false"}
+        condition = " or ".join(r["input"] + ("" if r["passes_when"] in ("true", "false") else f" {r['passes_when']}")
+                                for r in rules)
+        basis = " ".join(dict.fromkeys(r["basis"] for r in rules))
+        curve = {"practice": practice, "family": family, "variable": variable, "unit": "yes/no", "built_from": "gate",
+                 "x": [1.0 if holds else 0.0], "score": [1.0],
+                 "valid_range": [1.0, "none"] if holds else ["none", 0.0], "weight": None}
+        curves.append((curve, f"Expert rule; the layer is 1 where {condition}, else 0. {basis}"))
+    return curves
+
+
 def check(curves):
     """Stop if a withheld variable still scores, or a withheld hard limit is still set, under any unit. Warn about
     a withhold that matches nothing."""
@@ -341,6 +374,10 @@ def main():
             if r["kind"] in ("curve", "gate"):
                 skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): limits out of order")
             continue  # a seen range or "no limit" gives nothing to score
+        if set(shape["score"]) == {1.0} and lo is None and hi is None:
+            skipped.append(f"{r['family']} {r['variable']} ({r['unit']}): a gap, it scores 1 everywhere and has no "
+                           "hard limit, so it neither ranks nor rules out land")
+            continue
         share = shares.get((r["nbs_id"], r["family"], r["variable"]), {})
         ids = r["evidence_ids"].split()
         curve = {"practice": r["nbs_id"], "family": family, "variable": r["variable"], "unit": r["unit"], **shape,
@@ -350,6 +387,7 @@ def main():
                  "papers": sorted({paper_of[e] for e in ids})}
         curves.append((curve, source(curve, r, {paper_of[e] for e in ids if e in ai_claims})))
     curves += [(c, source(c, None, set())) for _, c in sorted(overridden.items())]
+    curves += gate_curves()
     check([c for c, _ in curves])
 
     written = set()
@@ -364,7 +402,8 @@ def main():
         if not any(folder.iterdir()):
             folder.rmdir()
     print(f"{len(written)} curves written to {OUT.relative_to(HERE.parents[1])}, "
-          f"{sum(c['built_from'] == 'override' for c, _ in curves)} of all curves from overrides")
+          f"{sum(c['built_from'] == 'override' for c, _ in curves)} from overrides, "
+          f"{sum(c['built_from'] == 'gate' for c, _ in curves)} from host and legal rules")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
     print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))
 

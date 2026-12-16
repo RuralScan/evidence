@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "linear_boundary",
+  "variable": "field_boundary",
+  "unit": "yes/no",
+  "source": "Expert rule; the layer is 1 where field_boundary_zone, else 0. Pete Steward conditionally approved this rule on 2026-12-13. Use mapped field boundaries with locally appropriate buffer widths on cropland and grassland. This confirms the principle approved on 2026-10-20 (Castle 2025, Table 2). Activate only with suitable spatial data. Missing or inconclusive evidence leaves eligibility unknown.",
+  "shape": "linear",
+  "x": [1.0],
+  "score": [1.0],
+  "valid_range": [1.0, "none"],
+  "weight": null
+}

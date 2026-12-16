@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "shaded_perennial",
+  "variable": "host_crop",
+  "unit": "yes/no",
+  "source": "Expert rule; the layer is 1 where coffee_host_fraction > 0 or cocoa_host_fraction > 0 or tea_host_fraction > 0, else 0. Pete Steward, 2026-10-20: shade agroforestry needs a host crop, and any one crop is enough. Use an accurate commodity map; crop area as a share of the pixel from MapSPAM is acceptable for scoping. A positive share shows the crop is present, not how suitable the land is. Pete Steward, 2026-10-20: same rule as coffee_host.",
+  "shape": "linear",
+  "x": [1.0],
+  "score": [1.0],
+  "valid_range": [1.0, "none"],
+  "weight": null
+}

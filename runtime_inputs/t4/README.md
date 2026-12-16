@@ -48,9 +48,9 @@ on every pull request reruns the build and fails if the committed files are out 
 `source` in each curve file says which papers it rests on, which of them an AI read ("read by AI"), and which
 limits an AI wrote from general knowledge ("AI-written, not reviewed").
 
-Category rules (allowed land cover, soil texture...) and the host crop and legal rules are kept in
-`trace/t4_categories.csv` and `expert_rules.csv`. They are not written for the runtime: their classes are the
-papers' words, not classes in the runtime's data.
+Category rules (allowed land cover, soil texture...) are kept in `trace/t4_categories.csv`. They are not
+written for the runtime: their classes are the papers' words, not classes in the runtime's data. The host crop
+and legal rules in `expert_rules.csv` are written as flat curves on yes/no layers (`../README.md`).
 
 ## Scripts and skills
 
