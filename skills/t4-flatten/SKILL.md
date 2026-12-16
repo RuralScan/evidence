@@ -1,20 +1,23 @@
 ---
 name: t4-flatten
-description: Turn T4 suitability claims that a script cannot parse (class tables, numbers or categories buried in wording) into plain rows, and correct claims where the register stores guidance as a hard limit, without losing what the paper says. Use when asked to flatten T4 claims, fill t4/ai-skill-output/rows.csv, check T4 hard limits, or extend T4 coverage.
+description: Turn T4 suitability claims that a script cannot parse (class tables, numbers or categories buried in wording) into plain rows, and correct claims where the register stores guidance as a hard limit, without losing what the paper says. Use when asked to flatten T4 claims, fill runtime_inputs/t4/ai-skill-output/rows.csv, check T4 hard limits, or extend T4 coverage.
 ---
 
 # Flatten T4 claims
 
 T4 is the suitability table: for each practice family and variable, what turns a map value into
-a 0 to 1 score. Every live claim must end up as a row or in the skipped list with a reason.
+a 0 to 1 score. Every eligible claim must end up as a row or in the skipped list with a reason.
+Reviewed holds in `runtime_inputs/t4/scoring_exclusions.csv` already have source notes and stay out of shared scoring.
 Nothing is left unread.
 
 Run every command from the evidence repo root.
 
+**Withheld variables.** Rows marked `withheld` in `runtime_inputs/t4/trace/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `runtime_inputs/t4/expert_rules.csv`). `withheld` names the limits that are out (`all` for the whole variable). Still flatten their claims, so the evidence stays on record, but do not try to bring the score back or work around the withhold.
+
 ## 1. List the claims to do
 
 ```sh
-python3 t4/build.py && python3 skills/t4-flatten/check.py
+python3 runtime_inputs/build.py && python3 skills/t4-flatten/check.py
 ```
 
 The check prints one JSON line per claim nothing has accounted for, with its `relationship`,
@@ -25,7 +28,7 @@ The check prints one JSON line per claim nothing has accounted for, with its `re
 Read the quote first, then the relationship. Keep everything the paper states. A claim goes to
 one file, except that a claim with both numbers and categories goes to both row files.
 
-### Numbers: `t4/ai-skill-output/rows.csv`
+### Numbers: `runtime_inputs/t4/ai-skill-output/rows.csv`
 
 Columns: `evidence_id,unit,basis,abs_min,opt_low,opt_high,abs_max,seen_min,seen_max,classes,reason`
 
@@ -37,7 +40,7 @@ Columns: `evidence_id,unit,basis,abs_min,opt_low,opt_high,abs_max,seen_min,seen_
   names no unsuitable class on a side, leave that side blank. See "Hard limit or guidance?" below.
 - An open-ended class leaves its open side blank. "< 5" as the best class gives `opt_high` 5 only.
 - `classes`: the whole class table, so the middle classes are not lost. One entry per class,
-  as `range=label`: `<4=very high; 4-7=high; 7-9=medium; >9=low`. `t4/curves.py` draws a curve
+  as `range=label`: `<4=very high; 4-7=high; 7-9=medium; >9=low`. `runtime_inputs/t4/curves.py` draws a curve
   from it, so write it so the script can read it:
   - the range is a plain number or `low-high`, with `<` or `>` for an open end. Fix characters
     the PDF mangled (`\ 500` printed for `<500`) and say so in `reason`;
@@ -70,11 +73,11 @@ Rules for both:
 - Leave a field blank if the paper does not state it. Never estimate, average or extend.
 - `unit`: as the paper states it. Correct a unit the paper plainly misprints (`mm/day` on yearly
   totals, `cm/kg` for `cmol/kg`) or a hidden scale (an index printed times 10000), and say so
-  in `reason`. Never change the numbers. Reuse the spelling already in `t4/trace/thresholds.csv` for that
+  in `reason`. Never change the numbers. Reuse the spelling already in `runtime_inputs/t4/trace/thresholds.csv` for that
   variable when it is the same unit.
 - `reason`: one sentence naming which class or phrase gave each number.
 
-### Categories: `t4/ai-skill-output/categories.csv`
+### Categories: `runtime_inputs/t4/ai-skill-output/categories.csv`
 
 Columns: `evidence_id,category,status,reason`. One row per category.
 
@@ -82,7 +85,7 @@ Columns: `evidence_id,category,status,reason`. One row per category.
   out) or `observed` (the practice was seen there, with no judgement).
 - `category`: copied from the claim text, word for word.
 
-### Skipped: `t4/ai-skill-output/skipped.csv`
+### Skipped: `runtime_inputs/t4/ai-skill-output/skipped.csv`
 
 Columns: `evidence_id,reason`. Skip only when there is nothing to keep:
 
@@ -107,7 +110,7 @@ import csv
 csv.field_size_limit(10**9)
 register = csv.DictReader(open("registers/schema/registers/EV_evidence_register.csv"))
 quote = {r["evidence_id"]: " ".join(r["quote"].split()) for r in register}
-for r in csv.DictReader(open("t4/trace/thresholds.csv")):
+for r in csv.DictReader(open("runtime_inputs/t4/trace/thresholds.csv")):
     if r["flattened_by"] == "script" and r["basis"] == "stated" and (r["abs_min"] or r["abs_max"]):
         print(r["evidence_id"], r["family"], r["variable"], r["unit"],
               r["abs_min"] or "_", r["abs_max"] or "_", "|", quote[r["evidence_id"]][-400:])
@@ -134,9 +137,9 @@ The pass is finished when it reports `0 to do, 0 errors`.
 ## 5. Rebuild
 
 ```sh
-python3 t4/build.py
+python3 runtime_inputs/build.py
 ```
 
-Report the rows added, the claims skipped by reason, and any row in `t4/t4.csv` or
-`t4/t4_categories.csv` with `conflict` set. A person reviews the three AI files before they
+Report the rows added, the claims skipped by reason, and any row in `runtime_inputs/t4/trace/t4.csv` or
+`runtime_inputs/t4/trace/t4_categories.csv` with `conflict` set. A person reviews the three AI files before they
 are committed.

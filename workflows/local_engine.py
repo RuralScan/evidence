@@ -33,7 +33,19 @@ def manifest(home=HOME):
 
 def verify(home=HOME):
     """Require the stored tree to be exactly the files the manifest lists."""
-    listed = manifest(home)["files"]
+    record = manifest(home)
+    listed = record["files"]
+    omitted = record.get("omitted", {})
+    require(not (listed.keys() & omitted.keys()), "Engine file both active and omitted")
+    for name, meta in omitted.items():
+        require(
+            name.startswith(("pipeline/t4_audit/", "schema/design/"))
+            and set(meta) == {"blob", "mode"}
+            and len(meta["blob"]) == 40
+            and all(c in "0123456789abcdef" for c in meta["blob"])
+            and meta["mode"] in {"100644", "100755"},
+            f"Invalid omitted archive record: {name}",
+        )
     present = {
         p.relative_to(home).as_posix()
         for p in home.rglob("*")

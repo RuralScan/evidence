@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "shaded_perennial",
+  "variable": "soil_depth_to_bedrock",
+  "unit": "cm",
+  "source": "Hard limits: abs_min and abs_max from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [20.0],
+  "score": [1.0],
+  "valid_range": [20.0, "none"],
+  "weight": null
+}

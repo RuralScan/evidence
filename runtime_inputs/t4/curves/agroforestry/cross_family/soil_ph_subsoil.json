@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "cross_family",
+  "variable": "soil_ph_subsoil",
+  "unit": "pH",
+  "source": "Class tables in nath_2021 (read by AI); abs_min and abs_max from general knowledge (AI-written, not reviewed)",
+  "shape": "linear",
+  "x": [3.5, 5.1, 6.35, 7.3, 7.5, 10.0],
+  "score": [0.0, 0.667, 1.0, 0.667, 0.333, 0.0],
+  "valid_range": [3.5, 10.0],
+  "weight": null
+}

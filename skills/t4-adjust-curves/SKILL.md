@@ -1,6 +1,6 @@
 ---
 name: t4-adjust-curves
-description: Adjust existing T4 curve and gate files for a user's region, needs or local knowledge. The user says what they know or want, the skill proposes changes (from the user's knowledge, research it finds, or general knowledge), the user approves each one, and every change is recorded in the file. Use when asked to adapt, tune, localise or modify suitability curves or gates for a region or project.
+description: Adjust the runtime's T4 curve files for a user's region, needs or local knowledge. The user says what they know or want, the skill proposes changes (from the user's knowledge, research it finds, or general knowledge), the user approves each one, and every change is recorded in the file. Use when asked to adapt, tune, localise or modify suitability curves for a region or project.
 ---
 
 # Adjust T4 curves
@@ -9,39 +9,43 @@ The curve files are global. They come from papers across many countries. A user 
 region can make them better for that region. This skill helps them do that, one approved
 change at a time, with every change written down.
 
+**Withheld variables.** Rows marked `withheld` in `runtime_inputs/t4/trace/t4.csv` were ruled out of scoring by a person (`kind` = `withhold` in `runtime_inputs/t4/expert_rules.csv`). `withheld` names the limits that are out (`all` for the whole variable). Those limits are missing from the curve on purpose, and a variable withheld whole has no curve file; why is recorded in `runtime_inputs/t4/expert_rules.csv`. Do not put a withheld limit back unless the user asks for it knowingly; record that in the file like any other change.
+
 ## 1. Set up
 
 Ask the user, if they have not said:
 
-- **Which folder** holds the curve files. Work on the user's own copy. Do not edit
-  `t4/curves/` in the evidence repo: `python3 t4/curves.py` rewrites it and the changes would
-  be lost. If that is the folder given, say so and ask for a copy.
+- **Which folder** holds the curve files: the copy the user's runtime reads, made from
+  `runtime_inputs/t4/curves/`. Do not edit `runtime_inputs/` in the evidence repo: the
+  build rewrites them and the changes would be lost. If that is the folder given, say so and ask
+  for a copy.
 - **Which practice and family**, and **which region**.
 - **What they know or want**: field data, local experience, a paper, or a plain statement such
   as "nobody terraces above 1,200 mm here".
 
 ## 2. Read the files
 
-A curve file is `<practice>/<family>/<variable>.json`:
+A curve file is `<practice>/<family>/<variable>.json` (see `runtime_inputs/README.md`):
 
 - `x` and `score`: the curve. Straight lines between points, flat beyond the first and last.
   Scores run from 0 (does not work) to 1 (best).
-- `valid_range`: the hard limits. No score outside. `"none"` means there is no limit on that
-  side. `null` means nobody stated one, so the score is held flat there.
-- `limiting`: true when the curve has a hard limit. Land outside it is ruled out, whatever the
-  other curves score.
-- `low`, `high`: how far the papers disagreed. Present only on some files.
-- `built_from`, `papers`, `pct_of_papers`, `weight`: where the curve came from.
+- `valid_range`: the hard limits. Land past a number is ruled out, whatever the other curves
+  score. `"none"` means there is no limit on that side. `null` means nobody stated one, so the
+  score is held flat there.
+- `weight`: how much the variable counts among the ones a project can manage.
+- `unit`: the curve's unit. The runtime converts its data to it. Keep it.
+- `source`: where the numbers came from. A source starting with "Expert rule" is a rule a person
+  approved. Tune it only if the user asks knowingly.
 
-`gates.json` in the same folder holds pass-or-fail rules: `threshold` gates with `min` and
-`max`, and `classes` gates with `yes` and `no` lists.
+A hard limit with no optimum is a flat curve (score 1) whose `valid_range` holds the limit.
+Class gates are not in these files.
 
 Show the user the current curve in plain words before proposing anything: where it starts,
 where it peaks, where it ends.
 
 ## 3. Propose changes
 
-A change is one of: move a point, add or remove a point, change a hard limit, change a gate.
+A change is one of: move a point, add or remove a point, change a hard limit.
 Each proposal names its basis. There are four, and they are not equally strong:
 
 | Basis | What it is | What it needs |
@@ -68,10 +72,8 @@ says yes to that change.
 
 When writing a file:
 
-- Keep `x` rising, with `score` (and `low`, `high` if kept) the same length, all between 0 and 1.
-- Keep the curve, `valid_range` and `limiting` in step: the score is 0 at each hard limit, and
-  `limiting` is true when `valid_range` holds a number.
-- If you change `score`, remove `low` and `high`. They described the papers, not the new curve.
+- Keep `x` rising, with `score` the same length, all scores between 0 and 1.
+- Keep the curve and `valid_range` in step: the score is 0 at a hard limit the curve reaches.
 - The first time a file is changed, copy its untouched `x`, `score` and `valid_range` into an
   `original` key, so the change can be undone.
 - Add one entry per change to an `adjustments` list:
@@ -89,8 +91,6 @@ When writing a file:
 ]
 ```
 
-For `gates.json`, put `original` and `adjustments` on the gate entry that changed.
-
 ## 5. Check and report
 
 ```sh
@@ -103,7 +103,7 @@ for f in Path(sys.argv[1]).glob("*/*/*.json"):
     if "x" not in d:
         continue
     n = len(d["x"])
-    ok = d["x"] == sorted(set(d["x"])) and all(len(d.get(k, d["x"])) == n for k in ("score", "low", "high"))
+    ok = d["x"] == sorted(set(d["x"])) and len(d["score"]) == n
     ok = ok and all(0 <= s <= 1 for s in d["score"])
     ok = ok and all(a.get("basis") and a.get("change") and a.get("approved_by") for a in d.get("adjustments", []))
     if not ok:

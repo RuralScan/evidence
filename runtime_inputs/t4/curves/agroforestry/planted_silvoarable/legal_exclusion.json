@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "planted_silvoarable",
+  "variable": "legal_exclusion",
+  "unit": "yes/no",
+  "source": "Expert rule; the layer is 1 where excluded, else 0. Pete Steward conditionally approved this rule on 2026-12-13. Exclude planted silvoarable only where a verified prohibition applies in the jurisdiction. Use an assessed yes/no/unknown mask. Protected-area designation alone is insufficient, including IUCN categories I and II. Activate only with suitable spatial data. Missing or inconclusive evidence leaves eligibility unknown.",
+  "shape": "linear",
+  "x": [0.0],
+  "score": [1.0],
+  "valid_range": ["none", 0.0],
+  "weight": null
+}

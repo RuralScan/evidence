@@ -1,5 +1,7 @@
 # Rural Scan evidence workbench
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25051735.svg)](https://doi.org/10.5281/zenodo.25051735)
+
 This repository will document and run the evidence workflow behind Rural Scan: discovery, screening, acquisition, extraction, validation, human review and compilation into candidate analytical tables.
 
 Use the [submission desk](workflows/submissions/README.md) to send T4 and T3/T6 extraction proposals or finding votes to public issues in RuralScan/evidence. The workflows below run locally. Use the [protected register workflow](workflows/submissions/README.md#apply-approved-submissions) to apply decisions in RuralScan. [Which records can I update?](workflows/submissions/README.md#which-records-can-i-update)
@@ -13,6 +15,13 @@ Browse the six practices to see which hazards, suitability variables, scorecard 
 Use the operator handbook for an AI-assisted or manual run. It provides task briefs for searching, screening and extracting evidence, and shows how to record which instructions were used. [Run an assisted evidence search and extraction](handbook/assisted-evidence-run.md)
 
 Check whether an intervention belongs to the requested practice and meets NbS criteria before current extraction or reuse. [Inclusion protocol](handbook/nbs-inclusion.md) · [Agent instructions](AGENTS.md)
+
+## Citation and archive
+
+[All versions on Zenodo](https://doi.org/10.5281/zenodo.25051735) · [Archived release v0.0.1](https://doi.org/10.5281/zenodo.25051738) · [RuralScan Zenodo collection](https://zenodo.org/communities/ruralscan/)
+
+The DOI badge identifies this repository across all archived versions. For reproducibility,
+cite the specific version you used; the default branch may contain changes made after that release.
 
 ## Evidence meaning and source limitations
 
@@ -73,7 +82,7 @@ Code and data carry different licences.
 |---|---|---|
 | Code and its documentation: every program file (`.py`), the `workflows/`, `examples/`, `skills/` and `rulesets/` folders, the handbook, and anything not listed in the rows below | MIT | [LICENSE](LICENSE) |
 | The `engine/` folder, as a whole, as received from its upstream repository | MIT | [engine/LICENSE](engine/LICENSE) |
-| Data: the evidence records and compiled tables (CSV and JSON files, and the workbook) in `registers/`, `publication/`, `configuration/`, `operations/`, `suitability/`, `t4/` and `weights/` | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSE-DATA](LICENSE-DATA) |
+| Data: the evidence records and compiled tables (CSV and JSON files, and the workbook) in `registers/`, `publication/`, `configuration/`, `operations/`, `suitability/` and `runtime_inputs/` | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSE-DATA](LICENSE-DATA) |
 
 Data copyright (c) 2026 International Center for Tropical Agriculture (CIAT). To reuse the data, credit "RuralScan evidence base, International Center for Tropical Agriculture (CIAT)", link to this repository, name the commit or release you used, and say if you changed anything.
 

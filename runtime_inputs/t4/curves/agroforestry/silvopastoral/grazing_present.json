@@ -1,0 +1,12 @@
+{
+  "practice": "agroforestry",
+  "family": "silvopastoral",
+  "variable": "grazing_present",
+  "unit": "yes/no",
+  "source": "Expert rule; the layer is 1 where grazing_system_present, else 0. Pete Steward conditionally approved this rule on 2026-12-13. Include grassland only where evidence confirms active grazing. Grassland cover alone is insufficient (Castle 2025, Table 2). Activate only with suitable spatial data. Missing or inconclusive evidence leaves eligibility unknown.",
+  "shape": "linear",
+  "x": [1.0],
+  "score": [1.0],
+  "valid_range": [1.0, "none"],
+  "weight": null
+}

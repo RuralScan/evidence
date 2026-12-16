@@ -120,3 +120,79 @@ Each operation is recorded under `operations/` and travels in the same commit as
 ## Recover an identity for a registered historical PDF
 
 Use `legacy-identity --corpus PATH SOURCE_ID [SOURCE_ID ...]` when SRC contains the registered edition and the acquisition queue lacks its identity. The operator checks the live Crossref record, opening PDF title and registered file hash. CI replays the bibliographic facts and queue-row projection. A missing edition hash, existing queue identity or ambiguous DOI stops the operation. The operation retains the existing citation and team locator and adds no search or scientific approval.
+
+## Repair reviewed metadata on registered PDFs
+
+`registered-metadata` is a bounded migration. The reviewed [plan](registered_metadata.json)
+pins the original source and queue rows, Crossref facts, PDF edition, page count and
+expected output row digests. The writer rechecks the local PDFs. CI independently
+replays the recorded identity checks and exact changes from the trusted base.
+Use the command below after the writer has merged. Supply a subset of IDs to
+omit a source that has already been repaired through a different operation.
+
+```sh
+python "$writer" --base "$base" registered-metadata --corpus "$corpus" \
+  batcheler_silvopasture_2024 castle_sr_2021 era_an0083_sime_2015 vaast2016_double_dividend
+```
+
+Inspect the preview before adding `--open-pr` before the subcommand. Batcheler
+and Castle use the legacy queue recovery checks, with Castle’s missing title word
+restored first. Sime uses the queued DOI URL. Jezeer retains its historical ID
+and earlier failure note while reconciling the queue citation and DOI flag.
+A drifted input requires a new review. No evidence fields, review decisions or
+synthesis eligibility rules are changed.
+
+## Verify the three existing PDF editions
+
+The one-time `registered-editions` operation fills missing locators for Kahinda,
+Cole and Pauw and binds Cole's existing team PDF to its missing SHA-1. Review
+[the pinned plan](registered_editions.json) on main before submitting the data.
+The writer requires the cached and synced PDFs to agree byte for byte.
+Keep the second copies in a separate directory as `<source_id>.pdf` files.
+
+```sh
+python "$writer" --base "$base" registered-editions \
+  --corpus "$corpus" --library-root "$synced_library" --corroboration "$copies"
+```
+
+Kahinda's CGSpace download matches the 2006 symposium paper exactly, including
+its printed title typo. The 2007 journal article is a separate edition. Cole's
+journal header precedes the title. The verifier checks all 12 pages against the
+library copy from ARLIS. Pauw's title, subtitle and report number appear on the
+second page. Compare pages 2–71 with the VU report, retaining both cover hashes
+through their respective whole-file digests. Text, dimensions and 90 dpi renders
+must match on the compared pages. The alternate Cole and Pauw files have
+different bytes. Neither replaces the team copy.
+
+Inspect the preview, then use the merged writer with `--open-pr` before the
+subcommand. Offline replay verifies the operation against the plan on the
+target revision and checks both register rows before and after each change.
+The public receipt contains bibliographic facts and digests. Checking actual
+PDFs requires the private copies. Review decisions, holds, evidence and ratings
+must be unchanged. Derived source fingerprints and archived wording warnings
+can refresh. Source registration grants no scientific approval or synthesis use.
+
+
+## Record a new transcript for a preserved questionnaire
+
+Review the [transcript plan](wocat_transcripts.json) separately before publishing
+its operation. Use the current private questionnaire payload, historical metadata,
+current transcript and PDF together with the synced PDF library.
+
+```sh
+python "$writer" --base "$base" wocat-transcripts \
+  --corpus "$corpus" --library-root "$synced_library"
+```
+
+The writer re-renders the selected version of each of nine questionnaires.
+It checks each of 202 section quotations against its exact section and field,
+including dropped and unreviewed rows. It fingerprints the 41 page-linked
+records separately. The earlier transcript hashes remain recorded as unrecovered.
+No cached or historical file is overwritten.
+
+Preview must add only the versioned operation. To propose that receipt use the
+merged writer and put `--open-pr` before the subcommand. The public check binds
+the previously reviewed plan, renderer, source and acquisition rows, and both
+sets of linked records. Reproducing the transcripts requires the private files.
+The operation grants no scientific approval or synthesis eligibility. The ten
+target IDs identify scope only. A new edition needs a new reviewed record.

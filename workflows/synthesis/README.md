@@ -73,6 +73,58 @@ Both print the proposal SHA-256 (a canonical hash of the four file hashes). Comm
 Validation does not accept science. New evidence or definitions require preparation
 again, not editing the input snapshot to make an old proposal pass.
 
+## Source verification for T3 and T6
+
+Preparation records the verification basis for each source in
+`inputs.json.source_identity`. No source or finding is edited. Use a checkout with
+full Git history for the register migration and source operations.
+
+- For new sources, replay the same committed acquisition record as the T4
+  workflow. A changed or deleted admission cannot fall back to migration proof.
+- For migrated sources, compare the current registered identity and committed
+  acquisition row with the [protected migration](https://github.com/RuralScan/evidence/commit/3d734daa5cf5452b69a5a63c6815efae7be0181d).
+  Require a full registered artifact SHA-1, matching citation, DOI, library
+  path and URL, and a unique, acquired or extracted queue record without a
+  duplicate marker. Require verified DOI when present. A title-only record
+  requires a matching URL and verified title. The snapshot pins the migration
+  revision and row hashes. Queue status or a source ID alone cannot verify a source.
+- For the four repaired sources in [#214](https://github.com/RuralScan/evidence/pull/214)
+  and [#216](https://github.com/RuralScan/evidence/pull/216), replay the recorded
+  operation on its merge parent. The current committed source and acquisition
+  rows must match the replay. The packet records the merge revision, operation
+  path and hashes for the operation, source and acquisition row. Validation
+  reconstructs the proof from the pinned history. Later repairs require their own
+  review before adding another batch. A changed or deleted operation cannot
+  confer verification. All finding-level review and scope checks still apply.
+- For Cole, Pauw and Kahinda, replay [#221](https://github.com/RuralScan/evidence/pull/221)
+  against its first parent using the protected edition plan. Both resulting
+  tables must match the merge byte for byte. The shared operation verifies
+  Cole's DOI, Pauw's report edition and Kahinda's 2006 symposium paper.
+  Each has separate source and acquisition row hashes. The printed title
+  variation applies only to the pinned Kahinda PDF. The source ID includes
+  2007, but the 2007 publication is a different work.
+  The check does not approve any finding or release a hold.
+- For [the WOCAT questionnaire record](https://github.com/RuralScan/evidence/pull/229),
+  preparation stores a separate `section_identity` entry for each matching
+  finding from [the reviewed plan](../submissions/wocat_transcripts.json).
+  Replaying the pinned operation checks the original plan and register
+  fingerprints. The current source, acquisition row and finding must still
+  match. Validation binds the selected version, transcript hash, section and
+  field to the complete typed finding, including its quote, role and scope.
+  Only ten named sections across nine questionnaires are in scope. The
+  source itself remains unverified. PDF page records and other sections
+  cannot inherit a match. The earlier transcript hashes remain unrecovered.
+  Reproducing the transcripts requires the retained private files and the
+  [registration workflow](../submissions/registration.md).
+- Existing literal boolean verification on older inputs remains supported.
+  Earlier snapshots retain their validation rules. Prepare again if the current
+  inputs differ, including when the verification basis changes.
+
+A supporting finding needs a verified source or its own verified questionnaire
+section. Keep other candidates visible for disposition. Practice inclusion,
+scientific review, hold checks and human acceptance of ratings still apply.
+Reprepare affected proposals against the updated inputs.
+
 ## Broader effect summaries
 
 New input packets include [evidence coverage and original scope](../../handbook/evidence-hierarchy.md).

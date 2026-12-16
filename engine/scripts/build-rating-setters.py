@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the findings a person must review for the T3/T6 "reviewed" stage (Pete 2026-11-11).
+"""List the findings a person must review for the T3/T6 "reviewed" stage (review decision 2026-11-11).
 
     uv run python scripts/build-rating-setters.py [nbs ...] [--sample-share 0.1]
 

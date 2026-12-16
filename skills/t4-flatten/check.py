@@ -1,6 +1,6 @@
 """Check the AI-written rows, then list every live T4 claim nothing has accounted for yet.
 
-Run from the evidence repo root, after t4/build.py: python3 skills/t4-flatten/check.py
+Run from the evidence repo root, after runtime_inputs/build.py: python3 skills/t4-flatten/check.py
 Exits with an error if any AI row fails. Prints the remaining claims as JSON lines.
 """
 import csv
@@ -16,7 +16,7 @@ NUMS = ["abs_min", "opt_low", "opt_high", "abs_max", "seen_min", "seen_max"]
 
 
 def read(name):
-    path = ROOT / "t4" / name
+    path = ROOT / "runtime_inputs" / "t4" / name
     return list(csv.DictReader(open(path))) if path.exists() else []
 
 
@@ -69,7 +69,8 @@ for r in cats:
 done = {r["evidence_id"] for r in rows + cats}
 errors += [f"{r['evidence_id']}: both flattened and skipped" for r in skipped if r["evidence_id"] in done]
 
-handled = done | {r["evidence_id"] for r in skipped}
+held = {eid for row in read("scoring_exclusions.csv") for eid in row["evidence_ids"].split()}
+handled = done | {r["evidence_id"] for r in skipped} | held
 for ev in todo.values():
     if ev["evidence_id"] not in handled:
         print(json.dumps({k: ev[k] for k in ("evidence_id", "nbs_id", "suitability_family_id", "variable",
