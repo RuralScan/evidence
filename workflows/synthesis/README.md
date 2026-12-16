@@ -96,12 +96,13 @@ full Git history for the register migration and source operations.
   reconstructs the proof from the pinned history. Later repairs require their own
   review before adding another batch. A changed or deleted operation cannot
   confer verification. All finding-level review and scope checks still apply.
-- For Cole and Pauw, replay [#221](https://github.com/RuralScan/evidence/pull/221)
+- For Cole, Pauw and Kahinda, replay [#221](https://github.com/RuralScan/evidence/pull/221)
   against its first parent using the protected edition plan. Both resulting
   tables must match the merge byte for byte. The shared operation verifies
-  Cole's DOI and Pauw's title and report edition through their original
-  register checks. The two sources have separate row hashes. This verification
-  covers only Cole and Pauw. Kahinda remains outside this synthesis change.
+  Cole's DOI, Pauw's report edition and Kahinda's 2006 symposium paper.
+  Each has separate source and acquisition row hashes. The printed title
+  variation applies only to the pinned Kahinda PDF. The source ID includes
+  2007, but the 2007 publication is a different work.
   The check does not approve any finding or release a hold.
 - Existing literal boolean verification on older inputs remains supported.
   Earlier snapshots retain their validation rules. Prepare again if the current
