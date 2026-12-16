@@ -16,7 +16,7 @@ COLE = "managing_buffer_strips_es_review_2020"
 PAUW = "pauw_2008_cited"
 KAHINDA = "kahinda_2007_rwh_water_productivity"
 SOURCES = {
-    COLE, PAUW,
+    COLE, PAUW, KAHINDA,
     CASTLE, "batcheler_silvopasture_2024", "era_an0083_sime_2015",
     "vaast2016_double_dividend",
 }
@@ -74,29 +74,42 @@ class RepairedSources(unittest.TestCase):
                 self.assertFalse(identity.verified(altered, {"source_identity": {CASTLE: forged}}))
 
     def test_edition_proofs_cannot_be_swapped_or_extended(self):
-        queue = json.loads((core.ROOT / "publication/review-queue.json").read_bytes())
-        rows = [s for s in queue["registers"]["SRC_source_register"]
-                if s["source_id"] in {COLE, PAUW, KAHINDA}]
+        rows = [self.sources[sid] for sid in (COLE, PAUW, KAHINDA)]
         proofs = identity.project(core.ROOT, rows)
-        self.assertEqual(proofs[KAHINDA]["basis"], "unverified")
-        self.assertEqual(proofs[COLE]["operation_path"], identity.EDITION_PATH)
-        self.assertEqual(proofs[COLE]["operation_sha256"], proofs[PAUW]["operation_sha256"])
-        self.assertNotEqual(proofs[COLE]["registered_sha256"], proofs[PAUW]["registered_sha256"])
+        self.assertEqual({p["operation_path"] for p in proofs.values()}, {identity.EDITION_PATH})
+        self.assertEqual(len({p["operation_sha256"] for p in proofs.values()}), 1)
+        for field in ("registered_sha256", "queue_sha256"):
+            self.assertEqual(len({p[field] for p in proofs.values()}), len(rows))
         self.assertTrue(self.sources[COLE]["doi"])
         self.assertFalse(self.sources[PAUW].get("doi"))
+        self.assertFalse(self.sources[KAHINDA].get("doi"))
         for source in rows:
             sid = source["source_id"]
-            other = PAUW if sid == COLE else COLE
-            swapped = proofs[other] | {"source_sha256": core.digest(source)}
-            self.assertFalse(identity.verified(source, {"source_identity": {sid: swapped}}))
+            for other in proofs.keys() - {sid}:
+                swapped = proofs[other] | {"source_sha256": core.digest(source)}
+                self.assertFalse(identity.verified(source, {"source_identity": {sid: swapped}}))
         altered = self.sources[PAUW] | {"url": "https://example.org/different-edition"}
         self.assertEqual(identity.project(core.ROOT, [altered])[PAUW]["basis"], "unverified")
+
+    def test_kahinda_proof_is_specific_to_the_symposium_edition(self):
+        source = self.sources[KAHINDA]
+        proof = identity.project(core.ROOT, [source])[KAHINDA]
+        self.assertIn("(2006)", source["citation"])
+        for change in ({"citation": source["citation"].replace("(2006)", "(2007)")},
+                       {"artifact_sha1": "0" * 40}):
+            with self.subTest(change=change):
+                altered = source | change
+                self.assertEqual(identity.project(core.ROOT, [altered])[KAHINDA]["basis"],
+                                 "unverified")
+                forged = proof | {"source_sha256": core.digest(altered)}
+                self.assertFalse(identity.verified(altered, {"source_identity": {KAHINDA: forged}}))
 
     def test_queue_drift_and_edited_deleted_or_restored_operation(self):
         self.check_history(CASTLE)
 
     def test_shared_edition_history_and_title_only_queue_drift(self):
         self.check_history(PAUW)
+        self.check_history(KAHINDA)
 
     def check_history(self, sid):
         source = self.sources[sid]
