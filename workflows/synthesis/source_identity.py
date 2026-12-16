@@ -71,12 +71,61 @@ def _migrated(source):
     }
 
 
-# Pin the two reviewed batches, as for the original migration. A new operation
+# Pin the reviewed batches, as for the original migration. A new operation
 # in a proposal branch cannot make itself a source of verification.
 REPAIR_BATCHES = (
     "816007c2dc30ae02f943cb9bd9999c96f97cbdf5",  # legacy identity in #214
     "9ac5f1a611f70e0c8530e060c71d350f32c7241f",  # registered metadata in #216
 )
+EDITION_REVISION = "3f2a74c0c6ac96e3290f90af6f6fd63334679e9e"  # editions in #221
+EDITION_PATH = "operations/registered-editions-kahinda-cole-pauw.json"
+
+
+def _stage_registers(stage, base):
+    for name in (SRC, QUEUE):
+        (stage / name).parent.mkdir(parents=True, exist_ok=True)
+        (stage / name).write_bytes(git(ROOT, "show", f"{base}:{name}"))
+
+
+def _repair_proof(revision, path, raw, src, queue):
+    return src, {
+        "basis": "verified_repair",
+        "operation_revision": revision,
+        "operation_path": path,
+        "operation_sha256": digest(raw),
+        "registered_sha256": digest(src),
+        "queue_sha256": digest(queue),
+    }
+
+
+def _edition_repairs():
+    """Replay the entire shared operation. Bind only the two reviewed sources."""
+    import registered_editions as editions
+    import registration
+
+    base = git(ROOT, "rev-parse", EDITION_REVISION + "^1").decode().strip()
+    raw = git(ROOT, "show", f"{EDITION_REVISION}:{EDITION_PATH}")
+    record = json.loads(raw)
+    op = record["operation"]
+    require(
+        record["base"] == base and op["kind"] == "registered_editions"
+        and EDITION_PATH == f"operations/{registration.stem(op)}.json",
+        "Edition repair lineage differs",
+    )
+    editions.verify_plan(ROOT, base)
+    with TemporaryDirectory() as directory:
+        stage = Path(directory)
+        _stage_registers(stage, base)
+        require(registration.apply(stage, op, None, ROOT), "Edition replay failed")
+        # This merge contained only the edition batch. Verify both tables in full.
+        for name in (SRC, QUEUE):
+            require((stage / name).read_bytes() == git(ROOT, "show", f"{EDITION_REVISION}:{name}"),
+                    "Edition register differs from replay")
+        sources, queue = (_index((stage / name).read_bytes()) for name in (SRC, QUEUE))
+    return {
+        sid: _repair_proof(EDITION_REVISION, EDITION_PATH, raw, sources[sid], queue[sid])
+        for sid in (editions.COLE, editions.PAUW)
+    }
 
 
 @cache
@@ -85,7 +134,7 @@ def _replayed_repairs():
     sys.path.append(str(ROOT / "workflows" / "submissions"))
     import registration
 
-    repairs = {}
+    repairs = _edition_repairs()
     for revision in REPAIR_BATCHES:
         base = git(ROOT, "rev-parse", revision + "^1").decode().strip()
         paths = git(
@@ -95,9 +144,7 @@ def _replayed_repairs():
         require(paths, "Missing protected source repairs")
         with TemporaryDirectory() as directory:
             stage = Path(directory)
-            for name in (SRC, QUEUE):
-                (stage / name).parent.mkdir(parents=True, exist_ok=True)
-                (stage / name).write_bytes(git(ROOT, "show", f"{base}:{name}"))
+            _stage_registers(stage, base)
             # A discovery operation in the same merge can add unrelated queue
             # rows. Compare only the exact rows produced for this source.
             recorded = [_index(git(ROOT, "show", f"{revision}:{n}")) for n in (SRC, QUEUE)]
@@ -127,14 +174,7 @@ def _replayed_repairs():
                     and all(queue[k] == src[k] for k in ("citation", "doi", "url")),
                     "Replayed source or acquisition identity differs",
                 )
-                repairs[sid] = (src, {
-                    "basis": "verified_repair",
-                    "operation_revision": revision,
-                    "operation_path": path,
-                    "operation_sha256": digest(raw),
-                    "registered_sha256": digest(src),
-                    "queue_sha256": digest(queue),
-                })
+                repairs[sid] = _repair_proof(revision, path, raw, src, queue)
     return repairs
 
 
@@ -156,6 +196,7 @@ def _current_repair(root, source, queue, history):
         return None
     path = proof["operation_path"]
     candidates = {f"operations/{kind}-{sid}.json" for kind in ("legacy-identity", "registered-metadata")}
+    candidates.add(path)
     if candidates & history != {path}:
         return None
     for name in candidates | {SRC}:
@@ -192,7 +233,7 @@ def project(root, sources):
     current = _index(data)
     history = set(git(root, "log", "--format=", "--name-only", "HEAD", "--",
                       "operations/source-*.json", "operations/legacy-identity-*.json",
-                      "operations/registered-metadata-*.json").decode().splitlines())
+                      "operations/registered-metadata-*.json", EDITION_PATH).decode().splitlines())
     for source in sources:
         sid = source["source_id"]
         if result[sid]["basis"] != "unverified" or f"operations/source-{sid}.json" in history:
