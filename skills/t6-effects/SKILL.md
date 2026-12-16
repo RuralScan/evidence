@@ -1,6 +1,6 @@
 ---
 name: t6-effects
-description: Judge from the effect evidence what a practice does to each priority of the opportunity space (drought, erosion, poverty, biodiversity...), as one effect and confidence per practice, family and priority, which become the runtime's starting weights. Use when asked to fill or update T6, T6 effects or T6 weights for a practice.
+description: Judge from the effect evidence what a practice does to each priority of the opportunity space (drought, erosion, poverty, biodiversity, and the hazards it protects people from such as fire and cyclones), as one effect and confidence per practice, family and priority, which become the runtime's starting weights. Use when asked to fill or update T6, T6 effects or T6 weights for a practice.
 ---
 
 # T6 effects
