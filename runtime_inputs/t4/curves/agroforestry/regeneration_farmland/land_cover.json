@@ -1,0 +1,9 @@
+{
+  "practice": "agroforestry",
+  "family": "regeneration_farmland",
+  "variable": "land_cover",
+  "shape": "terms",
+  "included": ["degraded wasteland", "depleted farmland"],
+  "excluded": [],
+  "source": "The papers' land cover terms, weighted by source (runtime_inputs/t4/trace/t4_categories.csv). The runtime maps them to its data's classes."
+}

@@ -1,0 +1,9 @@
+{
+  "practice": "agroforestry",
+  "family": "planted_silvoarable",
+  "variable": "land_cover",
+  "shape": "terms",
+  "included": ["arable land", "cultivated annual crops", "open area", "pasture"],
+  "excluded": ["esa tree cover", "forest", "hardwood plantation", "mangrove", "pine plantation", "settlement", "shrubland", "tree crops", "urban", "water"],
+  "source": "The papers' land cover terms, weighted by source (runtime_inputs/t4/trace/t4_categories.csv). The runtime maps them to its data's classes."
+}

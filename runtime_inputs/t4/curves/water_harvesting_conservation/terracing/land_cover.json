@@ -1,0 +1,9 @@
+{
+  "practice": "water_harvesting_conservation",
+  "family": "terracing",
+  "variable": "land_cover",
+  "shape": "terms",
+  "included": ["agriculture", "forest", "grassland", "meadows", "scarce vegetation", "shrub land"],
+  "excluded": ["infrastructure", "water bodies"],
+  "source": "The papers' land cover terms, weighted by source (runtime_inputs/t4/trace/t4_categories.csv). The runtime maps them to its data's classes."
+}

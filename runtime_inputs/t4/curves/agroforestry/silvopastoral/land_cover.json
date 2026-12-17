@@ -1,0 +1,9 @@
+{
+  "practice": "agroforestry",
+  "family": "silvopastoral",
+  "variable": "land_cover",
+  "shape": "terms",
+  "included": ["agriculture with significant natural vegetation", "agroforestry", "broad-leaved forest", "complex cultivation patterns", "coniferous forest", "fruit trees and berry plantations", "mixed forest", "moors and heathland", "natural grasslands", "non-irrigated arable land", "olive groves", "pasture/grassland", "pastures", "sclerophyllous vegetation", "sparsely vegetated areas", "transitional woodland-shrub", "vineyards"],
+  "excluded": ["industrial", "urban"],
+  "source": "The papers' land cover terms, weighted by source (runtime_inputs/t4/trace/t4_categories.csv). The runtime maps them to its data's classes."
+}

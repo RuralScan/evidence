@@ -3,6 +3,8 @@
 curves/<practice>/<family>/<variable>.json   one curve: from the papers' class tables when they have them,
                                              else score 0 at a hard limit and 1 across the optimum,
                                              or, with hard limits and no optimum, 1 up to the limits
+curves/<practice>/<family>/land_cover.json  the papers' land-cover terms, included and excluded (see
+                                             category_files); the runtime maps them to its classes
 
 A curve keeps T4's unit; the runtime converts its data to it, and leaves out a variable it has no data or role
 for.
@@ -38,6 +40,8 @@ from units import converter
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "curves"
 AI = "AI-written, not reviewed"
+# category variables whose terms are written for the runtime; add one here to ship it too
+CATEGORY_VARIABLES = ("land_cover",)
 
 
 def read(name):
@@ -377,6 +381,36 @@ def unassessed_notes(scored):
     return unassessed
 
 
+def category_files(families):
+    """For each family that is scored, the papers' terms for a category variable as one file the runtime reads.
+
+    curves/<practice>/<family>/<variable>.json holds `included` and `excluded`: the terms the papers use (verdicts
+    from trace/t4_categories.csv, weighted by source). They stay the papers' words: which dataset classes a term
+    means is the runtime's to decide. A term the papers disagree on is left out and named in `source`. A family
+    with no scored curve (unassessed) or scored whole by an index gets none, so it gets no eligibility map either.
+    """
+    found = defaultdict(lambda: defaultdict(set))
+    for r in read("trace/t4_categories.csv"):
+        key = (r["nbs_id"], r["family"].split("__")[-1], r["variable"])
+        if r["variable"] in CATEGORY_VARIABLES and key[:2] in families and not r["withheld"]:
+            found[key][r["verdict"]].add(r["category"])
+    written = []
+    for (practice, family, variable), verdicts in sorted(found.items()):
+        disputed = verdicts["conflict"] | (verdicts["included"] & verdicts["excluded"])
+        included, excluded = sorted(verdicts["included"] - disputed), sorted(verdicts["excluded"] - disputed)
+        if not included and not excluded:
+            continue
+        text = (f"The papers' {variable.replace('_', ' ')} terms, weighted by source "
+                "(runtime_inputs/t4/trace/t4_categories.csv). The runtime maps them to its data's classes.")
+        if disputed:
+            text += f" Left out, the papers disagree: {', '.join(sorted(disputed))}."
+        write(OUT / practice / family / f"{variable}.json",
+              {"practice": practice, "family": family, "variable": variable, "shape": "terms",
+               "included": included, "excluded": excluded, "source": text})
+        written.append((practice, family, variable))
+    return written
+
+
 def main():
     for old in [*OUT.glob("*/*/*.json"), *OUT.glob("*/*/unassessed.md")]:  # so nothing no longer built stays behind
         old.unlink()
@@ -440,7 +474,9 @@ def main():
         else:
             write(OUT / curve["practice"] / curve["family"] / f"{curve['variable']}.json", for_runtime(curve, text))
             written.add(key)
-    unassessed = unassessed_notes({(practice, family) for practice, family, _ in written})
+    scored = {(practice, family) for practice, family, _ in written}
+    unassessed = unassessed_notes(scored)
+    terms = category_files(scored - whole)
     for folder in sorted(OUT.glob("*/*"), reverse=True):  # families left with no curve
         if not any(folder.iterdir()):
             folder.rmdir()
@@ -451,6 +487,7 @@ def main():
     ranking = {(c["practice"], c["family"]) for c, _ in curves if len(set(c["score"])) > 1}
     print(f"{len(built - ranking)} families can only show candidate areas, no curve of theirs ranks:",
           *sorted("/".join(f) for f in built - ranking), sep="\n  ")
+    print(f"{len(terms)} category files written ({', '.join(CATEGORY_VARIABLES)})")
     print(f"{len(unassessed)} families unassessed, all their evidence excluded from scoring:",
           *sorted("/".join(f) for f in unassessed), sep="\n  ")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
