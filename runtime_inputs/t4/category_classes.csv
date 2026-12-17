@@ -71,3 +71,6 @@ land_cover,vineyards,20,"woody perennial crop: shrubland, not cropland (ESA Worl
 land_cover,water,80,,"Brayden Youngberg, 2026-12-17, against ESA WorldCover v2.0 PUM Table 3"
 land_cover,water bodies,80,,"Brayden Youngberg, 2026-12-17, against ESA WorldCover v2.0 PUM Table 3"
 land_cover,wetlands,90,,"Brayden Youngberg, 2026-12-17, against ESA WorldCover v2.0 PUM Table 3"
+soil_drainage,well,3,,
+soil_drainage,mod well,4,,
+soil_drainage,very well,1 2,"FAO has no ""very well"" class; read as better than well drained (excessively, somewhat excessively)",

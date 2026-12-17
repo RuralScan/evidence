@@ -42,7 +42,11 @@ OUT = HERE / "curves"
 AI = "AI-written, not reviewed"
 # category variables written as curves over a standard class scheme: variable -> (unit, class codes).
 # Add one here, with its terms in category_classes.csv, to ship it too (soil texture: the 12 USDA classes)
-CLASS_SCHEMES = {"land_cover": ("ESA WorldCover class", (10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100))}
+CLASS_SCHEMES = {
+    "land_cover": ("ESA WorldCover class", (10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100)),
+    # 1 excessively, 2 somewhat excessively, 3 well, 4 moderately well, 5 imperfectly, 6 poorly, 7 very poorly drained
+    "soil_drainage": ("FAO drainage class", (1, 2, 3, 4, 5, 6, 7)),
+}
 
 
 def read(name):

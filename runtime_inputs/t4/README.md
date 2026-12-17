@@ -26,8 +26,8 @@ on every pull request reruns the build and fails if the committed files are out 
 | Path | What it is | Who writes it |
 |---|---|---|
 | `curves/<practice>/<family>/<variable>.json` | One curve, with a one-line `source` (see `../README.md`) | `curves.py` |
-| `category_classes.csv` | Which classes of a category's scheme each paper term means (land cover: WorldCover classes; blank = no class). `checked` says who checked each row and against what | drafted by AI (Claude), checked by a person |
-| `curves/<practice>/<family>/land_cover.json` | A curve over land-cover classes: 1 where the papers include the class (`trace/t4_categories.csv` mapped by `category_classes.csv`), else 0 | `curves.py` |
+| `category_classes.csv` | Which classes of a category's scheme each paper term means (land cover: WorldCover classes; drainage: FAO classes 1-7; blank = no class). `checked` says who checked each row and against what | drafted by AI (Claude), checked by a person |
+| `curves/<practice>/<family>/land_cover.json`, `soil_drainage.json` | A curve over the scheme's classes: 1 where the papers include the class (`trace/t4_categories.csv` mapped by `category_classes.csv`), else 0 | `curves.py` |
 | `curves/<practice>/<family>/unassessed.md` | A family whose evidence is all excluded from scoring (`scoring_exclusions.csv`): no curve, score, ranking or map; the excluded findings' local guidance | `curves.py` |
 | `expert_rules.csv` | People's decisions: limits set by hand, withheld variables, approved overrides, host crop and legal rules. Has a `status` | a person, through a pull request |
 | `scoring_exclusions.csv` | Reviewed findings held out of scoring, with source links, locators and notes | a person |
