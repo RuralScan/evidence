@@ -386,7 +386,7 @@ def class_curves(families):
     """For each scored family, a category variable as a curve over the classes of its scheme (CLASS_SCHEMES).
 
     Like texture classes in a crop table: `x` is the class codes, `score` 1 for a class the papers include and 0
-    otherwise. Which classes a paper's term means is category_classes.csv, a person's mapping; the scheme is a
+    otherwise. Which classes a paper's term means is category_classes.csv (AI-drafted, each row checked by a person); the scheme is a
     standard (WorldCover's land-cover classes), not one dataset, as a unit is. A class that an excluded term names
     scores 0 even if an included term names it too. Terms the papers disagree on, and terms with no class, are
     named in `source`. A family with no scored curve (unassessed) or scored whole by an index gets none.
