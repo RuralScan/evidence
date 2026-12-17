@@ -163,6 +163,10 @@ Look at each family of the practice as a whole, in `runtime_inputs/t4/trace/t4.c
   where one obviously exists. Write `limits` in the form `expert_rules.csv` uses, in the row's `unit`:
   `abs_max=30 opt_high=15`, or `=none` for no limit. Going beyond the seen range (`seen_min`, `seen_max`) is
   fine when the mechanism says so; say why.
+- **Climate baseline (forest restoration).** The preferred common historical baseline for rainfall, aridity,
+  annual temperature and the monthly temperatures behind the growing season is 1991–2020 (Pete Steward,
+  2026-12-17). Flag in `rationale` any such input on another period: see "Climate baseline" in
+  `runtime_inputs/t4/README.md`. Do not propose a dataset switch or new thresholds: none is approved.
 
 Write `runtime_inputs/t4/ai-skill-output/proposals.csv` with the columns
 `nbs_id,family,kind,target,unit,limits,replaces,basis,rationale,critic,critic_reason`, leaving the

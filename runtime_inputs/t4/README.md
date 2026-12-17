@@ -26,6 +26,7 @@ on every pull request reruns the build and fails if the committed files are out 
 | Path | What it is | Who writes it |
 |---|---|---|
 | `curves/<practice>/<family>/<variable>.json` | One curve, with a one-line `source` (see `../README.md`) | `curves.py` |
+| `curves/<practice>/<family>/unassessed.md` | A family whose evidence is all excluded from scoring (`scoring_exclusions.csv`): no curve, score, ranking or map; the excluded findings' local guidance | `curves.py` |
 | `expert_rules.csv` | People's decisions: limits set by hand, withheld variables, approved overrides, host crop and legal rules. Has a `status` | a person, through a pull request |
 | `scoring_exclusions.csv` | Reviewed findings held out of scoring, with source links, locators and notes | a person |
 | `ai-skill-output/` | What the skills wrote, read by a person before commit | the skills |
@@ -79,6 +80,23 @@ in `trace/t4.csv`, `status` = `approved`, who decided it and why in `basis`, and
 `abs_max=30 opt_high=15` (`none` for no limit). The value replaces what the papers and general limits gave;
 `adjusted` names it, and the row keeps its evidence. The curve is then drawn from the row's limits, not
 the papers' class tables.
+
+## Climate baseline
+
+For forest restoration the preferred common historical baseline for rainfall, aridity, annual temperature
+and the monthly temperatures behind the growing season is 1991–2020 (Pete Steward, 2026-12-17). No dataset
+switch or recalibration is approved, and #184 stays inactive until it is validated. The runtime's inputs
+(`config/variables.toml` in the runtime repo) are all on an older period:
+
+| Input | Runtime dataset | Period |
+|---|---|---|
+| `annual_precipitation` | WorldClim 2.1, BIO12 | 1970–2000 |
+| `mean_annual_temperature` | WorldClim 2.1, BIO1 | 1970–2000 |
+| `aridity_index` | Global Aridity Index v3.1 (from WorldClim 2.1) | 1970–2000 |
+| `temperature_only_thermal_season_mean`, `temperature_only_thermal_day_count` | CHELSA 2.1 monthly means | 1981–2010 |
+
+Still to agree with the runtime: whether the aridity definition and the existing thresholds hold on
+1991–2020, and which sites would change class if the inputs moved.
 
 ## Withheld variables
 

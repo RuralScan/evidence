@@ -351,8 +351,34 @@ def for_runtime(curve, source):
             **({"derived_from": curve["derived_from"]} if "derived_from" in curve else {})}
 
 
+def unassessed_notes(scored):
+    """A family whose evidence was all excluded from scoring keeps its folder with unassessed.md and no curve.
+
+    The runtime reads only .json files, so it skips the family: no score, ranking or eligibility map. The note says
+    why, and keeps each excluded finding's local guidance visible.
+    """
+    family_of = {r["evidence_id"]: (r["nbs_id"], r["suitability_family_id"].split("__")[-1])
+                 for r in read(HERE.parents[1] / "registers/schema/registers/EV_evidence_register.csv")}
+    notes = defaultdict(list)
+    for r in read("scoring_exclusions.csv"):
+        for family in dict.fromkeys(family_of[i] for i in r["evidence_ids"].split()):
+            notes[family].append(r)
+    unassessed = sorted(set(notes) - scored)
+    for practice, family in unassessed:
+        lines = [f"# {practice} / {family}: unassessed", "",
+                 ("All of this family's suitability evidence is excluded from shared scoring "
+                  "(runtime_inputs/t4/scoring_exclusions.csv), so it has no curve, score, ranking or eligibility map. "
+                  "The excluded findings remain local guidance:"), ""]
+        lines += [f"- {r['source_id']}, p. {r['locator']} ({r['source_url']}): {r['source_note']} {r['restriction']}"
+                  for r in notes[practice, family]]
+        path = OUT / practice / family / "unassessed.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(lines) + "\n")
+    return unassessed
+
+
 def main():
-    for old in OUT.glob("*/*/*.json"):  # so a curve that is no longer built does not stay behind
+    for old in [*OUT.glob("*/*/*.json"), *OUT.glob("*/*/unassessed.md")]:  # so nothing no longer built stays behind
         old.unlink()
     tables, unread = class_tables()
     shares = weight_shares()
@@ -414,6 +440,7 @@ def main():
         else:
             write(OUT / curve["practice"] / curve["family"] / f"{curve['variable']}.json", for_runtime(curve, text))
             written.add(key)
+    unassessed = unassessed_notes({(practice, family) for practice, family, _ in written})
     for folder in sorted(OUT.glob("*/*"), reverse=True):  # families left with no curve
         if not any(folder.iterdir()):
             folder.rmdir()
@@ -424,6 +451,8 @@ def main():
     ranking = {(c["practice"], c["family"]) for c, _ in curves if len(set(c["score"])) > 1}
     print(f"{len(built - ranking)} families can only show candidate areas, no curve of theirs ranks:",
           *sorted("/".join(f) for f in built - ranking), sep="\n  ")
+    print(f"{len(unassessed)} families unassessed, all their evidence excluded from scoring:",
+          *sorted("/".join(f) for f in unassessed), sep="\n  ")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
     print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))
 
