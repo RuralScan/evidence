@@ -3,7 +3,7 @@ name: source-command-t3t6-synthesise
 description: Author AI-led T3 hazard and T6 scorecard scientific synthesis proposals from reviewed evidence, validate them, and package exact scientifically accepted outputs.
 ---
 
-# AI-led effect synthesis — v2.0.2
+# AI-led effect synthesis — v2.1.0
 
 AI performs scientific synthesis. Code validates, packages and reads accepted values.
 Do not run the retired `synthesise-t3t6.py`, `t3t6_build`, `cell_synthesis` or T4
@@ -39,6 +39,55 @@ recorded in method issue #85. This workflow covers T3/T6 only; T6E remains histo
    conversions, source overlap and limitations. Two named origins are a validation
    floor, not proof of comparability. Never invent a magnitude or scientific weight.
    If authoring asset weights, justify all six core hazards and a complete sum of one.
+
+## Rating scope
+
+Check these [method decisions](https://github.com/RuralScan/method/blob/3a4fa5a55ba58262524d9b8d927b39176d7c6451/handbook/t3-t6-rating-scope.md)
+before proposing or revising a matching judgement. They qualify provisional ratings.
+They do not supply evidence, release holds or authorise a replacement. Verify the
+scope against eligible claims and explain disagreement in the comparison. Never
+force a rating to match a starting weight.
+
+### T3 project risk
+
+Assess damage severity at the stated exposure. Record observed failure frequency
+separately. Ungraded settings retain standard screening. Sensitivity affects warnings
+and creates no automatic exclusion.
+
+- **Forest restoration · fire.** High sensitivity, low confidence during establishment. Leave mature forest ungraded.
+- **Mangrove restoration · coastal flooding.** High sensitivity, medium confidence during establishment on exposed or eroding shores, or when storm surge causes prolonged ponding. Leave other settings ungraded.
+- **Runoff harvesting · flooding.** High sensitivity, medium confidence for check dams and small earth dams in major floods. Assess gradual sedimentation separately.
+- **Peatland restoration · fire.** High sensitivity, medium confidence for degraded or inadequately rewetted tropical peatlands. Leave other settings ungraded.
+
+### T6 benefits
+
+Retain strong positive within these limits where supported. The provisional starting
+weight is 3 for each, with medium confidence for natural regeneration and biodiversity
+and high confidence for the other seven. Keep this convention separate from scientific
+asset weights. Ungraded benefits receive no automatic weight. Never enter a measured
+zero for missing evidence.
+
+- **Agroforestry · carbon.** Existing cropland only. Assess pasture separately. Exclude forest conversion from carbon benefit claims.
+- **Forest restoration · carbon.** Degraded former forest on mineral soils. Flag carbon-rich soils and assess other land histories separately.
+- **Natural forest regeneration · biodiversity.** Passive regeneration where native trees can recover and seed sources remain accessible. Assess severely isolated or degraded sites separately.
+- **Mangrove restoration · carbon.** Former mangrove habitat where tidal flow can be restored. Assess new establishment elsewhere separately.
+- **Mangroves · cyclone protection.** Established mangrove belts. Allow for a delay before new restoration provides protection.
+- **Riparian buffers · water quality.** Runoff passes through buffer vegetation. Flag bypass through drainage channels or pipes.
+- **Water harvesting · erosion control.** Qualify the benefit by maintenance and siting. Flag downstream erosion from damage or poorly sited check dams.
+- **Peatland rewetting · carbon.** Long-term benefit of rewetting drained peat compared with continued drainage. Distinguish avoided carbon loss from new storage and flag methane-related delays. Keep the broader wetland rating separate.
+
+### Carry the limit into the output
+
+State the applicable family, setting and time horizon in the existing scope and
+rationale. Include one short, plain-language qualification with the rating. Keep
+material warnings visible and leave detailed evidence and assumptions in technical
+fields. Use existing reliable data and rules only. Otherwise flag the assumption
+for local verification in Module 6. Do not invent thresholds, maps or required inputs.
+
+For provisional runtime rows, put the qualification in `reason`. If a family or
+practice key would apply a rating too broadly, report the mismatch for review.
+Prose cannot enforce a condition. Do not invent a family, assign a fallback grade
+or claim the calculation enforces the limit.
 
 ## Author the proposal
 
