@@ -1,0 +1,10 @@
+{
+  "practice": "agroforestry",
+  "family": "planted_silvoarable",
+  "variable": "land_cover",
+  "unit": "ESA WorldCover class",
+  "shape": "classes",
+  "x": [10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100],
+  "score": [0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "source": "Papers include arable land, cultivated annual crops, open area, pasture; exclude esa tree cover, forest, hardwood plantation, mangrove, pine plantation, settlement, shrubland, tree crops, urban, water. Terms to classes: runtime_inputs/t4/category_classes.csv. No class for: open area."
+}

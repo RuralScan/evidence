@@ -1,0 +1,10 @@
+{
+  "practice": "agroforestry",
+  "family": "cross_family",
+  "variable": "land_cover",
+  "unit": "ESA WorldCover class",
+  "shape": "classes",
+  "x": [10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100],
+  "score": [0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "source": "Papers include agricultural land, agriculture/cropland, cropland, cultivated crops, grassland/herbaceous, non-forest, open forest, open land, pasture/grassland, pasture/hay, scrub; exclude mdf, tree crops, vdf, water. Terms to classes: runtime_inputs/t4/category_classes.csv. No class for: non-forest, open land."
+}

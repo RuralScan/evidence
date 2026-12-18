@@ -3,6 +3,8 @@
 curves/<practice>/<family>/<variable>.json   one curve: from the papers' class tables when they have them,
                                              else score 0 at a hard limit and 1 across the optimum,
                                              or, with hard limits and no optimum, 1 up to the limits
+curves/<practice>/<family>/land_cover.json  a curve over land-cover classes: 1 where the papers include
+                                             the class, else 0 (see class_curves)
 
 A curve keeps T4's unit; the runtime converts its data to it, and leaves out a variable it has no data or role
 for.
@@ -38,6 +40,13 @@ from units import converter
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "curves"
 AI = "AI-written, not reviewed"
+# category variables written as curves over a standard class scheme: variable -> (unit, class codes).
+# Add one here, with its terms in category_classes.csv, to ship it too (soil texture: the 12 USDA classes)
+CLASS_SCHEMES = {
+    "land_cover": ("ESA WorldCover class", (10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100)),
+    # 1 excessively, 2 somewhat excessively, 3 well, 4 moderately well, 5 imperfectly, 6 poorly, 7 very poorly drained
+    "soil_drainage": ("FAO drainage class", (1, 2, 3, 4, 5, 6, 7)),
+}
 
 
 def read(name):
@@ -351,8 +360,75 @@ def for_runtime(curve, source):
             **({"derived_from": curve["derived_from"]} if "derived_from" in curve else {})}
 
 
+def unassessed_notes(scored):
+    """A family whose evidence was all excluded from scoring keeps its folder with unassessed.md and no curve.
+
+    The runtime reads only .json files, so it skips the family: no score, ranking or eligibility map. The note says
+    why, and keeps each excluded finding's local guidance visible.
+    """
+    family_of = {r["evidence_id"]: (r["nbs_id"], r["suitability_family_id"].split("__")[-1])
+                 for r in read(HERE.parents[1] / "registers/schema/registers/EV_evidence_register.csv")}
+    notes = defaultdict(list)
+    for r in read("scoring_exclusions.csv"):
+        for family in dict.fromkeys(family_of[i] for i in r["evidence_ids"].split()):
+            notes[family].append(r)
+    unassessed = sorted(set(notes) - scored)
+    for practice, family in unassessed:
+        lines = [f"# {practice} / {family}: unassessed", "",
+                 ("All of this family's suitability evidence is excluded from shared scoring "
+                  "(runtime_inputs/t4/scoring_exclusions.csv), so it has no curve, score, ranking or eligibility map. "
+                  "The excluded findings remain local guidance:"), ""]
+        lines += [f"- {r['source_id']}, p. {r['locator']} ({r['source_url']}): {r['source_note']} {r['restriction']}"
+                  for r in notes[practice, family]]
+        path = OUT / practice / family / "unassessed.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(lines) + "\n")
+    return unassessed
+
+
+def class_curves(families):
+    """For each scored family, a category variable as a curve over the classes of its scheme (CLASS_SCHEMES).
+
+    Like texture classes in a crop table: `x` is the class codes, `score` 1 for a class the papers include and 0
+    otherwise. Which classes a paper's term means is category_classes.csv (AI-drafted, each row checked by a person); the scheme is a
+    standard (WorldCover's land-cover classes), not one dataset, as a unit is. A class that an excluded term names
+    scores 0 even if an included term names it too. Terms the papers disagree on, and terms with no class, are
+    named in `source`. A family with no scored curve (unassessed) or scored whole by an index gets none.
+    """
+    classes_of = defaultdict(dict)                 # variable -> term -> class codes ([] = no class)
+    for r in read("category_classes.csv"):
+        classes_of[r["variable"]][r["term"]] = [int(c) for c in r["classes"].split()]
+    found = defaultdict(lambda: defaultdict(set))
+    for r in read("trace/t4_categories.csv"):
+        key = (r["nbs_id"], r["family"].split("__")[-1], r["variable"])
+        if r["variable"] in CLASS_SCHEMES and key[:2] in families and not r["withheld"]:
+            found[key][r["verdict"]].add(r["category"])
+    curves, unmapped = [], set()
+    for (practice, family, variable), verdicts in sorted(found.items()):
+        disputed = verdicts["conflict"] | (verdicts["included"] & verdicts["excluded"])
+        included, excluded = verdicts["included"] - disputed, verdicts["excluded"] - disputed
+        table = classes_of[variable]
+        unmapped |= {(variable, t) for t in included | excluded if t not in table}
+        yes = {c for t in included for c in table.get(t, [])}
+        no = {c for t in excluded for c in table.get(t, [])}
+        if not yes:
+            continue
+        unit, codes = CLASS_SCHEMES[variable]
+        text = (f"Papers include {', '.join(sorted(included))}; exclude {', '.join(sorted(excluded)) or 'nothing'}. "
+                "Terms to classes: runtime_inputs/t4/category_classes.csv.")
+        no_class = sorted(t for t in included | excluded if table.get(t) == [])
+        if no_class:
+            text += f" No class for: {', '.join(no_class)}."
+        if disputed:
+            text += f" Left out, the papers disagree: {', '.join(sorted(disputed))}."
+        curves.append({"practice": practice, "family": family, "variable": variable, "unit": unit,
+                       "shape": "classes", "x": list(codes),
+                       "score": [1.0 if c in yes - no else 0.0 for c in codes], "source": text})
+    return curves, sorted(unmapped)
+
+
 def main():
-    for old in OUT.glob("*/*/*.json"):  # so a curve that is no longer built does not stay behind
+    for old in [*OUT.glob("*/*/*.json"), *OUT.glob("*/*/unassessed.md")]:  # so nothing no longer built stays behind
         old.unlink()
     tables, unread = class_tables()
     shares = weight_shares()
@@ -414,6 +490,11 @@ def main():
         else:
             write(OUT / curve["practice"] / curve["family"] / f"{curve['variable']}.json", for_runtime(curve, text))
             written.add(key)
+    scored = {(practice, family) for practice, family, _ in written}
+    unassessed = unassessed_notes(scored)
+    classes, unmapped = class_curves(scored - whole)
+    for curve in classes:
+        write(OUT / curve["practice"] / curve["family"] / f"{curve['variable']}.json", curve)
     for folder in sorted(OUT.glob("*/*"), reverse=True):  # families left with no curve
         if not any(folder.iterdir()):
             folder.rmdir()
@@ -424,6 +505,11 @@ def main():
     ranking = {(c["practice"], c["family"]) for c, _ in curves if len(set(c["score"])) > 1}
     print(f"{len(built - ranking)} families can only show candidate areas, no curve of theirs ranks:",
           *sorted("/".join(f) for f in built - ranking), sep="\n  ")
+    print(f"{len(classes)} class curves written ({', '.join(CLASS_SCHEMES)})")
+    if unmapped:
+        print("terms not in category_classes.csv, so not used:", *(f"{v}: {t}" for v, t in unmapped), sep="\n  ")
+    print(f"{len(unassessed)} families unassessed, all their evidence excluded from scoring:",
+          *sorted("/".join(f) for f in unassessed), sep="\n  ")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
     print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))
 

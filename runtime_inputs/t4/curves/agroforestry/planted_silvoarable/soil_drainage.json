@@ -1,0 +1,10 @@
+{
+  "practice": "agroforestry",
+  "family": "planted_silvoarable",
+  "variable": "soil_drainage",
+  "unit": "FAO drainage class",
+  "shape": "classes",
+  "x": [1, 2, 3, 4, 5, 6, 7],
+  "score": [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0],
+  "source": "Papers include mod well, very well, well; exclude nothing. Terms to classes: runtime_inputs/t4/category_classes.csv."
+}
