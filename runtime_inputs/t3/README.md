@@ -45,6 +45,10 @@ They count for less than measured damage, and several from one technology count 
 
 ## Judging the threats
 
+First check [the four T3 warnings and their limits](../../.agents/skills/source-command-t3t6-synthesise/SKILL.md#rating-scope).
+Include the key condition in `reason`. Flag any scope the row cannot represent for review.
+The runtime cannot enforce conditions stated only in prose.
+
 Do this the same way by hand or with the skill. Work one practice and one hazard at a time: filter `claims.csv` on
 `nbs_id` and `hazard`, read every quote, then write one row in `ai-skill-output/threats.csv`. Keep the rows
 already there.
@@ -61,9 +65,10 @@ Columns: `nbs_id,family,hazard,sensitivity,confidence,evidence_ids,reason`
   - `none`: the practice withstands it, or needs it (flooding for a wetland);
   - `low`: minor damage that recovers without help;
   - `moderate`: real damage or losses that need repair or replanting;
-  - `high`: the practice often fails or is destroyed;
-  - `very_high`: it usually fails.
-  Say in `reason` when the practice is most at risk, such as young plantings before they establish.
+  - `high` and `very_high`: severe damage, including possible failure or destruction.
+  State the exposure and vulnerable stage in `reason`. Report observed failure frequency
+  separately where available. Do not infer severity from frequency. Flag an unresolved
+  distinction between the two highest classes for review.
 - `confidence`: `very_low` to `very_high`, from how much good evidence there is and how well it agrees.
   One source is `low` at most. Ratings count for less than measured damage.
 - `evidence_ids`: the claims the judgement rests on, separated by `;`.
