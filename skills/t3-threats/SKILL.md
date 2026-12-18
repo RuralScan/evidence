@@ -17,5 +17,6 @@ the provisional workflow below for this task.
 2. For the practice asked for, take one hazard at a time. Read every quote of its claims in `claims.csv`, then
    write its row in `runtime_inputs/t3/ai-skill-output/threats.csv` as the README says. Keep other rows.
 3. Run the script again and fix every error it prints. Never edit the script to pass a row.
-4. Report one line per judgement (hazard, sensitivity, confidence, the key evidence) and each hazard
-   left out with why. Say the rows are not reviewed: a person reads them before they are committed.
+4. Report one line per judgement (hazard, sensitivity at its exposure, frequency, confidence, the key
+   evidence) and each hazard left out with why. Say the rows are not reviewed: a person reads them before they
+   are committed.

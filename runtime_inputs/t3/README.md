@@ -53,7 +53,7 @@ Do this the same way by hand or with the skill. Work one practice and one hazard
 `nbs_id` and `hazard`, read every quote, then write one row in `ai-skill-output/threats.csv`. Keep the rows
 already there.
 
-Columns: `nbs_id,family,hazard,sensitivity,confidence,evidence_ids,reason`
+Columns: `nbs_id,family,hazard,sensitivity,exposure,frequency,confidence,evidence_ids,reason`
 
 - `family`: blank for the practice as a whole. Add a family row only where that family's claims clearly differ;
   the runtime uses a family row before the practice row.
@@ -61,14 +61,18 @@ Columns: `nbs_id,family,hazard,sensitivity,confidence,evidence_ids,reason`
   `fire_hazard`, `landslide_hazard`, `wind_cyclone_hazard`, `heat_stress_hazard`. A claim recorded under another
   name can support the nearest one (storm surge and wave exposure for `coastal_flood_hazard`, extreme rainfall for
   `flood_hazard` or `landslide_hazard`); say so in `reason`.
-- `sensitivity`: how badly the hazard damages the practice:
-  - `none`: the practice withstands it, or needs it (flooding for a wetland);
+- `sensitivity`: how severe the damage is when the practice is hit by the hazard at the stated `exposure`. It
+  grades severity, not how often it happens; that is `frequency`.
+  - `none`: no damage, or the practice needs it (flooding for a wetland);
   - `low`: minor damage that recovers without help;
   - `moderate`: real damage or losses that need repair or replanting;
   - `high` and `very_high`: severe damage, including possible failure or destruction.
-  State the exposure and vulnerable stage in `reason`. Report observed failure frequency
-  separately where available. Do not infer severity from frequency. Flag an unresolved
-  distinction between the two highest classes for review.
+  Do not infer severity from frequency. Flag an unresolved distinction between the two highest classes for review.
+- `exposure`: the exposure and vulnerable stage the grade is for, as the evidence states it: the hazard's strength
+  or duration and what is hit, such as "prolonged deep flooding of young plantings" or "category 4-5 cyclone on
+  tall stands".
+- `frequency`: observed failure frequency, in the evidence's own terms, such as "38% of log dams failed in one
+  flood" or "1 of 4 WOCAT cases copes not well". `not reported` when the evidence gives no rate.
 - `confidence`: `very_low` to `very_high`, from how much good evidence there is and how well it agrees.
   One source is `low` at most. Ratings count for less than measured damage.
 - `evidence_ids`: the claims the judgement rests on, separated by `;`.
@@ -78,8 +82,8 @@ Leave a hazard out when its claims cannot support a judgement; the runtime then 
 A practice protecting people from a hazard is not the practice withstanding it: judge only damage to the
 practice. Protection is T6's.
 
-Then run `python3 runtime_inputs/t3/threats.py`. It stops on an unknown sensitivity or confidence, a second row
-for the same practice, family and hazard, a row with no reason, or an evidence ID that is not an asset-threat claim
+Then run `python3 runtime_inputs/t3/threats.py`. It stops on an unknown sensitivity or confidence, an empty exposure or frequency,
+a second row for the same practice, family and hazard, a row with no reason, or an evidence ID that is not an asset-threat claim
 on that practice. A person reads every new or changed row before it is committed; for the skill's rows that is
 the review.
 
