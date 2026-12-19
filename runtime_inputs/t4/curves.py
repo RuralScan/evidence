@@ -352,10 +352,9 @@ def for_runtime(curve, source):
 
 
 def unassessed_notes(scored):
-    """A family whose evidence was all excluded from scoring keeps its folder with unassessed.md and no curve.
+    """List explicit exclusions for families without a shared curve.
 
-    The runtime reads only .json files, so it skips the family: no score, ranking or eligibility map. The note says
-    why, and keeps each excluded finding's local guidance visible.
+    The absence of a curve does not establish the status of every finding.
     """
     family_of = {r["evidence_id"]: (r["nbs_id"], r["suitability_family_id"].split("__")[-1])
                  for r in read(HERE.parents[1] / "registers/schema/registers/EV_evidence_register.csv")}
@@ -366,11 +365,17 @@ def unassessed_notes(scored):
     unassessed = sorted(set(notes) - scored)
     for practice, family in unassessed:
         lines = [f"# {practice} / {family}: unassessed", "",
-                 ("All of this family's suitability evidence is excluded from shared scoring "
-                  "(runtime_inputs/t4/scoring_exclusions.csv), so it has no curve, score, ranking or eligibility map. "
-                  "The excluded findings remain local guidance:"), ""]
-        lines += [f"- {r['source_id']}, p. {r['locator']} ({r['source_url']}): {r['source_note']} {r['restriction']}"
-                  for r in notes[practice, family]]
+                 ("No shared suitability curve is available. The runtime skips this family, so it produces "
+                  "no score, ranking or eligibility map for it."), "",
+                 ("The entries below preserve local guidance for findings explicitly excluded from shared scoring "
+                  "in `runtime_inputs/t4/scoring_exclusions.csv`. Other evidence and holds remain in the register "
+                  "and review records."), ""]
+        for row in notes[practice, family]:
+            locator = row["locator"]
+            if locator[:1].isdigit():
+                locator = f"PDF page {locator}"
+            lines.append(f"- [{row['source_id']}]({row['source_url']}) ({locator}) — "
+                         f"{row['source_note']} {row['restriction']}")
         path = OUT / practice / family / "unassessed.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("\n".join(lines) + "\n")
@@ -451,7 +456,7 @@ def main():
     ranking = {(c["practice"], c["family"]) for c, _ in curves if len(set(c["score"])) > 1}
     print(f"{len(built - ranking)} families can only show candidate areas, no curve of theirs ranks:",
           *sorted("/".join(f) for f in built - ranking), sep="\n  ")
-    print(f"{len(unassessed)} families unassessed, all their evidence excluded from scoring:",
+    print(f"{len(unassessed)} unassessed families with explicit exclusions and no shared curve:",
           *sorted("/".join(f) for f in unassessed), sep="\n  ")
     print("\n".join(["skipped:"] + skipped) if skipped else "nothing skipped")
     print("\n".join([f"{len(unread)} class tables could not be read, so those claims use their limits only:"] + unread))

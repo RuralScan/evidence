@@ -52,6 +52,10 @@ One row per claim and priority. A claim that speaks to two priorities has two ro
 
 ## Judging the effects
 
+First check [the eight T6 benefits and their limits](../../.agents/skills/source-command-t3t6-synthesise/SKILL.md#rating-scope).
+Include the key condition in `reason`. Flag any scope the row cannot represent for review.
+The runtime cannot enforce conditions stated only in prose.
+
 Do this the same way by hand or with the skill. Work one practice and one priority at a time: filter
 `claims.csv` on `nbs_id` and `priority`, read every quote, then write one row in `ai-skill-output/effects.csv`.
 Keep the rows already there for other practices and priorities.

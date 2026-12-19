@@ -26,7 +26,7 @@ on every pull request reruns the build and fails if the committed files are out 
 | Path | What it is | Who writes it |
 |---|---|---|
 | `curves/<practice>/<family>/<variable>.json` | One curve, with a one-line `source` (see `../README.md`) | `curves.py` |
-| `curves/<practice>/<family>/unassessed.md` | A family whose evidence is all excluded from scoring (`scoring_exclusions.csv`): no curve, score, ranking or map; the excluded findings' local guidance | `curves.py` |
+| `curves/<practice>/<family>/unassessed.md` | Local guidance for explicitly excluded findings in families with no shared curve. The runtime skips these families. | `curves.py` |
 | `expert_rules.csv` | People's decisions: limits set by hand, withheld variables, approved overrides, host crop and legal rules. Has a `status` | a person, through a pull request |
 | `scoring_exclusions.csv` | Reviewed findings held out of scoring, with source links, locators and notes | a person |
 | `ai-skill-output/` | What the skills wrote, read by a person before commit | the skills |
