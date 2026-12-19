@@ -63,8 +63,7 @@ for r in read(HERE / "ai-skill-output/threats.csv"):
         problems.append(f"unknown sensitivity {r['sensitivity']}")
     if r["confidence"] not in CONFIDENCE:
         problems.append(f"unknown confidence {r['confidence']}")
-    if not r["reason"].strip():
-        problems.append("no reason")
+    problems += [f"no {column}" for column in ("exposure", "frequency", "reason") if not r[column].strip()]
     errors += [f"{' '.join(cell)}: {problem}" for problem in problems]
     seen.add(cell)
     if not problems:
@@ -73,5 +72,6 @@ if errors:
     sys.exit("ai-skill-output/threats.csv:\n" + "\n".join(errors))
 
 rows.sort(key=lambda r: (r["nbs_id"], r["family"], r["hazard"]))
-write("threats.csv", ["nbs_id", "family", "hazard", "sensitivity", "confidence", "evidence_ids", "reason"], rows)
+write("threats.csv", ["nbs_id", "family", "hazard", "sensitivity", "exposure", "frequency", "confidence",
+                     "evidence_ids", "reason"], rows)
 print(f"{len(claims)} asset-threat claims, {len(rows)} judgements")
