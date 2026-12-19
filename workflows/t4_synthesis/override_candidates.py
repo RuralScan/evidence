@@ -19,22 +19,33 @@ def encoded(value):
     return (json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n').encode()
 
 
+def catalogue_paths(folder):
+    """Append new catalogues without rewriting the frozen scientific history."""
+    folder = Path(folder)
+    additions = folder / 'catalogues'
+    paths = [folder / 'overrides.csv', *sorted(additions.glob('*/overrides.csv'))]
+    if additions.is_symlink() or any(p.is_symlink() or p.parent.is_symlink() for p in paths):
+        raise ValueError('Linked override catalogue refused')
+    return paths
+
+
 def records(folder):
-    with (folder / 'overrides.csv').open(newline='') as stream:
-        reader = csv.DictReader(stream)
-        if reader.fieldnames != COLUMNS:
-            raise ValueError('Use the exact pending override CSV header')
-        seen, result = set(), []
-        for raw in reader:
-            if None in raw or None in raw.values():
-                raise ValueError('Malformed pending override CSV row')
-            row = {k: json.loads(v) if k in JSON_FIELDS else v for k, v in raw.items()}
-            name = row['id']
-            if not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', name) or name in seen:
-                raise ValueError('Invalid or duplicate pending override ID')
-            validate_candidate(row)
-            seen.add(name)
-            result.append(row)
+    seen, result = set(), []
+    for path in catalogue_paths(folder):
+        with path.open(newline='') as stream:
+            reader = csv.DictReader(stream)
+            if reader.fieldnames != COLUMNS:
+                raise ValueError('Use the exact pending override CSV header')
+            for raw in reader:
+                if None in raw or None in raw.values():
+                    raise ValueError('Malformed pending override CSV row')
+                row = {k: json.loads(v) if k in JSON_FIELDS else v for k, v in raw.items()}
+                name = row['id']
+                if not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', name) or name in seen:
+                    raise ValueError('Invalid or duplicate pending override ID')
+                validate_candidate(row)
+                seen.add(name)
+                result.append(row)
     if not result:
         raise ValueError('No pending override records')
     return sorted(result, key=lambda row: row['id'])

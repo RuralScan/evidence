@@ -36,10 +36,17 @@ def inputs(root, producer, practice, registers):
     overrides = []
     catalog = root / "suitability/overrides/overrides.csv"
     if catalog.exists():
-        from .override_candidates import records
+        from .override_candidates import catalogue_paths, records
         overrides = [r for r in records(catalog.parent)
                      if any(s["nbs_id"] == practice for s in r["profile"]["scope"])]
-        hashes[catalog.relative_to(root).as_posix()] = digest(catalog.read_bytes())
+        matching_ids = {r["id"] for r in overrides}
+        for path in catalogue_paths(catalog.parent):
+            # Preserve the original packet contract. A new addition for a different
+            # practice must not make unrelated accepted proposals stale.
+            with path.open(newline='') as stream:
+                applicable = any(r['id'] in matching_ids for r in csv.DictReader(stream))
+            if path == catalog or applicable:
+                hashes[path.relative_to(root).as_posix()] = digest(path.read_bytes())
         ids.update(ref["source_id"] for r in overrides for ref in r["evidence_refs"])
         # Unregistered draft refs stay in the candidate; never invent SRC or EV.
 
