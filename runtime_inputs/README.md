@@ -13,6 +13,7 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
 | `build.py` | Runs every step of every table, in order |
 | `t4/` | The suitability curves and how they are built (`t4/README.md`) |
 | `t4/curves/<practice>/<family>/<variable>.json` | What the runtime reads |
+| `t4/curves/<practice>/<family>/unassessed.md` | Local guidance for explicitly excluded findings in families with no shared curve. The runtime skips these families. |
 | `t3/` | The hazards that threaten each practice and how they are judged (`t3/README.md`) |
 | `t3/threats.csv` | What the runtime reads: per practice, family and hazard, the sensitivity, confidence and reason |
 | `t6/` | The starting weights of the hotspots and how they are judged (`t6/README.md`) |

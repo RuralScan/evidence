@@ -1,0 +1,16 @@
+# water_harvesting_conservation / rooftop: unassessed
+
+No shared suitability curve is available. The runtime skips this family, so it produces no score, ranking or eligibility map for it.
+
+The entries below preserve local guidance for findings explicitly excluded from shared scoring in `runtime_inputs/t4/scoring_exclusions.csv`. Other evidence and holds remain in the register and review records.
+
+- [wocat_wh_guidelines_2013](https://wocat.net/documents/85/WaterHarvesting_lowresolution.pdf) (PDF p. 25) — Roof or courtyard rainfall guidance concerns water collection at a building or prepared surface. Retain for local implementation. Keep rooftop and domestic harvesting as qualitative implementation guidance. Exclude from shared landscape scoring.
+- [wocat_wh_guidelines_2013](https://wocat.net/documents/85/WaterHarvesting_lowresolution.pdf) (PDF p. 26) — Roof or courtyard rainfall guidance concerns water collection at a building or prepared surface. Retain for local implementation. Keep rooftop and domestic harvesting as qualitative implementation guidance. Exclude from shared landscape scoring.
+- [wocat_1497_2011](https://wocat.net/en/database/technologies/1497/) (PDF p. 3) — Preserve reported conditions at the Nepal rooftop collection site as site observations. Keep rooftop and domestic harvesting as qualitative implementation guidance. Exclude from shared landscape scoring.
+- [wocat_1497_2011](https://wocat.net/en/database/technologies/1497/) (PDF p. 3) — Preserve reported conditions at the Nepal rooftop collection site as site observations. Keep rooftop and domestic harvesting as qualitative implementation guidance. Exclude from shared landscape scoring.
+- [wocat_1497_2011](https://wocat.net/en/database/technologies/1497/) (PDF p. 3) — Preserve reported conditions at the Nepal rooftop collection site as site observations. Keep rooftop and domestic harvesting as qualitative implementation guidance. Exclude from shared landscape scoring.
+- [wocat_1595_2013](https://wocat.net/en/database/technologies/1595/) (PDF p. 3) — Preserve the Rubagano household tank profile as site observations. Keep rooftop and domestic harvesting as qualitative implementation guidance. Exclude from shared landscape scoring.
+- [wocat_1595_2013](https://wocat.net/en/database/technologies/1595/) (PDF p. 3) — Preserve the Rubagano household tank profile as site observations. Keep rooftop and domestic harvesting as qualitative implementation guidance. Exclude from shared landscape scoring.
+- [wocat_1595_2013](https://wocat.net/en/database/technologies/1595/) (PDF p. 3) — Preserve the Rubagano household tank profile as site observations. Keep rooftop and domestic harvesting as qualitative implementation guidance. Exclude from shared landscape scoring.
+- [wocat_1595_2013](https://wocat.net/en/database/technologies/1595/) (PDF p. 3) — Preserve the Rubagano household tank profile as site observations. Keep rooftop and domestic harvesting as qualitative implementation guidance. Exclude from shared landscape scoring.
+- [wocat_1595_2013](https://wocat.net/en/database/technologies/1595/) (PDF p. 3) — Preserve the Rubagano household tank profile as site observations. Keep rooftop and domestic harvesting as qualitative implementation guidance. Exclude from shared landscape scoring.
