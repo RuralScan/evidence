@@ -13,6 +13,8 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
 | `build.py` | Runs every step of every table, in order |
 | `t4/` | The suitability curves and how they are built (`t4/README.md`) |
 | `t4/curves/<practice>/<family>/<variable>.json` | What the runtime reads |
+| `t4/curves/<practice>/<family>/land_cover.json` | A curve over the 11 ESA WorldCover classes (`shape` = `classes`): 1 where the papers include the class, else 0. The class scheme is fixed like a unit; the runtime reads its land-cover data in it |
+| `t4/curves/<practice>/<family>/soil_drainage.json` | The same over the 7 FAO drainage classes (1 excessively to 7 very poorly drained) |
 | `t4/curves/<practice>/<family>/unassessed.md` | Local guidance for explicitly excluded findings in families with no shared curve. The runtime skips these families. |
 | `t3/` | The hazards that threaten each practice and how they are judged (`t3/README.md`) |
 | `t3/threats.csv` | What the runtime reads: per practice, family and hazard, the sensitivity, confidence and reason |
@@ -73,8 +75,9 @@ curve whose variable it has no data or role for, with a warning.
 
 ## What is left out
 
-- **Category rules** (land cover, soil texture). Their classes are the papers' words, not classes in the
-  runtime's data.
+- **Category rules other than land cover and drainage** (soil texture, aspect). To ship one, add it to
+  `CLASS_SCHEMES` in `t4/curves.py` with its class codes (soil texture: the 12 USDA classes), and its terms to
+  `t4/category_classes.csv`.
 - **Families scored whole by an expert index.** The mangrove restoration index is the family's whole score, used
   as published. Three AI-written mangrove limits (mean annual temperature below 13 °C, slope above 30 %, soil pH
   below 3.5) wait for a follow-up review; they are general knowledge of lower reliability and are not applied.
