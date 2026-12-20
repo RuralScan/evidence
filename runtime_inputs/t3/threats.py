@@ -15,7 +15,7 @@ ROOT = HERE.parents[1]
 # the hazards of the runtime's project-risk rules, named like its hazard maps
 HAZARDS = ["drought_hazard", "flood_hazard", "coastal_flood_hazard", "fire_hazard", "landslide_hazard",
            "wind_cyclone_hazard", "heat_stress_hazard"]
-SENSITIVITY = ["none", "low", "moderate", "high", "very_high"]
+SENSITIVITY = ["not_graded", "none", "low", "moderate", "high", "very_high"]
 CONFIDENCE = ["very_low", "low", "medium", "high", "very_high"]
 csv.field_size_limit(10**9)
 
@@ -53,15 +53,16 @@ cited = {(c["nbs_id"], c["evidence_id"]) for c in claims}
 rows, seen, errors = [], set(), []
 for r in read(HERE / "ai-skill-output/threats.csv"):
     cell = (r["nbs_id"], r["family"], r["hazard"])
+    graded = r["sensitivity"] != "not_graded"    # a deliberate gap: no grade, no confidence, nothing to cite
     problems = [f"{i} is not an asset claim on this practice" for i in r["evidence_ids"].split(";")
-                if (r["nbs_id"], i) not in cited]
+                if graded and (r["nbs_id"], i) not in cited]
     if cell in seen:
         problems.append("a second row for this cell")
     if r["hazard"] not in HAZARDS:
         problems.append(f"unknown hazard {r['hazard']}")
     if r["sensitivity"] not in SENSITIVITY:
         problems.append(f"unknown sensitivity {r['sensitivity']}")
-    if r["confidence"] not in CONFIDENCE:
+    if graded and r["confidence"] not in CONFIDENCE:
         problems.append(f"unknown confidence {r['confidence']}")
     problems += [f"no {column}" for column in ("exposure", "frequency", "reason") if not r[column].strip()]
     errors += [f"{' '.join(cell)}: {problem}" for problem in problems]

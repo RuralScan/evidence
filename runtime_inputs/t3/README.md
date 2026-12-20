@@ -63,6 +63,8 @@ Columns: `nbs_id,family,hazard,sensitivity,exposure,frequency,confidence,evidenc
   `flood_hazard` or `landslide_hazard`); say so in `reason`.
 - `sensitivity`: how severe the damage is when the practice is hit by the hazard at the stated `exposure`. It
   grades severity, not how often it happens; that is `frequency`.
+  - `not_graded`: left ungraded on purpose, so the family does not take the practice's grade; the flag still
+    shows, without a grade. `confidence` and `evidence_ids` stay empty and `reason` says why;
   - `none`: no damage, or the practice needs it (flooding for a wetland);
   - `low`: minor damage that recovers without help;
   - `moderate`: real damage or losses that need repair or replanting;
