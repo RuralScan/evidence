@@ -22,9 +22,13 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
 ## Reading provisional warnings and benefits
 
 T3 uses a family row before a practice row. When both sensitivity and confidence
-are `ungraded`, keep the warning without borrowing the practice grade. This applies
-to drought and heat during active forest planting. An omitted family row still
-inherits the practice grade. A sensitivity of `none` remains a separate judgement.
+are `ungraded`, keep the warning visible. Forest fire is ungraded by default
+because the table cannot distinguish growth stages. High sensitivity with low
+confidence applies only during establishment. Mature stands remain ungraded.
+
+An omitted family row inherits the practice warning and any grade it carries.
+Explicit ungraded family rows prevent active forest planting from inheriting
+general drought and heat grades. A sensitivity of `none` remains a separate judgement.
 Flood damage to tropical peatland works and seedlings shares one warning.
 
 In T6, medium confidence retains a starting weight of 3 for a strong benefit.

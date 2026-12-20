@@ -1,0 +1,124 @@
+{
+  "base": "df5578f9b15417b65bef6b0b1050f33cd393df1f",
+  "operation": {
+    "kind": "source",
+    "plan": {
+      "candidate_id": "openalex_w4312224030",
+      "kind": "pdf",
+      "artifact_url": "https://www.frontiersin.org/journals/forests-and-global-change/articles/10.3389/ffgc.2022.995487/pdf",
+      "publisher_hosts": [
+        "www.frontiersin.org"
+      ],
+      "expected_sha256": "52b5ca013220b07d86ea547f3f190e594b1cd0fe8cf31f337909d57ffffb6cd4"
+    },
+    "candidate": {
+      "candidate_id": "openalex_w4312224030",
+      "nbs_id": "forest_restoration",
+      "title": "Restoring bigcone Douglas-fir post-fire in drought-stricken Southern California: Assessing the effects of site choice and outplanting strategies",
+      "citation": "Gabriel C. Runte, Ryoko Oono, Nicole A. Molinari, Stephen Robert Proulx, Carla M. D’Antonio (2022). Restoring bigcone Douglas-fir post-fire in drought-stricken Southern California: Assessing the effects of site choice and outplanting strategies. Frontiers in Forests and Global Change.",
+      "url": "https://doi.org/10.3389/ffgc.2022.995487",
+      "process": "updated_lit",
+      "tables": "T3",
+      "families": [
+        "forest_restoration__active_planting"
+      ],
+      "relevance_note": "California. A post-fire bigcone Douglas-fir planting trial tracked losses across dry seasons and tested supplemental water. Retain the unexpected watering result and differences among microsites.",
+      "doi": "10.3389/ffgc.2022.995487",
+      "language": "en",
+      "method_subtype": "article",
+      "report_number_or_handle": "openalex:W4312224030",
+      "oa_status": "oa",
+      "hazards": [
+        "drought_hazard"
+      ],
+      "proposed_benchmark_tier": "medium",
+      "tier_rationale": "Peer-reviewed 2022 field study with repeated observations and treatment comparisons. One endemic species, post-fire conditions and watering schedule limit transfer. The timing of mortality alone cannot isolate drought."
+    },
+    "receipt": {
+      "format_version": 1,
+      "status": "acquired",
+      "candidate_id": "openalex_w4312224030",
+      "candidate_sha256": "d82d4d049d9e4c53a43ef0be0edd20747849ae130efce062ed7dd277ba79893a",
+      "source_id": "openalex_w4312224030",
+      "kind": "pdf",
+      "plan_sha256": "b4b0b8f6fbf41dfdff29a19713092880f7206ce75c93c2c55e1f9f9d3281a631",
+      "checked_at": "2026-12-20T10:01:15.007834+00:00",
+      "canonical_source": null,
+      "metadata": {
+        "doi": "10.3389/ffgc.2022.995487",
+        "submitted_doi": "10.3389/ffgc.2022.995487",
+        "citation": "Runte et al. (2022). Restoring bigcone Douglas-fir post-fire in drought-stricken Southern California: Assessing the effects of site choice and outplanting strategies. Frontiers in Forests and Global Change.",
+        "title": "Restoring bigcone Douglas-fir post-fire in drought-stricken Southern California: Assessing the effects of site choice and outplanting strategies",
+        "crossref": {
+          "outcome": "ok",
+          "record": {
+            "DOI": "10.3389/ffgc.2022.995487",
+            "title": [
+              "Restoring bigcone Douglas-fir post-fire in drought-stricken Southern California: Assessing the effects of site choice and outplanting strategies"
+            ],
+            "container-title": [
+              "Frontiers in Forests and Global Change"
+            ],
+            "author": [
+              {
+                "family": "Runte"
+              },
+              {
+                "family": "Oono"
+              },
+              {
+                "family": "Molinari"
+              },
+              {
+                "family": "Proulx"
+              },
+              {
+                "family": "D’Antonio"
+              }
+            ],
+            "issued": {
+              "date-parts": [
+                [
+                  2022
+                ]
+              ]
+            }
+          }
+        },
+        "crossref_title": "Restoring bigcone Douglas-fir post-fire in drought-stricken Southern California: Assessing the effects of site choice and outplanting strategies",
+        "title_overlap": 1.0,
+        "status": "doi_verified",
+        "reason": "Crossref DOI and citation title match."
+      },
+      "artifact": {
+        "source_id": "openalex_w4312224030",
+        "kind": "pdf",
+        "url": "https://www.frontiersin.org/journals/forests-and-global-change/articles/10.3389/ffgc.2022.995487/pdf",
+        "requested_url": "https://www.frontiersin.org/journals/forests-and-global-change/articles/10.3389/ffgc.2022.995487/pdf",
+        "route": "local_hash_replay",
+        "fetched_at": null,
+        "http_status": null,
+        "content_type": null,
+        "commit_sha": null,
+        "bytes": 3431408,
+        "sha1": "937c65850315779eda248e78a0ed64db11b4f791",
+        "sha256": "52b5ca013220b07d86ea547f3f190e594b1cd0fe8cf31f337909d57ffffb6cd4"
+      },
+      "document": {
+        "pages": 13,
+        "needs_ocr": false,
+        "verified": true,
+        "reason": "Opening PDF title matches."
+      }
+    },
+    "assessment": {
+      "benchmark_tier": "medium",
+      "venue_type": "peer_reviewed_journal",
+      "method_type": "field_experiment",
+      "study_country": "USA",
+      "region": "Southern California",
+      "license": "CC BY 4.0"
+    },
+    "library_path": "D591_Rural-Scan_NBS/2_Technical_&_Data/library/2_ForestRestoration/openalex_w4312224030.pdf"
+  }
+}
