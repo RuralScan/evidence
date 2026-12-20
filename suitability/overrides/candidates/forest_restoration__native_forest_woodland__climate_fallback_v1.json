@@ -1,0 +1,206 @@
+{
+  "format": "ruralscan.t4-profile-candidate.v1",
+  "id": "forest_restoration__native_forest_woodland__climate_fallback_v1",
+  "status": "pending",
+  "activate": false,
+  "profile": {
+    "type": "composite_scoping",
+    "unit": "dimensionless",
+    "missing": null,
+    "scope": [
+      {
+        "nbs_id": "forest_restoration",
+        "family_id": "forest_restoration__active_planting",
+        "subpractice_ids": [
+          "reforestation",
+          "enrichment_planting"
+        ],
+        "pathways": [
+          "planted"
+        ]
+      },
+      {
+        "nbs_id": "forest_restoration",
+        "family_id": "forest_restoration__assisted_regeneration",
+        "subpractice_ids": [
+          "assisted_natural_regeneration"
+        ],
+        "pathways": [
+          "regeneration"
+        ]
+      },
+      {
+        "nbs_id": "forest_restoration",
+        "family_id": "forest_restoration__passive_regeneration",
+        "subpractice_ids": [
+          "passive_natural_regeneration",
+          "secondary_succession"
+        ],
+        "pathways": [
+          "regeneration"
+        ]
+      }
+    ],
+    "inputs": {
+      "ai": {
+        "variable": "aridity_index",
+        "dataset_id": "global_ai_v3_annual_1970_2000",
+        "unit": "dimensionless",
+        "valid_range": [
+          0,
+          6.5535
+        ]
+      },
+      "monthly_tas": {
+        "variable": "monthly_mean_air_temperature",
+        "dataset_id": "chelsa_v2_1_tas_monthly_1981_2010",
+        "unit": "degC",
+        "valid_range": [
+          -100,
+          70
+        ]
+      },
+      "thermal_mean": {
+        "variable": "temperature_only_thermal_season_mean",
+        "dataset_id": "chelsa_v2_1_tas_monthly_1981_2010",
+        "unit": "degC",
+        "valid_range": [
+          -100,
+          70
+        ]
+      },
+      "thermal_days": {
+        "variable": "temperature_only_thermal_day_count",
+        "dataset_id": "chelsa_v2_1_tas_monthly_1981_2010",
+        "unit": "days",
+        "valid_range": [
+          0,
+          365
+        ]
+      }
+    },
+    "thermal_season": {
+      "kind": "periodic_monthly_temperature_season",
+      "input": "monthly_tas",
+      "mean_output": "thermal_mean",
+      "days_output": "thermal_days",
+      "month_lengths": [
+        31,
+        28,
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31
+      ],
+      "threshold": 0.9,
+      "operator": "ge",
+      "empty_season_score": 0
+    },
+    "score": {
+      "kind": "minimum",
+      "children": [
+        {
+          "kind": "log_logistic",
+          "input": "ai",
+          "x20": 0.05,
+          "x80": 0.2
+        },
+        {
+          "kind": "minimum",
+          "children": [
+            {
+              "kind": "logistic",
+              "input": "thermal_mean",
+              "x20": 3,
+              "x80": 10
+            },
+            {
+              "kind": "log_logistic",
+              "input": "thermal_days",
+              "x20": 30,
+              "x80": 130
+            }
+          ]
+        }
+      ]
+    },
+    "screens": [
+      {
+        "id": "cold_mean_below_3c",
+        "input": "thermal_mean",
+        "operator": "lt",
+        "threshold": 3,
+        "water_bypass": false
+      },
+      {
+        "id": "cold_duration_below_30d",
+        "input": "thermal_days",
+        "operator": "lt",
+        "threshold": 30,
+        "water_bypass": false
+      }
+    ],
+    "water_policy": "conditional_unscored",
+    "combined_score_cutoff": null,
+    "weight": null
+  },
+  "justification": {
+    "rationale": "Global fallback for broad climatic hostility to ecologically appropriate native forest and woodland recovery, including open dry forest. Consider only after accepted context-applicable relationships and accepted transferable global relationships are exhausted. Context match includes ecosystem target, pathway, environmental domain, measurement and spatial support. Missing data, unresolved context, conflicts and scientific holds do not automatically trigger fallback. Context resolution is not implemented by this reference profile.",
+    "mechanism": "Long-term rainfall relative to atmospheric evaporative demand limits recruitment and persistent woody structure. Dry forests and woodlands tolerate seasonal drought and lower canopy density, so a humid-forest or commercial-biomass target is inappropriate. Minimum of moisture and cold support prevents compensation. This scores broad moisture hostility, not canopy cover, biodiversity benefit, water yield, density or restoration survival.",
+    "source_relationship": "Bastin et al. 2017 documents forest in arid (AI 0.05-0.20) and semiarid (0.20-0.50) zones, including open forests; hyperarid forest is sparse but nonzero. These are climate bands and distribution observations, not restoration thresholds. FAO Forestry Paper175 supports dryland forest/woodland restoration with ecological and livelihood safeguards. Mesa-Sierra et al. 2025 reports heterogeneous tropical dry-forest restoration responses; it supplies no global AI-to-success function. Paulsen and Körner supplies the separate treeline mechanism; its coupled model is not reproduced here.",
+    "analyst_choices": "Recommend moisture log-logistic x20=0.05, x80=0.20, equivalent to S=AI^2/(AI^2+0.01). Values 0.20/0.80 are explicit planning conventions on aridity-zone boundaries, not fitted occurrence or success probabilities. Positive AI has a smooth nonzero tail; AI=0 maps to zero. No hard aridity exclusion. Share this broad climate component across scoped planting and regeneration without claiming equal establishment success. Retain existing pending cold convention and strict lower cold screens; equality retained. No combined cutoff, default weight or area multiplier.",
+    "transfer_limits": "Only reforestation/enrichment and assisted/passive regeneration targeting ecologically appropriate native upright-tree forest/woodland. Do not convert natural savanna, grassland, shrubland or tundra; woodland includes naturally open structure and is not a prescription for canopy closure. Afforestation, plantations, protection/CBFM and farmland FMNR are outside this candidate. Global forest inventory is a broad contradiction check, not independent calibration; FAO and Bastin are partly related dryland framing, not independent votes for the anchors. Annual AI omits seasonality, groundwater/fog/run-on and exceptional drought; present-day occurrence may include legacies or subsidies.",
+    "binding": "Proposed, not yet adopted definitions: Global-AI v3 annual 1970–2000, raw×0.0001, mask preserved, source member SHA256 40e827956b86c1d0d82987d9946edbbc3bb195ea7dd4ef393d00da2f4849c0e7; hosted projects/sat-io/open-datasets/global_ai/global_ai_yearly version1662154398217605. CHELSA v2.1 monthly mean2m air temperature 1981–2010, raw×0.1−273.15°C. Reference evaluator receives physical units only; raw decoding belongs to the pinned spatial adapter. No coupled GSL/GST, fixed elevation or unreviewed dataset substitution. The AI denominator uses reference ET0 in v3; older P/PET dryland bands motivate a broad convention, not a one-to-one fitted transfer between historical AI products. Match periods/units and assess sensitivity before adoption. Reference inputs are decoded physical values only.",
+    "area_accounting": "Climate score is not an opportunity mask. Baseline/action no-conversion safeguards, host and legal conditions remain independent and require reviewed spatial bindings before any hectares. Mapped water refuges remain conditional/unscored and cannot rescue cold or harmful conversion. Unknown safeguards do not pass. Candidate evaluator has no ecosystem-history resolver; its default-rainfed state is only a climate-reference state. Overlapping planting/regeneration areas are not additive.",
+    "replacement_policy": "No mappings replaced. Pending proposal refines the earlier held forest moisture worksheet; historical review remains intact. After approval, select one climate parent only where no accepted context-compatible moisture/cold relationship applies; do not add as duplicate penalty. Fingerprint exact redundant rainfall/heat/elevation/aridity proxy cells before any supersession. Retain independent terrain, soil drainage/flooding, ecological-baseline and legal constraints. Slope/soil are not automatic override targets.",
+    "approval_remaining": "Approve explicit global planning convention and shared pathway scope, 0.05/0.20 anchors, no dry cutoff, minimum operator and cold transfer; complete source/claim admission and review without treating bibliographic verification as EV approval; adopt VONT/T1/BIND, ecosystem gates, context selector and exact replacement fingerprints; original human acceptance then separate runtime integration. No empirical restoration-success calibration or held-source rehabilitation is claimed."
+  },
+  "evidence_refs": [
+    {
+      "source_id": "fr_bastin_dryland_forest_2017",
+      "citation": "Bastin et al. (2017). The extent of forest in dryland biomes. Science.",
+      "url": "https://eprints.whiterose.ac.uk/id/eprint/115833/1/ScienceGDAmainarticleaccepted.pdf",
+      "locator": "Accepted manuscript PDF p6 lines82-92; pp8-9 forest definition/open forest; p11 Table1",
+      "claim_role": "Context-only global forest distribution and climate-band rationale; no calibrated forest-restoration claim",
+      "admission_status": "DOI/title and PDF identity verified by acquisition workflow; copied to synced team-library folder, remote sync not verified; not registered or EV-admitted in this proposal; numerical relationship pending"
+    },
+    {
+      "source_id": "fr_mesasierra_dryforest_restoration_2024",
+      "citation": "Mesa-Sierra et al. (2025). Restoration of tropical dry forest: an analysis of constraints and successes across a highly threatened biome. Frontiers in Environmental Science.",
+      "url": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2024.1458613/pdf",
+      "locator": "Published PDF pp1-3 scope/methods; pp7-11 results/discussion",
+      "claim_role": "Native dry-forest restoration scope/mechanism and limits to a universal success prediction; no AI calibration",
+      "admission_status": "DOI/title and PDF identity verified by acquisition workflow; copied to synced team-library folder, remote sync not verified; not registered or EV-admitted in this proposal; numerical relationship pending"
+    },
+    {
+      "source_id": "fao_fp175_drylands_restoration_2015",
+      "citation": "Berrahmouni, Regato and Parfondry (2015). Global guidelines for the restoration of degraded forests and landscapes in drylands. FAO Forestry Paper175.",
+      "url": "https://www.fao.org/3/i5036e/i5036e.pdf",
+      "locator": "Printed pp5-8 / PDF pp27-30, sections2.1-2.3",
+      "claim_role": "Dryland forest/woodland restoration scope, water-deficit mechanism, ecological/livelihood conditions; no fitted AI response",
+      "admission_status": "Existing registered team-library source; current use conditional on native restoration scope; no new EV or curve approval"
+    },
+    {
+      "source_id": "tree_climate_zomer2022",
+      "citation": "Zomer et al. (2022). Version 3 of the Global Aridity Index and Potential Evapotranspiration Database. Scientific Data.",
+      "url": "https://doi.org/10.1038/s41597-022-01493-1",
+      "locator": "PDF p.6, aridity classes and equation 20; Global-AI v3 release https://doi.org/10.6084/m9.figshare.7504448.v6",
+      "claim_role": "AI definition, reference evapotranspiration and climate classes; not a calibrated tree-establishment response.",
+      "admission_status": "admitted_source_extraction_pending"
+    },
+    {
+      "source_id": "tree_climate_paulsen_korner2014",
+      "citation": "Paulsen et al. (2014). A climate-based model to predict potential treeline position around the globe. Alpine Botany.",
+      "url": "https://doi.org/10.1007/s00035-014-0124-0",
+      "locator": "Printed/PDF p.8, Table 2 climate belts.",
+      "claim_role": "Broad climate-belt anchors from coupled metrics; temperature-only transfer and 20/80 function are analyst choices.",
+      "admission_status": "admitted_source_extraction_pending"
+    }
+  ]
+}

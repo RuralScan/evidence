@@ -1,0 +1,28 @@
+{
+  "values": {
+    "ai": 0.1,
+    "monthly_tas": [
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25
+    ]
+  },
+  "context": {
+    "nbs_id": "forest_restoration",
+    "family_id": "forest_restoration__passive_regeneration",
+    "subpractice_id": "passive_natural_regeneration",
+    "pathway": "regeneration",
+    "host_state": "unknown",
+    "legal_state": "unknown",
+    "water_context": "ordinary_rainfed"
+  }
+}

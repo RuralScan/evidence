@@ -207,6 +207,23 @@ class T4Route(unittest.TestCase):
         self.assertNotEqual(core.digest(before), core.digest(after))
         self.assertEqual(core.inputs(self.root, self.producer, "unrelated", self.registers)["override_candidates"], [])
 
+        addition = folder / "catalogues/new-review/overrides.csv"
+        addition.parent.mkdir(parents=True)
+        candidate["id"] += "-new-review"
+        with addition.open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, COLUMNS)
+            writer.writeheader()
+            writer.writerow({k: json.dumps(v) if k in JSON_FIELDS else v for k,v in candidate.items()})
+        added = core.inputs(self.root, self.producer, "practice", self.registers)
+        self.assertEqual(len(added["override_candidates"]), 2)
+        key = "suitability/overrides/catalogues/new-review/overrides.csv"
+        self.assertEqual(added["configuration"][key], core.digest(addition.read_bytes()))
+        self.assertNotEqual(core.digest(after), core.digest(added))
+        self.assertNotIn(key, core.inputs(self.root, self.producer, "unrelated", self.registers)["configuration"])
+        # Even an editorial change to a catalogue's bytes is pinned in fresh inputs.
+        addition.write_bytes(addition.read_bytes().replace(b" Revised pending method.", b" Changed pending method."))
+        self.assertNotEqual(core.digest(added), core.digest(core.inputs(self.root, self.producer, "practice", self.registers)))
+
     def save(self, rows=None):
         core.write_rows(self.folder / "rows.csv", [self.row] if rows is None else rows)
         self.p["rows_sha256"] = core.digest((self.folder / "rows.csv").read_bytes())

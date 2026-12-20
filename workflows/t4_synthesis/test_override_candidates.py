@@ -1,5 +1,6 @@
 """Check committed pending rules against their source-linked reference cases."""
 import copy
+import csv
 import json
 from pathlib import Path
 import shutil
@@ -30,6 +31,24 @@ class PendingOverrides(unittest.TestCase):
             p=dest/'overrides.csv';p.write_text(p.read_text().replace('Screen broad climatic hostility','Screen extreme climatic hostility'))
             with self.assertRaisesRegex(ValueError,'Stale generated'):
                 catalog.generate(dest,check=True)
+
+    def test_addition_cannot_silently_replace_existing_candidate(self):
+        with tempfile.TemporaryDirectory() as temp:
+            dest=Path(temp)/'overrides';shutil.copytree(catalog.DEFAULT,dest)
+            addition=dest/'catalogues/duplicate/overrides.csv'
+            addition.parent.mkdir(parents=True)
+            with addition.open('w',newline='') as stream:
+                writer=csv.DictWriter(stream,catalog.COLUMNS);writer.writeheader()
+                writer.writerow({k:json.dumps(v) if k in catalog.JSON_FIELDS else v for k,v in self.fmnr.items()})
+            with self.assertRaisesRegex(ValueError,'duplicate pending override ID'):
+                catalog.records(dest)
+
+    def test_original_candidate_bytes_survive_catalogue_additions(self):
+        source=json.loads((catalog.DEFAULT/'candidates'/f"{self.fmnr['id']}.json").read_text())
+        self.assertEqual(source,self.fmnr)
+        paths=catalog.catalogue_paths(catalog.DEFAULT)
+        self.assertIn(catalog.DEFAULT/'overrides.csv',paths)
+        self.assertIn(catalog.DEFAULT/'catalogues/forest-restoration-2026-12-11/overrides.csv',paths)
 
     def test_six_reference_climates_reproduce_prior_review_values(self):
         cases=json.loads((catalog.DEFAULT/'examples/climate_reference_checks.json').read_text())
