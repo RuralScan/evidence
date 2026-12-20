@@ -52,7 +52,8 @@ write("claims.csv", list(claims[0]), claims)
 cited = {(c["nbs_id"], c["evidence_id"]) for c in claims}
 family_claims = {(c["nbs_id"], c["family"], c["evidence_id"]) for c in claims}
 judgements = read(HERE / "ai-skill-output/threats.csv")
-shared = {(r["nbs_id"], r["hazard"]) for r in judgements if not r["family"]}
+practice_grades = {(r["nbs_id"], r["hazard"]) for r in judgements
+                   if not r["family"] and r["sensitivity"] in SENSITIVITY}
 rows, seen, errors = [], set(), []
 for r in judgements:
     cell = (r["nbs_id"], r["family"], r["hazard"])
@@ -62,14 +63,15 @@ for r in judgements:
         problems.append("a second row for this cell")
     if r["hazard"] not in HAZARDS:
         problems.append(f"unknown hazard {r['hazard']}")
-    # A missing family row inherits the practice grade. A warning-only row must override it.
+    # A practice can warn without a grade. A family exception must override an actual grade.
     if r["sensitivity"] == "ungraded":
         if r["confidence"] != "ungraded":
             problems.append("an ungraded warning cannot carry a confidence grade")
-        if not r["family"] or (r["nbs_id"], r["hazard"]) not in shared:
-            problems.append("an ungraded warning must override a practice grade for this hazard")
-        if any((r["nbs_id"], r["family"], i) not in family_claims for i in r["evidence_ids"].split(";")):
-            problems.append("an ungraded warning needs evidence from its own family")
+        if r["family"]:
+            if (r["nbs_id"], r["hazard"]) not in practice_grades:
+                problems.append("an ungraded family warning must override a practice grade for this hazard")
+            if any((r["nbs_id"], r["family"], i) not in family_claims for i in r["evidence_ids"].split(";")):
+                problems.append("an ungraded warning needs evidence from its own family")
     else:
         if r["sensitivity"] not in SENSITIVITY:
             problems.append(f"unknown sensitivity {r['sensitivity']}")
