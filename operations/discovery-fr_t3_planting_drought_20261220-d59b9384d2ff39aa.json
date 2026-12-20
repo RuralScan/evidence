@@ -1,0 +1,178 @@
+{
+  "base": "3f4d1ab973841d2564ce11654b2323b172cd24f1",
+  "operation": {
+    "kind": "discovery",
+    "plan": {
+      "nbs_id": "forest_restoration",
+      "family": "forest_restoration__active_planting",
+      "table": "T3",
+      "process": "updated_lit",
+      "run_id": "fr_t3_planting_drought_20261220",
+      "date": "2026-12-20",
+      "purpose": "Check whether drought during establishment can cause severe losses of planted forest trees. Distinguish seasonal stress, water treatments and observed mortality from damage attributable to drought.",
+      "searched_by": "Codex",
+      "screened_by": "Codex GPT-6, discovery 1.9.1, inclusion 1.1.0",
+      "limits": "Targeted follow-up to the earlier review. Five English title searches in OpenAlex using seed titles and broader terms. The retrieval caps for each query are recorded separately. Counts cover only these captures.",
+      "stop_reason": "Four geographically distinct field studies were identified for acquisition and assessment. This is a targeted sample without a saturation claim.",
+      "omissions": "No repeat stocktake, grey literature, tool search, Lens or AGRIS. No dedicated French, Spanish or Portuguese search. Web lookups used to locate titles and accessible editions are outside the OpenAlex counts.",
+      "captures": [
+        "seed.json",
+        "cal.json",
+        "mad.json",
+        "oak.json",
+        "trop.json"
+      ],
+      "inclusion_criteria": "Primary field studies of planted forest trees with survival or mortality outcomes under drought or seasonal water limitation. Retain contrary results. Verify restoration purpose, ecological context, exposure and species before use. Exclude nursery-only trials and production-only plantations."
+    },
+    "captures": [
+      {
+        "channel": "OpenAlex",
+        "process": "updated_lit",
+        "date": "2026-12-20",
+        "limits": "Title search, first page in provider order, at most 3 records.",
+        "query": "Addressing post-transplant summer water stress",
+        "records": [
+          {
+            "record_id": "openalex_w1995284383",
+            "title": "Addressing post-transplant summer water stress in Pinus pinea and Quercus ilex seedlings",
+            "citation": "Marta Pardos, Rafael Calama, Carolina Mayoral, Guillermo Madrigal, Mariola Sánchez‐González (2015). Addressing post-transplant summer water stress in Pinus pinea and Quercus ilex seedlings. iForest - Biogeosciences and Forestry.",
+            "url": "https://doi.org/10.3832/ifor1256-007",
+            "oa_status": "oa",
+            "doi": "10.3832/ifor1256-007",
+            "language": "en",
+            "method_subtype": "article",
+            "report_number_or_handle": "openalex:W1995284383"
+          }
+        ]
+      },
+      {
+        "channel": "OpenAlex",
+        "process": "updated_lit",
+        "date": "2026-12-20",
+        "limits": "Title search, first page in provider order, at most 2 records.",
+        "query": "Restoring bigcone Douglas-fir",
+        "records": [
+          {
+            "record_id": "openalex_w4312224030",
+            "title": "Restoring bigcone Douglas-fir post-fire in drought-stricken Southern California: Assessing the effects of site choice and outplanting strategies",
+            "citation": "Gabriel C. Runte, Ryoko Oono, Nicole A. Molinari, Stephen Robert Proulx, Carla M. D’Antonio (2022). Restoring bigcone Douglas-fir post-fire in drought-stricken Southern California: Assessing the effects of site choice and outplanting strategies. Frontiers in Forests and Global Change.",
+            "url": "https://doi.org/10.3389/ffgc.2022.995487",
+            "oa_status": "oa",
+            "doi": "10.3389/ffgc.2022.995487",
+            "language": "en",
+            "method_subtype": "article",
+            "report_number_or_handle": "openalex:W4312224030"
+          }
+        ]
+      },
+      {
+        "channel": "OpenAlex",
+        "process": "updated_lit",
+        "date": "2026-12-20",
+        "limits": "Title search, first page in provider order, at most 2 records.",
+        "query": "Assaying techniques to improve dry season plantings",
+        "records": [
+          {
+            "record_id": "openalex_w4225277836",
+            "title": "Assaying techniques to improve dry season plantings in eastern Madagascar",
+            "citation": "Chris M. Logan, D. Matthew Hill, Jean Francois Solofoniaina Fidy, Jean C. Robertho, John Leighton Reid (2022). Assaying techniques to improve dry season plantings in eastern Madagascar. Restoration Ecology.",
+            "url": "https://doi.org/10.1111/rec.13715",
+            "oa_status": "oa",
+            "doi": "10.1111/rec.13715",
+            "language": "en",
+            "method_subtype": "article",
+            "report_number_or_handle": "openalex:W4225277836"
+          }
+        ]
+      },
+      {
+        "channel": "OpenAlex",
+        "process": "updated_lit",
+        "date": "2026-12-20",
+        "limits": "Title search, first page in provider order, at most 5 records.",
+        "query": "summer irrigation reforestation",
+        "records": []
+      },
+      {
+        "channel": "OpenAlex",
+        "process": "updated_lit",
+        "date": "2026-12-20",
+        "limits": "Title search, first page in provider order, at most 5 records.",
+        "query": "seedling survival tropical dry forest restoration",
+        "records": [
+          {
+            "record_id": "openalex_w1506958509",
+            "title": "Seedling Survival and Growth of Tree Species: Site Condition and Seasonality in Tropical Dry Forest Restoration",
+            "citation": "Claudia Álvarez Aquino, Guadalupe Williams‐Linera (2012). Seedling Survival and Growth of Tree Species: Site Condition and Seasonality in Tropical Dry Forest Restoration. Botanical Sciences.",
+            "url": "https://doi.org/10.17129/botsci.395",
+            "oa_status": "oa",
+            "doi": "10.17129/botsci.395",
+            "language": "en",
+            "method_subtype": "article",
+            "report_number_or_handle": "openalex:W1506958509"
+          }
+        ]
+      }
+    ],
+    "original_sha256": "e63c9b2d8be2df08585922095ab7ae6df6f83d1249410b7ec0cda88261aa0cb4",
+    "decisions": {
+      "input_sha256": "ca7ca62291d5bb6781b948fa4a562854f6d0597122057a2dffe008b35a764f20",
+      "records": [
+        {
+          "record_id": "openalex_w1995284383",
+          "title": "Addressing post-transplant summer water stress in Pinus pinea and Quercus ilex seedlings",
+          "disposition": "include",
+          "reason": "Spain. A post-fire trial compared stone pine and holm oak survival after planting, with summer watering and mulch treatments during severe drought. Check survival before treatment and at year end.",
+          "hazards": [
+            "drought_hazard"
+          ],
+          "lineage": "Pardos and colleagues, central Spain, 2011. Count species and treatment arms as one experiment.",
+          "credibility": "Direct field comparison in a peer-reviewed 2015 study. Treatments and timing are documented, but water was applied after losses had begun. One burn site and two species limit transfer. A useful field test rather than a general failure rate. Independent location within this selection. No landmark status assumed. Competing interests require source review.",
+          "proposed_benchmark_tier": "medium",
+          "tier_rationale": "Direct field comparison in a peer-reviewed 2015 study. Treatments and timing are documented, but water was applied after losses had begun. One burn site and two species limit transfer. A useful field test rather than a general failure rate."
+        },
+        {
+          "record_id": "openalex_w4312224030",
+          "title": "Restoring bigcone Douglas-fir post-fire in drought-stricken Southern California: Assessing the effects of site choice and outplanting strategies",
+          "disposition": "include",
+          "reason": "California. A post-fire bigcone Douglas-fir planting trial tracked losses across dry seasons and tested supplemental water. Retain the unexpected watering result and differences among microsites.",
+          "hazards": [
+            "drought_hazard"
+          ],
+          "lineage": "Runte and colleagues, southern California. All microsites belong to the same study.",
+          "credibility": "Peer-reviewed 2022 field study with repeated observations and treatment comparisons. One endemic species, post-fire conditions and watering schedule limit transfer. The timing of mortality alone cannot isolate drought. Independent location within this selection. No landmark status assumed. Competing interests require source review.",
+          "proposed_benchmark_tier": "medium",
+          "tier_rationale": "Peer-reviewed 2022 field study with repeated observations and treatment comparisons. One endemic species, post-fire conditions and watering schedule limit transfer. The timing of mortality alone cannot isolate drought."
+        },
+        {
+          "record_id": "openalex_w4225277836",
+          "title": "Assaying techniques to improve dry season plantings in eastern Madagascar",
+          "disposition": "include",
+          "reason": "Madagascar. A field experiment with 17 native tree species tested shade, soil and water treatments during dry-season restoration. Separate early transplant shock from later drought losses.",
+          "hazards": [
+            "drought_hazard"
+          ],
+          "lineage": "Logan and colleagues, eastern Madagascar. Treat the nine interventions as one trial.",
+          "credibility": "Peer-reviewed 2022 field experiment. Multiple species and treatments improve practical relevance in tropical restoration, but the design covers one season. Verify timing and allocation in the full text before using estimates. Independent location within this selection. No landmark status assumed. Competing interests require source review.",
+          "proposed_benchmark_tier": "medium",
+          "tier_rationale": "Peer-reviewed 2022 field experiment. Multiple species and treatments improve practical relevance in tropical restoration, but the design covers one season. Verify timing and allocation in the full text before using estimates."
+        },
+        {
+          "record_id": "openalex_w1506958509",
+          "title": "Seedling Survival and Growth of Tree Species: Site Condition and Seasonality in Tropical Dry Forest Restoration",
+          "disposition": "include",
+          "reason": "Mexico. Native tree seedlings planted at four sites in tropical dry forest were followed across wet and dry seasons. Check how species and woody cover modify survival.",
+          "hazards": [
+            "drought_hazard"
+          ],
+          "lineage": "Veracruz trial. Count repeated surveys of the same planted cohort once.",
+          "credibility": "Peer-reviewed 2012 field study with repeated surveys across four sites. Season and vegetation vary together. No isolated drought treatment or universal severity estimate. Useful for testing transfer to tropical dry forest. Independent location within this selection. No landmark status assumed. Competing interests require source review.",
+          "proposed_benchmark_tier": "medium",
+          "tier_rationale": "Peer-reviewed 2012 field study with repeated surveys across four sites. Season and vegetation vary together. No isolated drought treatment or universal severity estimate. Useful for testing transfer to tropical dry forest."
+        }
+      ]
+    },
+    "ruleset": "v1.8.1",
+    "stamp": true
+  }
+}

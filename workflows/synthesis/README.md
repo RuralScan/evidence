@@ -15,6 +15,11 @@ outputs only and therefore need not be complete recipes.
 
 ## Prepare and author
 
+Check the [rating scope](../../.agents/skills/source-command-t3t6-synthesise/SKILL.md#rating-scope)
+in the skill snapshot for four project-risk warnings and eight benefits. Carry any
+applicable limitation into the rationale and comparison. The provisional starting
+weights do not establish scientific acceptance.
+
 Run from this repository, with Python 3.12 and the workflow dependencies used by CI
 (numpy, requests, PyMuPDF, Pillow), plus Git and authenticated `gh` for acceptance.
 The engine kept in [`engine/`](../../engine/README.md) supplies pinned structural

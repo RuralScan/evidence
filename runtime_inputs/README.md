@@ -15,11 +15,31 @@ python3 runtime_inputs/build.py   # rebuild everything, from the evidence regist
 | `t4/curves/<practice>/<family>/<variable>.json` | What the runtime reads |
 | `t4/curves/<practice>/<family>/land_cover.json` | A curve over the 11 ESA WorldCover classes (`shape` = `classes`): 1 where the papers include the class, else 0. The class scheme is fixed like a unit; the runtime reads its land-cover data in it |
 | `t4/curves/<practice>/<family>/soil_drainage.json` | The same over the 7 FAO drainage classes (1 excessively to 7 very poorly drained) |
-| `t4/curves/<practice>/<family>/unassessed.md` | A family whose evidence is all excluded from scoring: no curve, so the runtime skips it. Says why, with the local guidance |
+| `t4/curves/<practice>/<family>/unassessed.md` | Local guidance for explicitly excluded findings in families with no shared curve. The runtime skips these families. |
 | `t3/` | The hazards that threaten each practice and how they are judged (`t3/README.md`) |
 | `t3/threats.csv` | What the runtime reads: per practice, family and hazard, the sensitivity, confidence and reason |
 | `t6/` | The starting weights of the hotspots and how they are judged (`t6/README.md`) |
 | `t6/weights.csv` | What the runtime reads: per practice, family and priority (hazards included), the effect, confidence, weight and reason |
+
+## Reading provisional warnings and benefits
+
+T3 uses a family row before a practice row. When both sensitivity and confidence
+are `ungraded`, keep the warning visible. Forest fire is ungraded by default
+because the table cannot distinguish growth stages. High sensitivity with low
+confidence applies only during establishment. Mature stands remain ungraded.
+
+An omitted family row inherits the practice warning and any grade it carries.
+Explicit ungraded family rows prevent active forest planting from inheriting
+general drought and heat grades. A sensitivity of `none` remains a separate judgement.
+Flood damage to tropical peatland works and seedlings shares one warning.
+
+In T6, medium confidence retains a starting weight of 3 for a strong benefit.
+Check land history and mineral soils for forest carbon, and former habitat and
+recoverable tidal flow for mangrove carbon. The water-harvesting erosion weight
+applies only to suitable, maintained terraces and bunds that store water for use.
+Only the terracing family receives that starting weight. Assess mixed families
+and other structures separately. Family lookup cannot check site conditions or
+maintenance. Carry those checks into local follow-up.
 
 ## A curve file
 
