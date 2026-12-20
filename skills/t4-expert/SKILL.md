@@ -185,6 +185,11 @@ Rules:
   so in Part A's `review.csv` instead.
 - **Only approved rules transfer.** A pending candidate or a curve built from papers is not a rule.
 - Propose nothing you would not defend to a practitioner of this practice.
+- **Eligibility needs data, not guesses.** Name the layers a family needs to decide where it can go at all
+  (land cover, site history, degradation). A place without that data stays unknown, never eligible or
+  ineligible: AI can propose the rule but cannot supply the missing observation. For a rule, give in
+  `rationale` the evidence id and page that support the mechanism, where one exists, and say separately
+  when a cutoff is AI-inferred.
 
 ### Step 2: the critic
 
